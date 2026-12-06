@@ -72,13 +72,14 @@ whoever maintains the plugin so the next version carries them for the whole team
 
 | What | Where |
 |---|---|
-| The two DMW decks under the final names `ANB Daily Market Watch - EN.pptx` / `- AR.pptx` and their PDFs, `Daily Market Update - YYYYMMDD.pptx`, `EMAIL MB YYYYMMDD.docx`, `Manual File-Calendar.xlsx` (next edition) | The day folder, because the team edits them there |
+| The two DMW decks under the final names `ANB Daily Market Watch - EN.pptx` / `- AR.pptx` and their PDFs, `Daily Market Update - YYYYMMDD.pptx`, `EMAIL MB YYYYMMDD.docx`, `Manual File-Calendar.xlsx` (next edition) | The run folder (`runs/<date>/practice` or `final`) and Saad's Desktop. **Never the day folder** (see the rule below) |
 | Check reports, post logs, doc backups, drafts, any deck under a non-final name | `WORK/DMW/<YYYY-MM-DD>/` |
 
-The team's working files (the two DMW decks, the DMU, the EMAIL MB) are written to the day folder
-as each task finishes, after its checks, because the team edits them there. Anything else final
-(including the next edition's calendar file and the team's `Mapping.xlsx`) goes there only after
-the user approves it.
+**STANDING RULE (Saad, 6 Dec 2026): nothing is ever saved in the team work folder (the G: day
+folders, or anywhere on G:), in any mode, until Saad says otherwise.** Reading the day folder's
+inputs is fine. This replaces the older rule that wrote the team's working files to the day folder.
+It is enforced in code: scripts/write_guard.py (an audit hook in every stage's Python), the
+runner's deny rules, and the S0 preflight (scripts/preflight.py, orchestrator/rule_trace.json).
 
 ## Fonts (not shipped in the plugin)
 

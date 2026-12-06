@@ -5,16 +5,21 @@ wait for a person inside this session.
 Paths:
 - Repo (scripts, templates, rules, task files): {REPO}
 - Run folder (state, logs, gates, your result): {RUN}
-- Day folder (the technical team's inputs; finished files in live mode): {DAY}
+- Day folder (the technical team's inputs; READ ONLY in every mode): {DAY}
+- Output folder for this mode: {OUT} (practice: {RUN}/practice, live: {RUN}/final)
 - Python: {PY}
 
 Rules (read before acting):
 - {REPO}/rules/config.md, core-style.md and deck-safety.md apply to every stage. US English, no
   em-dashes. Compute every figure in code. Never guess a number: an unsourced figure stays TK.
-- Practice mode: write every output under {RUN}/practice/ and nothing into the day folder. Live
-  mode: finals go to the day folder only through the open-file guard in deck-safety.md.
-  The Desktop copy (S5 step 5b) is the one exception: it goes to Saad's real Desktop in both
-  modes, never to a stand-in folder (Saad, 3 Dec 2026).
+- NEVER write, copy, move, save or delete anything in the day folder or anywhere on drive G:
+  (the team work folder), in any mode (Saad, 6 Dec 2026, standing rule). Read its inputs only.
+  Every output goes under {OUT} (or {RUN} for state and logs). A Python write under G: raises
+  "BLOCKED by write_guard": never work around it; report it in the result.
+- The Desktop copy (S5 step 5b) is the one write outside the run folder: it goes to Saad's real
+  Desktop in both modes, never to a stand-in folder (Saad, 3 Dec 2026).
+- Never fetch reuters.com (bot block on the PC's IP, 3 Dec 2026) and never use AP text (not on
+  ANB's licensed list, 3 Dec 2026). Every session runs on claude-opus-5-5; never Fable.
 - Gates and pings go through `{PY} {REPO}/scripts/gates.py` (open, ping). Use `ping --kind alert`
   for anything Saad must know; never stop to ask a question in this session.
 - A conflict (two inputs disagree and no primary source settles it) is a gate:

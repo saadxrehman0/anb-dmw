@@ -3,7 +3,7 @@
 Stages are stub_stage.py (S1 opens the real pick gate from the 24 Nov fixture); the clock is fake
 and fast, so a whole 8:54 to 10:25 run takes about 10 seconds.
 """
-import json, os, sys, threading, time, zipfile
+import json, os, subprocess, sys, threading, time, zipfile
 from datetime import date, datetime
 
 import pytest
@@ -11,6 +11,7 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../scripts"))
 import gates, run_edition, find_inputs  # noqa: E402
+REPO = run_edition.REPO
 from gates import PKT  # noqa: E402
 
 SPEC = json.load(open(os.path.join(HERE, "../../orchestrator/stages.json"), encoding="utf-8"))
@@ -316,7 +317,9 @@ def test_deny_list_policy_gives_the_shell_and_blocks_deletes():
     assert allow == ["Read", "WebSearch", "PowerShell", "Bash"]
     assert "PowerShell(Remove-Item *)" in deny and "Bash(git push *)" in deny and "PowerShell(pip *)" in deny
     allow2, deny2 = run_edition.stage_tools(["Bash(python *)"], "python", "allow_list")
-    assert deny2 == [] and "PowerShell(python *)" in allow2
+    assert "PowerShell(python *)" in allow2
+    assert "WebFetch(domain:reuters.com)" in deny2 and "Edit(//g/**)" in deny2  # 6 Dec 2026
+    assert not any(d.startswith(("PowerShell(", "Bash(")) for d in deny2)
 
 
 def test_rerun_resets_failed_and_blocked(tmp_path):
@@ -326,3 +329,48 @@ def test_rerun_resets_failed_and_blocked(tmp_path):
     r.rerun(["S3"])
     assert r.st["stages"]["S3"]["status"] == "waiting" and r.st["stages"]["S3"]["attempts"] == 0
     assert r.st["stages"]["S5"]["status"] == "waiting" and r.st["stages"]["S2"]["status"] == "done"
+
+
+# ---- 8:55 start fixes (6 Dec 2026): repeat + logon triggers need a single runner
+
+def _at(ed):
+    return lambda t: datetime(ed.year, ed.month, ed.day, int(t[:2]), int(t[3:]), tzinfo=PKT)
+
+
+def test_second_start_exits_while_a_runner_is_live(tmp_path):
+    ed = date(2026, 12, 6)
+    now = datetime(2026, 12, 6, 9, 10, tzinfo=PKT)
+    run = tmp_path / "run"; run.mkdir()
+    gates._write(str(run / "run_state.json"), {"heartbeat": gates.now_iso(now), "ended": None})
+    child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        gates._write(str(run / "runner.lock"), {"pid": child.pid})
+        assert "already running" in run_edition.start_refusal(str(run), now, {}, _at(ed))
+    finally:
+        child.kill(); child.wait()
+    assert run_edition.start_refusal(str(run), now, {}, _at(ed)) is None   # dead pid: resume
+
+
+def test_no_new_run_after_latest_start_and_no_rerun_of_an_ended_run(tmp_path):
+    ed = date(2026, 12, 6)
+    late = datetime(2026, 12, 6, 14, 0, tzinfo=PKT)
+    cfg = {"latest_start": "10:00"}
+    assert "latest start" in run_edition.start_refusal(str(tmp_path), late, cfg, _at(ed))
+    assert run_edition.start_refusal(str(tmp_path), late, cfg, _at(ed), rerun=True) is None
+    gates._write(str(tmp_path / "run_state.json"), {"heartbeat": None, "ended": "2026-12-06T10:40:00+05:00"})
+    assert "already ended" in run_edition.start_refusal(str(tmp_path), late, cfg, _at(ed))
+
+
+def test_fable_model_refused(tmp_path):
+    cfg = tmp_path / "c.json"
+    cfg.write_text(json.dumps({"runs_root": str(tmp_path / "runs"), "model": "claude-fable-5-2"}))
+    assert run_edition.main(["--edition", "2026-12-06", "--config", str(cfg), "--stub", "--clock", "08:55",
+                             "--max-minutes", "0.01"]) == 2
+
+
+def test_every_session_is_pinned_to_opus():
+    spec = json.load(open(os.path.join(REPO, "orchestrator", "stages.json"), encoding="utf-8"))
+    ctx = {"RUN": "/r", "DAY": "/nonexistent"}
+    argv, _ = run_edition.command(spec["stages"][1], {**ctx, **{k: "" for k in ("STAGE",)}},
+                                  dict(run_edition.DEFAULTS, model=None), False)
+    assert argv[argv.index("--model") + 1] == "claude-opus-5-5"

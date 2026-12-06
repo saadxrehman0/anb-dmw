@@ -7,7 +7,7 @@ the automated run: the team that sequenced it has been offboarded.
 ## One Doc per edition
 
 - Title `DMW news · <Ddd> <d> <Mon> <yyyy>` (the edition date). The run makes it in S1 with
-  `write_news_doc.py` and saves its link to the day folder.
+  `write_news_doc.py` and saves its link to the run folder (`news/doc_url.txt`; never the day folder, Saad 6 Dec 2026).
 - Layout, top to bottom:
   1. Lead: pick by 9:25 AM PKT.
   2. **Pick**: one table for Economic, one for Corporate. Columns Rank, Item (`E1 · headline`),

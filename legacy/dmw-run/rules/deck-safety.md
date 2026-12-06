@@ -1,5 +1,8 @@
 # Writing into the day folder safely (open-deck check)
 
+**SUSPENDED (Saad, 6 Dec 2026): nothing is written into the day folder in any mode** (rules/config.md,
+"Where finished files go"). The checks below apply only if Saad lifts that rule in writing.
+
 The team starts editing decks and the calendar file within minutes of a build. PowerPoint holds an
 unsaved copy in memory, so a file written to disk while someone has it open is silently replaced
 when they save. Google Drive does not always sync the `~$` lock file, so a missing lock file does
