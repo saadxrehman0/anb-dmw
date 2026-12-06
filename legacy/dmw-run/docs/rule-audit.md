@@ -1,6 +1,8 @@
 # Rule audit: decisions traced to code (6 Dec 2026)
 
-Every rule Saad has given (project memory, rules/), the exact place that enforces it, and its state on main `324d156` before this PR. `scripts/preflight.py` re-checks every row at each run start and in S0 (orchestrator/rule_trace.json); a broken hard rule stops the run before any stage.
+Every rule Saad has given (project memory, rules/, the anb-dmw-daily skill format), the exact place that enforces it, and its state on main `324d156` before this PR. `scripts/preflight.py` re-checks every row at each run start and in S0 (orchestrator/rule_trace.json); a broken hard rule stops the run before any stage.
+
+Why the Global format slipped (R33): the 3 Dec Reuters-fidelity rule got a checker (check_lede.py); the house format, written only as examples in task-05 and global-tasi.md, got none. Every format rule now has a mechanical check that runs beside the fidelity check, and both must pass.
 
 | # | Rule | Said | Before (main 324d156) | Enforced by now |
 |---|---|---|---|---|
@@ -36,6 +38,10 @@ Every rule Saad has given (project memory, rules/), the exact place that enforce
 | R30 | EMAIL MB drops EGMs | Saad, 12 Oct 2026 | enforced | build_email_mb.py DROP_EVENT |
 | R31 | US English, no em-dashes | Saad (standing) | enforced | _common.md; check_ar_text.py |
 | R32 | Relay alerts if the heartbeat is over 10 minutes old | project instructions | enforced | rules/dmw-ops-relay.md Watch |
+| R33 | Global bullet house format: U.S. sentence opens 'U.S. stocks', Asia 'Asian stocks'; index line 'The A fell x%, followed by the B and C, which fell y% and z%, respectively' (never the 'A, B and C ... respectively' list); Sunday 'on Friday' no 'morning' | Saad, 6 Dec 2026 (task-05 step 3 and every published deck since Sep) | missing: the format lived only in the skill and global-tasi.md examples; check_lede.py (3 Dec) checked fidelity, nothing checked format, so the run sent 'Nvidia led Wall Street...' and the list form | global_line.py writes the index sentences and --check-bullet in S1/S3 (PR #24); check_house_format.py on NEWS.json in S3 1b and S5 1a, alert if still flagged |
+| R34 | TASI bullet frame: 'TASI closed x% higher (p points)' / 'TASI fell x% (-p points)', trading value vs previous session, three companies with tickers, 'followed by', largest first, (Tadawul) | Saad, 13 Oct 2026 (global-tasi.md) | missing: written only as examples in global-tasi.md, no check | check_house_format.py check_tasi, S3 1b and S5 1a |
+| R35 | Core style for Economic and Corporate bullets: '%' not 'percent', currency code first, lowercase mn/bn, allowed source tag, at most 4 sentences, no em-dash | Saad, Oct 2026 (core-style.md) | missing: no mechanical check; only the drafting instructions | check_house_format.py check_item, S3 1b and S5 1a |
+| R36 | Calendar rows and Results tables match their source files | Saad (check_final, Oct to Nov 2026) | enforced | check_final.py in S5 step 1 |
 
 ## Not rules yet (proposals awaiting Saad's OK)
 

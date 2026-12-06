@@ -617,6 +617,94 @@
      "has": "more than 10 minutes old"
     }
    ]
+  },
+  {
+   "id": "R33",
+   "rule": "Global bullet house format: U.S. sentence opens 'U.S. stocks', Asia 'Asian stocks'; index line 'The A fell x%, followed by the B and C, which fell y% and z%, respectively' (never the 'A, B and C ... respectively' list); Sunday 'on Friday' no 'morning'",
+   "said": "Saad, 6 Dec 2026 (task-05 step 3 and every published deck since Sep)",
+   "before": "missing: the format lived only in the skill and global-tasi.md examples; check_lede.py (3 Dec) checked fidelity, nothing checked format, so the run sent 'Nvidia led Wall Street...' and the list form",
+   "enforced_by": "global_line.py writes the index sentences and --check-bullet in S1/S3 (PR #24); check_house_format.py on NEWS.json in S3 1b and S5 1a, alert if still flagged",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "global_line\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "--check-bullet"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "check_house_format\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_house_format\\.py"
+    },
+    {
+     "file": "rules/global-tasi.md",
+     "has": "Index line, HARD RULE"
+    },
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "LIST_FORM"
+    }
+   ]
+  },
+  {
+   "id": "R34",
+   "rule": "TASI bullet frame: 'TASI closed x% higher (p points)' / 'TASI fell x% (-p points)', trading value vs previous session, three companies with tickers, 'followed by', largest first, (Tadawul)",
+   "said": "Saad, 13 Oct 2026 (global-tasi.md)",
+   "before": "missing: written only as examples in global-tasi.md, no check",
+   "enforced_by": "check_house_format.py check_tasi, S3 1b and S5 1a",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "def check_tasi"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_house_format\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R35",
+   "rule": "Core style for Economic and Corporate bullets: '%' not 'percent', currency code first, lowercase mn/bn, allowed source tag, at most 4 sentences, no em-dash",
+   "said": "Saad, Oct 2026 (core-style.md)",
+   "before": "missing: no mechanical check; only the drafting instructions",
+   "enforced_by": "check_house_format.py check_item, S3 1b and S5 1a",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "def check_item"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "check_house_format\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R36",
+   "rule": "Calendar rows and Results tables match their source files",
+   "said": "Saad (check_final, Oct to Nov 2026)",
+   "before": "enforced",
+   "enforced_by": "check_final.py in S5 step 1",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_final\\.py"
+    },
+    {
+     "file": "scripts/check_final.py",
+     "has": "Economic calendar"
+    }
+   ]
   }
  ],
  "pending_not_rules": [
