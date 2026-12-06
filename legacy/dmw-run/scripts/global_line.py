@@ -17,6 +17,8 @@ House pattern (rules/global-tasi.md, "Index line"):
 Largest move first; one decimal, rounded half-up from the underlying figures (global_calc.py).
 
   python global_line.py moves.json [--out line.json]
+  python global_line.py --check-bullet "<finished EN Global bullet>"   (exit 2 on a broken hard rule:
+        U.S. sentence must open "U.S. stocks", Asia sentence "Asian stocks", no list-form index line)
 moves.json is global_calc.py's input: {"us": {"Nasdaq": [points_change, close], ...},
                                        "asia": {"Nikkei 225": [last, previous_close], ...}}
 Prints {"us": {"en", "ar", "direction"}, "asia": {...}}; "direction" (up, down, mixed, mostly_up,
@@ -103,6 +105,27 @@ def line(block, moves):
                    f"فيما {'ارتفع' if sb < 0 else 'انخفض'} مؤشر {AR_NAME[c]} بنسبة {ar_num(rc)}.")}
 
 
+OPENERS = ("U.S. stocks", "Asian stocks")
+
+
+def check_bullet(en):
+    """Hard rules on a finished EN Global bullet (Saad, 6 Dec 2026): the U.S. sentence opens
+    "U.S. stocks", the Asia sentence opens "Asian stocks", and no index sentence uses the list form.
+    Returns a list of problems (empty when clean)."""
+    import re
+    probs = []
+    sents = [x.strip() for x in re.split(r"(?<=[.])\s+(?=[A-Z])", en.strip()) if x.strip()]
+    if not sents or not sents[0].startswith("U.S. stocks"):
+        probs.append('U.S. sentence must open "U.S. stocks": take the Reuters version whose lede starts '
+                     '"US stocks"; if none does, ALERT Saad')
+    if "Asian stocks" in en and not any(x.startswith("Asian stocks") for x in sents):
+        probs.append('Asia sentence must open "Asian stocks"')
+    if re.search(r"The [A-Z][\w&. ]+, [A-Z][\w&. ]+ and [A-Z][\w&. ]+ (?:rose|fell|declined|increased) "
+                 r"[\d.]+%, [\d.]+% and [\d.]+%", en):
+        probs.append("index line in the list form: use global_line.py's 'followed by' sentence")
+    return probs
+
+
 def build(m):
     out, bad = {}, []
     for block in ("us", "asia"):
@@ -118,9 +141,14 @@ def build(m):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("moves")
+    ap.add_argument("moves", nargs="?")
     ap.add_argument("--out")
+    ap.add_argument("--check-bullet", help="a finished EN Global bullet to check against the hard rules")
     a = ap.parse_args(argv)
+    if a.check_bullet:
+        probs = check_bullet(a.check_bullet)
+        print(json.dumps({"ok": not probs, "problems": probs}, indent=1))
+        return 2 if probs else 0
     with open(a.moves, encoding="utf-8") as f:
         out, bad = build(json.load(f))
     txt = json.dumps(out, ensure_ascii=False, indent=1)

@@ -36,6 +36,11 @@ move first. Tag `(Reuters)`, or `(Reuters, Bloomberg)` when the user folds in Bl
   Sydney story during the session and the lede changes (19 Oct: the 05:38 PKT lede ended on the
   euro; the 07:48 PKT update ended on Chinese data). Take the lede from the latest Asia-session
   version, not the first one a search returns.
+- **The U.S. sentence opens "U.S. stocks", HARD RULE (Saad, 6 Dec 2026).** Prefer the Reuters version whose
+  lede starts "US stocks" (write "U.S."), e.g. the 4 Dec stocks story "US stocks dropped on Friday on a report
+  that Nvidia ...", over a later rewrite that opens "Nvidia led Wall Street ...". Never rebuild a lede to force the
+  opener (fidelity); if no Reuters version opens that way, ALERT Saad with the candidates. `global_line.py
+  --check-bullet` enforces both openers and the index-line pattern.
 - **The Asia sentence opens "Asian stocks"** and carries **"morning"**: "Asian stocks slumped on
   Wednesday morning as…". Trim other asset classes out of a compound subject.
 - **Index names, house form (user, 19 Oct 2026):** "Nikkei 225", "Hang Seng", "CSI 300",

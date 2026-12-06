@@ -45,3 +45,29 @@ def test_asia_flat_index_stops():
     import pytest
     with pytest.raises(ValueError):
         line("asia", [("Nikkei 225", 0.5), ("CSI 300", 0.02), ("Hang Seng", 0.3)])
+
+
+GOOD = ("U.S. stocks dropped on Friday on a report that Nvidia was delaying its quarterly filing, while data "
+        "showing that the U.S. economy unexpectedly shed jobs in November sent Treasury yields lower. "
+        "The Nasdaq declined 2.4%, followed by the S&P 500 and Dow Jones, which fell 1.5% and 0.8%, respectively. "
+        "Asian stocks fell on Friday. The Nikkei 225 fell 2.7%, followed by the CSI 300 and Hang Seng, "
+        "which declined 1.3% and 1.2%, respectively. (Reuters)")
+
+
+def test_check_bullet_clean():
+    from global_line import check_bullet
+    assert check_bullet(GOOD) == []
+
+
+def test_check_bullet_wall_street_opener_flags():
+    from global_line import check_bullet
+    bad = GOOD.replace("U.S. stocks dropped on Friday on a report that Nvidia",
+                       "Nvidia led Wall Street to end sharply lower on Friday after a report that the AI heavyweight", 1)
+    assert any("U.S. stocks" in p for p in check_bullet(bad))
+
+
+def test_check_bullet_list_form_flags():
+    from global_line import check_bullet
+    bad = GOOD.replace("The Nasdaq declined 2.4%, followed by the S&P 500 and Dow Jones, which fell 1.5% and 0.8%, respectively.",
+                       "The Nasdaq, S&P 500 and Dow Jones fell 2.4%, 1.5% and 0.8%, respectively.")
+    assert any("list form" in p for p in check_bullet(bad))
