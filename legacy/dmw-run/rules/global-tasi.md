@@ -47,6 +47,14 @@ move first. Tag `(Reuters)`, or `(Reuters, Bloomberg)` when the user folds in Bl
   Asia-Pacific (ex-Japan) move each day so it is ready for a swap; it comes from the article (no
   Yahoo quote), and the source log says which update it is from. (Replaces the 19 Oct "include
   it every day" rule.)
+- **Index line, HARD RULE (Saad, 6 Dec 2026; he had asked more than once):** largest mover first, then
+  "followed by" with the other two in a "which" clause:
+  "The Nasdaq declined 2.4%, followed by the S&P 500 and Dow Jones, which fell 1.5% and 0.8%, respectively."
+  "The Nikkei 225 fell 2.7%, followed by the CSI 300 and Hang Seng, which declined 1.3% and 1.2%, respectively."
+  Gains: same shape with rose / increased. **Never the list form** ("The Nasdaq, S&P 500 and Dow Jones fell 2.4%,
+  1.5% and 0.8%, respectively."), which went out on 6 Dec and had to be fixed by hand. Arabic: "وانخفض مؤشر ناسداك
+  بنسبة 2.4%، تلاه مؤشرا ستاندرد آند بورز 500 وداو جونز، اللذان تراجعا بنسبة 1.5% و0.8% على التوالي."
+  The run writes these sentences only from `scripts/global_line.py` (tests/global_line), never freehand.
 - **Plain verb**: rose / increased / fell / declined, not the article's figurative verb.
 - **Indices moving in opposite directions → "mixed"**, whatever the lede says. Same for the US
   sentence when the three split ("U.S. stocks closed mixed on Wednesday as…").
