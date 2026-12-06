@@ -34,7 +34,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gates  # noqa: E402
+import write_guard  # noqa: E402
 from gates import PKT, _read, _write  # noqa: E402
+
+OPUS = "claude-opus-5-5"   # Saad, 2 Dec 2026: no Fable at all; every session the run starts is pinned
+GUARD_DIR = os.path.join(HERE, "guard")   # sitecustomize.py: the write guard in every stage's Python
 
 TERMINAL = ("done", "failed", "blocked", "skipped")  # skipped: input never came (give_up)
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -43,14 +47,71 @@ DEFAULTS = {
     "day_root": r"G:\.shortcut-targets-by-id\TEAM_DRIVE_FOLDER_ID\2026\03. Submission",
     "claude": "claude",
     "python": sys.executable,
-    "model": None,
+    "model": OPUS,
     "holidays": os.path.join(REPO, "orchestrator", "holidays.json"),
     "mode_file": os.path.join(REPO, "orchestrator", "mode.json"),
     "tick_seconds": 15,
     "alert_email": None,      # Saad's address, set only in config.local.json on the runner
     "mail_after_min": 5,      # email a card or alert the relay has not posted after this long
     "shell_policy": "deny_list",  # or "allow_list" (see DENY)
+    "latest_start": "10:00",      # no NEW run starts after this (a logon at 2 PM must not start one)
 }
+
+
+# ---------------------------------------------------------------- single runner
+
+LOCK = "runner.lock"
+
+
+def pid_alive(pid):
+    """True if a process with this pid exists. Never signals it (os.kill on Windows terminates)."""
+    if not pid:
+        return False
+    if os.name == "nt":
+        import ctypes
+        h = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))  # QUERY_LIMITED_INFORMATION
+        if not h:
+            return False
+        code = ctypes.c_ulong()
+        ctypes.windll.kernel32.GetExitCodeProcess(h, ctypes.byref(code))
+        ctypes.windll.kernel32.CloseHandle(h)
+        return code.value == 259  # STILL_ACTIVE
+    try:
+        os.kill(int(pid), 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def other_runner(run, now, fresh_min=3):
+    """The pid of another runner on this run folder: its lock names a live pid AND run_state's
+    heartbeat is under fresh_min old. The 8:55 task repeats every 5 minutes and also fires at
+    logon (install_task.ps1), so a second start must exit, not run the stages twice."""
+    lock = _read(os.path.join(run, LOCK)) or {}
+    st = _read(os.path.join(run, "run_state.json")) or {}
+    pid = lock.get("pid")
+    if not pid or pid == os.getpid() or not pid_alive(pid):
+        return None
+    hb = st.get("heartbeat")
+    if not hb or (now - datetime.fromisoformat(hb)).total_seconds() > fresh_min * 60:
+        return None
+    return pid
+
+
+def start_refusal(run, now, cfg, clock_at, rerun=False):
+    """Why this start must not run (None = go): another runner is live, the run already ended,
+    or it is past latest_start and no run was begun today."""
+    pid = other_runner(run, now)
+    if pid:
+        return f"another runner (pid {pid}) is already running this edition"
+    st = _read(os.path.join(run, "run_state.json"))
+    if st and st.get("ended") and not rerun:
+        return f"this edition's run already ended at {st['ended']} (use --rerun to run stages again)"
+    if not st and cfg.get("latest_start") and now > clock_at(cfg["latest_start"]) and not rerun:
+        return f"past the {cfg['latest_start']} latest start and no run was begun today"
+    return None
 
 
 # ---------------------------------------------------------------- clock
@@ -128,6 +189,28 @@ def next_edition(ed, holidays_file):
 def read_mode(path):
     m = (_read(path) or {}).get("mode", "practice")
     return m if m in ("practice", "live") else "practice"
+
+
+def out_dir(run, mode):
+    """Where a mode's outputs go. Both modes stay inside the run folder (Saad, 6 Dec 2026: nothing
+    is ever saved in the team work folder, in any mode): practice -> RUN/practice, live ->
+    RUN/final. The Desktop copy (S5 5b) is the only write outside the run folder."""
+    return os.path.join(run, "final" if mode == "live" else "practice")
+
+
+def forbidden_roots(cfg):
+    """The team work folder: drive G: (write_guard.ALWAYS) plus the configured day_root."""
+    return [r for r in (cfg.get("day_root"),) if r]
+
+
+def guard_env(cfg, env=None):
+    """Environment for every process the run starts: the write guard's roots, and scripts/guard on
+    PYTHONPATH so each Python process installs the audit hook (write_guard.py)."""
+    env = dict(os.environ if env is None else env)
+    env[write_guard.ENV] = "|".join(forbidden_roots(cfg))
+    pp = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = GUARD_DIR + (os.pathsep + pp if pp else "")
+    return env
 
 
 def fill(s, ctx):
@@ -240,18 +323,35 @@ DENY = ["Remove-Item", "rm", "del", "erase", "rd", "rmdir", "Move-Item", "mv", "
         "Invoke-WebRequest", "iwr", "curl", "wget", "Start-BitsTransfer", "Send-MailMessage"]
 
 
+# Sites the run must never fetch: reuters.com flagged the PC's IP as a bot and blocked Saad's own
+# reading (3 Dec 2026); AP is not on ANB's licensed list (Saad, 3 Dec 2026).
+NO_FETCH = ["reuters.com", "www.reuters.com", "apnews.com", "www.apnews.com"]
+
+# File-tool rules that refuse writes on the work drive (Saad, 6 Dec 2026). Claude Code matches
+# Windows paths in POSIX form (//g/...); the drive-letter form is listed too. The Python audit
+# hook (write_guard.py) is the guard that does not depend on rule syntax.
+NO_WRITE = ["Edit(//g/**)", "Edit(//G:/**)", "NotebookEdit(//g/**)", "NotebookEdit(//G:/**)"]
+# Shell commands that write a file and name G: anywhere after the verb.
+NO_WRITE_SHELL = ["Copy-Item", "cp", "copy", "xcopy", "robocopy", "Out-File", "Set-Content",
+                  "Add-Content", "New-Item", "Export-Csv", "tee", "Tee-Object"]
+
+
 def disallowed_tools(python):
     out = []
     for c in DENY + [f"{python} -m pip", f"& {python} -m pip"]:
         for sh in ("PowerShell", "Bash"):
             out += [f"{sh}({c})", f"{sh}({c} *)"]
+    for c in NO_WRITE_SHELL:
+        for sh in ("PowerShell", "Bash"):
+            out += [f"{sh}({c} *G:*)", f"{sh}(* | {c} *G:*)"]
+    out += [f"WebFetch(domain:{d})" for d in NO_FETCH] + NO_WRITE
     # Desktop Commander and other local shells would sidestep the deny list
     return out + ["mcp__plugin_desktop-commander_desktop-commander", "mcp__desktop-commander"]
 
 
 def stage_tools(tools, python, policy):
     if policy == "allow_list":
-        return allowed_tools(tools, python), []
+        return allowed_tools(tools, python), [f"WebFetch(domain:{d})" for d in NO_FETCH] + NO_WRITE
     keep = [t for t in tools if not t.startswith("Bash(")]
     return keep + ["PowerShell", "Bash"], disallowed_tools(python)
 
@@ -291,8 +391,7 @@ def command(stage, ctx, cfg, stub, replay=False):
         argv += ["--disallowedTools", ",".join(deny)]
     if os.path.isdir(ctx["DAY"]):
         argv += ["--add-dir", ctx["DAY"]]
-    if cfg.get("model"):
-        argv += ["--model", cfg["model"]]
+    argv += ["--model", cfg.get("model") or OPUS]
     return argv, prompt
 
 
@@ -317,6 +416,8 @@ class Runner:
         mode = "practice" if replay else read_mode(cfg["mode_file"])
         self.st = _read(os.path.join(self.run, "run_state.json")) or \
             new_state(ed, mode, spec, self.run, self.day)
+        self.mode_file_says = mode
+        os.makedirs(out_dir(self.run, self.st["mode"]), exist_ok=True)
         self.procs = {}       # stage id -> (Popen, started monotonic, log file)
         self.last_ready = {}  # stage id -> monotonic of the last ready check
         self._resume()
@@ -359,6 +460,7 @@ class Runner:
     def ctx(self, sid, rnd=0):
         return {"EDITION": self.ed.isoformat(), "EDITION_COMPACT": self.ed.strftime("%Y%m%d"),
                 "RUN": self.run, "DAY": self.day, "REPO": REPO, "MODE": self.st["mode"],
+                "OUT": out_dir(self.run, self.st["mode"]),
                 "STAGE": sid, "ROUND": rnd, "PY": self.cfg["python"],
                 "RESULT": self.result_path(sid, rnd), "REPLAY": "yes" if self.replay else "no",
                 "SRC_DAY": getattr(self, "src_day", self.day),
@@ -377,6 +479,11 @@ class Runner:
         st = self.st
         st["started"] = st["started"] or gates.now_iso(now)
         st["heartbeat"] = gates.now_iso(now)
+        if self.mode_file_says != st["mode"]:
+            alert_once(self.run, st, "mode-mismatch",
+                       f"mode.json says {self.mode_file_says} but this run started in {st['mode']}; the run "
+                       f"keeps {st['mode']}. Outputs go to {out_dir(self.run, st['mode'])} either way "
+                       "(never the day folder).", now)
         gates.tick(self.run, now)
         self._mail_fallback(now)
         for spec in self.spec["stages"]:
@@ -466,7 +573,7 @@ class Runner:
         argv, prompt = command(spec, ctx, self.cfg, self.stub, self.replay)
         s["attempts"] += 1
         log = os.path.join(self.run, "logs", f"{sid}{'.r%d' % rnd if rnd else ''}.a{s['attempts']}.log")
-        env = dict(os.environ, **{f"DMW_{k}": str(v) for k, v in ctx.items()})
+        env = guard_env(self.cfg, dict(os.environ, **{f"DMW_{k}": str(v) for k, v in ctx.items()}))
         env["PYTHONIOENCODING"] = "utf-8"
         env["DMW_CLOCK_OFFSET"] = str((now - datetime.now(PKT)).total_seconds())
         f = open(log, "w", encoding="utf-8")
@@ -593,7 +700,8 @@ class Runner:
                 prompt = (f"Send one email with the Gmail connector, then stop. To: {to}. Subject: "
                           f"{subject}. Body, exactly as given:\n\n{body}")
                 log = open(os.path.join(self.run, "logs", f"mail-{name[:-5]}.log"), "w", encoding="utf-8")
-                p = subprocess.Popen([exe, "-p", "--permission-mode", "dontAsk", "--allowedTools",
+                p = subprocess.Popen([exe, "-p", "--model", self.cfg.get("model") or OPUS,
+                                      "--permission-mode", "dontAsk", "--allowedTools",
                                       "mcp__claude_ai_Gmail"], stdin=subprocess.PIPE, stdout=log,
                                      stderr=subprocess.STDOUT, cwd=REPO)
                 p.stdin.write(prompt.encode("utf-8")); p.stdin.close()
@@ -649,7 +757,39 @@ def main(argv=None):
     if a.replay and not a.edition:
         ap.error("--replay needs --edition")
     clock = Clock(ed, a.clock or ("08:55" if a.replay else None), a.speed)
+    model = str(cfg.get("model") or "")
+    if "fable" in model.lower():
+        print(f"REFUSED: config model is {model}. Saad, 2 Dec 2026: no Fable at all. Set {OPUS}.")
+        return 2
+    run_dir = os.path.join(cfg["runs_root"], "replay", ed.isoformat()) if a.replay else \
+        os.path.join(cfg["runs_root"], ed.isoformat())
+    if not a.prompts_only:
+        why = start_refusal(run_dir, clock.now(), cfg, lambda t: clock.at(t, ed), bool(a.rerun) or a.replay)
+        if why:
+            print(f"{clock.now():%H:%M:%S} not starting: {why}.")
+            return 0
+    if write_guard.is_forbidden(run_dir, forbidden_roots(cfg)):
+        print(f"REFUSED: runs_root {cfg['runs_root']} is in the team work folder (G:). Saad, 6 Dec 2026: "
+              "nothing is ever saved there.")
+        return 2
+    write_guard.install()   # the runner itself never writes under G: either
+    os.environ[write_guard.ENV] = "|".join(forbidden_roots(cfg))
     r = Runner(ed, cfg, spec, clock, stub=a.stub, replay=a.replay)
+    if not a.prompts_only:
+        _write(os.path.join(r.run, LOCK), {"pid": os.getpid(), "started": gates.now_iso(clock.now())})
+        import preflight
+        pf = preflight.run_checks(cfg=cfg, run=r.run, stages=spec)
+        _write(os.path.join(r.run, "preflight.runner.json"), pf)
+        if pf["contradictions"]:
+            text = "PREFLIGHT FAILED, decisions not enforced in the code:\n" + \
+                "\n".join(f"- {c}" for c in pf["contradictions"])
+            gates.ping(r.run, "alert", text, clock.now())
+            print(text)
+            if pf["hard"]:
+                print("Hard rule broken: the run does not start.")
+                r.st["ended"] = gates.now_iso(clock.now())
+                save(r.run, r.st)
+                return 2
     if a.rerun:
         r.rerun(a.rerun.split(","))
     print(f"run {ed} mode={r.st['mode']} RUN={r.run} DAY={r.day}{' (stub stages)' if a.stub else ''}")

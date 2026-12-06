@@ -6,7 +6,7 @@
 --batch writes the two Claude Docs `batch` calls that make the Doc: call 1 creates it with the
 title, byline and lead; call 2 creates the Pick enum (In / Out) and adds the rest of the Doc with
 its dropdowns (the enum has to exist in the Doc first). The run's session sends both, opens
-nothing (the pick card links the Doc), and saves the link to the day folder.
+nothing (the pick card links the Doc), and saves the link to the run folder (news/doc_url.txt; never the day folder, Saad 6 Dec 2026).
 --md writes the same Doc as plain markdown, in the shape of the Doc's own markdown export (what
 read_news_doc.py parses), for logs and tests.
 
@@ -78,7 +78,7 @@ def main(argv=None):
         bb = {k: v for k, v in blocks.items() if k not in hb}
         calls = {
             "_how": "Send call 1 (birth). From its ack take frame.slug as DOC_ID and lids.n as BODY_ID, "
-                    "put them in call 2 and send it. Save frame.url to the day folder as the Doc link.",
+                    "put them in call 2 and send it. Save frame.url to the run folder (news/doc_url.txt) as the Doc link, never the day folder.",
             "call1_birth": {"container": {"kind": "project", "create": {
                 "name": title(c["edition"]), "doc": {"markdown": head, "blocks": hb}}}, "batch": []},
             "call2_fill": {"container": {"kind": "project", "id": "<DOC_ID>"}, "batch": [

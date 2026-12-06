@@ -21,7 +21,8 @@ Saturdays and the days in `orchestrator/holidays.json`.
   pings but does not stop the next round.
 - Late-input alerts (data file at 9:10) and the 10:20 cut-off alert are in `stages.json`.
 - A restart reads `run_state.json` and counts an interrupted attempt as a failure.
-- `orchestrator/mode.json` holds practice or live (practice until Saad switches it).
+- `orchestrator/mode.json` holds practice or live. Both write only inside the run folder (`practice/` or `final/`) plus the Desktop copy; nothing ever goes to the team's G: day folder (Saad, 6 Dec 2026; `scripts/write_guard.py`).
+- `orchestrator/rule_trace.json` lists every rule Saad has given and the lines that enforce it; `scripts/preflight.py` checks it at every start and in S0. Add a rule there in the PR that enforces it.
 
 ## Gates
 
