@@ -1,148 +1,99 @@
 #!/usr/bin/env python3
-"""TASI figures for the TASI bullet from saudiexchange.sa, the default source (Saad, 6 Dec 2026:
-"the TASI bullet comes from saudiexchange.sa, never TK while waiting for the team's data file";
-rules/global-tasi.md, TASI bullet sources 1 to 3).
+"""TASI figures for the TASI bullet from saudiexchange.sa (tree E1, E2; Tadawul only, never a
+second source: if Tadawul is down the figures stay TK and Saad is messaged).
 
-Opens the exchange's pages in the same visible, off-screen Edge window tadawul_fetch.py uses
-(Akamai turns away scripts and headless browsers; needs the PC's Saudi route), and returns every
-table cell by cell plus the page text, then picks out the figures the bullet needs:
+Rewritten 8 Dec 2026 on top of sx_reports.py. The first version read the market summary only and
+came back with empty gainer and loser lists and no market date on the office PC (it never clicked
+the Top Losers tab and the tables have no headings). Now:
+  1. the Detailed Daily report gives the market date, TASI close, points, % and value traded;
+  2. the market summary gives the gainers, then the Top Losers tab is clicked for the losers;
+  3. E1 check: the TASI tile must match the Detailed Daily, and --expect-date must equal the
+     report's market date (the previous session), else exit 2 and the figures are not used;
+  4. value-traded change = today's / previous session's value - 1, both from the run's own saved
+     reports (E1, the one allowed calculation); no saved previous report = value only.
 
-  python tasi_fetch.py --out "<RUN>/news/tasi_sx.json" [--browser msedge] [--from-dump dump.json]
+  python tasi_fetch.py --out "<RUN>/news/tasi_sx.json" [--store STORE] [--expect-date 2026-12-07]
+                       [--browser chrome|msedge] [--from-pages pages.json]
 
-Output: {"source": "saudiexchange.sa", "read_at_pkt", "tasi": {"level", "change_pts", "change_pct"},
-         "gainers": [[name, last, pct], ...], "losers": [...], "value_traded_sar",
-         "sectors": [[name, pct], ...], "missing": [...], "pages": {...raw dump...}}
-Exit 0: level, points and % all found. Exit 2: the pages loaded but a figure was not found
-(see "missing"; the raw dump is in the file for the stage to read). Exit 1: not reachable.
-
-UNTESTED against the live site when written (6 Dec 2026, from the cloud, which has no Saudi
-route): the parsing works on the page's own tables and text, so the first PC run shows whether
-the labels match. --from-dump re-parses a saved dump without a browser (tests, debugging).
+Output (percent figures in percent, as printed): {"source", "market_date", "read_at",
+  "tasi": {"level", "change_pts", "change_pct"}, "value_traded_sar", "value_traded_change_pct",
+  "gainers": [[name, last, pct], ...], "losers": [...], "gainers_codes", "losers_codes",
+  "sectors": [[name, pct], ...], "missing": [...], "checks": [...], "sx": <sx_reports output>}
+Exit 0: all found and checked. Exit 2: something missing or a check failed (see missing/checks).
+Exit 1: not reachable.
 """
-import argparse, json, os, re, sys
+import argparse, json, os, sys
 from datetime import datetime
 
-SITE = "https://www.saudiexchange.sa"
-PAGES = {
-    "summary": SITE + "/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en",
-    "indices": SITE + "/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=en",
-}
-
-DUMP_JS = r"""
-() => {
-  const clean = s => (s || '').replace(/[‎‏]/g, '').replace(/\s+/g, ' ').trim();
-  const tables = [...document.querySelectorAll('table')].map(t => ({
-    head: clean((t.closest('section,div') || t).querySelector('h1,h2,h3,h4,h5,.title,caption')?.innerText),
-    rows: [...t.querySelectorAll('tr')].map(r => [...r.querySelectorAll('th,td')].map(c => clean(c.innerText)))
-      .filter(r => r.some(x => x))}));
-  return {url: location.href, title: document.title, text: clean(document.body.innerText).slice(0, 60000), tables};
-}
-"""
-
-NUM = r"[-+−]?\d{1,3}(?:,\d{3})*(?:\.\d+)?|[-+−]?\d+(?:\.\d+)?"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sx_reports as SX  # noqa: E402
 
 
-def num(s):
-    if s is None:
-        return None
-    s = str(s).replace("−", "-").replace(",", "").replace("%", "").replace("+", "").strip()
-    try:
-        return float(s)
-    except ValueError:
-        return None
+def r2(x):
+    return None if x is None else round(x * 100, 2)
 
 
-def parse_tasi(text):
-    """TASI level, points and % from the summary text: 'TASI 10,234.56 -45.67 -0.44%' and the
-    common variants (labels between the figures, brackets round the %)."""
-    m = re.search(r"\bTASI\b[^0-9\-+−]{0,40}(" + NUM + r")\s*[^0-9\-+−]{0,20}(" + NUM + r")\s*[^0-9\-+−]{0,20}\(?(" + NUM + r")\s*%",
-                  text or "")
-    if not m:
-        return {}
-    level, pts, pct = num(m.group(1)), num(m.group(2)), num(m.group(3))
-    if level is None or level < 1000:       # an index level, not a %, comes first
-        return {}
-    return {"level": level, "change_pts": pts, "change_pct": pct}
-
-
-def find_table(tables, *words):
-    """The first table whose heading or header row holds all the words (case-insensitive)."""
-    for t in tables or []:
-        hay = (t.get("head") or "") + " " + " ".join((t.get("rows") or [[]])[0])
-        if all(w.lower() in hay.lower() for w in words):
-            return t
-    return None
-
-
-def movers(t):
-    """[[name, last, pct], ...] from a gainers/losers table: the name is the first non-numeric
-    cell, the % the last cell that parses as a number."""
-    out = []
-    for r in (t or {}).get("rows", [])[1:]:
-        name = next((c for c in r if c and num(c) is None), None)
-        nums = [num(c) for c in r if num(c) is not None]
-        if name and len(nums) >= 2:
-            out.append([name, nums[0], nums[-1]])
-    return out
-
-
-def value_traded(text):
-    m = re.search(r"Value Traded(?:\s*\(SAR\))?[^0-9]{0,30}(" + NUM + r")", text or "", re.I)
-    return num(m.group(1)) if m else None
-
-
-def parse(dump):
-    s = dump.get("summary") or {}
-    i = dump.get("indices") or {}
-    res = {"source": "saudiexchange.sa", "tasi": parse_tasi(s.get("text", "")),
-           "gainers": movers(find_table(s.get("tables"), "gainer")),
-           "losers": movers(find_table(s.get("tables"), "loser")),
-           "value_traded_sar": value_traded(i.get("text", "")) or value_traded(s.get("text", ""))}
-    res["missing"] = [k for k in ("level", "change_pts", "change_pct") if res["tasi"].get(k) is None]
-    res["missing"] += [k for k in ("gainers", "losers", "value_traded_sar") if not res[k]]
+def from_sx(sx, prev=None, expect_date=None):
+    t = sx.get("tasi") or {}
+    res = {"source": "saudiexchange.sa", "market_date": sx.get("market_date"),
+           "tasi": {"level": t.get("close"), "change_pts": t.get("change_pts"), "change_pct": r2(t.get("change_pct"))},
+           "value_traded_sar": sx.get("value_traded_sar"), "value_traded_change_pct": None,
+           "gainers": [[n, c, r2(p)] for _, n, c, p in sx.get("gainers") or []],
+           "losers": [[n, c, r2(p)] for _, n, c, p in sx.get("losers") or []],
+           "gainers_codes": [x[0] for x in sx.get("gainers") or []],
+           "losers_codes": [x[0] for x in sx.get("losers") or []],
+           "sectors": [[n, r2(p)] for n, _, p in sx.get("sectors") or []],
+           "checks": list(sx.get("checks") or []), "missing": list(sx.get("missing") or [])}
+    if expect_date:
+        ok = sx.get("market_date") == expect_date
+        res["checks"].append({"check": "E1 market date is the previous session", "want": expect_date,
+                              "got": sx.get("market_date"), "ok": ok})
+    pv = (prev or {}).get("value_traded_sar")
+    if res["value_traded_sar"] and pv:
+        res["value_traded_change_pct"] = round((res["value_traded_sar"] / pv - 1) * 100, 1)
+        res["value_traded_base"] = {"market_date": prev.get("market_date"), "value_traded_sar": pv}
+    elif res["value_traded_sar"]:
+        res["checks"].append({"check": "E1 value-traded change", "ok": True,
+                              "why": "no saved previous report: value only, note it in the Doc"})
     return res
-
-
-def fetch(channel=None):
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    from tadawul_fetch import OFFSCREEN, default_browser
-    from playwright.sync_api import sync_playwright
-    p = sync_playwright().start()
-    b = p.chromium.launch(channel=channel or default_browser(), headless=False,
-                          args=["--disable-blink-features=AutomationControlled"] + OFFSCREEN)
-    try:
-        pg = b.new_context(locale="en-US", viewport={"width": 1280, "height": 900}).new_page()
-        out = {}
-        for k, url in PAGES.items():
-            pg.goto(url, timeout=120000, wait_until="domcontentloaded")
-            pg.wait_for_timeout(8000)
-            if "saudiexchange.sa" not in pg.url:
-                raise RuntimeError(f"{k} page did not load ({pg.url}): blocked, or no Saudi route?")
-            out[k] = pg.evaluate(DUMP_JS)
-        return out
-    finally:
-        b.close()
-        p.stop()
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--store", help="the run's archive root; every capture is kept there")
+    ap.add_argument("--expect-date", help="YYYY-MM-DD the report must carry (the previous session)")
     ap.add_argument("--browser")
-    ap.add_argument("--from-dump", help="re-parse a saved dump (the 'pages' of an earlier output)")
+    ap.add_argument("--from-pages", help="re-parse a saved pages.json (sx_reports capture), no browser")
     a = ap.parse_args(argv)
-    try:
-        dump = json.load(open(a.from_dump, encoding="utf-8")).get("pages") if a.from_dump else fetch(a.browser)
-    except Exception as e:
-        json.dump({"source": "saudiexchange.sa", "error": str(e)}, open(a.out, "w", encoding="utf-8"))
-        print(f"UNREACHABLE saudiexchange.sa: {e}", file=sys.stderr)
+    if a.from_pages:
+        pages = json.load(open(a.from_pages, encoding="utf-8"))
+    else:
+        try:
+            pages = SX.fetch(a.browser)
+        except Exception as e:  # noqa: BLE001
+            json.dump({"source": "saudiexchange.sa", "error": str(e)}, open(a.out, "w", encoding="utf-8"))
+            print(f"UNREACHABLE saudiexchange.sa: {e}", file=sys.stderr)
+            return 1
+    if not any(k in pages for k in ("dd", "sum_en")):
+        err = "; ".join(pages.get("errors", [])) or "no page read"
+        json.dump({"source": "saudiexchange.sa", "error": err}, open(a.out, "w", encoding="utf-8"))
+        print(f"UNREACHABLE saudiexchange.sa: {err}", file=sys.stderr)
         return 1
-    res = parse(dump)
-    res["read_at_pkt"] = datetime.now().strftime("%Y-%m-%d %H:%M")
-    res["pages"] = dump
+    sx = SX.parse(pages)
+    prev = SX.previous(a.store, sx.get("market_date")) if a.store else None
+    if a.store:
+        sx["archive"] = SX.archive(a.store, sx, pages)
+    res = from_sx(sx, prev, a.expect_date)
+    res["read_at"] = pages.get("read_at") or datetime.now().strftime("%Y-%m-%d %H:%M")
+    res["errors"] = pages.get("errors", [])
+    res["sx"] = sx
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     json.dump(res, open(a.out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(json.dumps({k: res[k] for k in ("tasi", "value_traded_sar", "missing")}))
-    return 2 if any(k in res["missing"] for k in ("level", "change_pts", "change_pct")) else 0
+    bad = [c for c in res["checks"] if not c.get("ok")]
+    print(json.dumps({k: res[k] for k in ("market_date", "tasi", "value_traded_sar", "missing")} | {"failed_checks": bad},
+                     ensure_ascii=False))
+    return 2 if res["missing"] or bad else 0
 
 
 if __name__ == "__main__":
