@@ -1,7 +1,7 @@
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts"))
-import newsletter_lede, tasi_fetch  # noqa: E402
+import newsletter_lede  # noqa: E402
 
 MAIL = """Trading Day: Tech wobble
 
@@ -33,24 +33,6 @@ def test_newsletter_refuses_other_senders_and_says_when_nothing_matches(tmp_path
     assert newsletter_lede.main(["--mail", str(f), "--kind", "us", "--meta", ok, "--out", str(tmp_path / "x.json")]) == 2
 
 
-def test_tasi_parse_from_a_dump(tmp_path):
-    dump = {"pages": {
-        "summary": {"text": "Market Summary TASI 10,812.34 -45.67 (-0.42%) Volume 210,000,000",
-                    "tables": [{"head": "Top Gainers", "rows": [["Company", "Last", "Change %"],
-                                                                ["Saudi Cable", "88.10", "9.95"],
-                                                                ["Watani Steel", "3.12", "6.12"]]},
-                               {"head": "Top Losers", "rows": [["Company", "Last", "Change %"],
-                                                               ["Example Co", "21.00", "-5.10"]]}]},
-        "indices": {"text": "TASI Key Parameters Value Traded (SAR) 5,432,100,000", "tables": []}}}
-    p = tmp_path / "d.json"; p.write_text(json.dumps(dump))
-    out = tmp_path / "o.json"
-    assert tasi_fetch.main(["--out", str(out), "--from-dump", str(p)]) == 0
-    r = json.load(open(out))
-    assert r["tasi"] == {"level": 10812.34, "change_pts": -45.67, "change_pct": -0.42}
-    assert r["gainers"][0] == ["Saudi Cable", 88.1, 9.95] and r["losers"][0][2] == -5.1
-    assert r["value_traded_sar"] == 5432100000 and r["missing"] == []
+# tasi_fetch.py was rewritten on 8 Dec 2026 over sx_reports.py; its tests are in tests/run_data.
 
 
-def test_tasi_missing_figures_exit_2(tmp_path):
-    p = tmp_path / "d.json"; p.write_text(json.dumps({"pages": {"summary": {"text": "loading", "tables": []}}}))
-    assert tasi_fetch.main(["--out", str(tmp_path / "o.json"), "--from-dump", str(p)]) == 2

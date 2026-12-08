@@ -55,6 +55,9 @@ DEFAULTS = {
     "mail_after_min": 5,      # email a card or alert the relay has not posted after this long
     "shell_policy": "deny_list",  # or "allow_list" (see DENY)
     "latest_start": "10:00",      # no NEW run starts after this (a logon at 2 PM must not start one)
+    "effort": "low",              # tree R2 (Saad, 6 Dec 2026): every stage Opus 5.5 at low effort
+    "store_root": None,           # the run's own archive (Tadawul pages, calendar store); default runs_root/_store
+    "bloomberg_xlsx": None,       # Saad's own Bloomberg export (R1-approved); path set at the first Mac test
 }
 
 
@@ -391,8 +394,22 @@ def command(stage, ctx, cfg, stub, replay=False):
         argv += ["--disallowedTools", ",".join(deny)]
     if os.path.isdir(ctx["DAY"]):
         argv += ["--add-dir", ctx["DAY"]]
-    argv += ["--model", cfg.get("model") or OPUS]
+    argv += ["--model", cfg.get("model") or OPUS, "--effort", effort_for(stage, cfg)]
+    if stage.get("chrome"):
+        argv += ["--chrome"]
     return argv, prompt
+
+
+EFFORTS = ("low", "medium")
+
+
+def effort_for(stage, cfg):
+    """Tree R2: low for every stage; medium only where Saad approved it by name for that stage
+    (config "effort_approved": {"S3": "medium"}). Anything else is refused."""
+    e = (cfg.get("effort_approved") or {}).get(stage["id"]) or cfg.get("effort") or "low"
+    if e not in EFFORTS:
+        raise SystemExit(f"REFUSED: effort '{e}' for {stage['id']}. Tree R2 allows low, or medium with Saad's approval.")
+    return e
 
 
 class Runner:
@@ -465,6 +482,8 @@ class Runner:
                 "RESULT": self.result_path(sid, rnd), "REPLAY": "yes" if self.replay else "no",
                 "SRC_DAY": getattr(self, "src_day", self.day),
                 "PREV_EDITION": previous_edition(self.ed, self.cfg["holidays"]).isoformat(),
+                "STORE": self.cfg.get("store_root") or os.path.join(self.cfg["runs_root"], "_store"),
+                "BLOOMBERG": self.cfg.get("bloomberg_xlsx") or "",
                 "NEXT_EDITION": next_edition(self.ed, self.cfg["holidays"]).isoformat()}
 
     def result_path(self, sid, rnd=0):
@@ -571,6 +590,15 @@ class Runner:
         except FileNotFoundError:
             pass
         argv, prompt = command(spec, ctx, self.cfg, self.stub, self.replay)
+        if spec.get("chrome") and not self.stub and not self.replay:
+            # Claude in Chrome needs Chrome running before the session starts (8 Dec 2026): start it
+            # with Saad's normal profile; the stage itself checks the extension and alerts if it is
+            # signed out. Chrome is never closed by the run.
+            import chrome_start
+            clog = []
+            chrome_start.start(60, clog)
+            with open(os.path.join(self.run, "logs", f"{sid}.chrome.json"), "w", encoding="utf-8") as cf:
+                json.dump(clog, cf, indent=1)
         s["attempts"] += 1
         log = os.path.join(self.run, "logs", f"{sid}{'.r%d' % rnd if rnd else ''}.a{s['attempts']}.log")
         env = guard_env(self.cfg, dict(os.environ, **{f"DMW_{k}": str(v) for k, v in ctx.items()}))
@@ -758,8 +786,9 @@ def main(argv=None):
         ap.error("--replay needs --edition")
     clock = Clock(ed, a.clock or ("08:55" if a.replay else None), a.speed)
     model = str(cfg.get("model") or "")
-    if "fable" in model.lower():
-        print(f"REFUSED: config model is {model}. Saad, 2 Dec 2026: no Fable at all. Set {OPUS}.")
+    if model != OPUS:
+        print(f"REFUSED: config model is {model}. Tree R2 (Saad, 6 Dec 2026): every stage runs {OPUS}, never Fable "
+              f"or any other model. Set {OPUS}.")
         return 2
     run_dir = os.path.join(cfg["runs_root"], "replay", ed.isoformat()) if a.replay else \
         os.path.join(cfg["runs_root"], ed.isoformat())

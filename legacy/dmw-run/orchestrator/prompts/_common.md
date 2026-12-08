@@ -5,7 +5,7 @@ wait for a person inside this session.
 Paths:
 - Repo (scripts, templates, rules, task files): {REPO}
 - Run folder (state, logs, gates, your result): {RUN}
-- Day folder (the technical team's inputs; READ ONLY in every mode): {DAY}
+- Day folder (the team's work folder): {DAY}. Tree R1: open NO team file in it, ever.
 - Output folder for this mode: {OUT} (practice: {RUN}/practice, live: {RUN}/final)
 - Python: {PY}
 
@@ -18,8 +18,9 @@ Rules (read before acting):
   "BLOCKED by write_guard": never work around it; report it in the result.
 - The Desktop copy (S5 step 5b) is the one write outside the run folder: it goes to Saad's real
   Desktop in both modes, never to a stand-in folder (Saad, 3 Dec 2026).
-- Never fetch reuters.com (bot block on the PC's IP, 3 Dec 2026) and never use AP text (not on
-  ANB's licensed list, 3 Dec 2026). Every session runs on claude-opus-5-5; never Fable.
+- Reuters only through Claude in Chrome (Saad's own Chrome, 8 Dec 2026): scripts, WebFetch and
+  other browsers get a bot check. Never use AP text (not on ANB's licensed list, 3 Dec 2026).
+  Every session runs on claude-opus-5-5 at low effort (tree R2); never Fable.
 - Gates and pings go through `{PY} {REPO}/scripts/gates.py` (open, ping). Use `ping --kind alert`
   for anything Saad must know; never stop to ask a question in this session.
 - A conflict (two inputs disagree and no primary source settles it) is a gate:
