@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DMW to-do list</title>
+<meta name="claude:search" content="One ordered to-do list for the daily market newsletter automation: what is done, what waits on the owner, and what comes next, with status chips per item. A single long checklist in numbered groups.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain working list, what's next first.
+   IDEA: a job ticket board pinned in an operations room.
+   PICTURE: the counts strip: done, waiting on Saad, to do.
+   COLOUR and TYPE: steel panel, black ink, red for waiting on Saad, green for done; Inter Tight + Inter.
+   LAYOUT: strip, then numbered groups of rows. */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#0d0f11,#eef1f3);--mute:light-dark(#4a535b,#a7b0b8);--red:#e8251a;--ok:light-dark(#1f6f3f,#5fc48a);--amb:light-dark(#8a5a00,#e3b04b);--line:light-dark(#b9c2c9,#343b42);--card:light-dark(#fff,#1d2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:22px;margin-top:28px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--panel)}.lede{max-width:72ch;font-size:17px}
+.strip{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.n{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px}
+.n b{display:block;font-family:"Inter Tight";font-size:34px;line-height:1}
+.row{display:grid;grid-template-columns:8.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap;height:fit-content}
+.done{background:var(--ok);color:#fff}.wait{background:var(--red);color:#fff}.todo{background:var(--amb);color:#000}
+.row p{margin:0}.row small{color:var(--mute);display:block}
+a{color:var(--ink)}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+</style></head><body>
+<section class="band top"><div class="wrap">
+<h1>DMW to-do: the four run blockers are fixed in a draft PR; next are your marks and "test chrome"</h1>
+<p class="lede">Every pending DMW item, in the order I'll work them. Red items wait on you. Updated 8 Dec 2026.</p>
+<div class="strip" id="strip"></div>
+</div></section>
+<section class="band"><div class="wrap" id="list"></div></section>
+<script>{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=[
+["1. Run blockers",[
+["done","Deck build with no team files: slides 1-3 from Tadawul and your Bloomberg file","dmw-run PR 26 (draft)"],
+["done","Run's own calendar store; Manual File-Calendar.xlsx gone from the run","PR 26"],
+["done","tasi_fetch.py: market date, gainers, losers, value change","PR 26; real-page check at the first office-PC run"],
+["wait","Chrome start for Reuters: code ready, needs your Chrome and extension reinstall, then say \"test chrome\"","If the extension still comes up signed out, the 9:05 start alerts you to sign in"],
+["wait","Merge PR 26 after review","github.com/saadxrehman0/dmw-run/pull/26"]]],
+["2. Waiting on you",[
+["wait","Mark the mistakes on the bullet-writing trace page","No writing rule changes until you do"],
+["wait","Review the v2 practice decks on your Desktop",""]]],
+["3. Tree clashes and gaps, one card each",[
+["todo","B1 news window (9:00 to 9:00) vs A2b (starts at the last sweep)",""],
+["todo","R1 (you paste the Technicals) vs A2b (the run adds them)",""],
+["todo","Fewer than 2 Economic items; meeting reports with no figures; Nomu companies in Corporate; Asia read mid-session",""],
+["todo","Fixed fallback when Chrome isn't connected (today: Reuters lede TK plus an alert)",""]]],
+["4. Later list from the tree work",[
+["todo","Wording templates for TASI and Global, EN and AR",""],
+["todo","Bloomberg tickers, and the stale Mutakamela ticker (ALLIANZ AB)",""],
+["todo","Mark the 22 Global and Asia error days in the history database",""],
+["todo","Daily market caps for D2 ranking (in the Detailed Daily capture; wire into ranking)",""],
+["todo","Check the 20 Arabic bullets that sit apart from their English twins",""],
+["todo","First test on the Mac or office PC: Tadawul pages, quote links, drop-folder names, long-name width",""]]],
+["5. History database cleaning, steps 3 to 6",[
+["todo","Duplicates; company names matched to the Tadawul list; don't-learn flags; figures scan",""]]],
+["6. anb-capital draft PRs",[
+["todo","PR 1 (history database) and PR 2 (section typing): review and get ready for your merge",""]]],
+["7. Still-missing TK fills",[
+["todo","TASI MTD and 3M to 5Y; Nomu value traded and YTD; sector forward P/E and YTD; the three charts",""],
+["todo","Technicals drop folder (S2T still looks in the day folder); stages.json on the A2b timeline; drop the pick card from S1",""]]],
+["8. After the run work",[
+["todo","Stress test of every script, prompt, rule file and process step in dmw-run and anb-capital: real-input tests, edge cases, each instruction checked against TREE.md; every finding with severity, evidence and a proposed fix, counted by severity",""]]]];
+const all=G.flatMap(g=>g[1]);
+const c=k=>all.filter(r=>r[0]===k).length;
+document.getElementById('strip').innerHTML=[["Done",c("done")],["Waiting on you",c("wait")],["To do",c("todo")]].map(([a,b])=>`<div class="n"><b>${b}</b>${a}</div>`).join('');
+const lab={done:"Done",wait:"Waiting on you",todo:"To do"};
+document.getElementById('list').innerHTML=G.map(([h,rows])=>`<h2>${esc(h)}</h2>`+rows.map(([s,t,n])=>`<div class="row"><span class="chip ${s}">${lab[s]}</span><p>${esc(t)}${n?`<small>${esc(n)}</small>`:''}</p></div>`).join('')).join('');
+}</script>
+</body></html>
