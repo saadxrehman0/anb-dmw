@@ -709,3 +709,4 @@ B4.4 (Saad, 6:34 PM): TASI points change allowed as a calculation (Close - previ
 Mapping.xlsx (Saad, 6:40 PM): Preferred Name and Preferred Sector columns deleted; never used for names or sectors (EN or AR).
 R1 (Saad, 6:41 PM): Bloomberg tickers come from a list the user pulls from Bloomberg once a month.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
+Still open (Saad, 6:51 PM, due end of Dec 2026): re-pull Bloomberg list with ID_ISIN and LONG_COMP_NAME and Nomu included (9 Dec file: 270 Main Market tickers, ISIN/Long Name "#N/A Review", no Nomu; BURUJ, NAMA, UCA, WATANI in Mapping but not in the list).
