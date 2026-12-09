@@ -15,7 +15,8 @@ svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').re
 h = open(SRC).read()
 D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1))
-AR, slots, pics = P.convert('dmw/lessons/old-files/templates/DMW Template v2 - AR.pptx', 'ar.')
+AR, slots, pics = P.convert('dmw/lessons/old-files/templates/DMW Template v2 - AR.pptx', 'ar.',
+                            mirror=P.en_geometry('dmw/lessons/old-files/templates/DMW Template v2 - EN.pptx'))   # EN widths mirrored (Saad 10 Dec 00:17)
 spec = {s['id']: s for s in slots}
 LOG = []
 

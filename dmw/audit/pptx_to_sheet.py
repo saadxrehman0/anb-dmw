@@ -22,7 +22,21 @@ def color(el, theme):
     if s is not None: return theme.get(s.get('val'), '#241F20')
     return None
 
-def convert(path, prefix=''):
+def en_geometry(path):
+    """{table name: (left emu, total width emu, [col widths])} from a template, for mirroring."""
+    z = zipfile.ZipFile(path); g = {}
+    for n in (1, 2, 3):
+        sx = etree.fromstring(z.read(f'ppt/slides/slide{n}.xml'))
+        for fr in sx.iter('{%s}graphicFrame' % NS['p']):
+            cols = [int(c.get('w')) for c in fr.find('.//a:tblGrid', NS)]
+            g[fr.find('.//p:cNvPr', NS).get('name')] = (int(fr.find('.//a:off', NS).get('x')), sum(cols), cols)
+        for fr in sx.iter('{%s}pic' % NS['p']):
+            g[fr.find('.//p:cNvPr', NS).get('name')] = (int(fr.find('.//a:off', NS).get('x')), int(fr.find('.//a:ext', NS).get('cx')), None)
+    return g
+
+def convert(path, prefix='', mirror=None, page_w=7772400):
+    """mirror: en_geometry() of the EN template. Each AR table with the same name and column count
+    takes the EN column widths in reverse order and the mirrored left edge (Saad, 10 Dec 2026)."""
     z = zipfile.ZipFile(path)
     th = etree.fromstring(z.read('ppt/theme/theme1.xml'))
     theme = {}
@@ -46,6 +60,8 @@ def convert(path, prefix=''):
             x, y, w, h = off.get('x'), off.get('y'), ext.get('cx'), ext.get('cy')
             if etree.QName(fr).localname == 'pic':
                 src = img(fr.find('.//a:blip', NS).get('{%s}embed' % NS['r']))
+                if mirror and name in mirror and mirror[name][2] is None:
+                    x, w = str(page_w - mirror[name][0] - mirror[name][1]), str(mirror[name][1])
                 box = f'left:{inch(x)};top:{inch(y)};width:{inch(w)};height:{inch(h)}'
                 if 'chart' in name:
                     sid = prefix + name
@@ -57,6 +73,9 @@ def convert(path, prefix=''):
                 continue
             tbl = fr.find('.//a:tbl', NS)
             cols = [g.get('w') for g in tbl.find('a:tblGrid', NS)]
+            if mirror and name in mirror and mirror[name][2] and len(mirror[name][2]) == len(cols) and not name.endswith('.page'):
+                el, ew, ec = mirror[name]
+                cols = [str(c) for c in reversed(ec)]; x = str(page_w - el - ew)
             rows = []
             for r, tr in enumerate(tbl.findall('a:tr', NS)):
                 cells = []
