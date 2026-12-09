@@ -663,3 +663,10 @@ through a Chrome script (R3 item 3).
 ## 9 Dec 2026, Saad approved all R12 items a to n as suggested (11:31 AM PKT)
 Written into A2b, glossary, R1, R2, B3, B5, D2, E2, F2, F4, H3, H4, I1, I3, L1.
 
+## 9 Dec 2026, final review (Fable review 4, dmw/reviews/2026-12-09-fable-review-4.md)
+0 blockers, 8 should-fix wording findings (T01 to T08), all applied to match rules Saad already
+approved: copy 2 holds no results; results-day test uses the previous edition's last sweep;
+"another period" defined by the day's main period; K5 bands match I3; a ministry action about
+one company is Corporate; return from the "-run" file; history database named as a run file;
+C3 limited to company MoUs.
+

@@ -26,8 +26,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Sweep: one pass over the news and results sources to find new items. Sweeps run every
   10 minutes from 9:10 (A2b).
 - Last sweep: the final sweep of an edition: 10:00, or 10:10 on a results day (A2b).
-- Results day: an edition where one or more results were filed inside the window (A2b, test
-  at 10:05). Results appear from the 10:05 test on, never in copies 1 and 2.
+- Results day: an edition where one or more results were filed since the previous edition's
+  last sweep, as found at 10:05 (A2b). Results appear from the 10:05 test on, never in copies 1 and 2.
 - Window: the period an item must fall in to be used in this edition: from the previous
   edition's last sweep to this edition's last sweep (B1).
 - Cut-off: wherever this file says cut-off, it means the end of the window, the time of this
@@ -93,7 +93,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 ## Files the run may open
 
-- The run's own files: its archive, its database, its holiday list, the saved Argaam
+- The run's own files: its archive, its database, the history database
+  (dmw/history/dmw_history.sqlite, comes into main with its own PR), its holiday list, the saved Argaam
   calendar, its saved Tadawul pages and quote pages, and the quote link table in F4.
 - Saad's own files: the Technicals PPT, the Bloomberg Excel and the
   coverage list (dmw/coverage/anb_coverage.csv).
@@ -190,12 +191,12 @@ Morning:
    come as a PPT file (slides 4 and 5). The Bloomberg figures come as an Excel file exported
    from the Bloomberg terminal. Both are Saad's own files (R1).
 7. 10:00 to 10:05: the run adds to the PPT the Technicals (slides 4 and 5, inserted unchanged
-   from Saad's Technicals PPT), the Bloomberg figures, Saad's changes, and its own news and
-   results since 9:30: copy 2 to the Desktop.
+   from Saad's Technicals PPT), the Bloomberg figures, Saad's changes, and its own news since
+   9:30: copy 2 to the Desktop.
 8. IF Saad has not given something by 10:00: it stays yellow TK and is listed. Technicals not
    sent by 10:00: slides 4 and 5 are yellow TK, listed.
-9. 10:05: results-day test. IF one or more results were filed inside the window: results
-   day. ELSE: no results day.
+9. 10:05: results-day test. IF one or more results were filed since the previous edition's
+   last sweep: results day. ELSE: no results day.
 
 No results day (finish 10:30):
 1. 10:00: last news sweep (done about 10:09).
@@ -231,7 +232,9 @@ Working on Saad's file:
 2. Before each edit, the run saves a copy of the fixed-name Desktop file to
    Desktop\Archive\<edition date>\<time> (K3), then edits the file in place.
 3. IF that file is open or locked: the run saves its copy beside it with "-run" in the name
-   and messages Saad. Later steps build on the "-run" file until Saad closes his.
+   and messages Saad. Later steps build on the "-run" file until Saad closes his. When he
+   closes it, the run adds its "-run" additions to his file and works on his file again. An
+   item missing only because it was added in "-run" is not a deletion.
 - Saad asks the run for changes in the run's chat thread (the project chat with Claude).
 - The run messages Saad in the same project chat with Claude. No other channel (not
   Telegram).
@@ -424,8 +427,8 @@ Order inside each section is set in D, not here.
 ### C3. MoUs and penalties
 1. Tax or regulatory penalty, fine or suspension on a listed name: runs as a normal Corporate
    item.
-2. MoU, letter of intent or cooperation deal, with or without a value: runs as a normal
-   Corporate item.
+2. A company's MoU, letter of intent or cooperation deal, with or without a value: runs as a
+   normal Corporate item. An MoU between governments is Left out (C5).
 3. No question to Saad.
 
 ### C4. Estimated results
@@ -434,7 +437,8 @@ Order inside each section is set in D, not here.
 
 ### C5. Economic or Corporate
 - Economic: macro and statistical data, regulator or ministry action, sector-wide statistics
-  (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items stay Economic
+  (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items (except an action about one
+  named company, which is Corporate, C2 item 2) stay Economic
   even when a ministry signs or awards.
 - Corporate: a company or project story, listed or not, of a type C1 to C3 include.
 - Never Economic: MoUs between governments, royal calls and visits, foreign reserves, remittances, port
@@ -743,8 +747,9 @@ Cut: the run does not do this.
 ## I. Results (10:05 and 10:10)
 
 ### I1. Which filings are results
-- Main Market companies only: Nomu, REIT and fund results are out. "Another period" means the
-  same period last year.
+- Main Market companies only: Nomu, REIT and fund results are out. The main period is the most
+  common period label that day (tie: the later period); a row with any other label is
+  "another period".
 1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
    with off-calendar years.
 2. Never estimated results (C4).
@@ -832,8 +837,9 @@ Cut: the run does not do this.
 2. Calendar: every event row except extraordinary general meetings.
 3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
    loss narrowed / widened).
-4. Consensus clause from I3's variance: up to 2% "in line", 2% to 5% "broadly in line", over
-   5% "exceeded" / "fell short". IF there is no consensus: the clause is left out.
+4. Consensus clause: direction from I3's Beat or Miss; size from the absolute variance, in
+   I3's bands: under 2% "in line", 2% up to under 5% "broadly in line", 5% and over
+   "exceeded" / "fell short". IF there is no consensus: the clause is left out.
 
 ---
 
