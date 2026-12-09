@@ -166,6 +166,20 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Sector Performance YTD chart. The Saudi (TASI) row of Regional Markets uses the TASI card
    figures (Last Close at 1 decimal, %∆ = DoD, YTD); only its P/E* comes from Saad's Bloomberg
    Excel (Saad, 9 Dec 2026).
+   Other Regional Markets closes (Saad, 9 Dec 2026). Each source's previous close must equal the
+   CSV's last close; %∆ and YTD are computed from the CSV (B4.4 style, rounded once):
+   | Row | Source |
+   |---|---|
+   | Dubai (DFM) | Yahoo DFMGI.AE |
+   | Abu Dhabi (ADX) | Yahoo FADGI.FGI |
+   | Kuwait (KSE) | Yahoo ^BKP.KW (Premier Market) |
+   | Qatar (QE) | Yahoo ^GNRI.QA |
+   | Egypt (EGX) | Yahoo ^EGX100EWI.CA (EGX100 EWI) |
+   | Morocco (MASI) | Investing.com World Indices page |
+   | Oman (MSM) | msx.om home page (MSX 30, "CLOSED" stamp) |
+   | Bahrain (BHBX) | bahrainbourse.com home page, BHB Indices panel |
+   | Lebanon (BSX) | Saad's Bloomberg Excel |
+   Excel STOCKHISTORY was tested and does not work for these (Saad, 9 Dec 2026).
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).
