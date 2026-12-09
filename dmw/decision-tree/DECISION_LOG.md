@@ -684,4 +684,6 @@ Tadawul's Detailed Daily report (close 10,182.37, value 2,444,284,739.65).
 E1.3 tile check removed, with the "Match" definition and the H1 note: daily figures are
 appended to the dated history CSVs, so the date is set at the pull (Saad, 4:34 PM).
 TASI card close shown at 2 decimals (Saad, 4:32 PM).
+Index Performance (Saad, 4:40 PM): MTD, Value DoD, 1Y, 3Y, 5Y added to B4.4. All tie to the
+6 Dec deck and to the team file "DMW - Main.xlsx" (Formula sheet). Value 3M and 6M pending.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).

@@ -322,15 +322,19 @@ Cut: the run does not do this.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
 3. IF there is no source for a number: TK.
-4. The only calculations allowed are these five: value traded change (E1), results change
-   column (I2), consensus variance (I3), and on the TASI card the DoD % and the YTD %.
+4. The only calculations allowed are: value traded change (E1), results change column (I2),
+   consensus variance (I3), and the TASI figures on the card and in Index Performance below.
    Scaling to mn or bn is house format. No other exception.
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
-   - Both closes come from the Close column of the run's TASI history CSV in this repo (one
-     UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
+   - TASI MTD % = the latest session's Close / the last Close of the previous month - 1.
+   - TASI Value Traded DoD % = the latest session's Value / the previous session's Value - 1.
+   - TASI 1Y, 3Y, 5Y % = the latest session's Close / the Close on the same date 1, 3 or 5
+     years earlier (or the last session before that date) - 1.
+   - Every input comes from the Close or Value column of the run's TASI history CSV in this
+     repo (one UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
      The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
-   - Both are shown at one decimal (house style), for example -0.37% is shown -0.4%.
+   - Every % is shown at one decimal (house style), for example -0.37% is shown -0.4%.
    - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
 
 ### B5. News that already ran
