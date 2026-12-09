@@ -742,3 +742,21 @@ Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart le
 - 9 Dec 2026, 11:00 PM: Saad asked to settle the 10 Dec audit's missing/conflicting rules from the history DB. Added: E3 sector sentence, bullet names (Long Name + ticker), "(Tadawul)" credit, sentence order; A2 slide 3 tables 5 rows sorted by 1D %; A2.5 slide 1 date line; L3.5 Saudi rows first; L3.7 US no-forecast "-"; new L4 calendar row format (date, event wording, econ names, one decimal). Glossary trading-name line narrowed to slide 3. Still open for Saad: value traded change source (E1 archive vs B4.4 CSV; same figure on 100 of 100 days) and E2 1-decimal vs B4.6 no re-rounding.
 - 9 Dec 2026, 11:04 PM: E1 value traded change now comes from the TASI CSV (Saad: "csv"), not the Detailed Daily archive; the archive seed line removed. Gap 12 closed.
 - 9 Dec 2026, 11:08 PM: company % change is computed from the two sessions' Detailed Daily closes and rounded once (Saad: "do not round twice"); Tadawul's printed 2-dp % is a tie check only. B4.4 and E2 updated. 9 Dec: ALRAJHI -0.3% to -0.2%, SAUDI ARAMCO -0.2% to -0.1%, LIVA 5.9% to 5.8%. Gap 10 closed.
+- 9 Dec 2026, 11:13 PM: Regional Markets Saudi (TASI) row filled from the TASI card figures, not Bloomberg (Saad: TASI was TK although the data was there); P/E* stays Bloomberg. A2.1 updated.
+- 9 Dec 2026, 11:39 PM: Regional Markets close sources set (Saad): Yahoo for DFM, ADX, KSE (Premier), QE, EGX (EGX100 EWI); Investing.com for MASI; msx.om for Oman; bahrainbourse.com home page for Bahrain; Lebanon from the Bloomberg Excel. Each tied to the CSV previous close. Excel STOCKHISTORY tested by Saad: did not work. Beirut SE daily bulletin has no BLOM index and is a day old.
+- 9 Dec 2026, 11:49 PM: commodities (Saad): Gold, Silver, Wheat, Aluminum from the Bloomberg Excel (Investing/Yahoo differ over 30 days); Naphtha, Ethylene, Urea always Bloomberg; WTI, Brent, Nat Gas, Sugar from Yahoo. Cotton open.
+- 9 Dec 2026, 11:52 PM: SOFR 3M/6M from FRED SOFR90DAYAVG/SOFR180DAYAVG (Saad sent the FRED file; matches the CSV on all 1,731 shared days). FRED is not reachable from the office PC or the built-in browser; Saad downloaded it. Note: the 6 Dec final printed SOFR 6M 3.89 / MTD 11 bps, which looks copied from SOFR 3M (180D avg was 3.79).
+
+## 10 Dec 2026 00:08 PKT: Arabic company names (E1.4)
+Saad: the daily report can be viewed in Arabic by switching Tadawul to Arabic first. Rule: AR company
+table names come from the Arabic Detailed Daily, as printed, matched to the EN row by list and position
+with a close and % tie check. 9 Dec: 20 of 20 rows tie.
+
+## 10 Dec 2026 00:09 PKT: Arabic sector names (E1.3/E1.4)
+Saad: same process as EN, with the website switched to Arabic. AR sector names = Indices Performance page
+in Arabic, as printed, matched by index code. 9 Dec: 10 of 10 rows.
+
+## 10 Dec 2026 00:13 PKT: Arabic deck wording
+Saad: mimic the EN steps on Tadawul and Argaam in Arabic; slide 1 date changes daily like EN; calendar
+dates are Claude's call; event/company wording from Argaam AR, else translate as history usually does and
+test against it; charts translated; K figures yes. Written into TREE "Not branches" as the Arabic deck rule.

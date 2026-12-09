@@ -1,0 +1,117 @@
+"""Pull every slide 3 row that Yahoo covers in one yfinance step, and check it before use.
+
+Usage (office PC, from the repo root):
+    python dmw/readers/yahoo_pull.py 2026-12-09            # market date
+    python dmw/readers/yahoo_pull.py 2026-12-09 --out x.json
+
+Rules (TREE A2, F4; Saad 9 Dec 2026):
+- Rows and tickers below are the ones whose Yahoo close equalled the repo CSV on 8 Dec 2026.
+- Close, never Adj Close (auto_adjust=False).
+- A row is used only if its session for the market date has ended (CLOSE_UTC below) and Yahoo's
+  previous close equals the CSV's last close before the market date (within 0.06). Otherwise the
+  row is TK, with the reason. No row is ever filled or forward-filled.
+- Writes a JSON extract (close, previous close, check result per row). It does not touch the CSVs:
+  appending stays a separate, reviewed step (never overwrite a date).
+"""
+import sys, csv, json, argparse, datetime as dt
+import yfinance as yf
+
+# csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM)
+ROWS = [
+    ('Global indices', 'MSCI World', '^990100-USD-STRD', '23:00'),
+    ('Global indices', 'MSCI EM', '^891800-USD-STRD', '23:00'),
+    ('Global indices', 'S&P 500', '^GSPC', '21:00'),
+    ('Global indices', 'Nasdaq', '^IXIC', '21:00'),
+    ('Global indices', 'Dow Jones', '^DJI', '21:00'),
+    ('Global indices', 'FTSE 100', '^FTSE', '16:35'),
+    ('Global indices', 'STOXX 600', '^STOXX', '16:35'),
+    ('Global indices', 'DAX', '^GDAXI', '16:35'),
+    ('Global indices', 'Nikkei 225', '^N225', '06:30'),
+    ('Global indices', 'Shanghai Comp', '000001.SS', '07:00'),
+    ('Global indices', 'Hang Seng', '^HSI', '08:10'),
+    ('Regional indices', 'DFM', 'DFMGI.AE', '11:00'),
+    ('Regional indices', 'ADX', 'FADGI.FGI', '11:00'),
+    ('Regional indices', 'KSE', '^BKP.KW', '10:15'),
+    ('Regional indices', 'QE', '^GNRI.QA', '10:15'),
+    ('Regional indices', 'EGX', '^EGX100EWI.CA', '12:30'),
+    ('Commodities', 'WTI', 'CL=F', '22:00'),
+    ('Commodities', 'Brent', 'BZ=F', '22:00'),
+    ('Commodities', 'Nat Gas', 'NG=F', '22:00'),
+    ('Commodities', 'Sugar', 'SB=F', '22:00'),
+]
+TOL = 0.06
+
+
+def last_csv_close(name, col, before):
+    rows = csv.DictReader(open(f'dmw/data/market/{name}.csv', encoding='utf-8'))
+    best = None
+    for r in rows:
+        d = dt.date.fromisoformat(r['Date'])
+        if d < before and r.get(col):
+            best = (d, float(r[col]))
+    return best
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('market_date')
+    ap.add_argument('--out', default=None)
+    a = ap.parse_args()
+    md = dt.date.fromisoformat(a.market_date)
+    now = dt.datetime.now(dt.timezone.utc)
+    tickers = [t for _, _, t, _ in ROWS]
+
+    # the one step: daily bars for all tickers in a single call
+    df = yf.download(tickers, period='1mo', interval='1d', auto_adjust=False,
+                     group_by='ticker', progress=False, threads=False)  # threads: yfinance cache 'database is locked'
+
+    out = {'market_date': str(md), 'read_utc': now.isoformat(timespec='seconds'), 'rows': {}}
+    for name, col, t, end in ROWS:
+        rec = {'csv': name, 'column': col, 'ticker': t}
+        h, m = map(int, end.split(':'))
+        ended = now >= dt.datetime(md.year, md.month, md.day, h, m, tzinfo=dt.timezone.utc)
+        try:
+            s = df[t]['Close'].dropna()
+            s.index = [i.date() for i in s.index]
+        except Exception as e:
+            s = None
+        csv_prev = last_csv_close(name, col, md)
+        close = float(s[md]) if s is not None and md in s.index else None
+        # previous close: Yahoo's bar ON the CSV's last date. Gulf and MSCI series skip days on Yahoo
+        # (9 Dec test: ADX's bar before 9 Dec was 7 Dec), so a missing bar falls back to fast_info.
+        prev_y = float(s[csv_prev[0]]) if s is not None and csv_prev and csv_prev[0] in s.index else None
+        bar_ok = prev_y is not None and csv_prev and abs(prev_y - csv_prev[1]) <= TOL
+        if not bar_ok or close is None:
+            # Yahoo's daily bars for Gulf and MSCI rows are shifted a day (9 Dec test: ADX bar dated 8 Dec
+            # = the 7 Dec close; MSCI EM 1477.59 vs 1488.39); the quote panel's previous close is right.
+            fi = yf.Ticker(t).fast_info
+            if not bar_ok:
+                prev_y = fi.get('previousClose')
+                close = fi.get('lastPrice')
+                rec['note'] = 'quote (fast_info) used: daily bar did not tie'
+            else:
+                close = fi.get('lastPrice')
+                rec['note'] = 'close from quote (fast_info)'
+        rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
+                   csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
+        if not ended:
+            rec['status'] = f'TK: session not ended (ends {end} UTC)'
+        elif close is None or prev_y is None or csv_prev is None:
+            rec['status'] = 'TK: no data'
+        elif abs(prev_y - csv_prev[1]) > TOL:
+            rec['status'] = f'TK: Yahoo prev {prev_y} != CSV {csv_prev[1]} ({csv_prev[0]})'
+        else:
+            rec['status'] = 'OK'
+        out['rows'][col] = rec
+
+    path = a.out or f'dmw/audit/data/{md}/yahoo-extract.json'
+    import os; os.makedirs(os.path.dirname(path), exist_ok=True)
+    json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, default=str)
+    ok = sum(r['status'] == 'OK' for r in out['rows'].values())
+    for c, r in out['rows'].items():
+        print(f"{c:14} {r['ticker']:18} close={r['close']} prev={r['yahoo_prev']} csv={r['csv_prev']}  {r['status']}")
+    print(f'{ok} of {len(ROWS)} OK -> {path}')
+
+
+if __name__ == '__main__':
+    main()

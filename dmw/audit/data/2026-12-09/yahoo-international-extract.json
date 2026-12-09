@@ -1,0 +1,9 @@
+{"read": "2026-12-09 23:22 PKT, built-in browser, Yahoo chart API (meta.regularMarketPrice; session CLOSED per currentTradingPeriod). 8 Dec daily bars matched the CSV exactly.",
+ "rows": {
+  "Nikkei 225": {"symbol": "^N225", "close": 59354.99},
+  "Shanghai Comp": {"symbol": "000001.SS", "close": 3635.071},
+  "Hang Seng": {"symbol": "^HSI", "close": 22443.29},
+  "FTSE 100": {"symbol": "^FTSE", "close": 10978.17},
+  "STOXX 600": {"symbol": "^STOXX", "close": 656.02},
+  "DAX": {"symbol": "^GDAXI", "close": 25975.26}
+ }}

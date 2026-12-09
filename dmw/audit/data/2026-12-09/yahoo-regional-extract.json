@@ -1,0 +1,45 @@
+{
+ "read": "2026-12-09 ~23:20 PKT, built-in browser, Yahoo chart API (same data yfinance reads), meta.regularMarketPrice and meta.chartPreviousClose; MASI from Investing.com World Indices page (last 16,683.95, change +77.77) ~23:30 PKT; MSM from msx.om (7,246.393, -36.324) ~23:28 PKT; BHBX from bahrainbourse.com home page ~23:29 PKT",
+ "rows": {
+  "DFM": {
+   "symbol": "DFMGI.AE",
+   "close": 6778.06,
+   "prev": 6749.81
+  },
+  "ADX": {
+   "symbol": "FADGI.FGI",
+   "close": 10147.87,
+   "prev": 10155.44
+  },
+  "KSE": {
+   "symbol": "^BKP.KW",
+   "close": 9147.98,
+   "prev": 9140.83
+  },
+  "QE": {
+   "symbol": "^GNRI.QA",
+   "close": 10531.94,
+   "prev": 10484.569
+  },
+  "EGX": {
+   "symbol": "^EGX100EWI.CA",
+   "close": 22770.6,
+   "prev": 23017.8
+  },
+  "MASI": {
+   "symbol": "investing.com/indices/masi (World Indices page)",
+   "close": 16683.95,
+   "prev": 16606.18
+  },
+  "MSM": {
+   "symbol": "msx.om home page (MSX 30, as on 03:00 PM 9 Dec, CLOSED)",
+   "close": 7246.393,
+   "prev": 7282.717
+  },
+  "BHBX": {
+   "symbol": "bahrainbourse.com home page (Bahrain All Share Index, Close: Wednesday 09 December 2026; site YTD -13.32%)",
+   "close": 1791.22,
+   "prev": 1792.55
+  }
+ }
+}

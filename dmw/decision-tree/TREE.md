@@ -163,7 +163,34 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
-   Sector Performance YTD chart.
+   Sector Performance YTD chart. The Saudi (TASI) row of Regional Markets uses the TASI card
+   figures (Last Close at 1 decimal, %∆ = DoD, YTD); only its P/E* comes from Saad's Bloomberg
+   Excel (Saad, 9 Dec 2026).
+   Other Regional Markets closes (Saad, 9 Dec 2026). Each source's previous close must equal the
+   CSV's last close; %∆ and YTD are computed from the CSV (B4.4 style, rounded once):
+   | Row | Source |
+   |---|---|
+   | Dubai (DFM) | Yahoo DFMGI.AE |
+   | Abu Dhabi (ADX) | Yahoo FADGI.FGI |
+   | Kuwait (KSE) | Yahoo ^BKP.KW (Premier Market) |
+   | Qatar (QE) | Yahoo ^GNRI.QA |
+   | Egypt (EGX) | Yahoo ^EGX100EWI.CA (EGX100 EWI) |
+   | Morocco (MASI) | Investing.com World Indices page |
+   | Oman (MSM) | msx.om home page (MSX 30, "CLOSED" stamp) |
+   | Bahrain (BHBX) | bahrainbourse.com home page, BHB Indices panel |
+   | Lebanon (BSX) | Saad's Bloomberg Excel |
+   Excel STOCKHISTORY was tested and does not work for these (Saad, 9 Dec 2026).
+   Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
+   | Row | Source |
+   |---|---|
+   | WTI, Brent, US Natural Gas, Sugar | Yahoo CL=F, BZ=F, NG=F, SB=F |
+   | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
+   | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
+   | Cotton | OPEN: Investing.com US Cotton #2 matched 8 Dec only; not yet checked over 30 days |
+   Interest Rates: SOFR 3M = FRED SOFR90DAYAVG, SOFR 6M = FRED SOFR180DAYAVG (the NY Fed SOFR
+   averages; equal to the CSV on all 1,731 shared days). SAIBOR 3M/6M: Saad's Bloomberg Excel.
+   Format as history: Last Close 2 decimals; DoD, MTD, YTD in whole bps, negatives in brackets,
+   e.g. "(12) bps" (Saad, 9 Dec 2026).
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).
@@ -641,6 +668,14 @@ Sources, all on saudiexchange.sa, saved by the run each day:
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves. Never a team file. Arabic names: the same page with
    locale=ar, saved the same day and matched by symbol.
+   - Arabic company names in the slide 3 company tables (Top Performers, Top Laggards, Value
+     and Volume Leaders): Tadawul's Arabic Detailed Daily report (DetailedDaily_ar.html, from
+     the Market Reports page opened in Arabic), names copied as printed. Each row is matched
+     to its English Detailed Daily row by list and position; the printed close and % must be
+     the same in both, else TK (Saad, 10 Dec 2026).
+   - Arabic sector names in the slide 3 sector tables: the same Indices Performance page with
+     the site switched to Arabic, names as printed, matched to the English row by index code
+     (Saad, 10 Dec 2026).
 
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
@@ -1026,6 +1061,15 @@ Cut: the run does not do this.
 ---
 
 ## Not branches: fixed writing rules
+
+Arabic deck (Saad, 10 Dec 2026): mimic every EN step with the source site switched to Arabic
+(Tadawul, Argaam). Figures are the English figures (K2), K/M/B figures as in EN. Where no Arabic
+source prints the words, Claude translates the way the history DB's Arabic finals usually do it and
+tests against them: slide 1 date = edition date as "weekday، D Month YYYY"; calendar dates
+like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero, 4-digit year; Saad's sample); event wording from the Argaam Arabic calendar, amount as
+"(ريال سعودي x/للسهم)" (history 60 of 73); economic names in the history's "country – name (period)"
+form; source lines translated ("تداول", "الهيئة العامة للإحصاء"); TASI bullet learned from the
+history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by

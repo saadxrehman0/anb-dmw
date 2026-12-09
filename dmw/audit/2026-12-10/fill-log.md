@@ -192,6 +192,59 @@ Sector ties on the printed 1D %: none.
 | Charts | s1.chart2 | (empty) | TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source) |
 | Charts | s3.chart1 | (SVG chart) | A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector |
 | Slide 3 global tables | 144 slots in s3.markets and s3.global | TK | TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo |
+| Slide 3 Regional TASI | s3.markets.r15c1.0 | 10,127.7 | A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8) |
+| Slide 3 Regional TASI | s3.markets.r15c2.0 | -0.5% | B4.4 TASI DoD %, same as the TASI card |
+| Slide 3 Regional TASI | s3.markets.r15c4.0 | -3.5% | B4.4 TASI YTD %, same as the TASI card |
+| Slide 3 International | s3.markets.r6c1.0 | 10,978.2 | Yahoo ^FTSE close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r6c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r6c4.0 | 10.5% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r7c1.0 | 656.0 | Yahoo ^STOXX close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r7c2.0 | 0.4% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r7c4.0 | 10.8% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r8c1.0 | 25,975.3 | Yahoo ^GDAXI close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r8c2.0 | 0.8% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r8c4.0 | 6.1% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r9c1.0 | 59,355.0 | Yahoo ^N225 close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r9c2.0 | -1.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r9c4.0 | 17.9% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r10c1.0 | 3,635.1 | Yahoo 000001.SS close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r10c2.0 | -0.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r10c4.0 | -8.4% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r11c1.0 | 22,443.3 | Yahoo ^HSI close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r11c2.0 | -0.5% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r11c4.0 | -12.4% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 Rates | s3.global.r19c1.0 | 3.90 | FRED SOFR 90D Avg 9 Dec; history: 2 dp |
+| Slide 3 Rates | s3.global.r19c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
+| Slide 3 Rates | s3.global.r19c3.0 | 3 bps | vs 30 Nov (last of previous month), bps |
+| Slide 3 Rates | s3.global.r19c4.0 | (11) bps | vs 31 Dec 2025, bps |
+| Slide 3 Rates | s3.global.r20c1.0 | 3.79 | FRED SOFR 180D Avg 9 Dec; history: 2 dp |
+| Slide 3 Rates | s3.global.r20c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
+| Slide 3 Rates | s3.global.r20c3.0 | 2 bps | vs 30 Nov (last of previous month), bps |
+| Slide 3 Rates | s3.global.r20c4.0 | (41) bps | vs 31 Dec 2025, bps |
+| Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r17c1.0 | 10,147.9 | FADGI.FGI close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r17c2.0 | -0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r17c4.0 | 1.6% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r18c1.0 | 9,148.0 | ^BKP.KW close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r18c2.0 | 0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r18c4.0 | -3.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r19c1.0 | 10,531.9 | ^GNRI.QA close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r19c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r19c4.0 | -2.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r20c1.0 | 7,246.4 | msx.om home page (MSX 30, as on 03:00 PM 9 Dec, CLOSED) close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r20c2.0 | -0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r20c4.0 | 23.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r21c1.0 | 1,791.2 | bahrainbourse.com home page (Bahrain All Share Index, Close: Wednesday 09 December 2026; site YTD -13.32%) close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r21c2.0 | -0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r21c4.0 | -13.3% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r22c1.0 | 22,770.6 | ^EGX100EWI.CA close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r22c2.0 | -1.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r22c4.0 | 30.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r24c1.0 | 16,684.0 | investing.com/indices/masi (World Indices page) close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r24c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r24c4.0 | -11.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |

@@ -1,13 +1,20 @@
 """Charts for the 10 Dec 2026 audit edition (market date 9 Dec), TREE A2c designs.
 Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from the repo market
 CSVs (dmw/data/market) up to the market date, and sector short names from Mapping.xlsx appendix.
-Usage: python dmw/audit/2026-12-10-charts.py <market date> <out dir>
+Usage: python dmw/audit/2026-12-10-charts.py <market date> <out dir> [ar]
+With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
+tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
+Indices Performance page in Arabic (dmw/audit/data/<date>/indices-performance-ar-names.json).
 Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
 import csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
 matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
 import matplotlib.pyplot as plt, matplotlib.dates as md
 from matplotlib.ticker import FuncFormatter, MultipleLocator
-M = dt.date.fromisoformat(sys.argv[1]); OUT = sys.argv[2]
+M = dt.date.fromisoformat(sys.argv[1]); OUT = sys.argv[2]; AR = len(sys.argv) > 3 and sys.argv[3] == 'ar'
+import json, re
+T_ = (lambda en, ar: ar) if AR else (lambda en, ar: en)
+SFX = '_ar' if AR else ''
+MON_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 plt.rcParams.update({'font.family': ['Segoe UI', 'Inter', 'DejaVu Sans'], 'svg.fonttype': 'none', 'font.size': 7, 'svg.hashsalt': 'dmw'})
 NAVY, TXT, RULE, LB, GRN, RED, GRY = '#002060', '#241F20', '#D9D9D9', '#BDD6EE', '#00B050', '#FF0000', '#7F7F7F'
 W, H = 3.75, 2.20
@@ -22,10 +29,10 @@ hi, lo = max(y52), min(y52)
 x = [r[0] for r in win]; c = [r[1] for r in win]; v = [r[2] / 1e9 for r in win]
 fig, ax = plt.subplots(figsize=(W, H), dpi=300)
 ax2 = ax.twinx(); ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
-ax2.fill_between(x, v, color=LB, lw=0, label='Value Traded, SAR bn (RHS)')
+ax2.fill_between(x, v, color=LB, lw=0, label=T_('Value Traded, SAR bn (RHS)', 'القيمة (مليار ريال)'))
 ax2.set_ylim(0, 20); ax2.yaxis.set_major_locator(MultipleLocator(5))
-ax.plot(x, c, color=NAVY, lw=0.9, label='TASI', zorder=5)
-for y, col, lab in ((hi, GRN, '52W High'), (lo, RED, '52W Low')):
+ax.plot(x, c, color=NAVY, lw=0.9, label=T_('TASI', 'تاسي'), zorder=5)
+for y, col, lab in ((hi, GRN, T_('52W High', 'عالي')), (lo, RED, T_('52W Low', 'منخفض'))):
     ax.axhline(y, color=col, lw=0.6, ls=(0, (3, 2)), label=lab)
 ax.annotate(f'{c[-1]:,.0f}', (x[-1], c[-1]), xytext=(3, 0), textcoords='offset points', fontsize=6, color='white', va='center', ha='left',
             bbox=dict(boxstyle='square,pad=0.15', fc=NAVY, ec='none'), annotation_clip=False)
@@ -36,13 +43,13 @@ for a in (ax, ax2):
     a.yaxis.set_major_formatter(FuncFormatter(lambda q, p: f'{q:,.0f}')); a.tick_params(labelsize=6, length=0, colors=GRY)
     for s in a.spines.values(): s.set_visible(False)
 ax.spines['bottom'].set_visible(True); ax.spines['bottom'].set_color(RULE); ax.spines['bottom'].set_linewidth(0.6)
-ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 4, 7, 10])); ax.xaxis.set_major_formatter(md.DateFormatter('%b-%y'))
+ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 4, 7, 10])); ax.xaxis.set_major_formatter(FuncFormatter(lambda q, p: f"{MON_AR[md.num2date(q).month - 1]}-{md.num2date(q):%y}") if AR else md.DateFormatter('%b-%y'))
 ax.set_xlim(x[0], x[-1] + dt.timedelta(days=2))
 h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
 fig.legend([h1[0], h2[0]] + h1[1:], [l1[0], l2[0]] + l1[1:], loc='upper center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 1.0),
            handlelength=1.4, columnspacing=0.7, handletextpad=0.4, labelcolor=TXT)
 fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
-fig.savefig(f'{OUT}/tasi_perf.svg'); plt.close(fig)
+fig.savefig(f'{OUT}/tasi_perf{SFX}.svg'); plt.close(fig)
 print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
 # --- A2c.3 Sector Performance YTD
 FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional SVC': 'Commercial and Prof Svc',
@@ -55,6 +62,12 @@ FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital 
         'Utilities': 'Utilities', 'REITs': 'REITs', "Real Estate Mgmt & Dev't": 'Real Estate Mgmt and Dev'}
 ws = openpyxl.load_workbook('dmw/lessons/old-files/data/Mapping.xlsx', read_only=True)['appendix']
 SHORT = {str(a).lower(): b for a, b, *_ in list(ws.iter_rows(values_only=True))[1:] if a and b}
+if AR:
+    D_ = f'dmw/audit/data/{M}/'
+    SA = json.load(open(D_ + 'indices-performance-ar-names.json'))
+    SE = json.load(open(D_ + 'indices-performance-extract.json'))
+    CODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1).lower(): k for k, t in SE.items()}
+    SHORT = {k: SA[CODE[k]] for k in SHORT if k in CODE}
 ytd = []
 for tad, f in FILE.items():
     s = rows(f); assert s[-1][0] == M, f
@@ -75,5 +88,5 @@ fig.subplots_adjust(left=0.30, right=0.98, top=0.93, bottom=0.10)
 fig.canvas.draw(); rr = fig.canvas.get_renderer()
 lw = max(tl.get_window_extent(rr).width for tl in ax.get_yticklabels()) / fig.dpi
 fig.subplots_adjust(left=(lw + 0.12) / W, right=0.96)
-fig.savefig(f'{OUT}/sector_ytd.svg'); plt.close(fig)
+fig.savefig(f'{OUT}/sector_ytd{SFX}.svg'); plt.close(fig)
 print('Sector YTD chart:', ', '.join(f'{k} {v:.2f}%' for k, v in sel))
