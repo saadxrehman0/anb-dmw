@@ -49,7 +49,7 @@ ys=[0,1,2,3,4,5.6,6.6,7.6,8.6,9.6]
 vals=[v for _,v in sel]
 ax.barh(ys,vals,height=0.62,color=[GRN if v>=0 else RED for v in vals])
 for y,v in zip(ys,vals):
-  ax.text(v+(1 if v>=0 else -1),y,f'{v:.1f}%',va='center',ha='left' if v>=0 else 'right',fontsize=6,color=TXT)
+  pass
 SHORT={'Banks': 'Banks', 'Capital Goods': 'Capital Goods', 'Consumer Durables & Apparel': 'Consumer Durables', 'Consumer Services': 'Consumer Services', 'Commercial & Prof Svc': 'Commercial Services', 'Energy': 'Energy', 'Financial Services': 'Financial Services', 'Food & Beverages': 'Food & Beverages', 'Cons Staples Dist & Retail': 'Staples Retail', 'Health Care Equip & Svc': 'Healthcare', 'Insurance': 'Insurance', 'Materials': 'Materials', 'Media & Entertainment': 'Media', 'Pharma Biotech & Life Sci': 'Pharma & Biotech', 'Real Estate Mgmt & Dev': 'Real Estate Mgmt', 'REITs': 'REITs', 'Cons Disc Dist & Retail': 'Discretionary Retail', 'Software & Services': 'Software & Services', 'Telecom Services': 'Telecom', 'Transportation': 'Transportation', 'Utilities': 'Utilities', 'Household & Personal Products': 'Household Products'}
 ax.set_yticks(ys); ax.set_yticklabels([SHORT[k] for k,_ in sel],fontsize=6,color=TXT)
 ax.invert_yaxis(); ax.axvline(0,color=GRY,lw=0.6)
@@ -57,7 +57,7 @@ ax.axhline(4.8,color=RULE,lw=0.5,ls=(0,(2,2)))
 ax.text(1.0,-0.95,'Top 5',transform=ax.get_yaxis_transform(),ha='right',fontsize=6,color=GRY)
 ax.text(1.0,4.85,'Bottom 5',transform=ax.get_yaxis_transform(),ha='right',va='top',fontsize=6,color=GRY)
 m=max(abs(min(vals)),max(vals)); ax.set_xlim(min(vals)*1.22, max(max(vals)*1.6,12))
-ax.xaxis.set_visible(False); ax.tick_params(length=0)
+ax.xaxis.set_major_formatter(FuncFormatter(lambda a,p:f'{a:.0f}%')); ax.tick_params(axis='x',labelsize=6,colors=GRY); ax.grid(axis='x',color=RULE,lw=0.4); ax.set_axisbelow(True); ax.tick_params(length=0)
 for s in ax.spines.values(): s.set_visible(False)
-fig.subplots_adjust(left=0.30,right=0.98,top=0.93,bottom=0.03)
+fig.subplots_adjust(left=0.30,right=0.98,top=0.93,bottom=0.10)
 fig.savefig(f'sector_ytd_v2.{FMT}'); plt.close(fig)
