@@ -154,7 +154,7 @@ fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
 YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}
-for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('EGX', 22), ('MASI', 24)):
+for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24)):
     y = YR[col]; c8 = float(RG[dt.date(2026, 12, 8)][col]); c31 = float(RG[dt.date(2025, 12, 31)][col])
     assert abs(y['prev'] - c8) < 0.06, (col, y['prev'], c8)
     fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close 9 Dec; B4.2 1 dp')

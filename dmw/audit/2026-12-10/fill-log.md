@@ -210,6 +210,9 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Regional | s3.markets.r20c1.0 | 7,246.4 | msx.om home page (MSX 30, as on 03:00 PM 9 Dec, CLOSED) close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r20c2.0 | -0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r20c4.0 | 23.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r21c1.0 | 1,791.2 | bahrainbourse.com home page (Bahrain All Share Index, Close: Wednesday 09 December 2026; site YTD -13.32%) close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r21c2.0 | -0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r21c4.0 | -13.3% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r22c1.0 | 22,770.6 | ^EGX100EWI.CA close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r22c2.0 | -1.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r22c4.0 | 30.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
