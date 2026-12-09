@@ -647,12 +647,8 @@ Market date check (both Tadawul reports, items 1 and 2):
 
 Value traded change (one of the three calculations B4 allows):
 - % change = the latest session's Value Traded / the Value Traded of the session before it
-  - 1, both copied from saved Detailed Daily reports. The earlier value comes from the run's
-  own archive.
-- Seed: the Detailed Daily report for 6 Dec 2026 (SAR 1,802,056,457.25), saved in
-  dmw/archive/tadawul/2026-12-06.
-1. IF the earlier session's report is missing: the line gives the value only, and the news Doc
-   says why.
+  - 1, both from the TASI CSV (dmw/data/market/TASI.csv, B4.4). Matches the history DB on 100
+  of 100 editions (Saad, 9 Dec 2026).
 
 Other rules:
 - Every saved page is kept for good, by market date.
