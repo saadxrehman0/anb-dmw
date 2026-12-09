@@ -660,3 +660,6 @@ through a Chrome script (R3 item 3).
 - R10: headline-only check at 10:14 (10:29 results day) feeds the J2 held list only.
 - R04, R05 bonus wording and R09 were already fixed in 56d1f6e.
 
+## 9 Dec 2026, Saad approved all R12 items a to n as suggested (11:31 AM PKT)
+Written into A2b, glossary, R1, R2, B3, B5, D2, E2, F2, F4, H3, H4, I1, I3, L1.
+

@@ -26,8 +26,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Sweep: one pass over the news and results sources to find new items. Sweeps run every
   10 minutes from 9:10 (A2b).
 - Last sweep: the final sweep of an edition: 10:00, or 10:10 on a results day (A2b).
-- Results day: an edition where one or more results were filed since the last edition (A2b,
-  test at 10:05).
+- Results day: an edition where one or more results were filed inside the window (A2b, test
+  at 10:05). Results appear from the 10:05 test on, never in copies 1 and 2.
 - Window: the period an item must fall in to be used in this edition: from the previous
   edition's last sweep to this edition's last sweep (B1).
 - Cut-off: wherever this file says cut-off, it means the end of the window, the time of this
@@ -122,6 +122,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ## R. Rules over the whole run
 
 ### R1. The run does its own work
+- Identifiers: "Code" and "Trading name" (glossary) are used everywhere. The coverage list is
+  keyed by Code. Tickers come from Mapping.xlsx, the run's own file.
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
@@ -135,7 +137,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 3. Fable is never used.
 4. Each stage logs its model and effort.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
-   messages Saad.
+   messages Saad. The other stages carry on; that stage's section is TK and listed.
 
 ### R3. Browser: Chrome only
 1. The run uses Google Chrome only: Claude in Chrome, and scripts that drive Chrome. No other
@@ -192,7 +194,7 @@ Morning:
    results since 9:30: copy 2 to the Desktop.
 8. IF Saad has not given something by 10:00: it stays yellow TK and is listed. Technicals not
    sent by 10:00: slides 4 and 5 are yellow TK, listed.
-9. 10:05: results-day test. IF one or more results were filed since the last edition: results
+9. 10:05: results-day test. IF one or more results were filed inside the window: results
    day. ELSE: no results day.
 
 No results day (finish 10:30):
@@ -253,8 +255,9 @@ Files:
   approval.
 
 First live week:
-- The run logs every stage's time. IF a news sweep passes about 15 minutes: the 9:27 stop is
-  the first thing to slip.
+- The run logs every stage's time.
+- A sweep does not start until the previous one ends. Copy 1 at 9:27 uses whatever sweeps have
+  finished.
 
 ### A3. A file arrives under a name the run does not know
 Cut: the run does not do this.
@@ -298,6 +301,8 @@ Cut: the run does not do this.
    company news until it is back.
 
 ### B3. The same news in two places
+- The same event on two sources: the one higher in the B2 order is used.
+- A locked Argaam item gets a Left out line, reason "locked".
 1. IF Tadawul and Argaam report the same event: it runs once, with Tadawul's figures and time,
    tagged (Tadawul).
    Example: Company X files a SAR 120 mn contract on Tadawul at 4:10 PM and Argaam writes it
@@ -321,6 +326,7 @@ Cut: the run does not do this.
    exception.
 
 ### B5. News that already ran
+- At launch the archive is seeded from the history database's last edition.
 1. IF the same event ran in one of the run's own past editions (its own archive only): it goes
    to the Left out list, reason "ran on dd/mm".
    Example: Company X's SAR 120 mn contract ran in an earlier edition. Argaam writes a
@@ -491,6 +497,10 @@ Order inside each section is set in D, not here.
   energy), so the newer release goes first.
 
 ### D2. Corporate order
+- Rating outlook changes go in the ratings group; claims with a SAR amount go with court
+  cases. An item that fits two groups goes in the higher group.
+- USD values are ranked at USD 1 = SAR 3.75, for ordering only; never printed.
+- "The day before the edition" means the previous session.
 Groups, top to bottom:
 1. Foreign flows and ownership.
 2. MSCI and FTSE index changes.
@@ -572,12 +582,14 @@ Other rules:
    down: decliners. Exactly 0.0 points: gainers.
    Example: TASI shows 0.0% and -1.7 points: decliners.
 - Always exactly 3 stocks. IF more than 3 tie: take the first 3 in Tadawul's table order.
-- Main Market only. Tadawul's table decides, not a mapping file. REITs count like any stock.
+- Main Market only. Tadawul's table decides, not a team mapping file. REITs count like any stock.
 - Order: as in Tadawul's report (2 decimals). Shown at 1 decimal. "Each" wording only when the
   shown figures are equal. Example: AMANA 9.92% then CGS 9.89%, both shown 9.9% each.
 
 Sector:
-1. The top mover among the 22 sectors (TASI50, cap indices, IPO, MSCI 30 excluded).
+1. The top mover among the 22 sectors (TASI50, cap indices, IPO, MSCI 30 excluded): the top
+   gainer on an up day, the top decliner on a down day. "0.0%" means it rounds to 0.0 at 1
+   decimal.
 2. IF two sectors tie on the displayed %: name both.
 
 ---
@@ -595,9 +607,10 @@ Sector:
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
-1. Reuters newsletters in Gmail (tradingday@, morningbid@ only).
+1. Reuters newsletters in Gmail (Trading Day and Morning Bid only; exact sender addresses read
+   from Saad's Gmail at the first office-PC test).
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
-   first), with the lede lifted word for word and a fidelity check. It is still Reuters text,
+   first), with the lede copied word for word and compared with the Reuters text. It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
 - A TK lede gets one retry when the builder fills the deck (9:27 to 9:30).
@@ -608,6 +621,8 @@ Sector:
 3. IF no US version does: the newest version, noted in the news Doc. No message.
 
 ### F4. Index figures
+- The Global bullet and slide 3 each keep their own source. IF the same index differs by more
+  than 0.05 points between them: the news Doc notes it.
 - The Reuters story does not always carry every index, so figures come from quote pages.
 - Source order for each index: Yahoo first, then the Reuters quote page, then Investing.com.
   Copy the % as the page shows it.
@@ -699,18 +714,19 @@ Cut: the run does not do this.
 
 ### H3. Not enough room
 1. Corporate fills slide 1 to the bottom margin, then slide 2 to its bottom margin, in D2
-   order. The next item always goes on if it fits, so no white space is left behind.
-2. Economic always holds the items D1 picks (2, unless fewer exist). IF an Economic item
-   overflows slide 1: its short version.
+   order, so no white space is left behind.
+2. Economic always holds the items D1 picks (2, unless fewer exist).
 3. IF slide 2 is full: the lowest-ranked Corporate items go to the Left out list, reason "no
    room". No question.
-4. Calendar rows are never cut for room.
+4. Calendar rows and Results table rows are never cut for room. The Results table's font
+   shrinks to fit.
 
 ### H4. Slide 3 carry-over
 1. IF a row's market has not traded since the last edition (weekend, holiday, source not
    updated): the row shows the last close and last day change exactly as the source gives
    them (B4).
-2. Monday: all of slide 3 repeats Sunday's. Not flagged.
+2. Monday: only rows for markets that did not trade repeat. Gulf rows update (they trade on
+   Sunday). Not flagged.
 3. Other days: carried rows are kept, and the news Doc lists them with "no new close since
    <date>". No flag on the slide, no question.
 
@@ -727,6 +743,8 @@ Cut: the run does not do this.
 ## I. Results (10:05 and 10:10)
 
 ### I1. Which filings are results
+- Main Market companies only: Nomu, REIT and fund results are out. "Another period" means the
+  same period last year.
 1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
    with off-calendar years.
 2. Never estimated results (C4).
@@ -746,6 +764,8 @@ Cut: the run does not do this.
 5. IF the company turned to loss or turned to profit: the % cell is blank.
 
 ### I3. Consensus
+- Actual above consensus = Beat, below = Miss, whatever the sign; equal = "in line". Bands:
+  under 2%, 2% up to under 5%, 5% and over.
 - Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
   company that may report that day. Its sheet and columns: OPEN (A2b).
 - Variance % = current / consensus - 1 (negative consensus: divide by the signed figure). This
@@ -820,6 +840,8 @@ Cut: the run does not do this.
 ## L. Calendars (built 9:10 to 9:27, A2b)
 
 ### L1. Which dates the calendars cover
+- The Argaam calendar is saved at 9 PM PKT the night before each run day (Thursday night for
+  Sunday). IF it is missing at 9:10: the run fetches it then.
 - The run builds both calendars itself from scratch, never from a team file.
 1. Each calendar shows the edition day only.
 2. IF the edition day has no items: the next day that has items, with its real date. Never a
