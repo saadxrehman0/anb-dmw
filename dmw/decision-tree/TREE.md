@@ -987,6 +987,12 @@ Cut: the run does not do this.
    Estimate like any other row.
 4. US rows carry the US Eastern date.
 5. Rows run in release-time order, as investing.com lists them (Saad, 9 Dec 2026).
+6. Saudi rows: Prior = the previous period's figure as the official publisher FIRST printed it
+   (GASTAT release for CPI, Trade, Industrial Production, GDP and the rest; SAMA's Reserve Assets
+   file, sama.gov.sa reserve_assets page, for Official Reserve Assets). Later revisions are ignored.
+   Estimate shows "-". Example: 10 Dec 2026 Industrial Production (Oct) Prior = Sep first print
+   -10.9%. Checked against history: IPI Jun -16.3, Jul -8.1, Aug -23.5; Trade Aug 15,598.1M;
+   Reserves Jun-Oct 2026 all match (Saad, 9 Dec 2026).
 
 ---
 
