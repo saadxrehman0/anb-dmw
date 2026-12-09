@@ -26,7 +26,7 @@ for y,col,lab in ((hi,GRN,'52W high'),(lo,RED,'52W low')):
   ax.text(x[0]+dt.timedelta(days=4),y,f'{lab} {y:,.0f}',color=col,fontsize=5.5,va='center',ha='left',zorder=3,bbox=dict(boxstyle='square,pad=0.15',fc='white',ec='none'))
 ax.annotate(f'{c[-1]:,.0f}',(x[-1],c[-1]),xytext=(3,0),textcoords='offset points',fontsize=6,color='white',va='center',ha='left',
   bbox=dict(boxstyle='square,pad=0.15',fc=NAVY,ec='none'),annotation_clip=False)
-ax.set_ylim(math.floor(min(c+[lo])/500)*500-500, math.ceil(max(c+[hi])/500)*500)
+ax.set_ylim(math.floor(min(c+[lo])/1000)*1000, math.ceil(max(c+[hi])/1000)*1000)
 ax.yaxis.set_major_locator(MultipleLocator(1000))
 ax.grid(axis='y',color=RULE,lw=0.4); ax.set_axisbelow(True)
 f=FuncFormatter(lambda a,p:f'{a:,.0f}')
