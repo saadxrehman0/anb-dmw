@@ -736,4 +736,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 9:48 PM: L3.1 (Saad): each US release judged on its own against the history (series seen before goes in), not by matching past Fed days as a whole.
 - 9 Dec 2026, 9:49 PM: new TREE B4.8 (Saad): Source lines name the sources actually used that day, not a static list (history printed "Argaam, Bloomberg" in all 101 editions, never updated).
 - 9 Dec 2026, 9:50 PM: new L3.5 (Saad): economic calendar rows in release-time order, as investing.com lists them.
+- 9 Dec 2026, 9:51 PM: one-decimal house style stays for policy rates too (4.25% shows 4.3%); Saad: known to be imprecise but fixed by client rules.
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
