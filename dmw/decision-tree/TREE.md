@@ -317,7 +317,8 @@ Cut: the run does not do this.
   7. C2 (included types).
   8. C5 (Economic or Corporate placement).
   9. Type not listed (C5 end).
-- C6 and C7 override any include rule.
+- C6 and C7 override any include rule. A C7 rule 1 match (war only as backdrop) does not end
+  the test; the item goes on to step 3.
 - A C6 hit removes the whole item; the news Doc notes it.
 
 ### C1. News types that are left out, and the exceptions that run
@@ -434,7 +435,7 @@ Order inside each section is set in D, not here.
 4. IF in doubt: leave it out and message Saad.
 
 ### C7. War and conflict
-- Tested first on every item, before C1 to C5, and overrides any include rule.
+- Tested second, after C6 and before C1 to C5, and overrides any include rule.
 1. IF war is named only as backdrop to an economic or company story: the story may run; the war
    is mentioned attributed and neutral.
 2. ELSE IF the item is a standalone war-event report with no market or company angle: out.
@@ -571,10 +572,12 @@ Sector:
 - The Reuters story does not always carry every index, so figures come from quote pages.
 - Source order for each index: Yahoo first, then the Reuters quote page, then Investing.com.
   Copy the % as the page shows it.
-1. For every source, the run checks the quote's date.
-2. IF the date is not the session needed: go to the next source in the order.
-3. IF all three sources load and all show the same older date: that market had no session.
-4. IF a source cannot be read, or the sources show different dates: that index is TK.
+1. Sources are tried in order. A source that cannot be read, or shows a date other than the
+   session needed, is skipped.
+2. The first source that shows the session needed is used.
+3. IF no source shows the session needed AND all three loaded and show the same older date:
+   that market had no session.
+4. IF no source shows the session needed and rule 3 is not met: that index is TK.
 - The run saves each quote page it used, with the time read, to the day's archive.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
@@ -594,7 +597,7 @@ Sector:
   pages. Confirmed at the first office-PC test.
 
 Asia:
-- Always exactly 3 indices.
+- Always exactly 3 indices, except under rule 1 when two or more markets had no session.
 1. IF one of the 3 Asian markets had no session: MSCI Asia Pacific takes its place.
    IF two or more had no session: the line runs with the indices that traded.
 2. Which 3: by default Nikkei 225, Hang Seng, CSI 300.
