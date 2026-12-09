@@ -63,7 +63,7 @@ def main():
 
     # the one step: daily bars for all tickers in a single call
     df = yf.download(tickers, period='1mo', interval='1d', auto_adjust=False,
-                     group_by='ticker', progress=False, threads=True)
+                     group_by='ticker', progress=False, threads=False)  # threads: yfinance cache 'database is locked'
 
     out = {'market_date': str(md), 'read_utc': now.isoformat(timespec='seconds'), 'rows': {}}
     for name, col, t, end in ROWS:
@@ -75,14 +75,16 @@ def main():
             s.index = [i.date() for i in s.index]
         except Exception as e:
             s = None
+        csv_prev = last_csv_close(name, col, md)
         close = float(s[md]) if s is not None and md in s.index else None
-        prev_y = float(s[[d for d in s.index if d < md]].iloc[-1]) if s is not None and any(d < md for d in s.index) else None
+        # previous close: Yahoo's bar ON the CSV's last date. Gulf and MSCI series skip days on Yahoo
+        # (9 Dec test: ADX's bar before 9 Dec was 7 Dec), so a missing bar falls back to fast_info.
+        prev_y = float(s[csv_prev[0]]) if s is not None and csv_prev and csv_prev[0] in s.index else None
         if prev_y is None or close is None:
-            fi = yf.Ticker(t).fast_info            # Gulf tickers keep only the latest bar
+            fi = yf.Ticker(t).fast_info
             prev_y = prev_y if prev_y is not None else fi.get('previousClose')
             close = close if close is not None else fi.get('lastPrice')
             rec['note'] = 'fast_info used'
-        csv_prev = last_csv_close(name, col, md)
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
         if not ended:
