@@ -759,6 +759,9 @@ Cut: the run does not do this.
 1. Company names are Tadawul's trading names, copied as Tadawul publishes them (E1). Never a
    hand-made short name.
 2. Text is never shrunk to fit (Saad, 9 Dec 2026).
+3. Sector names are Tadawul's names (E1.3), except two short names (Saad, 9 Dec 2026):
+   "Consumer Discretionary Distribution & Retail" is written "Consumer Discretionary";
+   "Consumer Staples Distribution & Retail" is written "Consumer Staples".
 - The first office-PC test checks the longest names seen so far (29 characters, "A.Saad Moh
   A.Moati Bookstores") against the columns.
 
