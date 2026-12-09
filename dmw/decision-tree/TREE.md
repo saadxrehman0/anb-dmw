@@ -623,6 +623,8 @@ Sector:
 2. IF two sectors tie on the displayed %: name both.
 
 ### E3. TASI bullet wording
+- Opening: up day "TASI rose X% (N points) to close at N." Down day "TASI fell X% (-N points)
+  to close at N." The down day keeps the minus on points (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
