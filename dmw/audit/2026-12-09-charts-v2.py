@@ -54,8 +54,12 @@ SHORT={'Banks': 'Banks', 'Capital Goods': 'Capital Goods', 'Consumer Durables & 
 ax.set_yticks(ys); ax.set_yticklabels([SHORT[k] for k,_ in sel],fontsize=6,color=TXT)
 ax.invert_yaxis(); ax.axvline(0,color=GRY,lw=0.6)
 ax.axhline(4.8,color=RULE,lw=0.5,ls=(0,(2,2)))
-m=max(abs(min(vals)),max(vals)); ax.set_xlim(min(vals)*1.22, max(max(vals)*1.6,12))
+ax.set_xlim(math.floor(min(vals)/10)*10, max(math.ceil(max(vals)/10)*10,10))
+ax.xaxis.set_major_locator(MultipleLocator(20 if max(vals)-min(vals)>40 else 10))
 ax.xaxis.set_major_formatter(FuncFormatter(lambda a,p:f'{a:.0f}%')); ax.tick_params(axis='x',labelsize=6,colors=GRY); ax.grid(axis='x',color=RULE,lw=0.4); ax.set_axisbelow(True); ax.tick_params(length=0)
 for s in ax.spines.values(): s.set_visible(False)
 fig.subplots_adjust(left=0.30,right=0.98,top=0.93,bottom=0.10)
+fig.canvas.draw(); rr=fig.canvas.get_renderer()
+lw=max(t.get_window_extent(rr).width for t in ax.get_yticklabels())/fig.dpi
+fig.subplots_adjust(left=(lw+0.12)/W,right=0.96)
 fig.savefig(f'sector_ytd_v2.{FMT}'); plt.close(fig)
