@@ -701,4 +701,5 @@ Slide 3 (Saad, 6:03 PM): header "Fwd P/E*" shortened to "P/E*" (footnote "*Forwa
 E2 (Saad, 6:09 PM): the TASI bullet takes its 3 companies and its sector from the filled slide 3 Top Performers / Top Laggards tables, not a second read of the reports.
 E3 (Saad, 6:17 PM): TASI trading value sentence uses "increased/decreased by X% compared with the previous session".
 E3 (Saad, 6:19 PM): opening "TASI rose X% (N points)" / "TASI fell X% (-N points)", minus kept on down days.
+E3 (Saad, 6:22-6:23 PM): verbs follow the size of the move in up/down pairs (under 1.0% edged up/down, 1.0-<5.0% rose/fell, 5.0-<9.5% jumped/slumped, 9.5-10.0% surged/plunged), for TASI opening, sector and companies. Replaces the fixed rose/fell opening.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).

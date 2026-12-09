@@ -623,8 +623,16 @@ Sector:
 2. IF two sectors tie on the displayed %: name both.
 
 ### E3. TASI bullet wording
-- Opening: up day "TASI rose X% (N points) to close at N." Down day "TASI fell X% (-N points)
-  to close at N." The down day keeps the minus on points (Saad, 9 Dec 2026).
+- Verbs follow the size of the move, in up/down pairs, using the figure as shown (1 decimal).
+  The same bands apply to the TASI opening, the sector and the companies (Saad, 9 Dec 2026):
+  | Move | Up | Down | Sector form |
+  |---|---|---|---|
+  | under 1.0% | edged up | edged down | edging up / edging down |
+  | 1.0% to under 5.0% | rose | fell | rising / falling |
+  | 5.0% to under 9.5% | jumped | slumped | jumping / slumping |
+  | 9.5% to 10.0% | surged | plunged | surging / plunging |
+- Opening: "TASI [verb] X% (N points) to close at N." The down day keeps the minus on points,
+  e.g. "TASI edged down 0.4% (-38.0 points) to close at 10,182.37." (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
