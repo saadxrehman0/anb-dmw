@@ -183,6 +183,7 @@ Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Fon
    - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
 2. Historical Tadawul P/E & DY (slide 1, right):
    - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
+   - Year-end P/E: OPEN item to solve later (Saad, 9 Dec 2026): no source (team history = Bloomberg SASEIDX Index PE_RATIO, stops 6 Nov 2025; Market Database has forward P/E only). Chart box left empty until solved.
    - DY: smooth grey line, right axis "DY(%)" one decimal.
    - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
    - DY: left EMPTY for now (Saad, 9 Dec 2026). OPEN item to solve later: no source found ("dmw data.xlsx" has none; Tadawul publishes none; team history = Bloomberg SASEIDX Index GROSS_AGGTE_DVD_YLD, 2 Jan 2010 to 6 Nov 2025 only).

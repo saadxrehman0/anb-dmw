@@ -715,3 +715,5 @@ A2c (Saad, 6:59 PM): chart designs learned from the team DMW Graphs - EN/AR.pptx
 - 9 Dec 2026, 7:07 PM: A2c DY series left empty (Saad); open item to solve later.
 Still open (Saad, 6:51 PM, due end of Dec 2026): re-pull Bloomberg list with ID_ISIN and LONG_COMP_NAME and Nomu included (9 Dec file: 270 Main Market tickers, ISIN/Long Name "#N/A Review", no Nomu; BURUJ, NAMA, UCA, WATANI in Mapping but not in the list).
 Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY left empty until solved.
+- 9 Dec 2026, 8:14 PM: A2c year-end P/E marked open item (Saad); DMW EN artifact font switched to Segoe UI (Saad: most real DMW uses it), charts drawn as SVG with Segoe UI text.
+Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
