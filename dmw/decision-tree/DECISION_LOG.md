@@ -37,10 +37,10 @@ Old closing section "Not branches: fixed writing rules": "House style (one decim
 tickers from Mapping.xlsx, bullet templates, Global and TASI sentence frames, Arabic rules) are
 fixed formats, not choices. They stay in the style files and are checked by scripts. They come
 over with the scripts, one at a time."
-- 9 Dec 2026 (owner fix H13): whether Mapping.xlsx is the run's own file is OPEN; until
-  settled, the run does not open it.
+- 9 Dec 2026 (owner fix H13): whether Mapping.xlsx is the run's own file was OPEN;
+  settled the same day by Saad: it is the run's own file.
 
-Review: /tmp/fable-review/pr3-review.md (findings F01 to F40) reviewed the old tree on PR 3.
+Review: dmw/reviews/2026-12-08-fable-review-1.md (findings F01 to F40) reviewed the old tree on PR 3.
 
 Owner-approved fixes, 9 Dec 2026 (labels are the fix card labels, not branch IDs): C1/A2,
 C2/B1, H1 to H14. Each is listed under the branches it changed. Wording-only clean-ups from the
@@ -109,7 +109,7 @@ review's Medium and Low findings are also noted.
   OPEN, set at the first office-PC test as a table for Saad's approval. (Review F05.)
 - 9 Dec 2026 (fix H12): from 10:00 the run builds on Saad's Desktop file and only adds to it;
   IF the file is open or locked, it saves beside it with "-run" in the name and messages Saad.
-  How Saad asks for changes is OPEN. (Review F14.)
+  How Saad asks for changes: settled the same day by Saad: in the project chat. (Review F14.)
 - Machine: the old tree said "first Mac test" here and in F4 and H5, and "office PC" in F4.
   TREE.md now says "first office-PC test" throughout, following fix H3.
 
@@ -411,7 +411,7 @@ by room (median 4 on days with 11+ results rows, 0 on 9 Aug and 8 Nov)."
   can run).
 
 ### G3. Saad's changes
-- 9 Dec 2026 (fix H12): points to A2b for building on Saad's file; how Saad asks is OPEN.
+- 9 Dec 2026 (fix H12): points to A2b for building on Saad's file; how Saad asks: settled 9 Dec by Saad, in the project chat.
 
 ---
 

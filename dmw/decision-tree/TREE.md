@@ -323,7 +323,7 @@ Left out, each with its type as the reason on the Left out list:
    importance of new solutions" is left out.
 10. Notices of when a company will announce results.
 11. Results themselves (they go in the Results table, not the news).
-12. Bonus shares (they go in the calendar).
+12. Bonus shares, including a capital increase by bonus shares (they go in the calendar).
 13. Routine exchange notices, broker notes, analyst views, correction notices on their own,
     routine invitations to shareholder meetings.
 14. Sharia compliance reports.
@@ -667,7 +667,9 @@ Cut: the run does not do this.
 3. Cut-off: the last sweep (10:10 on a results day, A2b). IF filed later: next edition.
 
 ### I2. Results figures
-1. Results use the current quarter against the same quarter of the previous year.
+1. Results use the current quarter against the same quarter of the previous year. A half-year
+   or full-year filing uses its own period against the same period of the previous year. In a
+   quarterly filing the quarter columns are used, never the year-to-date columns.
 2. Current and prior net profit and the % change are copied from the Tadawul filing's own
    table cells (B4). Units turned to SAR mn, 1 decimal (house format).
 3. Change column (SAR mn) = current - prior, worked out from the rounded figures. This is one
