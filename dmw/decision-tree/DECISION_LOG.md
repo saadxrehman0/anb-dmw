@@ -220,7 +220,8 @@ Old section heading: "C. Triage (first match decides)".
   (2); incidents such as fires (1)."
 - Source: "news-selection.md; history check 7 Dec 2026."
 - 9 Dec 2026 (fix H6): a type named in neither C1 nor C2 goes to Left out with reason "type
-  not listed", shown in the news Doc. (Review F08.)
+  not listed", shown in the news Doc. (Review F08.) Changed 9 Dec 2026 (R01): now "none of
+  C1 to C5", tested last (C5 item 5).
 - 9 Dec 2026 (fix H7): SAMA monthly counts only for money supply, credit and deposits.
 
 ### C3. MoUs and penalties
@@ -308,7 +309,7 @@ Old section heading: "C. Triage (first match decides)".
 - 9 Dec 2026 (fix H11): TASI tile against Detailed Daily mismatch: TASI and sector figures stay
   TK, the run messages Saad, other sections carry on; no run stop. (Review F13.)
 - 9 Dec 2026 (fix H13): the seed report comes into main as the next piece.
-- Wording only: "Read at 9:00 PKT (7:00 Riyadh)" is now "Read from 9:10 PKT, before the Riyadh
+- Owner-approved 9 Dec 2026 (R15): "Read at 9:00 PKT (7:00 Riyadh)" is now "Read from 9:10 PKT, before the Riyadh
   open" (review F26). "today's / previous session's Value Traded" is now "the latest session's
   / the session before it" (review F24, same meaning).
 
@@ -340,7 +341,7 @@ Old section heading: "C. Triage (first match decides)".
 - Old lines: "IF none: alert, then a Reuters-credited copy ..."; "IF none: TK, FLAG."; "One
   retry at fill time (S3) for a TK lede."
 - Source: "S1 step 3, S3 step 0b."
-- Wording only: "alert" is now "message Saad"; "TK, FLAG" is now "TK" (the glossary says a TK
+- "alert" became "message Saad" (changed 9 Dec 2026, R16: the news Doc notes it, no message); "TK, FLAG" is now "TK" (the glossary says a TK
   is always flagged); "fill time (S3)" is now "when the builder fills the deck (9:27 to
   9:30)" (review F28, stage names).
 
@@ -379,6 +380,7 @@ Old section heading: "C. Triage (first match decides)".
   place. (Review F11.)
 - 9 Dec 2026 (fix H10): every quote source's date is checked; wrong date = next source in order;
   all fail = TK. This replaces the Reuters-only "Delayed quote as of" check. (Review F12.)
+  Changed 9 Dec 2026 (R03 and review 3 S01): see F4 rules 1 to 4.
 
 ### F5. An index that moved less than 0.05%
 - Heading: "(Saad, 7 Dec 2026)".
@@ -547,7 +549,7 @@ day 10:20)".
 - Old line: "Final files on the Desktop at 10:15 (10:30 on a results day); Saad saves by 10:30
   (10:45)."
 - Source: "A2b."
-- Wording only (review F19): delivery times now match A2b: by 10:20 (10:35 on a results day).
+- Owner-approved 9 Dec 2026 (R13, review F19): delivery times now match A2b: by 10:20 (10:35 on a results day).
 
 ### K5. Sales email (EMAIL MB)
 - Heading: "(approved by Saad, 8 Dec 2026)".
@@ -560,7 +562,7 @@ day 10:20)".
 ## L. Calendars
 
 Old section heading: "L. Next edition prep (after 10:30)". Now "Calendars (built 9:10 to 9:27,
-A2b)" (review F20, wording only).
+A2b)" (review F20; owner-approved 9 Dec 2026, R14).
 
 ### L1. Which dates the calendars cover
 - Heading: "(approved by Saad, 8 Dec 2026)".
@@ -604,7 +606,16 @@ Saad, 10:59 AM PKT: "go with suggested for r01, 02 03, 13 to 16", "this chat r11
   disagreeing sources = TK; two or more Asian markets closed = the line runs with the indices
   that traded. The F4 OPEN line was removed.
 - R11: the run messages Saad in the project chat with Claude, not Telegram.
-- R13 to R16: approved as written (finals by 10:20, 10:35 on a results day; calendars built 9:10
-  to 9:27; TASI read from 9:10, now with the Riyadh open as 12:00 PKT). R16 changed: missing
+- R13 to R15 approved as written, R16 changed (finals by 10:20, 10:35 on a results day; calendars built 9:10
+  to 9:27; TASI read from 9:10, now with the Riyadh open as 12:00 PKT). R16: missing
   Reuters newsletters are noted in the news Doc, no message. These four were earlier filed as
   "wording only"; they are owner-approved changes.
+- Not applied from review 2's suggested fixes, still open: R02 "archive, then edit in place"
+  and the "-run" follow-on; R03 "rule 3 is skipped when MSCI Asia Pacific is already in the
+  line" and "Sunday: the US part is the latest US session not yet reported".
+
+## 9 Dec 2026, wording fixes from Fable review 3 (dmw/reviews/2026-12-09-fable-review-3.md)
+No owner decision changed. S01: F4 rules rewritten so an unreadable source is skipped and the
+first source with the needed session is used (the old fallback, kept with R03's closed-market
+test). S02: "exactly 3" notes the R03 exception. S06: older log lines point to the 9 Dec
+changes. S08: C7 is tested second; a backdrop war match continues to step 3.
