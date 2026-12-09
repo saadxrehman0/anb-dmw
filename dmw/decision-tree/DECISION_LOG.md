@@ -6,6 +6,10 @@ copied verbatim from the old TREE.md (commit e43639d, "DMW decision tree (settle
 6 to 8 Dec 2026)"). The rules themselves live only in TREE.md; this file explains where they
 came from. Branch IDs match TREE.md.
 
+The evidence files this log names (DRAFT.md, the *_HISTORY.md notes, SCHEDULE_STRESS.md,
+D2_PROPOSAL.md and their check scripts) are not on main. They are kept under the git tag
+archive/claude/project-thread-sgfiz5, in dmw/decision-tree/.
+
 ## Whole file
 
 Old title: "DMW decision tree (settled by Saad, 6 to 8 Dec 2026)".
