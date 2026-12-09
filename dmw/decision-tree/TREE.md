@@ -327,6 +327,8 @@ Cut: the run does not do this.
    consensus variance (I3), and the TASI, Nomu and sector figures below.
    Scaling to mn or bn is house format. No other exception.
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
+   - TASI points change = the latest session's Close - the Close of the session before it, from
+     the TASI history CSV, shown at 1 decimal (Saad, 9 Dec 2026).
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
    - TASI MTD % = the latest session's Close / the last Close of the previous month - 1.
    - TASI Value Traded DoD % = the latest session's Value / the previous session's Value - 1.
@@ -640,6 +642,7 @@ Sector:
   e.g. "TASI edged down 0.7% (-76.8 points) to close at 10,283.96." (Saad, 9 Dec 2026).
 - Flat day (TASI shows 0.0%): "TASI closed flat at N (N points)." with the minus kept, e.g.
   "TASI closed flat at 10,779.96 (-1.7 points)." No % and no band verb (Saad, 9 Dec 2026).
+- Exactly 0.0 points: "TASI closed unchanged at N." (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
