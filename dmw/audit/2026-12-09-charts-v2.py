@@ -18,7 +18,7 @@ hi,lo=max(y52),min(y52)
 x=[r[0] for r in win]; c=[r[1] for r in win]; v=[r[2]/DIV for r in win]
 fig,ax=plt.subplots(figsize=(W,H),dpi=300)
 ax2=ax.twinx(); ax.set_zorder(ax2.get_zorder()+1); ax.patch.set_visible(False)
-ax2.fill_between(x,v,color=LB,lw=0,label=f'Value traded, SAR {U} (RHS)')
+ax2.fill_between(x,v,color=LB,lw=0,label=f'Value Traded, SAR {U} (RHS)')
 ax2.set_ylim(0,20000/(1 if U=='mn' else 1000)); ax2.yaxis.set_major_locator(MultipleLocator(5000/(1 if U=='mn' else 1000)))
 ax.plot(x,c,color=NAVY,lw=0.9,label='TASI',zorder=5)
 for y,col,lab in ((hi,GRN,'52W High'),(lo,RED,'52W Low')):
