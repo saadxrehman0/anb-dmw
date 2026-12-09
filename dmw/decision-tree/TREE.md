@@ -140,7 +140,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 1. The run uses Google Chrome only: Claude in Chrome, and scripts that drive Chrome. No other
    browser (Microsoft Edge included) is ever used.
 2. IF a step would open any other browser: the run refuses that step and messages Saad.
-- OPEN: which steps use Claude in Chrome and which use a Chrome script.
+3. Reuters (newsletter copies and quote pages) goes through Claude in Chrome. Every other
+   source (Tadawul, Argaam, Yahoo, Investing.com, official sites) goes through a script that
+   drives Chrome.
 
 ---
 

@@ -626,4 +626,5 @@ Claude had objected to moving every source to Claude in Chrome (the TKs came fro
 no script read the Detailed Daily report, and tasi_fetch.py parsed the market summary page
 badly; Claude in Chrome needs a live session and signs out daily). Saad heard the objection and
 rejected it. Edge is removed from the run. Which step uses which tool is still open.
-
+Saad, 11:11 AM PKT, approved the split: Reuters through Claude in Chrome, everything else
+through a Chrome script (R3 item 3).
