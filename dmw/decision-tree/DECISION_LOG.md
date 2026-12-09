@@ -689,4 +689,5 @@ Index Performance (Saad, 4:40 PM): MTD, Value DoD, 1Y, 3Y, 5Y added to B4.4. All
 average-vs-previous-average method, with two fixes: no fake Fri/Sat rows (the file had copies of
 3 Dec on 4 and 5 Dec) and the boundary date counted once. 8 Dec: 3M -18.2% (file -18.9%),
 6M -17.5% (file -17.6%).
+Nomu card (Saad, 4:54 PM): same rules as the TASI card, from the Nomu history; value in SAR mn.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).

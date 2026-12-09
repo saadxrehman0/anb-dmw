@@ -341,6 +341,8 @@ Cut: the run does not do this.
      The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
    - Every % is shown at one decimal (house style), for example -0.37% is shown -0.4%.
    - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
+   - Nomu card: the same Close, DoD %, Value Traded and YTD % rules, from the run's Nomu
+     history CSV. Value Traded shown in SAR mn, one decimal (for example SAR 11.0 mn).
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
