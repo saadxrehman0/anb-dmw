@@ -603,6 +603,9 @@ Other rules:
    TASI figures stay TK until Tadawul is reachable again.
 
 ### E2. Which companies and sector
+- Source: the slide 3 tables the run has already filled. Companies from "Top Performers -
+  Companies" (up day) or "Top Laggards - Companies" (down day); sector from "Top Performers -
+  Sectors" or "Top Laggards - Sectors". Never a second read of the reports (Saad, 9 Dec 2026).
 1. IF TASI is up: three top gainers.
 2. ELSE IF TASI is down: three top decliners.
 3. ELSE IF TASI is flat (shows 0.0%): follow the points change. Points up: gainers. Points
