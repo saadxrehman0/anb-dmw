@@ -622,6 +622,11 @@ Sector:
    decimal.
 2. IF two sectors tie on the displayed %: name both.
 
+### E3. TASI bullet wording
+- Trading value sentence: "Trading value increased by X% compared with the previous session." /
+  "Trading value decreased by X% compared with the previous session." Always "by", always
+  "compared with" (Saad, 9 Dec 2026).
+
 ---
 
 ## F. Global bullet
