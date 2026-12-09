@@ -396,6 +396,9 @@ Cut: the run does not do this.
    - Before every publish, the tie-out check (dmw/audit/check_slots.py for the audit edition)
      recomputes every calculated slot and compares it with the deck. Any mismatch stops the
      publish. The check states what it covers and what it does not.
+7. Table rows (Saad, 9 Dec 2026, after an empty Event Calendar row was published): every table
+   carries exactly the day's rows. A template row with nothing to show is deleted, never left
+   blank. The same tie-out check fails the publish if a filled table still has an empty row.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.

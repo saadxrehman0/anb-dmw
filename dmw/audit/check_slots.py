@@ -2,6 +2,7 @@
 inputs, format with dmw/lib/fmt.py (round once), and compare to what the artifact shows.
 Exit 1 on any mismatch. Run before every publish (TREE B4.6).
 Covers: slide 1 TASI + Nomu cards, Index Performance (18), slide 3 sector tables (close, %Δ, YTD).
+Also fails on an empty row left inside a filled table (B4.7).
 Does NOT cover: values pasted from Saad's Excel (shown as given), bullet text, chart drawings."""
 import sys, re, json, io, contextlib, datetime as dt, statistics as st
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
@@ -52,4 +53,26 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
 bad = [(k, E.get(k), v) for k, v in exp.items() if E.get(k) != v]
 print(f"checked {len(exp)} computed slots, {len(bad)} mismatch")
 for k, got, want in bad: print(f"  MISMATCH {k}: shows {got!r}, should be {want!r}")
-sys.exit(1 if bad else 0)
+
+# --- Empty rows (TREE B4.7): tables flex to the day's rows. In each run of data rows
+# (rows with 2+ slot cells), a row left empty while others are filled must be deleted.
+html = open(art).read()
+slides = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))['slides']
+empty_rows, unfilled = [], []
+for si, sl in enumerate(slides, 1):
+    for tb in re.findall(r'<table.*?</table>', sl, re.S):
+        frame = (re.search(r'data-frame="([^"]+)"', tb) or [None, '?'])[1]
+        runs, cur = [], []
+        for tr in re.findall(r'<tr.*?</tr>', tb, re.S):
+            ids = re.findall(r'class="slot" data-id="([^"]+)"', tr)
+            if len({i.rsplit('.', 1)[0] for i in ids}) >= 2: cur.append(ids)
+            elif cur: runs.append(cur); cur = []
+        if cur: runs.append(cur)
+        for run in runs:
+            filled = [any(E.get(i, '').strip() for i in ids) for ids in run]
+            if not any(filled): unfilled.append(f"{frame} rows {run[0][0].split('.')[2]}..{run[-1][0].split('.')[2]}")
+            else: empty_rows += [ids[0].rsplit('.', 2)[0] + '.' + ids[0].split('.')[2] for ids, f in zip(run, filled) if not f]
+print(f"empty rows inside filled tables: {len(empty_rows)}")
+for r in empty_rows: print(f"  EMPTY ROW {r}: delete it (B4.7)")
+for u in unfilled: print(f"  not filled yet: {u}")
+sys.exit(1 if bad or empty_rows else 0)

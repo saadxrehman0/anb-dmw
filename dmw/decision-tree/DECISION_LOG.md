@@ -732,4 +732,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 9:39 PM: Saudi Arabia's IMF advance release calendar (DSBB) added to L3.2 (Saad); SAMA's own ARC PDFs return 404.
 - 9 Dec 2026, 9:40 PM: L1.3 (Saad): on a Saudi date clash the official source wins (GASTAT, IMF advance release calendar), not Argaam or investing.com.
 - 9 Dec 2026, 9:40 PM: Saudi row filter learned from history (Saad): only series seen in the history economic calendar (11 series, 15 Jul-6 Dec); no SAMA rate decision, weekly SAMA items or BCI ever shown.
+- 9 Dec 2026, 9:41 PM: empty Event Calendar row was published. New TREE B4.7 (tables carry exactly the day's rows; empty template rows deleted); check_slots.py now fails on an empty row inside a filled table (tested on a blanked copy).
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
