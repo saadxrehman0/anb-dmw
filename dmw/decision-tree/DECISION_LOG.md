@@ -727,4 +727,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 9:20 PM: calendar tables grow or shrink with the day's rows; every row L3 allows goes in (template row count is no limit).
 - 9 Dec 2026, 9:21 PM: L3.3 "no figures" deleted (Saad: wrong); API and EIA rows carry Prior and Estimate like any other row.
 - 9 Dec 2026, 9:24 PM: L3.2 deleted (Saad: GASTAT and SAMA calendars are not used for the economic calendar). L3 renumbered.
+- 9 Dec 2026, 9:25 PM: new L3.2 (Saad): Saudi rows from the Argaam calendar and investing.com calendar with KSA selected.
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
