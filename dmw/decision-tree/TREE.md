@@ -963,7 +963,8 @@ Cut: the run does not do this.
 ### L3. Which economic releases go in
 1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
 2. Saudi from GASTAT and SAMA's own release calendars (B2: official sites directly), any tier.
-3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), no figures.
+3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
+   Estimate like any other row.
 4. US rows carry the US Eastern date.
 
 ---

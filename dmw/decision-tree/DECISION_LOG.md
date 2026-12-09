@@ -724,4 +724,6 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 8:56 PM: A2c rewritten to the approved deck-theme designs (TASI Performance, Sector YTD: horizontal bars, green/red, % axis + vertical gridlines, no tags, short names). P/E & DY keeps team design until data solved.
 - 9 Dec 2026, 9:04 PM: slide 3 global tables and sector forward P/E arrive on normal days in one Excel file from Saad (A2 item 4).
 - 9 Dec 2026, 9:06 PM: double rounding found (Health Care YTD -19.5% -> -19.4%). New rule TREE B4.6: round once from full values via dmw/lib/fmt.py; no hand-typed calculated figures; tie-out dmw/audit/check_slots.py before every publish (56 slots checked, 0 mismatch after fix).
+- 9 Dec 2026, 9:20 PM: calendar tables grow or shrink with the day's rows; every row L3 allows goes in (template row count is no limit).
+- 9 Dec 2026, 9:21 PM: L3.3 "no figures" deleted (Saad: wrong); API and EIA rows carry Prior and Estimate like any other row.
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
