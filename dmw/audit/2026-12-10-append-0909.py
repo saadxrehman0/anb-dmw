@@ -36,9 +36,14 @@ for code, txt in json.load(open(A + 'indices-performance-extract.json')).items()
 bad = [c for c in chk if abs(c[1] - c[2]) > 0.005]
 print(f'{len(chk)} checks, {len(bad)} fail'); [print('  FAIL', c) for c in bad]
 if bad: sys.exit(1)
+same = 0
 for name, vals in new.items():
     r = rows(name)
-    if any(x[0] == D for x in r): sys.exit(f'STOP: {name} already has {D} (never overwrite; message Saad)')
+    have = [x for x in r if x[0] == D]
+    if have:                                     # re-run of a full sweep: never overwrite; identical row = already done
+        want = [D] + [v.replace(',', '') for v in vals]
+        if have[0] == want: same += 1; continue
+        sys.exit(f'STOP: {name} already has {D} with different values {have[0]} vs {want} (never overwrite; message Saad)')
     with open(M + name + '.csv', 'a', encoding='utf-8', newline='') as fh:
         csv.writer(fh, lineterminator='\r\n').writerow([D] + [v.replace(',', '') for v in vals])
-print(f'appended {D} to {len(new)} CSVs')
+print(f'appended {D} to {len(new) - same} CSVs; {same} already had the identical row')

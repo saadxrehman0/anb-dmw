@@ -49,7 +49,7 @@ h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(
 fig.legend([h1[0], h2[0]] + h1[1:], [l1[0], l2[0]] + l1[1:], loc='upper center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 1.0),
            handlelength=1.4, columnspacing=0.7, handletextpad=0.4, labelcolor=TXT)
 fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
-fig.savefig(f'{OUT}/tasi_perf{SFX}.svg'); plt.close(fig)
+fig.savefig(f'{OUT}/tasi_perf{SFX}.svg', metadata={'Date': None}); plt.close(fig)
 print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
 # --- A2c.3 Sector Performance YTD
 FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional SVC': 'Commercial and Prof Svc',
@@ -88,5 +88,5 @@ fig.subplots_adjust(left=0.30, right=0.98, top=0.93, bottom=0.10)
 fig.canvas.draw(); rr = fig.canvas.get_renderer()
 lw = max(tl.get_window_extent(rr).width for tl in ax.get_yticklabels()) / fig.dpi
 fig.subplots_adjust(left=(lw + 0.12) / W, right=0.96)
-fig.savefig(f'{OUT}/sector_ytd{SFX}.svg'); plt.close(fig)
+fig.savefig(f'{OUT}/sector_ytd{SFX}.svg', metadata={'Date': None}); plt.close(fig)
 print('Sector YTD chart:', ', '.join(f'{k} {v:.2f}%' for k, v in sel))

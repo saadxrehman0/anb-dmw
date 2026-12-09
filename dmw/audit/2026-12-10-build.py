@@ -142,7 +142,7 @@ LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN ite
 fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector')
 
 # ---------- slide 3 global tables: A2.4 Saad's Excel ----------
-gl = sorted(k for k in json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1)) if k.startswith(('s3.markets.', 's3.global.')))
+gl = sorted(s['id'] for s in D['slots'] if s['id'].startswith(('s3.markets.', 's3.global.')) and not s.get('kind', '').startswith('Static'))   # all value slots, from the template
 for k in gl: E[k] = 'TK'
 LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.global', 'TK',
             "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
