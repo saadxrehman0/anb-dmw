@@ -755,3 +755,8 @@ with a close and % tie check. 9 Dec: 20 of 20 rows tie.
 ## 10 Dec 2026 00:09 PKT: Arabic sector names (E1.3/E1.4)
 Saad: same process as EN, with the website switched to Arabic. AR sector names = Indices Performance page
 in Arabic, as printed, matched by index code. 9 Dec: 10 of 10 rows.
+
+## 10 Dec 2026 00:13 PKT: Arabic deck wording
+Saad: mimic the EN steps on Tadawul and Argaam in Arabic; slide 1 date changes daily like EN; calendar
+dates are Claude's call; event/company wording from Argaam AR, else translate as history usually does and
+test against it; charts translated; K figures yes. Written into TREE "Not branches" as the Arabic deck rule.

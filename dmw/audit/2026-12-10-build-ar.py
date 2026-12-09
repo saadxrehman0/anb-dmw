@@ -6,10 +6,12 @@ Arabic figure equals the English), with the AR template's own unit words where t
 shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Any slot holding words (names, bullets,
 dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording rule yet
 (TREE "Not branches": Arabic rules live in style files not yet in the repo).
-Usage: python dmw/audit/2026-12-10-build-ar.py <EN filled index.html> <out index.html>"""
+Usage: python dmw/audit/2026-12-10-build-ar.py <EN filled index.html> <out index.html> <charts dir>"""
 import sys, re, json
 sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
-SRC, OUT = sys.argv[1:3]
+SRC, OUT, CH = sys.argv[1:4]
+import base64
+svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 h = open(SRC).read()
 D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1))
@@ -47,7 +49,7 @@ def ar_id(en):
     elif t == 'title': return 'ar.s1.title.r0c0.0'
     return f'ar.s{s}.{t}.{r}c{c}.{k}'
 
-NUM = re.compile(r'^[-(]?\d[\d,]*(\.\d+)?\)?%?( bps)?$|^-$')
+NUM = re.compile(r'^[-(]?\d[\d,]*(\.\d+)?\)?[%KMB]?( bps)?$|^-$')   # K/M/B figures as in EN (Saad 10 Dec: yes)
 A = {}
 for en, v in E.items():
     a = ar_id(en)
@@ -55,7 +57,7 @@ for en, v in E.items():
     if a not in spec:
         LOG.append(('no AR slot', en, a)); continue
     if 'chart' in a:
-        A[a] = 'TK'; LOG.append((a, 'TK', 'chart labels need Arabic wording: no TREE rule')); continue
+        continue
     if v == 'TK': A[a] = 'TK'; LOG.append((a, 'TK', 'EN twin is TK')); continue
     m = re.match(r'^SAR ([\d.,]+) (bn|mn)$', v)
     if m:
@@ -103,11 +105,47 @@ A['ar.s1.news.r2c0.p1.0'] = (f'تراجع المؤشر العام بنسبة {g[
     f'وكان قطاع {SA["TFBI"]} أكبر الخاسرين بتراجعه بنسبة {g[4]}%. ومن بين الأسهم الأكثر انخفاضاً، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة {g[5]}%، '
     f'تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، بانخفاضهما بنسبة {g[6]}% و{g[7]}% على التوالي. (تداول)')
 LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet: same figures; names companies.csv Long Name - Arabic + ticker; sector Tadawul Arabic; wording Claude translation (history AR bullets have no fixed frame)'))
+# ---- Saad's answers, 10 Dec 2026 00:13 PKT ----
+MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
+DAY = {'Sunday': 'الأحد', 'Monday': 'الاثنين', 'Tuesday': 'الثلاثاء', 'Wednesday': 'الأربعاء', 'Thursday': 'الخميس', 'Friday': 'الجمعة', 'Saturday': 'السبت'}
+EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+def ar_cal_date(v):                      # EN dd-Mmm-yy -> dd-<Arabic month>-yy (Claude's format, Saad: "that is something you do")
+    d, mo, y = v.split('-'); return f'{d}-{MON[EN_MON.index(mo)]}-{y}'
+# slide 1 date: changes daily like EN (edition date); Arabic weekday, D Month YYYY (Argaam's Arabic date style)
+wd, rest = E['s1.title.r1c3.0'].split(', ', 1); mo, d_ = rest.split(', ')[0].split(' '); yr = rest.split(', ')[1]
+EN_MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+A['ar.s1.title.r0c0.0'] = f'{DAY[wd]}، {d_} {MON[EN_MONF.index(mo)]} {yr}'
+LOG.append(('ar.s1.title.r0c0.0', A['ar.s1.title.r0c0.0'], 'edition date, as EN; Arabic weekday، D Month YYYY'))
+for en, v in E.items():
+    if re.match(r's2\.flow\.r\w+c0\.0$', en) and re.match(r'\d\d-[A-Z][a-z]{2}-\d\d$', v or ''):
+        a = ar_id(en); A[a] = ar_cal_date(v); LOG.append((a, A[a], f'EN {v}; Arabic month'))
+# event wording: Argaam AR calendar ("أحقية أرباح نقدية" for الرشيد, 10 Dec) + history amount form (60 of 73 rows)
+A['ar.s2.flow.r6c0.0'] = 'أحقية أرباح نقدية (ريال سعودي 2.00/للسهم)'
+LOG.append(('ar.s2.flow.r6c0.0', A['ar.s2.flow.r6c0.0'], 'Argaam AR calendar wording; amount form from history (60 of 73 "أحقية أرباح نقدية" rows)'))
+# economic names: history AR rows in the "country – name (period)" form, same EN name
+ECON_AR = {'KSA Industrial Production YoY': 'السعودية – الإنتاج الصناعي (سنويًا)',
+           'US Core CPI (MoM)': 'الولايات المتحدة – مؤشر أسعار المستهلك الأساسي (شهريًا)',
+           'US CPI (YoY)': 'الولايات المتحدة – مؤشر أسعار المستهلك (سنويًا)',
+           'US Initial Jobless Claims': 'الولايات المتحدة – طلبات إعانة البطالة الأولية',
+           'US 30-Year Bond Auction': 'الولايات المتحدة – مزاد سندات الخزانة لأجل 30 عامًا'}
+for en, v in E.items():
+    if re.match(r's2\.flow\.r1[3-5]\w*c1\.0$', en):
+        a = ar_id(en); A[a] = ECON_AR[v]; LOG.append((a, A[a], f'history AR row for "{v}" (country – name form, most used since Oct)'))
+# source lines: translated (Argaam AR names GASTAT "الهيئة العامة للإحصاء"; Tadawul "تداول" as in AR bullets)
+SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، Investing.com'}
+for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.s2.flow.r16c0.0')):
+    A[ar] = SRC_AR[E[en]]; LOG.append((ar, A[ar], f'EN "{E[en]}" translated'))
+    r_ = ar.split('.')[3]
+    AR[1] = re.sub(r'<span[^>]*>، </span><span class="slot" data-id="ar\.s2\.flow\.' + r_ + r'\.1"[^>]*></span>', '', AR[1])
+    slots = [x for x in slots if x['id'] != f'ar.s2.flow.{r_}.1']
+# charts: same charts, Arabic labels (2026-12-10-charts.py ... ar)
+A['ar.s1.chart1'] = svg(f'{CH}/tasi_perf_ar.svg'); A['ar.s3.chart1'] = svg(f'{CH}/sector_ytd_ar.svg')
+LOG += [('ar.s1.chart1', '(SVG)', 'A2c.1 with Arabic labels'), ('ar.s3.chart1', '(SVG)', 'A2c.3, Tadawul Arabic sector names')]
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec:
         A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')
         if A[s['id']] == 'TK': LOG.append((s['id'], 'TK', 'EN twin empty or no rule'))
-A = {k: v for k, v in A.items() if v != ''}
+A = {k: v for k, v in A.items() if v != '' and not (k.startswith('ar.s2.flow.r') and k.endswith('.1') and 'c0.1' in k and k.split('.')[3] in ('r9c0', 'r16c0'))}
 
 # ---- page: EN and AR side by side ----
 D['slides_ar'] = AR; D['slots'] += slots; D['pics'].update(pics)
@@ -123,6 +161,9 @@ h = h.replace('<body data-m="empty">', '<body data-m="empty" data-lang="both">',
 h = h.replace('const fit=new ResizeObserver', "for(const b of document.querySelectorAll('[data-lang] button,button[data-lang]'))b.addEventListener('click',()=>{document.body.dataset.lang=b.dataset.lang;for(const o of document.querySelectorAll('button[data-lang]'))o.setAttribute('aria-pressed',o===b)});\nconst fit=new ResizeObserver", 1)
 h = h.replace('<title>DMW EN, 10 Dec 2026 audit edition</title>', '<title>DMW EN + AR, 10 Dec 2026 audit edition</title>')
 open(OUT, 'w').write(h)
+last = {}
+for x in LOG: last[x[0]] = x
+LOG = list(last.values())
 L = ['# 10 Dec 2026 audit edition: AR fill log', '', 'AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.', '', '| AR slot | Value | Rule |', '|---|---|---|']
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
 open('dmw/audit/2026-12-10/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
