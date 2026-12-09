@@ -322,9 +322,13 @@ Cut: the run does not do this.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
 3. IF there is no source for a number: TK.
-4. The only calculations allowed are these three: value traded change (E1), results change
-   column (I2) and consensus variance (I3). Scaling to mn or bn is house format. No other
-   exception.
+4. The only calculations allowed are these five: value traded change (E1), results change
+   column (I2), consensus variance (I3), and on the TASI card the DoD % and the YTD %.
+   Scaling to mn or bn is house format. No other exception.
+   - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
+   - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
+   - Both closes come from the Market Database sheet (claude.ai Sheet "Market Database",
+     sheet TASI, column Close). Saad, 9 Dec 2026.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
