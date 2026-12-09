@@ -177,7 +177,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
 1. TASI Performance (slide 1, left):
    - TASI close: light-blue line (#61A8FF), left axis "#,##0".
-   - Value traded (SAR mn): grey area, right axis 0 to 20,000, step 4,000, legend "Val RHS (SAR mn)".
+   - Value traded in SAR bn (Saad, 9 Dec 2026: matches the TASI card), right axis 0 to 20. Cards keep their own units: TASI bn, Nomu mn.
    - 52W High and 52W Low: dotted green and dotted red lines across the chart.
    - Date axis "mmm-yy", one label a month, vertical. Legend on top. Labels 7 pt.
    - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).

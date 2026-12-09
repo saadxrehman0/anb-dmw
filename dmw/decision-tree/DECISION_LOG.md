@@ -717,4 +717,5 @@ Still open (Saad, 6:51 PM, due end of Dec 2026): re-pull Bloomberg list with ID_
 Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY left empty until solved.
 - 9 Dec 2026, 8:14 PM: A2c year-end P/E marked open item (Saad); DMW EN artifact font switched to Segoe UI (Saad: most real DMW uses it), charts drawn as SVG with Segoe UI text.
 - 9 Dec 2026, 8:20 PM: slide 1 Index Performance header "Value Traded (SAR bn)" -> "Value Traded" (EN+AR), since DoD/3M/6M are % changes (Saad).
+- 9 Dec 2026, 8:24 PM: TASI Performance chart value traded switched to SAR bn to match the TASI card; TASI card stays bn, Nomu card stays mn (Saad).
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
