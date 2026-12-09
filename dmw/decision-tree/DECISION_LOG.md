@@ -676,9 +676,10 @@ C3 limited to company MoUs.
 
 
 ## 9 Dec 2026, live audit, TASI card (4:27 PM PKT)
-Saad: data comes from the claude.ai Sheet "Market Database". The TASI card's DoD % and YTD %
-had no source in the tree, and B4.4 allowed no calculation for them. Saad approved adding both
-to B4.4 as calculations from the sheet's TASI Close column. Check: the sheet's 8 Dec row matches
+The TASI card's DoD % and YTD % had no source in the tree, and B4.4 allowed no calculation for
+them. Saad approved adding both to B4.4. Saad then set the repo CSVs (one per series, UTF-8) as
+the only data store; the claude.ai Sheet "Market Database" was a temporary view. Both
+calculations use the TASI CSV's Close column. Check: the sheet's 8 Dec row matches
 Tadawul's Detailed Daily report (close 10,182.37, value 2,444,284,739.65).
 Still open from this audit: E1.3 tile check after 12:00 PKT, close decimals, DoD and YTD
-decimals, and A2.1 (TASI card "from Tadawul") against the sheet.
+decimals, and the TASI CSV's path (set by the Market Database import PR).

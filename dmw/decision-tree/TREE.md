@@ -327,8 +327,9 @@ Cut: the run does not do this.
    Scaling to mn or bn is house format. No other exception.
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
-   - Both closes come from the Market Database sheet (claude.ai Sheet "Market Database",
-     sheet TASI, column Close). Saad, 9 Dec 2026.
+   - Both closes come from the Close column of the run's TASI history CSV in this repo (one
+     UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
+     The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
