@@ -682,4 +682,5 @@ the only data store; the claude.ai Sheet "Market Database" was a temporary view.
 calculations use the TASI CSV's Close column. Both are shown at one decimal (Saad, 4:30 PM). Check: the sheet's 8 Dec row matches
 Tadawul's Detailed Daily report (close 10,182.37, value 2,444,284,739.65).
 E1.3 tile check kept unchanged: the run reads at 9:10, never after 12:00 PKT (Saad, 4:31 PM).
-Still open from this audit: close decimals, and the TASI CSV's path (set by the Market Database import PR).
+TASI card close shown at 2 decimals (Saad, 4:32 PM).
+Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
