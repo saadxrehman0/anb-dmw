@@ -8,7 +8,7 @@ dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording r
 (TREE "Not branches": Arabic rules live in style files not yet in the repo).
 Usage: python dmw/audit/2026-12-10-build-ar.py <EN filled index.html> <out index.html>"""
 import sys, re, json
-sys.path.insert(0, 'dmw/audit'); import pptx_to_sheet as P
+sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
 SRC, OUT = sys.argv[1:3]
 h = open(SRC).read()
 D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
@@ -64,6 +64,20 @@ for en, v in E.items():
     if NUM.match(v):
         A[a] = v; LOG.append((a, v, f'= EN {en} (K2: Arabic figure equals English)')); continue
     A[a] = 'TK'; LOG.append((a, 'TK', f'words (EN: {v[:60]}): no Arabic wording rule in TREE'))
+# AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
+# position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
+DA = json.load(open('dmw/audit/data/2026-12-09/detailed-daily-ar-extract.json'))
+assert DA['date'] == '2026/12/09'
+DE = json.load(open('dmw/audit/data/2026-12-09/detailed-daily-extract.json'))
+for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
+    for i, (name, close, ch) in enumerate(DA[key]):
+        r = r0 + i
+        ok = DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
+        a = f'ar.s3.tasi.r{r}c4.0'
+        if ok:
+            A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily 9 Dec, {key} #{i+1}; close and % tie to EN row'))
+        else:
+            A[a] = 'TK'; LOG.append((a, 'TK', f'Arabic Detailed Daily {key} #{i+1} ({name}) does not tie to EN row'))
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec:
         A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')

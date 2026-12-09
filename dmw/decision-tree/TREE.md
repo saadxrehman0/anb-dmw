@@ -668,6 +668,11 @@ Sources, all on saudiexchange.sa, saved by the run each day:
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves. Never a team file. Arabic names: the same page with
    locale=ar, saved the same day and matched by symbol.
+   - Arabic company names in the slide 3 company tables (Top Performers, Top Laggards, Value
+     and Volume Leaders): Tadawul's Arabic Detailed Daily report (DetailedDaily_ar.html, from
+     the Market Reports page opened in Arabic), names copied as printed. Each row is matched
+     to its English Detailed Daily row by list and position; the printed close and % must be
+     the same in both, else TK (Saad, 10 Dec 2026).
 
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.

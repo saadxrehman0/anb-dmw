@@ -746,3 +746,8 @@ Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart le
 - 9 Dec 2026, 11:39 PM: Regional Markets close sources set (Saad): Yahoo for DFM, ADX, KSE (Premier), QE, EGX (EGX100 EWI); Investing.com for MASI; msx.om for Oman; bahrainbourse.com home page for Bahrain; Lebanon from the Bloomberg Excel. Each tied to the CSV previous close. Excel STOCKHISTORY tested by Saad: did not work. Beirut SE daily bulletin has no BLOM index and is a day old.
 - 9 Dec 2026, 11:49 PM: commodities (Saad): Gold, Silver, Wheat, Aluminum from the Bloomberg Excel (Investing/Yahoo differ over 30 days); Naphtha, Ethylene, Urea always Bloomberg; WTI, Brent, Nat Gas, Sugar from Yahoo. Cotton open.
 - 9 Dec 2026, 11:52 PM: SOFR 3M/6M from FRED SOFR90DAYAVG/SOFR180DAYAVG (Saad sent the FRED file; matches the CSV on all 1,731 shared days). FRED is not reachable from the office PC or the built-in browser; Saad downloaded it. Note: the 6 Dec final printed SOFR 6M 3.89 / MTD 11 bps, which looks copied from SOFR 3M (180D avg was 3.79).
+
+## 10 Dec 2026 00:08 PKT: Arabic company names (E1.4)
+Saad: the daily report can be viewed in Arabic by switching Tadawul to Arabic first. Rule: AR company
+table names come from the Arabic Detailed Daily, as printed, matched to the EN row by list and position
+with a close and % tie check. 9 Dec: 20 of 20 rows tie.

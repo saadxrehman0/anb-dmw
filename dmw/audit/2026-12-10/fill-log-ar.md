@@ -353,6 +353,26 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s2.flow.r15cc0.0 | - | = EN s2.flow.r15cc4.0 (K2: Arabic figure equals English) |
 | ar.s1.title.r0c0.0 | TK | words (EN: Thursday, December 10, 2026): no Arabic wording rule in TREE |
 | ar.s2.flow.r16c0.0 | TK | words (EN: GASTAT, Investing.com): no Arabic wording rule in TREE |
+| ar.s3.tasi.r4c4.0 | ميفك ريت | Arabic Detailed Daily 9 Dec, gainers #1; close and % tie to EN row |
+| ar.s3.tasi.r5c4.0 | العزيزية ريت | Arabic Detailed Daily 9 Dec, gainers #2; close and % tie to EN row |
+| ar.s3.tasi.r6c4.0 | سمو | Arabic Detailed Daily 9 Dec, gainers #3; close and % tie to EN row |
+| ar.s3.tasi.r7c4.0 | ليفا | Arabic Detailed Daily 9 Dec, gainers #4; close and % tie to EN row |
+| ar.s3.tasi.r8c4.0 | الإستثمار ريت | Arabic Detailed Daily 9 Dec, gainers #5; close and % tie to EN row |
+| ar.s3.tasi.r12c4.0 | الكابلات السعودية | Arabic Detailed Daily 9 Dec, losers #1; close and % tie to EN row |
+| ar.s3.tasi.r13c4.0 | كيمانول | Arabic Detailed Daily 9 Dec, losers #2; close and % tie to EN row |
+| ar.s3.tasi.r14c4.0 | طيران ناس | Arabic Detailed Daily 9 Dec, losers #3; close and % tie to EN row |
+| ar.s3.tasi.r15c4.0 | جاكو | Arabic Detailed Daily 9 Dec, losers #4; close and % tie to EN row |
+| ar.s3.tasi.r16c4.0 | مرنة | Arabic Detailed Daily 9 Dec, losers #5; close and % tie to EN row |
+| ar.s3.tasi.r20c4.0 | الراجحي | Arabic Detailed Daily 9 Dec, value #1; close and % tie to EN row |
+| ar.s3.tasi.r21c4.0 | الأهلي | Arabic Detailed Daily 9 Dec, value #2; close and % tie to EN row |
+| ar.s3.tasi.r22c4.0 | أرامكو السعودية | Arabic Detailed Daily 9 Dec, value #3; close and % tie to EN row |
+| ar.s3.tasi.r23c4.0 | جبل عمر | Arabic Detailed Daily 9 Dec, value #4; close and % tie to EN row |
+| ar.s3.tasi.r24c4.0 | اس تي سي | Arabic Detailed Daily 9 Dec, value #5; close and % tie to EN row |
+| ar.s3.tasi.r28c4.0 | أمريكانا | Arabic Detailed Daily 9 Dec, volume #1; close and % tie to EN row |
+| ar.s3.tasi.r29c4.0 | درب السعودية | Arabic Detailed Daily 9 Dec, volume #2; close and % tie to EN row |
+| ar.s3.tasi.r30c4.0 | أنابيب | Arabic Detailed Daily 9 Dec, volume #3; close and % tie to EN row |
+| ar.s3.tasi.r31c4.0 | حدید وطني | Arabic Detailed Daily 9 Dec, volume #4; close and % tie to EN row |
+| ar.s3.tasi.r32c4.0 | الصناعات الكهربائية | Arabic Detailed Daily 9 Dec, volume #5; close and % tie to EN row |
 | ar.s1.news.r2c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p1.0 | TK | EN twin empty or no rule |
