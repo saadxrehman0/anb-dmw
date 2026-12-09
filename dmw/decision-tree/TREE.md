@@ -180,6 +180,13 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    | Bahrain (BHBX) | bahrainbourse.com home page, BHB Indices panel |
    | Lebanon (BSX) | Saad's Bloomberg Excel |
    Excel STOCKHISTORY was tested and does not work for these (Saad, 9 Dec 2026).
+   Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
+   | Row | Source |
+   |---|---|
+   | WTI, Brent, US Natural Gas, Sugar | Yahoo CL=F, BZ=F, NG=F, SB=F |
+   | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
+   | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
+   | Cotton | OPEN: Investing.com US Cotton #2 matched 8 Dec only; not yet checked over 30 days |
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).
