@@ -758,8 +758,7 @@ Cut: the run does not do this.
 - No row in any table on slides 1 to 3 ever wraps to a second line (Saad, 9 Dec 2026).
 1. Company names are Tadawul's trading names, copied as Tadawul publishes them (E1). Never a
    hand-made short name.
-2. IF a name is wider than its column: the text shrinks to fit that cell only, and the news Doc
-   notes it. No flag, no question.
+2. Text is never shrunk to fit (Saad, 9 Dec 2026).
 - The first office-PC test checks the longest names seen so far (29 characters, "A.Saad Moh
   A.Moati Bookstores") against the columns.
 

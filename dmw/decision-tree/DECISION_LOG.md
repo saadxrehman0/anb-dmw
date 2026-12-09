@@ -693,4 +693,5 @@ Nomu card (Saad, 4:54 PM): same rules as the TASI card, from the Nomu history; v
 Nomu Index Performance (Saad, 4:56 PM): same 9 rules as TASI Index Performance, from the Nomu history.
 Sector tables (Saad, 5:21 PM): normal mornings copy Last Close, 1D % and YTD % from Tadawul's Indices Performance page per sector (E1.3 line "not used" replaced). When that session is no longer shown, B4.4 allows sector DoD and YTD from the sector history CSV, each close checked against Tadawul's Prev. Close.
 No-wrap rule (Saad, 5:31 PM): no table row on slides 1 to 3 wraps; added at the top of H5.
+H5.2 shrink-to-fit removed (Saad, 5:32 PM): text is never shrunk. Open: what to do when a name is wider than its column.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
