@@ -737,4 +737,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 9:49 PM: new TREE B4.8 (Saad): Source lines name the sources actually used that day, not a static list (history printed "Argaam, Bloomberg" in all 101 editions, never updated).
 - 9 Dec 2026, 9:50 PM: new L3.5 (Saad): economic calendar rows in release-time order, as investing.com lists them.
 - 9 Dec 2026, 9:51 PM: one-decimal house style stays for policy rates too (4.25% shows 4.3%); Saad: known to be imprecise but fixed by client rules.
+- 9 Dec 2026, 10:21 PM: new L3.6 (Saad): Saudi Prior = previous period's figure as GASTAT/SAMA first printed it (revisions ignored), Estimate "-". Verified vs history for IPI, Trade and Reserves (SAMA Reserve Assets xlsx).
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
