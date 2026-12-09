@@ -674,3 +674,67 @@ approved: copy 2 holds no results; results-day test uses the previous edition's 
 one company is Corporate; return from the "-run" file; history database named as a run file;
 C3 limited to company MoUs.
 
+
+## 9 Dec 2026, live audit, TASI card (4:27 PM PKT)
+The TASI card's DoD % and YTD % had no source in the tree, and B4.4 allowed no calculation for
+them. Saad approved adding both to B4.4. Saad then set the repo CSVs (one per series, UTF-8) as
+the only data store; the claude.ai Sheet "Market Database" was a temporary view. Both
+calculations use the TASI CSV's Close column. Both are shown at one decimal (Saad, 4:30 PM). Check: the sheet's 8 Dec row matches
+Tadawul's Detailed Daily report (close 10,182.37, value 2,444,284,739.65).
+E1.3 tile check removed, with the "Match" definition and the H1 note: daily figures are
+appended to the dated history CSVs, so the date is set at the pull (Saad, 4:34 PM).
+TASI card close shown at 2 decimals (Saad, 4:32 PM).
+Index Performance (Saad, 4:40 PM): MTD, Value DoD, 1Y, 3Y, 5Y added to B4.4. All tie to the
+6 Dec deck and to the team file "DMW - Main.xlsx" (Formula sheet). Value 3M and 6M (Saad, 4:43 PM): the team file's
+average-vs-previous-average method, with two fixes: no fake Fri/Sat rows (the file had copies of
+3 Dec on 4 and 5 Dec) and the boundary date counted once. 8 Dec: 3M -18.2% (file -18.9%),
+6M -17.5% (file -17.6%).
+Nomu card (Saad, 4:54 PM): same rules as the TASI card, from the Nomu history; value in SAR mn.
+Nomu Index Performance (Saad, 4:56 PM): same 9 rules as TASI Index Performance, from the Nomu history.
+Sector tables (Saad, 5:21 PM): normal mornings copy Last Close, 1D % and YTD % from Tadawul's Indices Performance page per sector (E1.3 line "not used" replaced). When that session is no longer shown, B4.4 allows sector DoD and YTD from the sector history CSV, each close checked against Tadawul's Prev. Close.
+No-wrap rule (Saad, 5:31 PM): no table row on slides 1 to 3 wraps; added at the top of H5.
+H5.2 shrink-to-fit removed (Saad, 5:32 PM): text is never shrunk. Open: what to do when a name is wider than its column.
+Sector short names (Saad, 5:42 PM): Tadawul names except Consumer Discretionary and Consumer Staples (the two that did not fit one line).
+Slide 3 (Saad, 5:46-5:47 PM): every Last Close at one decimal (B4.2); EN template slide 3 name columns all 1.75 in, data columns 0.50/0.45/0.50/0.50 (s3.tasi both halves, s3.markets, s3.global).
+Slide 3 (Saad, 5:59-6:00 PM): every %Δ column 0.50 in, taken from the gap between the halves (0.30 to 0.20 in); margins stay 0.40 in. s3.markets 3.75 in, s3.global moves to 4.35 in (3.75 in), s3.chart1 3.75 x 2.15 in.
+Slide 3 (Saad, 6:03 PM): header "Fwd P/E*" shortened to "P/E*" (footnote "*Forward P/E" keeps the meaning).
+E2 (Saad, 6:09 PM): the TASI bullet takes its 3 companies and its sector from the filled slide 3 Top Performers / Top Laggards tables, not a second read of the reports.
+E3 (Saad, 6:17 PM): TASI trading value sentence uses "increased/decreased by X% compared with the previous session".
+E3 (Saad, 6:19 PM): opening "TASI rose X% (N points)" / "TASI fell X% (-N points)", minus kept on down days.
+E3 (Saad, 6:22-6:23 PM): verbs follow the size of the move in up/down pairs (under 1.0% edged up/down, 1.0-<5.0% rose/fell, 5.0-<9.5% jumped/slumped, 9.5-10.0% surged/plunged), for TASI opening, sector and companies. Replaces the fixed rose/fell opening.
+E3 (Saad, 6:26 PM): when the 2nd and 3rd companies fall in different bands, the 2nd joins the 1st under its verb; the 3rd gets its own ("A and B surged 10.0% and 9.0%, respectively, followed by C, which rose 4.6%").
+E3 (Saad, 6:30 PM): "which ..." verb column approved (inched up/down, increased/decreased, climbed/dropped, soared/tumbled) so no verb repeats; checked against Reuters/Yahoo headlines and style notes.
+E3 (Saad, 6:32 PM): flat-day opening "TASI closed flat at N (N points)." (one verb; Argaam/Arab News form).
+B4.4 (Saad, 6:34 PM): TASI points change allowed as a calculation (Close - previous Close, 1 decimal). 8 Dec: 10,182.37 - 10,219.94 = -37.57, shown -37.6 (cross-check: -0.37% = Tadawul). E3: exactly 0.0 points reads "TASI closed unchanged at N."
+Mapping.xlsx (Saad, 6:40 PM): Preferred Name and Preferred Sector columns deleted; never used for names or sectors (EN or AR).
+R1 (Saad, 6:41 PM): Bloomberg tickers come from a list the user pulls from Bloomberg once a month.
+Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
+Charts (Saad, 6:56 PM): all three chart boxes 3.75 x 2.20 in. Slide 1: s1.chart2 moves to 4.35 in, middle gap 0.20 in (s1.charts columns 3.75/0.20/3.75); slide 3: s3.chart1 height 2.20 in.
+A2c (Saad, 6:59 PM): chart designs learned from the team DMW Graphs - EN/AR.pptx (TASI Performance, P/E & DY, Sector YTD).
+- 9 Dec 2026: A2c TASI Performance chart window start fixed at 1 Jan 2025 (Saad).
+- 9 Dec 2026, 7:07 PM: A2c DY series left empty (Saad); open item to solve later.
+Still open (Saad, 6:51 PM, due end of Dec 2026): re-pull Bloomberg list with ID_ISIN and LONG_COMP_NAME and Nomu included (9 Dec file: 270 Main Market tickers, ISIN/Long Name "#N/A Review", no Nomu; BURUJ, NAMA, UCA, WATANI in Mapping but not in the list).
+Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY left empty until solved.
+- 9 Dec 2026, 8:14 PM: A2c year-end P/E marked open item (Saad); DMW EN artifact font switched to Segoe UI (Saad: most real DMW uses it), charts drawn as SVG with Segoe UI text.
+- 9 Dec 2026, 8:20 PM: slide 1 Index Performance header "Value Traded (SAR bn)" -> "Value Traded" (EN+AR), since DoD/3M/6M are % changes (Saad).
+- 9 Dec 2026, 8:24 PM: TASI Performance chart value traded switched to SAR bn to match the TASI card; TASI card stays bn, Nomu card stays mn (Saad).
+- 9 Dec 2026, 8:41 PM: Sector YTD chart uses the team short sector names (22, from DMW - Main.xlsx "Sector Index New") (Saad).
+- 9 Dec 2026, 8:42 PM: correction: "our short sector names" = Mapping.xlsx sheet appendix, column Preferred sector (Saudi Exchange sector -> Preferred sector); chart uses that list.
+- 9 Dec 2026, 8:46 PM: short sector names standardised (Saad approved Claude list): plain words, no periods, & for and, max 20 chars; written to Mapping.xlsx appendix Preferred sector + sorted list; sector chart uses them. No published standard found (S&P/MSCI full names; SAMA bulletin has none; CMA uses Tadawul names).
+- 9 Dec 2026, 8:56 PM: A2c rewritten to the approved deck-theme designs (TASI Performance, Sector YTD: horizontal bars, green/red, % axis + vertical gridlines, no tags, short names). P/E & DY keeps team design until data solved.
+- 9 Dec 2026, 9:04 PM: slide 3 global tables and sector forward P/E arrive on normal days in one Excel file from Saad (A2 item 4).
+- 9 Dec 2026, 9:06 PM: double rounding found (Health Care YTD -19.5% -> -19.4%). New rule TREE B4.6: round once from full values via dmw/lib/fmt.py; no hand-typed calculated figures; tie-out dmw/audit/check_slots.py before every publish (56 slots checked, 0 mismatch after fix).
+- 9 Dec 2026, 9:20 PM: calendar tables grow or shrink with the day's rows; every row L3 allows goes in (template row count is no limit).
+- 9 Dec 2026, 9:21 PM: L3.3 "no figures" deleted (Saad: wrong); API and EIA rows carry Prior and Estimate like any other row.
+- 9 Dec 2026, 9:24 PM: L3.2 deleted (Saad: GASTAT and SAMA calendars are not used for the economic calendar). L3 renumbered.
+- 9 Dec 2026, 9:25 PM: new L3.2 (Saad): Saudi rows from the Argaam calendar and investing.com calendar with KSA selected.
+- 9 Dec 2026, 9:37 PM: GASTAT statistical release calendar added back to L3.2 (Saad), after it alone had the right 9 Dec dates (BCI Nov; IPI on 10 Dec, Argaam showed 9 Dec).
+- 9 Dec 2026, 9:39 PM: Saudi Arabia's IMF advance release calendar (DSBB) added to L3.2 (Saad); SAMA's own ARC PDFs return 404.
+- 9 Dec 2026, 9:40 PM: L1.3 (Saad): on a Saudi date clash the official source wins (GASTAT, IMF advance release calendar), not Argaam or investing.com.
+- 9 Dec 2026, 9:40 PM: Saudi row filter learned from history (Saad): only series seen in the history economic calendar (11 series, 15 Jul-6 Dec); no SAMA rate decision, weekly SAMA items or BCI ever shown.
+- 9 Dec 2026, 9:41 PM: empty Event Calendar row was published. New TREE B4.7 (tables carry exactly the day's rows; empty template rows deleted); check_slots.py now fails on an empty row inside a filled table (tested on a blanked copy).
+- 9 Dec 2026, 9:48 PM: L3.1 (Saad): each US release judged on its own against the history (series seen before goes in), not by matching past Fed days as a whole.
+- 9 Dec 2026, 9:49 PM: new TREE B4.8 (Saad): Source lines name the sources actually used that day, not a static list (history printed "Argaam, Bloomberg" in all 101 editions, never updated).
+- 9 Dec 2026, 9:50 PM: new L3.5 (Saad): economic calendar rows in release-time order, as investing.com lists them.
+- 9 Dec 2026, 9:51 PM: one-decimal house style stays for policy rates too (4.25% shows 4.3%); Saad: known to be imprecise but fixed by client rules.
+Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.

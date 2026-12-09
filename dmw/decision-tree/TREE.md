@@ -123,6 +123,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ### R1. The run does its own work
 - Identifiers: "Code" and "Trading name" (glossary) are used everywhere. The coverage list is
   keyed by Code. Tickers come from Mapping.xlsx, the run's own file.
+  Bloomberg tickers: the user gives a list from Bloomberg once a month; it updates the tickers
+  (Saad, 9 Dec 2026).
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
@@ -168,8 +170,42 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices and Interest Rates. OPEN: which of these Yahoo covers.
 4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
    forward P/E and every item Yahoo does not cover.
+   On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
+   International Markets, Regional Markets, Commodity Prices, Interest Rates, and sector forward P/E.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
   once the data readers are built and approved.
+
+### A2c. Chart designs (9 Dec 2026, redesigned to the deck theme with Saad)
+Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
+Deck colors: navy #002060, text #241F20, rules #D9D9D9, light blue #BDD6EE, grey labels #7F7F7F,
+green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-charts-v2.py.
+1. TASI Performance (slide 1, left):
+   - TASI close: navy line, left axis "#,##0", from the nearest 1,000 below the low to the nearest
+     1,000 above the high, a label every 1,000. Navy tag with the last close at the line's end.
+   - Value traded in SAR bn (Saad, 9 Dec 2026: matches the TASI card), light-blue area, right axis
+     0 to 20. Cards keep their own units: TASI bn, Nomu mn.
+   - 52W High and 52W Low: dashed green and dashed red lines across the chart; highest and lowest
+     close in the 52 weeks to the latest session.
+   - Light grey horizontal gridlines. Date axis "mmm-yy", a label each quarter, horizontal.
+   - Legend on one line, centered on top, title case: "TASI", "Value Traded, SAR bn (RHS)",
+     "52W High", "52W Low" (no values). Labels 6 pt grey.
+   - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
+2. Historical Tadawul P/E & DY (slide 1, right):
+   - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
+   - Year-end P/E: OPEN item to solve later (Saad, 9 Dec 2026): no source (team history = Bloomberg SASEIDX Index PE_RATIO, stops 6 Nov 2025; Market Database has forward P/E only). Chart box left empty until solved.
+   - DY: smooth grey line, right axis "DY(%)" one decimal.
+   - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
+   - DY: left EMPTY for now (Saad, 9 Dec 2026). OPEN item to solve later: no source found ("dmw data.xlsx" has none; Tadawul publishes none; team history = Bloomberg SASEIDX Index GROSS_AGGTE_DVD_YLD, 2 Jan 2010 to 6 Nov 2025 only).
+   - This chart keeps the team design until its data is solved; restyle to the deck theme then.
+3. Sector Performance YTD (slide 3):
+   - Horizontal bars for the 5 best and 5 worst of the 22 sectors by YTD %, best at the top.
+   - YTD % = latest close / last close of the previous year - 1, from each sector's history.
+   - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
+   - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
+   - Sector names = short names from Mapping.xlsx, sheet appendix, column "Preferred sector".
+   - Labels 6 pt. No legend. Names column sized each day to that day's longest name; axis from
+     the nearest 10% below the lowest bar to the nearest 10% above the highest (Saad, 9 Dec 2026).
+- Arabic deck: the same three charts with Arabic labels.
 
 ### A2b. Schedule and Desktop copies
 Evening before:
@@ -321,10 +357,51 @@ Cut: the run does not do this.
    notes, even where the source's own math is off.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
+   Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
 3. IF there is no source for a number: TK.
-4. The only calculations allowed are these three: value traded change (E1), results change
-   column (I2) and consensus variance (I3). Scaling to mn or bn is house format. No other
-   exception.
+4. The only calculations allowed are: value traded change (E1), results change column (I2),
+   consensus variance (I3), and the TASI, Nomu and sector figures below.
+   Scaling to mn or bn is house format. No other exception.
+   - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
+   - TASI points change = the latest session's Close - the Close of the session before it, from
+     the TASI history CSV, shown at 1 decimal (Saad, 9 Dec 2026).
+   - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
+   - TASI MTD % = the latest session's Close / the last Close of the previous month - 1.
+   - TASI Value Traded DoD % = the latest session's Value / the previous session's Value - 1.
+   - TASI 1Y, 3Y, 5Y % = the latest session's Close / the Close on the same date 1, 3 or 5
+     years earlier (or the last session before that date) - 1.
+   - TASI Value Traded 3M % = average daily Value over the last 3 months / average daily Value
+     over the 3 months before that - 1. 6M: the same with 6-month windows. Windows by
+     calendar date (for 8 Dec 2026: 3M = after 8 Sep to 8 Dec, compared with 8 Jun to 8 Sep).
+     The boundary date counts in the earlier window only. Only real sessions count: no
+     Friday, Saturday or holiday rows.
+   - Every input comes from the Close or Value column of the run's TASI history CSV in this
+     repo (one UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
+     The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
+   - Every % is shown at one decimal (house style), for example -0.37% is shown -0.4%.
+   - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
+   - Nomu card: the same Close, DoD %, Value Traded and YTD % rules, from the run's Nomu
+     history CSV. Value Traded shown in SAR mn, one decimal (for example SAR 11.0 mn).
+   - Nomu Index Performance: the same DoD, MTD, YTD, Value Traded DoD, 3M, 6M, 1Y, 3Y and 5Y
+     rules as TASI, from the run's Nomu history CSV. Every % at one decimal.
+   - Sector % and YTD %, only when Tadawul's Indices Performance page no longer shows that
+     session (E1.3): the same DoD and YTD rules as TASI, from the sector's history CSV. Each
+     close is checked against Tadawul's "Prev. Close" first. Every % at one decimal.
+6. Rounding (Saad, 9 Dec 2026, after a double-rounding error on slide 3: Health Care YTD
+   -19.4465% was shown -19.5% instead of -19.4%):
+   - Every calculated number is computed from full-precision inputs and rounded ONCE, at display,
+     by the shared formatter dmw/lib/fmt.py (half away from zero, like Excel ROUND).
+   - Never round an intermediate result. Never round a figure that was already printed rounded.
+     Never type a calculated figure by hand: the code writes it into the deck.
+   - Before every publish, the tie-out check (dmw/audit/check_slots.py for the audit edition)
+     recomputes every calculated slot and compares it with the deck. Any mismatch stops the
+     publish. The check states what it covers and what it does not.
+7. Table rows (Saad, 9 Dec 2026, after an empty Event Calendar row was published): every table
+   carries exactly the day's rows. A template row with nothing to show is deleted, never left
+   blank. The same tie-out check fails the publish if a filled table still has an empty row.
+8. Source lines (Saad, 9 Dec 2026): every "Source:" line names only the sources the rows above it
+   were actually taken from that day, never a fixed list. Example, 9 Dec 2026 Event Calendar: both
+   rows came from Tadawul's calendars, so "Source: Tadawul".
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
@@ -543,10 +620,12 @@ Sources, all on saudiexchange.sa, saved by the run each day:
      IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
    - Read from 9:10 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
      session.
-   - The indices-performance dropdown page is not used.
-   - The page shows no date, so the run checks the TASI tile against the Detailed Daily
-     report. IF they do not match: TASI and sector figures stay TK, the run messages Saad, and
-     other sections carry on. The run does not stop.
+   - Sector tables (Top Performers and Top Laggards, Sectors): Tadawul's Indices Performance
+     page (main-market-watch/indices-performance), one sector at a time from its dropdown,
+     read before the open: Index Level = Last Close, 1D Return = %, YTD from its "31 Dec.
+     Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
+   - No tile check against the Detailed Daily report: each day's figures are appended to the
+     dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
 4. Company names: the "Key Constituents" table on the same market summary page lists every
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves. Never a team file. Arabic names: the same page with
@@ -555,7 +634,6 @@ Sources, all on saudiexchange.sa, saved by the run each day:
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
   When they are TK, D2 ranks with the latest saved market caps.
-- "Match" (item 3): TASI close equal to 2 decimals and TASI % equal to 2 decimals.
 
 Market date check (both Tadawul reports, items 1 and 2):
 1. IF either report's market date is not the previous session: TASI figures stay TK and the
@@ -578,6 +656,9 @@ Other rules:
    TASI figures stay TK until Tadawul is reachable again.
 
 ### E2. Which companies and sector
+- Source: the slide 3 tables the run has already filled. Companies from "Top Performers -
+  Companies" (up day) or "Top Laggards - Companies" (down day); sector from "Top Performers -
+  Sectors" or "Top Laggards - Sectors". Never a second read of the reports (Saad, 9 Dec 2026).
 1. IF TASI is up: three top gainers.
 2. ELSE IF TASI is down: three top decliners.
 3. ELSE IF TASI is flat (shows 0.0%): follow the points change. Points up: gainers. Points
@@ -593,6 +674,29 @@ Sector:
    gainer on an up day, the top decliner on a down day. "0.0%" means it rounds to 0.0 at 1
    decimal.
 2. IF two sectors tie on the displayed %: name both.
+
+### E3. TASI bullet wording
+- Verbs follow the size of the move, in up/down pairs, using the figure as shown (1 decimal).
+  The same bands apply to the TASI opening, the sector and the companies (Saad, 9 Dec 2026):
+  | Move | First verb (TASI, 1st company) | "which ..." verb (2nd/3rd company) | Sector form |
+  |---|---|---|---|
+  | under 1.0% | edged up / edged down | inched up / inched down | edging up / edging down |
+  | 1.0% to under 5.0% | rose / fell | increased / decreased | rising / falling |
+  | 5.0% to under 9.5% | jumped / slumped | climbed / dropped | jumping / slumping |
+  | 9.5% to 10.0% | surged / plunged | soared / tumbled | surging / plunging |
+  The "which ..." verb differs from the first verb so no verb repeats in one sentence.
+- Companies: "Among the top gainers/decliners, A [verb] X%, followed by B and C, which [verb]
+  Y% and Z%, respectively." IF B and C fall in different bands: B joins A under A's verb and C
+  gets its own: "A and B surged 10.0% and 9.0%, respectively, followed by C, which increased 4.6%."
+  (6 Dec 2026 figures; Saad, 9 Dec 2026).
+- Opening: "TASI [verb] X% (N points) to close at N." The down day keeps the minus on points,
+  e.g. "TASI edged down 0.7% (-76.8 points) to close at 10,283.96." (Saad, 9 Dec 2026).
+- Flat day (TASI shows 0.0%): "TASI closed flat at N (N points)." with the minus kept, e.g.
+  "TASI closed flat at 10,779.96 (-1.7 points)." No % and no band verb (Saad, 9 Dec 2026).
+- Exactly 0.0 points: "TASI closed unchanged at N." (Saad, 9 Dec 2026).
+- Trading value sentence: "Trading value increased by X% compared with the previous session." /
+  "Trading value decreased by X% compared with the previous session." Always "by", always
+  "compared with" (Saad, 9 Dec 2026).
 
 ---
 
@@ -708,8 +812,6 @@ Asia:
 - The only overlap: a slide 3 row that both Yahoo and Saad's Bloomberg Excel give.
 1. IF they differ: the Bloomberg Excel wins; the news Doc notes the Yahoo value. No TK, no
    message.
-- The TASI tile against the Detailed Daily report is not H1. E1 handles that mismatch: TASI and
-  sector figures stay TK, the run messages Saad, and other sections carry on.
 
 ### H2. Technicals late or missing
 Cut: the run does not do this.
@@ -733,10 +835,13 @@ Cut: the run does not do this.
    <date>". No flag on the slide, no question.
 
 ### H5. Slide 3 name too wide
+- No row in any table on slides 1 to 3 ever wraps to a second line (Saad, 9 Dec 2026).
 1. Company names are Tadawul's trading names, copied as Tadawul publishes them (E1). Never a
    hand-made short name.
-2. IF a name is wider than its column: the text shrinks to fit that cell only, and the news Doc
-   notes it. No flag, no question.
+2. Text is never shrunk to fit (Saad, 9 Dec 2026).
+3. Sector names are Tadawul's names (E1.3), except two short names (Saad, 9 Dec 2026):
+   "Consumer Discretionary Distribution & Retail" is written "Consumer Discretionary";
+   "Consumer Staples Distribution & Retail" is written "Consumer Staples".
 - The first office-PC test checks the longest names seen so far (29 characters, "A.Saad Moh
   A.Moati Bookstores") against the columns.
 
@@ -850,7 +955,8 @@ Cut: the run does not do this.
 2. IF the edition day has no items: the next day that has items, with its real date. Never a
    mix of days.
 3. IF sources disagree on a date: the official publisher wins (Tadawul for company events,
-   GASTAT or SAMA for Saudi data, investing.com for US data). Bloomberg is not used.
+   the official calendars for Saudi data, GASTAT and Saudi Arabia's IMF advance release calendar,
+   investing.com for US data). Bloomberg is not used.
 
 ### L2. Which events go in
 1. In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,
@@ -863,9 +969,24 @@ Cut: the run does not do this.
 
 ### L3. Which economic releases go in
 1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
-2. Saudi from GASTAT and SAMA's own release calendars (B2: official sites directly), any tier.
-3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), no figures.
+   Each release is judged on its own against the history: it goes in only if its series appears
+   in the economic calendar history (dmw/history/dmw_history.sqlite, table calendar). Example,
+   9 Dec 2026 Fed day: Existing Home Sales, EIA Crude Oil Inventories and Fed Interest Rate
+   Decision go in; FOMC Statement (once, 29 Jul, an error), Economic Projections and Press
+   Conference stay out.
+2. Saudi from GASTAT's statistical release calendar (stats.gov.sa/en/statistical-calendar-releases),
+   Saudi Arabia's IMF advance release calendar
+   (dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base), the Argaam calendar, and the
+   investing.com calendar with the KSA option selected.
+   No star filter for Saudi rows: a Saudi release goes in only if its series appears in the
+   economic calendar history (dmw/history/dmw_history.sqlite, table calendar). As of 9 Dec 2026:
+   CPI, Trade Balance, Industrial Production, Official Reserve Assets, GDP, S&P Global PMI,
+   SAMA Monthly Statistical Bulletin, Real Estate Price Index, Budget Balance, Unemployment Rate,
+   Current Account Balance.
+3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
+   Estimate like any other row.
 4. US rows carry the US Eastern date.
+5. Rows run in release-time order, as investing.com lists them (Saad, 9 Dec 2026).
 
 ---
 
