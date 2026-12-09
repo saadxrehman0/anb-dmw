@@ -31,3 +31,9 @@ Result: 348 slots set, 167 of them TK: 144 slide 3 global tables, 10 sector P/E*
 21. check_slots.py was hard-coded to 8 Dec inputs. It was generalised to read the CSVs for any market date so it could run; on the 9 Dec artifact it gives the same results (0 mismatch).
 22. Vol (mn) shows 0.0 for small volumes (SAUDI CABLE 28,490, MRNA 47,189 shares): no rule below 0.05 mn.
 23. Household & Personal Products CSV has 59 rows with a blank Close (before the index existed). It does not affect this edition.
+
+## Update 9 Dec 2026, 11 PM PKT: settled from the history DB (Saad's request)
+Gaps 1-11 and 13 were settled from the history DB (100 editions, 15 Jul-6 Dec 2026), written into TREE (E3, A2, A2.5, L3.5, L3.7, new L4) and filled in the artifact. Calendar and bullet TKs are now 0; 154 TK remain (144 global tables + 10 sector P/E, gap 14).
+Answered by Saad:
+- 12: closed. TASI CSV (Saad 11:04 PM).
+- 10: closed. Company % now computed from closes and rounded once (B4.4, Saad 11:08 PM).
