@@ -3,7 +3,7 @@ Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from 
 CSVs (dmw/data/market) up to the market date, and sector short names from Mapping.xlsx appendix.
 Usage: python dmw/audit/2026-12-10-charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
-tasi_perf_ar.svg / sector_ytd_ar.svg; labels translated by Claude (Saad 10 Dec 2026), sector names = Tadawul
+tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
 Indices Performance page in Arabic (dmw/audit/data/<date>/indices-performance-ar-names.json).
 Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
 import csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
@@ -29,10 +29,10 @@ hi, lo = max(y52), min(y52)
 x = [r[0] for r in win]; c = [r[1] for r in win]; v = [r[2] / 1e9 for r in win]
 fig, ax = plt.subplots(figsize=(W, H), dpi=300)
 ax2 = ax.twinx(); ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
-ax2.fill_between(x, v, color=LB, lw=0, label=T_('Value Traded, SAR bn (RHS)', 'القيمة المتداولة، مليار ريال (المحور الأيمن)'))
+ax2.fill_between(x, v, color=LB, lw=0, label=T_('Value Traded, SAR bn (RHS)', 'القيمة (مليار ريال)'))
 ax2.set_ylim(0, 20); ax2.yaxis.set_major_locator(MultipleLocator(5))
 ax.plot(x, c, color=NAVY, lw=0.9, label=T_('TASI', 'تاسي'), zorder=5)
-for y, col, lab in ((hi, GRN, T_('52W High', 'أعلى مستوى في 52 أسبوعًا')), (lo, RED, T_('52W Low', 'أدنى مستوى في 52 أسبوعًا'))):
+for y, col, lab in ((hi, GRN, T_('52W High', 'عالي')), (lo, RED, T_('52W Low', 'منخفض'))):
     ax.axhline(y, color=col, lw=0.6, ls=(0, (3, 2)), label=lab)
 ax.annotate(f'{c[-1]:,.0f}', (x[-1], c[-1]), xytext=(3, 0), textcoords='offset points', fontsize=6, color='white', va='center', ha='left',
             bbox=dict(boxstyle='square,pad=0.15', fc=NAVY, ec='none'), annotation_clip=False)
@@ -46,9 +46,9 @@ ax.spines['bottom'].set_visible(True); ax.spines['bottom'].set_color(RULE); ax.s
 ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 4, 7, 10])); ax.xaxis.set_major_formatter(FuncFormatter(lambda q, p: f"{MON_AR[md.num2date(q).month - 1]}-{md.num2date(q):%y}") if AR else md.DateFormatter('%b-%y'))
 ax.set_xlim(x[0], x[-1] + dt.timedelta(days=2))
 h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-fig.legend([h1[0], h2[0]] + h1[1:], [l1[0], l2[0]] + l1[1:], loc='upper center', ncol=2 if AR else 4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 1.0),
+fig.legend([h1[0], h2[0]] + h1[1:], [l1[0], l2[0]] + l1[1:], loc='upper center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 1.0),
            handlelength=1.4, columnspacing=0.7, handletextpad=0.4, labelcolor=TXT)
-fig.subplots_adjust(left=0.12, right=0.89, top=0.80 if AR else 0.88, bottom=0.10)
+fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
 fig.savefig(f'{OUT}/tasi_perf{SFX}.svg'); plt.close(fig)
 print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
 # --- A2c.3 Sector Performance YTD
