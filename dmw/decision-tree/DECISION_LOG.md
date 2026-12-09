@@ -697,4 +697,5 @@ H5.2 shrink-to-fit removed (Saad, 5:32 PM): text is never shrunk. Open: what to 
 Sector short names (Saad, 5:42 PM): Tadawul names except Consumer Discretionary and Consumer Staples (the two that did not fit one line).
 Slide 3 (Saad, 5:46-5:47 PM): every Last Close at one decimal (B4.2); EN template slide 3 name columns all 1.75 in, data columns 0.50/0.45/0.50/0.50 (s3.tasi both halves, s3.markets, s3.global).
 Slide 3 (Saad, 5:59-6:00 PM): every %Δ column 0.50 in, taken from the gap between the halves (0.30 to 0.20 in); margins stay 0.40 in. s3.markets 3.75 in, s3.global moves to 4.35 in (3.75 in), s3.chart1 3.75 x 2.15 in.
+Slide 3 (Saad, 6:03 PM): header "Fwd P/E*" shortened to "P/E*" (footnote "*Forward P/E" keeps the meaning).
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
