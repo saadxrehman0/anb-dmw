@@ -730,4 +730,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 9:25 PM: new L3.2 (Saad): Saudi rows from the Argaam calendar and investing.com calendar with KSA selected.
 - 9 Dec 2026, 9:37 PM: GASTAT statistical release calendar added back to L3.2 (Saad), after it alone had the right 9 Dec dates (BCI Nov; IPI on 10 Dec, Argaam showed 9 Dec).
 - 9 Dec 2026, 9:39 PM: Saudi Arabia's IMF advance release calendar (DSBB) added to L3.2 (Saad); SAMA's own ARC PDFs return 404.
+- 9 Dec 2026, 9:40 PM: L1.3 (Saad): on a Saudi date clash the official source wins (GASTAT, IMF advance release calendar), not Argaam or investing.com.
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.

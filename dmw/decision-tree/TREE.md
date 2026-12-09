@@ -949,7 +949,8 @@ Cut: the run does not do this.
 2. IF the edition day has no items: the next day that has items, with its real date. Never a
    mix of days.
 3. IF sources disagree on a date: the official publisher wins (Tadawul for company events,
-   GASTAT or SAMA for Saudi data, investing.com for US data). Bloomberg is not used.
+   the official calendars for Saudi data, GASTAT and Saudi Arabia's IMF advance release calendar,
+   investing.com for US data). Bloomberg is not used.
 
 ### L2. Which events go in
 1. In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,
