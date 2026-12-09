@@ -323,7 +323,7 @@ Cut: the run does not do this.
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
-   consensus variance (I3), and the TASI figures on the card and in Index Performance below.
+   consensus variance (I3), and the TASI and Nomu figures on the cards and in Index Performance below.
    Scaling to mn or bn is house format. No other exception.
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
@@ -343,6 +343,8 @@ Cut: the run does not do this.
    - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
    - Nomu card: the same Close, DoD %, Value Traded and YTD % rules, from the run's Nomu
      history CSV. Value Traded shown in SAR mn, one decimal (for example SAR 11.0 mn).
+   - Nomu Index Performance: the same DoD, MTD, YTD, Value Traded DoD, 3M, 6M, 1Y, 3Y and 5Y
+     rules as TASI, from the run's Nomu history CSV. Every % at one decimal.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.

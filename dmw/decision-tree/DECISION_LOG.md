@@ -690,4 +690,5 @@ average-vs-previous-average method, with two fixes: no fake Fri/Sat rows (the fi
 3 Dec on 4 and 5 Dec) and the boundary date counted once. 8 Dec: 3M -18.2% (file -18.9%),
 6M -17.5% (file -17.6%).
 Nomu card (Saad, 4:54 PM): same rules as the TASI card, from the Nomu history; value in SAR mn.
+Nomu Index Performance (Saad, 4:56 PM): same 9 rules as TASI Index Performance, from the Nomu history.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
