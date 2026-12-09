@@ -399,6 +399,9 @@ Cut: the run does not do this.
 7. Table rows (Saad, 9 Dec 2026, after an empty Event Calendar row was published): every table
    carries exactly the day's rows. A template row with nothing to show is deleted, never left
    blank. The same tie-out check fails the publish if a filled table still has an empty row.
+8. Source lines (Saad, 9 Dec 2026): every "Source:" line names only the sources the rows above it
+   were actually taken from that day, never a fixed list. Example, 9 Dec 2026 Event Calendar: both
+   rows came from Tadawul's calendars, so "Source: Tadawul".
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
