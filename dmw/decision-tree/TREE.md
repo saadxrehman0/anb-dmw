@@ -170,6 +170,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices and Interest Rates. OPEN: which of these Yahoo covers.
 4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
    forward P/E and every item Yahoo does not cover.
+   On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
+   International Markets, Regional Markets, Commodity Prices, Interest Rates, and sector forward P/E.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
   once the data readers are built and approved.
 
