@@ -967,6 +967,11 @@ Cut: the run does not do this.
    Saudi Arabia's IMF advance release calendar
    (dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base), the Argaam calendar, and the
    investing.com calendar with the KSA option selected.
+   No star filter for Saudi rows: a Saudi release goes in only if its series appears in the
+   economic calendar history (dmw/history/dmw_history.sqlite, table calendar). As of 9 Dec 2026:
+   CPI, Trade Balance, Industrial Production, Official Reserve Assets, GDP, S&P Global PMI,
+   SAMA Monthly Statistical Bulletin, Real Estate Price Index, Budget Balance, Unemployment Rate,
+   Current Account Balance.
 3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
    Estimate like any other row.
 4. US rows carry the US Eastern date.
