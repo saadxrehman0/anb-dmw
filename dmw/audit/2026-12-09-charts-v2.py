@@ -50,7 +50,8 @@ vals=[v for _,v in sel]
 ax.barh(ys,vals,height=0.62,color=[GRN if v>=0 else RED for v in vals])
 for y,v in zip(ys,vals):
   ax.text(v+(1 if v>=0 else -1),y,f'{v:.1f}%',va='center',ha='left' if v>=0 else 'right',fontsize=6,color=TXT)
-ax.set_yticks(ys); ax.set_yticklabels([k for k,_ in sel],fontsize=6,color=TXT)
+SHORT={'Banks': 'Banks', 'Capital Goods': 'Capital Goods', 'Consumer Durables & Apparel': 'Consumer Dura & App.', 'Consumer Services': 'Consumer Services', 'Commercial & Prof Svc': 'Comm. & Prof. Svc', 'Energy': 'Energy', 'Financial Services': 'Financial Services', 'Food & Beverages': 'Food & Beverages', 'Cons Staples Dist & Retail': 'Con Stap, Dist & Ret.', 'Health Care Equip & Svc': 'Healthcare', 'Insurance': 'Insurance', 'Materials': 'Materials', 'Media & Entertainment': 'Media & Ent.', 'Pharma Biotech & Life Sci': 'Pharma, Bio & LS', 'Real Estate Mgmt & Dev': 'RE Mgmt & Dev', 'REITs': 'REITs', 'Cons Disc Dist & Retail': 'Cons. Disc. & Ret.', 'Software & Services': 'Software & Svc.', 'Telecom Services': 'Telecom', 'Transportation': 'Transportation', 'Utilities': 'Utilities', 'Household & Personal Products': 'Household & Personal'}
+ax.set_yticks(ys); ax.set_yticklabels([SHORT[k] for k,_ in sel],fontsize=6,color=TXT)
 ax.invert_yaxis(); ax.axvline(0,color=GRY,lw=0.6)
 ax.axhline(4.8,color=RULE,lw=0.5,ls=(0,(2,2)))
 ax.text(1.0,-0.95,'Top 5',transform=ax.get_yaxis_transform(),ha='right',fontsize=6,color=GRY)
@@ -58,5 +59,5 @@ ax.text(1.0,4.85,'Bottom 5',transform=ax.get_yaxis_transform(),ha='right',va='to
 m=max(abs(min(vals)),max(vals)); ax.set_xlim(min(vals)*1.22, max(max(vals)*1.6,12))
 ax.xaxis.set_visible(False); ax.tick_params(length=0)
 for s in ax.spines.values(): s.set_visible(False)
-fig.subplots_adjust(left=0.40,right=0.98,top=0.93,bottom=0.03)
+fig.subplots_adjust(left=0.30,right=0.98,top=0.93,bottom=0.03)
 fig.savefig(f'sector_ytd_v2.{FMT}'); plt.close(fig)
