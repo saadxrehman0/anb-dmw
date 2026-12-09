@@ -123,6 +123,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ### R1. The run does its own work
 - Identifiers: "Code" and "Trading name" (glossary) are used everywhere. The coverage list is
   keyed by Code. Tickers come from Mapping.xlsx, the run's own file.
+  Bloomberg tickers: the user gives a list from Bloomberg once a month; it updates the tickers
+  (Saad, 9 Dec 2026).
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage

@@ -707,4 +707,5 @@ E3 (Saad, 6:30 PM): "which ..." verb column approved (inched up/down, increased/
 E3 (Saad, 6:32 PM): flat-day opening "TASI closed flat at N (N points)." (one verb; Argaam/Arab News form).
 B4.4 (Saad, 6:34 PM): TASI points change allowed as a calculation (Close - previous Close, 1 decimal). 8 Dec: 10,182.37 - 10,219.94 = -37.57, shown -37.6 (cross-check: -0.37% = Tadawul). E3: exactly 0.0 points reads "TASI closed unchanged at N."
 Mapping.xlsx (Saad, 6:40 PM): Preferred Name and Preferred Sector columns deleted; never used for names or sectors (EN or AR).
+R1 (Saad, 6:41 PM): Bloomberg tickers come from a list the user pulls from Bloomberg once a month.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
