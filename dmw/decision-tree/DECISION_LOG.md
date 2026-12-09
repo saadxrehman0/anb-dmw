@@ -645,4 +645,6 @@ through a Chrome script (R3 item 3).
   Hang Seng only) were earlier marked as Asia error days; both fall on Chinese holidays.
 - S01: Saad asked for a holiday source for the index countries instead of the source-date test;
   OPEN until he picks one.
+- S01 settled 11:27 AM PKT: Saad approved each exchange's own holiday calendar (JPX, HKEX,
+  Shanghai SE, NYSE), saved once a year. This replaces the source-date closed-market test.
 

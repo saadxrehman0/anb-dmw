@@ -573,8 +573,7 @@ Sector:
 2. Monday: Asia only.
 3. Tuesday to Thursday: prior US close + that morning's Asia.
 4. IF the latest US session is the one the previous edition already reported: Asia only.
-- A market had no session (is closed) only as F4 defines it (all three sources load and show
-  the same older date).
+- A market had no session (is closed) when the date is on that exchange's own holiday list (F4).
 
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
@@ -598,9 +597,13 @@ Sector:
 1. Sources are tried in order. A source that cannot be read, or shows a date other than the
    session needed, is skipped.
 2. The first source that shows the session needed is used.
-3. IF no source shows the session needed AND all three loaded and show the same older date:
-   that market had no session.
-4. IF no source shows the session needed and rule 3 is not met: that index is TK.
+3. IF the session date is on the exchange's holiday list: that market had no session.
+4. IF it is not a holiday and no source shows the session needed: that index is TK.
+- Holiday lists: each exchange's own published calendar, saved by the run once a year, like the
+  Tadawul list (A1): JPX (jpx.co.jp/english/corporate/about-jpx/calendar/) for Nikkei 225, HKEX
+  (hkex.com.hk trading calendar and holiday schedule) for Hang Seng, Shanghai Stock Exchange
+  (english.sse.com.cn/start/trading/schedule/) for CSI 300, NYSE for the US indices. Exchange
+  closures are used, not national holidays.
 - The run saves each quote page it used, with the time read, to the day's archive.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
