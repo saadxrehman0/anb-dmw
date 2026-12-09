@@ -180,7 +180,7 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r32c2.0 | -2.9% | = EN s3.tasi.r32c8.0 (K2: Arabic figure equals English) |
 | ar.s3.tasi.r32c1.0 | 4.9 | = EN s3.tasi.r32c9.0 (K2: Arabic figure equals English) |
 | ar.s3.tasi.r32c0.0 | 49.6 | = EN s3.tasi.r32c10.0 (K2: Arabic figure equals English) |
-| ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية أكبر الخاسرين بتراجعه بنسبة 2.1%. ومن بين الأسهم الأكثر انخفاضاً، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، بانخفاضهما بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet: same figures; names companies.csv Long Name - Arabic + ticker; sector Tadawul Arabic; wording Claude translation (history AR bullets have no fixed frame) |
+| ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية الأكثر تراجعًا، منخفضًا بنسبة 2.1%. ومن بين الأسهم الأكثر تراجعًا، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، اللذان تراجعا بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول) |
 | ar.s3.global.r10c3.0 | TK | EN twin is TK |
 | ar.s3.global.r10c2.0 | TK | EN twin is TK |
 | ar.s3.global.r10c1.0 | TK | EN twin is TK |
@@ -326,27 +326,27 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r9c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r9c0.0 | 17.9% | = EN s3.markets.r9c4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r6c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r6c3.0 | شركة محمد هادي الرشيد وشركاه | Tadawul issuer calendar (Arabic site), 9601, eligibility 10 Dec, SAR 2.00 |
-| ar.s2.flow.r6c0.0 | أحقية أرباح نقدية (ريال سعودي 2.00/للسهم) | Argaam AR calendar wording; amount form from history (60 of 73 "أحقية أرباح نقدية" rows) |
+| ar.s2.flow.r6c3.0 | شركة محمد هادي الرشيد وشركاه | Tadawul issuer calendar (Arabic site), 9601, Eligibility for Cash Dividend 2026-12-10, SAR 2.00 |
+| ar.s2.flow.r6c0.0 | أحقية أرباح نقدية (ريال سعودي 2.00/للسهم) | TREE Arabic deck rule form |
 | ar.s2.flow.r9c0.0 | تداول | EN "Tadawul" translated |
 | ar.s2.flow.r13c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r13c2.0 | السعودية – الإنتاج الصناعي (سنويًا) | history AR row for "KSA Industrial Production YoY" (country – name form, most used since Oct) |
+| ar.s2.flow.r13c2.0 | السعودية – الإنتاج الصناعي (سنويًا) | history prefix form, 1 of 2 rows for "KSA Industrial Production YoY" |
 | ar.s2.flow.r13c1.0 | -10.9% | = EN s2.flow.r13c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r13c0.0 | - | = EN s2.flow.r13c4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r14c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r14c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك الأساسي (شهريًا) | history AR row for "US Core CPI (MoM)" (country – name form, most used since Oct) |
+| ar.s2.flow.r14c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك الأساسي (شهريًا) | history prefix form, 1 of 1 rows for "US Core CPI (MoM)" |
 | ar.s2.flow.r14c1.0 | 0.3% | = EN s2.flow.r14c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r14c0.0 | 0.2% | = EN s2.flow.r14c4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r15c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك (سنويًا) | history AR row for "US CPI (YoY)" (country – name form, most used since Oct) |
+| ar.s2.flow.r15c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك (سنويًا) | history prefix form, 1 of 2 rows for "US CPI (YoY)" |
 | ar.s2.flow.r15c1.0 | 3.7% | = EN s2.flow.r15c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15c0.0 | 3.7% | = EN s2.flow.r15c4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15bc4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r15bc2.0 | الولايات المتحدة – طلبات إعانة البطالة الأولية | history AR row for "US Initial Jobless Claims" (country – name form, most used since Oct) |
+| ar.s2.flow.r15bc2.0 | الولايات المتحدة – طلبات إعانة البطالة الأولية | history prefix form, 8 of 20 rows for "US Initial Jobless Claims" |
 | ar.s2.flow.r15bc1.0 | 181.0K | = EN s2.flow.r15bc3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15bc0.0 | 192.0K | = EN s2.flow.r15bc4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15cc4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
-| ar.s2.flow.r15cc2.0 | الولايات المتحدة – مزاد سندات الخزانة لأجل 30 عامًا | history AR row for "US 30-Year Bond Auction" (country – name form, most used since Oct) |
+| ar.s2.flow.r15cc2.0 | الولايات المتحدة – مزاد السندات لأجل 30 عامًا | history prefix form, 1 of 4 rows for "US 30-Year Bond Auction" |
 | ar.s2.flow.r15cc1.0 | 5.4% | = EN s2.flow.r15cc3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15cc0.0 | - | = EN s2.flow.r15cc4.0 (K2: Arabic figure equals English) |
 | ar.s1.title.r0c0.0 | الخميس، 10 ديسمبر 2026 | edition date, as EN; Arabic weekday، D Month YYYY |

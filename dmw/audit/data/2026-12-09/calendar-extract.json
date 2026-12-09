@@ -1,0 +1,17 @@
+{
+ "source": "Reads 9 Dec 2026 evening PKT (EN) and 10 Dec 2026 00:12-00:15 PKT (AR), built-in browser, one page each: Tadawul issuer calendars (Main and Nomu, site in English and in Arabic), Argaam calendar marketid 3 (EN and AR), GASTAT release calendar, IMF DSBB SAU advance release calendar, investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time). Typed from the pages as read; nothing computed.",
+ "event": [
+  {"date": "2026-12-10", "code": "9601", "market": "Nomu", "type": "Eligibility for Cash Dividend", "sar_per_share": "2.00",
+   "company_en": "Mohammed Hadi Al Rasheed and Partners Co.", "company_ar": "شركة محمد هادي الرشيد وشركاه",
+   "argaam_ar_wording": "أحقية أرباح نقدية", "source": "Tadawul issuer calendar (Nomu); Argaam agrees (ALRASHEED)"}
+ ],
+ "economic": [
+  {"date": "2026-12-10", "name_en": "KSA Industrial Production YoY", "time": "9:00 Riyadh (01:00 US Eastern)", "prior": "-10.9%", "estimate": "-", "rule": "L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate \"-\""},
+  {"date": "2026-12-10", "name_en": "US Core CPI (MoM)", "time": "08:30 ET, 3 stars", "prior": "0.3%", "estimate": "0.2%", "rule": "L3.1 3-star, series in history (US Core CPI (MoM))"},
+  {"date": "2026-12-10", "name_en": "US CPI (YoY)", "time": "08:30 ET, 3 stars", "prior": "3.7%", "estimate": "3.7%", "rule": "L3.1 3-star, series in history (US CPI (YoY))"},
+  {"date": "2026-12-10", "name_en": "US Initial Jobless Claims", "time": "08:30 ET, 3 stars", "prior": "181.0K", "estimate": "192.0K", "rule": "L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K"},
+  {"date": "2026-12-10", "name_en": "US 30-Year Bond Auction", "time": "13:00 ET, 3 stars", "prior": "5.4%", "estimate": "-", "rule": "L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%; Estimate \"-\": history shows \"-\" on all 42 auction rows"}
+ ],
+ "left_out": "L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2)",
+ "sources_used": {"event": "Tadawul", "economic": "GASTAT, Investing.com"}
+}

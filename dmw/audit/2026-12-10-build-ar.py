@@ -7,7 +7,7 @@ shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Any slot 
 dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording rule yet
 (TREE "Not branches": Arabic rules live in style files not yet in the repo).
 Usage: python dmw/audit/2026-12-10-build-ar.py <EN filled index.html> <out index.html> <charts dir>"""
-import sys, re, json
+import sys, re, json, csv
 sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
 SRC, OUT, CH = sys.argv[1:4]
 import base64
@@ -27,13 +27,14 @@ s2 = AR[1]
 for rid in ('r6', 'r7', 'r8', 'r13', 'r14', 'r15'):
     if f's2.flow.{rid}c0.0' not in en2:
         s2 = s2.replace(tr(s2, rid), '', 1); slots = [s for s in slots if not s['id'].startswith(f'ar.s2.flow.{rid}c')]
-extra = sorted({m for m in re.findall(r's2\.flow\.(r15[a-z])c', en2)})
-if extra:
-    r15 = tr(s2, 'r15')
-    s2 = s2.replace(r15, r15 + ''.join(r15.replace('ar.s2.flow.r15', f'ar.s2.flow.{x}') for x in extra))
-    for x in extra:
-        for s in [s for s in slots if s['id'].startswith('ar.s2.flow.r15c')]:
-            slots.append(dict(s, id=s['id'].replace('r15c', x + 'c')))
+for last in ('r8', 'r15'):                         # extra rows the EN build cloned (r8b.., r15b..)
+    extra = sorted({m for m in re.findall(r's2\.flow\.(' + last + r'[a-z])c', en2)})
+    if extra:
+        row = tr(s2, last)
+        s2 = s2.replace(row, row + ''.join(row.replace(f'ar.s2.flow.{last}c', f'ar.s2.flow.{x}c') for x in extra))
+        for x in extra:
+            for s in [s for s in slots if s['id'].startswith(f'ar.s2.flow.{last}c')]:
+                slots.append(dict(s, id=s['id'].replace(f'{last}c', x + 'c')))
 AR[1] = s2
 spec = {s['id']: s for s in slots}
 
@@ -92,20 +93,23 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
     if n and n != 'TK' and n in code:
         A[a] = SA[code[n]]; LOG.append((a, A[a], f'Indices Performance (Arabic site), {code[n]} = EN "{n}"'))
 # Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
-# Arabic, Nomu list (#marketsList S): 9601, eligibility 2026-12-10, 2.00 (read 10 Dec 2026 00:14 PKT).
-A['ar.s2.flow.r6c3.0'] = 'شركة محمد هادي الرشيد وشركاه'
-LOG.append(('ar.s2.flow.r6c3.0', A['ar.s2.flow.r6c3.0'], 'Tadawul issuer calendar (Arabic site), 9601, eligibility 10 Dec, SAR 2.00'))
-# TASI bullet (K2: the Arabic is written from the English and the source figures). Figures are the EN
-# bullet's; names = Long Name - Arabic (companies.csv) + Bloomberg ticker, as EN uses Long Name - English;
-# sector = Tadawul Arabic sector name; credit "(تداول)" (history: 100 of 101 AR TASI bullets).
-en_b = E['s1.news.r2c0.p1.0']
-m = re.match(r'TASI edged down ([\d.]+)% \((-[\d.,]+) points\) to close at ([\d,.]+)\. Trading value increased by ([\d.]+)% .*?The Food & Beverages sector was the top laggard, falling ([\d.]+)%\. .*?\(SCACO AB\) fell ([\d.]+)%.*?decreased ([\d.]+)% and ([\d.]+)%', en_b)
-assert m, en_b
-g = m.groups()
-A['ar.s1.news.r2c0.p1.0'] = (f'تراجع المؤشر العام بنسبة {g[0]}% ({g[1]} نقطة) ليغلق عند {g[2]} نقطة. وارتفعت قيمة التداول بنسبة {g[3]}% مقارنة بالجلسة السابقة. '
-    f'وكان قطاع {SA["TFBI"]} أكبر الخاسرين بتراجعه بنسبة {g[4]}%. ومن بين الأسهم الأكثر انخفاضاً، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة {g[5]}%، '
-    f'تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، بانخفاضهما بنسبة {g[6]}% و{g[7]}% على التوالي. (تداول)')
-LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet: same figures; names companies.csv Long Name - Arabic + ticker; sector Tadawul Arabic; wording Claude translation (history AR bullets have no fixed frame)'))
+# Arabic, saved in calendar-extract.json (company_ar), same row order as the EN build.
+import os; sys.path.insert(0, 'dmw/lib'); import tasi_bullet as tb, ar_calendar as ac
+CX = json.load(open('dmw/audit/data/2026-12-09/calendar-extract.json'))
+ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['event']) - 3))]
+ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
+for rid, r in zip(ev_ids, CX['event']):
+    a_ = ar_id(f's2.flow.{rid}c1.0'); A[a_] = r['company_ar']
+    LOG.append((a_, A[a_], f"Tadawul issuer calendar (Arabic site), {r['code']}, {r['type']} {r['date']}, SAR {r['sar_per_share']}"))
+# TASI bullet (K2): dmw/lib/tasi_bullet.ar on the EN build's own inputs (same figures, same companies and
+# sector); names companies.csv Long Name - Arabic + ticker, sector Tadawul Arabic name; wording = the
+# history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py).
+TB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')))
+COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
+TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
+A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
+LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول)'))
 # ---- Saad's answers, 10 Dec 2026 00:13 PKT ----
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 DAY = {'Sunday': 'الأحد', 'Monday': 'الاثنين', 'Tuesday': 'الثلاثاء', 'Wednesday': 'الأربعاء', 'Thursday': 'الخميس', 'Friday': 'الجمعة', 'Saturday': 'السبت'}
@@ -121,18 +125,16 @@ LOG.append(('ar.s1.title.r0c0.0', A['ar.s1.title.r0c0.0'], 'edition date, as EN;
 for en, v in E.items():
     if re.match(r's2\.flow\.r\w+c0\.0$', en) and re.match(r'\d\d-[A-Z][a-z]{2}-\d\d$', v or ''):
         a = ar_id(en); A[a] = ar_cal_date(v); LOG.append((a, A[a], f'EN {v}; Arabic month'))
-# event wording: Argaam AR calendar ("أحقية أرباح نقدية" for الرشيد, 10 Dec) + history amount form (60 of 73 rows)
-A['ar.s2.flow.r6c0.0'] = 'أحقية أرباح نقدية (ريال سعودي 2.00/للسهم)'
-LOG.append(('ar.s2.flow.r6c0.0', A['ar.s2.flow.r6c0.0'], 'Argaam AR calendar wording; amount form from history (60 of 73 "أحقية أرباح نقدية" rows)'))
-# economic names: history AR rows in the "country – name (period)" form, same EN name
-ECON_AR = {'KSA Industrial Production YoY': 'السعودية – الإنتاج الصناعي (سنويًا)',
-           'US Core CPI (MoM)': 'الولايات المتحدة – مؤشر أسعار المستهلك الأساسي (شهريًا)',
-           'US CPI (YoY)': 'الولايات المتحدة – مؤشر أسعار المستهلك (سنويًا)',
-           'US Initial Jobless Claims': 'الولايات المتحدة – طلبات إعانة البطالة الأولية',
-           'US 30-Year Bond Auction': 'الولايات المتحدة – مزاد سندات الخزانة لأجل 30 عامًا'}
-for en, v in E.items():
-    if re.match(r's2\.flow\.r1[3-5]\w*c1\.0$', en):
-        a = ar_id(en); A[a] = ECON_AR[v]; LOG.append((a, A[a], f'history AR row for "{v}" (country – name form, most used since Oct)'))
+# event wording (ar_calendar.event_ar): TREE form for dividends, else the history's most used form
+for rid, r in zip(ev_ids, CX['event']):
+    a_ = ar_id(f's2.flow.{rid}c2.0'); A[a_], why = ac.event_ar(E[f's2.flow.{rid}c2.0'])
+    if A[a_] is None: A[a_] = 'TK'; why = 'TK: ' + why
+    LOG.append((a_, A[a_], why))
+# economic names (ar_calendar.econ_ar): history "country – name (period)" form for the same EN name
+for rid, r in zip(ec_ids, CX['economic']):
+    a_ = ar_id(f's2.flow.{rid}c1.0'); A[a_], why = ac.econ_ar(E[f's2.flow.{rid}c1.0'])
+    if A[a_] is None: A[a_] = 'TK'; why = 'TK: ' + why
+    LOG.append((a_, A[a_], why))
 # source lines: translated (Argaam AR names GASTAT "الهيئة العامة للإحصاء"; Tadawul "تداول" as in AR bullets)
 SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، Investing.com'}
 for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.s2.flow.r16c0.0')):
