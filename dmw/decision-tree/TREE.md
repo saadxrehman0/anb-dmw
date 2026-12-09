@@ -163,7 +163,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
-   Sector Performance YTD chart.
+   Sector Performance YTD chart. The Saudi (TASI) row of Regional Markets uses the TASI card
+   figures (Last Close at 1 decimal, %∆ = DoD, YTD); only its P/E* comes from Saad's Bloomberg
+   Excel (Saad, 9 Dec 2026).
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).

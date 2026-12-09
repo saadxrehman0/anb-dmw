@@ -147,6 +147,10 @@ for k in gl: E[k] = 'TK'
 LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.global', 'TK',
             "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
             'morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo'))
+# Regional Markets, Saudi (TASI) row: same Tadawul figures as the TASI card (A2.1, B4.4; Saad 9 Dec 2026 11:13 PM). P/E* stays Bloomberg.
+fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
+fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
+fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
 
 # ---------- calendars (L1, L2, L3) ----------
 CAL = """Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:

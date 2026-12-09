@@ -192,6 +192,9 @@ Sector ties on the printed 1D %: none.
 | Charts | s1.chart2 | (empty) | TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source) |
 | Charts | s3.chart1 | (SVG chart) | A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector |
 | Slide 3 global tables | 144 slots in s3.markets and s3.global | TK | TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo |
+| Slide 3 Regional TASI | s3.markets.r15c1.0 | 10,127.7 | A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8) |
+| Slide 3 Regional TASI | s3.markets.r15c2.0 | -0.5% | B4.4 TASI DoD %, same as the TASI card |
+| Slide 3 Regional TASI | s3.markets.r15c4.0 | -3.5% | B4.4 TASI YTD %, same as the TASI card |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |
