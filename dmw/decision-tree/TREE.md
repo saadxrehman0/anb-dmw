@@ -201,7 +201,8 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-chart
    - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
    - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
    - Sector names = short names from Mapping.xlsx, sheet appendix, column "Preferred sector".
-   - Labels 6 pt. No legend.
+   - Labels 6 pt. No legend. Names column sized each day to that day's longest name; axis from
+     the nearest 10% below the lowest bar to the nearest 10% above the highest (Saad, 9 Dec 2026).
 - Arabic deck: the same three charts with Arabic labels.
 
 ### A2b. Schedule and Desktop copies
