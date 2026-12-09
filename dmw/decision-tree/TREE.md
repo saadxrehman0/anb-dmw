@@ -185,7 +185,7 @@ Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Fon
    - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
    - DY: smooth grey line, right axis "DY(%)" one decimal.
    - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
-   - OPEN: where the DY series lives and its source.
+   - DY: left EMPTY for now (Saad, 9 Dec 2026). OPEN item to solve later: no source found ("dmw data.xlsx" has none; Tadawul publishes none; team history = Bloomberg SASEIDX Index GROSS_AGGTE_DVD_YLD, 2 Jan 2010 to 6 Nov 2025 only).
 3. Sector Performance YTD (slide 3):
    - Columns for the 5 best and 5 worst of the 22 sectors by YTD %, best to worst.
    - Navy (#002060) when YTD is up, red (#FF0000) when down. Value label on each column, 0.0%.
