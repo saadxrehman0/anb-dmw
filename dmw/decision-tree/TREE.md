@@ -966,6 +966,11 @@ Cut: the run does not do this.
 
 ### L3. Which economic releases go in
 1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
+   Each release is judged on its own against the history: it goes in only if its series appears
+   in the economic calendar history (dmw/history/dmw_history.sqlite, table calendar). Example,
+   9 Dec 2026 Fed day: Existing Home Sales, EIA Crude Oil Inventories and Fed Interest Rate
+   Decision go in; FOMC Statement (once, 29 Jul, an error), Economic Projections and Press
+   Conference stay out.
 2. Saudi from GASTAT's statistical release calendar (stats.gov.sa/en/statistical-calendar-releases),
    Saudi Arabia's IMF advance release calendar
    (dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base), the Argaam calendar, and the
