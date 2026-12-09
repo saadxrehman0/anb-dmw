@@ -21,8 +21,8 @@ ax2=ax.twinx(); ax.set_zorder(ax2.get_zorder()+1); ax.patch.set_visible(False)
 ax2.fill_between(x,v,color=LB,lw=0,label=f'Value traded, SAR {U} (RHS)')
 ax2.set_ylim(0,20000/(1 if U=='mn' else 1000)); ax2.yaxis.set_major_locator(MultipleLocator(5000/(1 if U=='mn' else 1000)))
 ax.plot(x,c,color=NAVY,lw=0.9,label='TASI',zorder=5)
-for y,col,lab in ((hi,GRN,'52W high'),(lo,RED,'52W low')):
-  ax.axhline(y,color=col,lw=0.6,ls=(0,(3,2)),label=f'{lab} {y:,.0f}')
+for y,col,lab in ((hi,GRN,'52W High'),(lo,RED,'52W Low')):
+  ax.axhline(y,color=col,lw=0.6,ls=(0,(3,2)),label=lab)
 ax.annotate(f'{c[-1]:,.0f}',(x[-1],c[-1]),xytext=(3,0),textcoords='offset points',fontsize=6,color='white',va='center',ha='left',
   bbox=dict(boxstyle='square,pad=0.15',fc=NAVY,ec='none'),annotation_clip=False)
 ax.set_ylim(math.floor(min(c+[lo])/1000)*1000, math.ceil(max(c+[hi])/1000)*1000)
