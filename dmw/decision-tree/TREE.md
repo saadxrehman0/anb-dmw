@@ -986,6 +986,7 @@ Cut: the run does not do this.
 3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
    Estimate like any other row.
 4. US rows carry the US Eastern date.
+5. Rows run in release-time order, as investing.com lists them (Saad, 9 Dec 2026).
 
 ---
 
