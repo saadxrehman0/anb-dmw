@@ -353,14 +353,15 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s2.flow.r16c0.0 | الهيئة العامة للإحصاء، Investing.com | EN "GASTAT, Investing.com" translated |
 | ar.s1.chart1 | (SVG) | A2c.1 with Arabic labels |
 | ar.s3.chart1 | (SVG) | A2c.3, Tadawul Arabic sector names |
-| ar.s1.news.r2c0.p0.0 | TK | EN twin empty or no rule |
-| ar.s1.news.r6c0.p0.0 | TK | EN twin empty or no rule |
-| ar.s1.news.r6c0.p1.0 | TK | EN twin empty or no rule |
-| ar.s1.news.r10c0.p0.0 | TK | EN twin empty or no rule |
-| ar.s1.news.r10c0.p1.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p0.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p1.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p2.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p3.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p4.0 | TK | EN twin empty or no rule |
-| ar.s2.flow.r2c0.p5.0 | TK | EN twin empty or no rule |
+| ar.s1.news.r2c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s1.news.r6c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s1.news.r6c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s1.news.r10c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s1.news.r10c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s1.chart2 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p2.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p3.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p4.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
+| ar.s2.flow.r2c0.p5.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |

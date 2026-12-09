@@ -145,8 +145,7 @@ A['ar.s1.chart1'] = svg(f'{CH}/tasi_perf_ar.svg'); A['ar.s3.chart1'] = svg(f'{CH
 LOG += [('ar.s1.chart1', '(SVG)', 'A2c.1 with Arabic labels'), ('ar.s3.chart1', '(SVG)', 'A2c.3, Tadawul Arabic sector names')]
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec and not s.get('kind', '').startswith('Static'):
-        A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')
-        if A[s['id']] == 'TK': LOG.append((s['id'], 'TK', 'EN twin empty or no rule'))
+        LOG.append((s['id'], '(empty)', 'EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only)'))
 A = {k: v for k, v in A.items() if v != '' and not (k.startswith('ar.s2.flow.r') and k.endswith('.1') and 'c0.1' in k and k.split('.')[3] in ('r9c0', 'r16c0'))}
 
 # ---- page: EN and AR side by side ----
