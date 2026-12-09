@@ -109,8 +109,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ## Times
 
 - Every time in this file is PKT.
-- Tadawul and Argaam stamp their times in Riyadh time (PKT minus 2 hours). Every source time
-  is converted to PKT before any window or cut-off test.
+- Tadawul, Argaam, SPA, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
+  2 hours). Every source time is converted to PKT before any window or cut-off test.
+- OPEN: Zawya's time zone, checked at the first office-PC test.
 - US calendar rows carry the US Eastern date (L3).
 - The full schedule is in A2b. Key times: 9:10 run starts; 9:27 hard stop; 9:30 to 9:35 copy 1;
   9:35 to 10:00 Saad's review; 10:00 to 10:05 copy 2; 10:05 results-day test; last sweep 10:00
@@ -196,7 +197,8 @@ Morning:
 
 No results day (finish 10:30):
 1. 10:00: last news sweep (done about 10:09).
-2. 10:09 to 10:15: insert, final checks (K1).
+2. 10:09 to 10:15: insert, final checks (K1). 10:14: one headline-only check, used only to
+   name late items on the final check list (J2).
 3. 10:15 to 10:20: final PPT, PDFs and sales email doc to the Desktop, with the final check
    list.
 4. 10:20 to 10:23: Saad's final review; fixes made or asked by 10:23.
@@ -205,7 +207,8 @@ No results day (finish 10:30):
 
 Results day (finish 10:45):
 1. 10:10: last sweep for news and results (done about 10:20).
-2. 10:20 to 10:30: insert, final checks (K1).
+2. 10:20 to 10:30: insert, final checks (K1). 10:29: one headline-only check, used only to
+   name late items on the final check list (J2).
 3. 10:30 to 10:35: final PPT, PDFs and sales email doc to the Desktop, with the final check
    list.
 4. 10:35 to 10:38: Saad's final review; fixes by 10:38.
@@ -266,9 +269,14 @@ Cut: the run does not do this.
 ### B1. Which items are in the window
 - Window: from the previous edition's last sweep to this edition's last sweep (A2b). Every
   "cut-off" in this file means that time.
+- A sweep's time is the time it starts. The run saves it to its archive.
+- IF there is no saved last-sweep time (first live edition, or after a missed run day): the
+  window starts at 10:00 on the previous run day.
 - The page time is converted to PKT before the test (Times).
 1. IF the page shows no date: Left out, reason "no date on page".
 2. ELSE IF the article's own page date and time is inside the window: in.
+   ELSE IF the page shows a date but no time: in IF the date is after the previous edition's
+   date or is today's date, AND the item is not in the archive (B5).
 3. ELSE: Left out, reason "dated dd/mm, outside the window".
 - The page date decides, never the article ID or a list-page date.
 - No item is dropped without a line on the Left out list.
@@ -423,14 +431,18 @@ Order inside each section is set in D, not here.
   (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items stay Economic
   even when a ministry signs or awards.
 - Corporate: a company or project story, listed or not, of a type C1 to C3 include.
-- Never Economic: bilateral MoUs, royal calls and visits, foreign reserves, remittances, port
+- Never Economic: MoUs between governments, royal calls and visits, foreign reserves, remittances, port
   throughput, weekly POS, OPEC / IEA forecasts. These go to the Left out list.
 - SAMA monthly data: only money supply, credit and deposits count (topic 4, banking and money).
+  One exception: banks' pre-Zakat profit counts (topic 5, sector statistics). Every other SAMA
+  monthly series is Left out, reason "SAMA series not used".
+- Company MoUs run under C3. An MoU between governments is Left out.
 - Saudi holdings of US Treasuries: Economic, topic 3 (trade and foreign investment), even though
   foreign reserves are never Economic. Example: holdings fell USD 120.0 mn MoM to USD 142.4 bn.
 - Topic order for the 2 Economic slots:
   1. Real economy (GDP, PMI, inflation, housing, energy), regulator or ministry actions, OPEC+
-     decisions. Energy means oil and gas output and prices; crude output is topic 1.
+     decisions. Energy means official oil and gas output data; crude output is topic 1. Daily oil
+     prices stay out (C1).
   2. Budget and government debt.
   3. Trade and foreign investment.
   4. Banking and money.
@@ -528,9 +540,14 @@ Sources, all on saudiexchange.sa, saved by the run each day:
    renames come in by themselves. Never a team file. Arabic names: the same page with
    locale=ar, saved the same day and matched by symbol.
 
-Market date check:
-1. IF the Tadawul report's market date is not the previous session: TASI figures stay TK and
-   the run messages Saad.
+- "TASI figures" means everything read from the Detailed Daily report and the market summary
+  page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
+  When they are TK, D2 ranks with the latest saved market caps.
+- "Match" (item 3): TASI close equal to 2 decimals and TASI % equal to 2 decimals.
+
+Market date check (both Tadawul reports, items 1 and 2):
+1. IF either report's market date is not the previous session: TASI figures stay TK and the
+   run messages Saad.
 2. ELSE: use the report.
 
 Value traded change (one of the three calculations B4 allows):
@@ -759,6 +776,7 @@ Cut: the run does not do this.
 ### J2. Filed after the last sweep
 1. It goes to the next edition (A2b). No message to Saad, nothing added to today's files.
 2. The final check list names it ("filed 10:14, held for the next edition") so Saad sees it.
+   These items are found by the headline-only check at 10:14 (10:29 on a results day, A2b).
 
 ---
 

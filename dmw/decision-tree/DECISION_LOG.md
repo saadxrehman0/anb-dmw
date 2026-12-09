@@ -648,3 +648,15 @@ through a Chrome script (R3 item 3).
 - S01 settled 11:27 AM PKT: Saad approved each exchange's own holiday calendar (JPX, HKEX,
   Shanghai SE, NYSE), saved once a year. This replaces the source-date closed-market test.
 
+## 9 Dec 2026, Saad approved the review 2 Medium batch (11:30 AM PKT)
+- R06: sweep time = start time, saved; no saved time = 10:00 previous run day; date-only pages
+  in if after the previous edition's date or today and not in the archive; SPA, GASTAT, SAMA,
+  Arab News are Riyadh time; Zawya OPEN (office-PC test).
+- R07: pre-Zakat profit is the one extra SAMA series (topic 5); other SAMA series Left out;
+  government-to-government MoUs Left out, company MoUs run (C3); energy = official output data,
+  daily prices stay out.
+- R08: "TASI figures" and "match" defined; both Tadawul reports date-checked; D2 uses latest
+  saved market caps when TASI figures are TK.
+- R10: headline-only check at 10:14 (10:29 results day) feeds the J2 held list only.
+- R04, R05 bonus wording and R09 were already fixed in 56d1f6e.
+
