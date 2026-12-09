@@ -217,9 +217,16 @@ Working on Saad's file:
    the run never rebuilds the deck from scratch and never changes or undoes an edit Saad
    made. It may still insert, reorder or remove its own items (D1, J1, H3, K2) and fill its
    own TKs.
-   - An item Saad deleted is never put back.
-2. IF that file is open or locked: the run saves its copy beside it with "-run" in the name
-   and messages Saad.
+   - A bullet Saad edited or moved counts as Saad's: the run does not reword, move or remove
+     it. One exception: IF Saad changed only the English, K2 rewrites its Arabic twin.
+   - A change Saad asks for in the chat always applies, even to his own edits.
+   - The run finds Saad's edits and deletions by comparing the Desktop file with the last copy
+     the run wrote.
+   - An item Saad deleted is not put back in this edition. Later editions: B5 blocks repeats.
+2. Before each edit, the run saves a copy of the fixed-name Desktop file to
+   Desktop\Archive\<edition date>\<time> (K3), then edits the file in place.
+3. IF that file is open or locked: the run saves its copy beside it with "-run" in the name
+   and messages Saad. Later steps build on the "-run" file until Saad closes his.
 - Saad asks the run for changes in the run's chat thread (the project chat with Claude).
 - The run messages Saad in the same project chat with Claude. No other channel (not
   Telegram).
@@ -325,7 +332,10 @@ Cut: the run does not do this.
   7. C2 (included types).
   8. C5 (Economic or Corporate placement).
   9. Type not listed (C5 end).
-- C6 and C7 override any include rule. A C7 rule 1 match (war only as backdrop) does not end
+- C6 and C7 override any include rule.
+- Outcomes of this order Saad confirmed (9 Dec 2026): an exchange suspension filed as a routine
+  exchange notice is left out; a major shareholder's stake change is left out; a capital cut
+  that cancels bought-back shares runs. A C7 rule 1 match (war only as backdrop) does not end
   the test; the item goes on to step 3.
 - A C6 hit removes the whole item; the news Doc notes it.
 
@@ -380,7 +390,11 @@ Order inside each section is set in D, not here.
 2. Official macro data (PMI, GDP, CPI, budget, SAMA monthly money supply, credit and deposits,
    GASTAT), ministry or authority sector statistics, regulator or ministry action, OPEC+
    decisions and Saudi holdings of US Treasuries: Economic candidates, ranked by C5's topic
-   order. Extras go to Corporate.
+   order. Extras go to Corporate. Not included: the types C5 lists as never Economic and the
+   SAMA series C5 does not count; those are Left out.
+   - A regulator or ministry action about one named company (a license, an approval, a
+     contract award to it) is Corporate under items 3 and 6. Item 2 covers market-wide action
+     only.
 3. Contracts, awards and work orders: Corporate.
 4. Credit facilities and other financing: Corporate.
 5. M&A, stakes, asset sales and leases, PIF and giga-project companies: Corporate.
@@ -554,7 +568,8 @@ Sector:
 ## F. Global bullet
 
 ### F1. What each day covers
-1. Sunday: US Friday close + Asia Friday close (no "morning").
+1. Sunday: the latest US session not yet reported (normally Friday's close) + Asia Friday close
+   (no "morning").
 2. Monday: Asia only.
 3. Tuesday to Thursday: prior US close + that morning's Asia.
 4. IF the latest US session is the one the previous edition already reported: Asia only.
@@ -605,12 +620,14 @@ Sector:
   pages. Confirmed at the first office-PC test.
 
 Asia:
-- Always exactly 3 indices, except under rule 1 when two or more markets had no session.
+- Always exactly 3 indices, except when two markets had no session (rule 1).
 1. IF one of the 3 Asian markets had no session: MSCI Asia Pacific takes its place.
-   IF two or more had no session: the line runs with the indices that traded.
+   IF two had no session: MSCI Asia Pacific joins the one that traded (2 indices). Example: 1
+   Oct, China and Hong Kong closed: Nikkei 225 and MSCI Asia Pacific.
 2. Which 3: by default Nikkei 225, Hang Seng, CSI 300.
 3. IF one of the three moves the other way from the other two AND MSCI Asia Pacific moves with
-   the two: drop the odd one and use MSCI Asia Pacific. The line then reads one way.
+   the two: drop the odd one and use MSCI Asia Pacific. The line then reads one way. Skipped
+   when MSCI Asia Pacific is already in the line.
 4. ELSE: the default three ("mixed" if they differ, F6).
 
 ### F5. An index that moved less than 0.05%
@@ -759,8 +776,8 @@ Cut: the run does not do this.
 
 ### K3. Where the files go
 1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (OPEN, A2b).
-2. Before a new copy lands, the previous one moves to Desktop\Archive\<edition date>\<time>.
-   Nothing is ever deleted.
+2. Before the run edits or replaces a Desktop copy, it saves the current one to
+   Desktop\Archive\<edition date>\<time>, then edits in place (A2b). Nothing is ever deleted.
 3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
 4. The run also keeps its own copy of every final in its archive, by edition date.
 

@@ -628,3 +628,21 @@ badly; Claude in Chrome needs a live session and signs out daily). Saad heard th
 rejected it. Edge is removed from the run. Which step uses which tool is still open.
 Saad, 11:11 AM PKT, approved the split: Reuters through Claude in Chrome, everything else
 through a Chrome script (R3 item 3).
+
+## 9 Dec 2026, Saad's answers to Fable review 3 (11:22 AM PKT)
+- S03 approved: C2 item 2 excludes C5's never-Economic types and uncounted SAMA series; a
+  regulator or ministry action about one named company is Corporate.
+- S04 approved: Saad's edited or moved bullets are his; K2 still rewrites the Arabic twin when
+  he changed only the English; chat requests always apply; deletions not put back this edition.
+- S05: apply all: archive then edit in place (A2b, K3); build on the "-run" file until Saad
+  closes his; odd-one-out swap skipped when MSCI Asia Pacific is in the line; Sunday US part is
+  the latest US session not yet reported.
+- S07: keep all three outcomes (written under the C order).
+- S02: Saad: decide from history, no rules for cases that never happened. History (15 Jul to
+  6 Dec): two Asian markets closed on 1 Oct 2026 (China and Hong Kong, National Day); the
+  edition ran Nikkei 225 and MSCI Asia Pacific. Rule written to match. All three closed never
+  happened in history; no rule. Note: 1 Oct and 27 Sep (China Mid-Autumn holiday, Nikkei and
+  Hang Seng only) were earlier marked as Asia error days; both fall on Chinese holidays.
+- S01: Saad asked for a holiday source for the index countries instead of the source-date test;
+  OPEN until he picks one.
+
