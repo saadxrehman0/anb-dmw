@@ -34,7 +34,7 @@ ax.spines['bottom'].set_visible(True); ax.spines['bottom'].set_color(RULE); ax.s
 ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1,4,7,10])); ax.xaxis.set_major_formatter(md.DateFormatter('%b-%y'))
 ax.set_xlim(x[0],x[-1]+dt.timedelta(days=2))
 h1,l1=ax.get_legend_handles_labels(); h2,l2=ax2.get_legend_handles_labels()
-fig.legend(h1+h2,l1+l2,loc='upper left',ncol=2,fontsize=6,frameon=False,bbox_to_anchor=(0.09,1.0),handlelength=1.4,columnspacing=1.2,labelcolor=TXT)
+fig.legend(h1+h2,l1+l2,loc='upper center',ncol=2,fontsize=6,frameon=False,bbox_to_anchor=(0.5,1.0),handlelength=1.4,columnspacing=1.2,labelcolor=TXT)
 fig.subplots_adjust(left=0.12,right=0.89,top=0.88,bottom=0.10)
 fig.savefig(f'tasi_perf_v2.{FMT}'); plt.close(fig)
 
