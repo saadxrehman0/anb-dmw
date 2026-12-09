@@ -151,6 +151,15 @@ LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.glob
 fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
 fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
 fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
+# International rows whose 9 Dec session had closed at the read (Saad 9 Dec 2026 11:40 PM); US and MSCI rows stay TK until their close.
+YI = json.load(open(A + 'yahoo-international-extract.json'))['rows']
+GI = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Global indices.csv', encoding='utf-8'))}
+GB = lambda col, d: float(next(GI[x][col] for x in sorted(GI, reverse=True) if x <= d and GI[x][col]))
+for col, row in (('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11)):
+    y = YI[col]; c8 = GB(col, dt.date(2026, 12, 8)); c31 = GB(col, dt.date(2025, 12, 31))
+    fill('Slide 3 International', f's3.markets.r{row}c1.0', num(y['close'], 1), f'Yahoo {y["symbol"]} close 9 Dec (session closed); B4.2 1 dp')
+    fill('Slide 3 International', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1, rounded once')
+    fill('Slide 3 International', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last 2025 close - 1, rounded once')
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
 YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}

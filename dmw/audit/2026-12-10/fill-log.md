@@ -195,6 +195,24 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Regional TASI | s3.markets.r15c1.0 | 10,127.7 | A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8) |
 | Slide 3 Regional TASI | s3.markets.r15c2.0 | -0.5% | B4.4 TASI DoD %, same as the TASI card |
 | Slide 3 Regional TASI | s3.markets.r15c4.0 | -3.5% | B4.4 TASI YTD %, same as the TASI card |
+| Slide 3 International | s3.markets.r6c1.0 | 10,978.2 | Yahoo ^FTSE close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r6c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r6c4.0 | 10.5% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r7c1.0 | 656.0 | Yahoo ^STOXX close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r7c2.0 | 0.4% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r7c4.0 | 10.8% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r8c1.0 | 25,975.3 | Yahoo ^GDAXI close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r8c2.0 | 0.8% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r8c4.0 | 6.1% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r9c1.0 | 59,355.0 | Yahoo ^N225 close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r9c2.0 | -1.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r9c4.0 | 17.9% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r10c1.0 | 3,635.1 | Yahoo 000001.SS close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r10c2.0 | -0.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r10c4.0 | -8.4% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r11c1.0 | 22,443.3 | Yahoo ^HSI close 9 Dec (session closed); B4.2 1 dp |
+| Slide 3 International | s3.markets.r11c2.0 | -0.5% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r11c4.0 | -12.4% | close / CSV last 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
