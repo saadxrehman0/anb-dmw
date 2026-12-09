@@ -631,6 +631,10 @@ Sector:
   | 1.0% to under 5.0% | rose | fell | rising / falling |
   | 5.0% to under 9.5% | jumped | slumped | jumping / slumping |
   | 9.5% to 10.0% | surged | plunged | surging / plunging |
+- Companies: "Among the top gainers/decliners, A [verb] X%, followed by B and C, which [verb]
+  Y% and Z%, respectively." IF B and C fall in different bands: B joins A under A's verb and C
+  gets its own: "A and B surged 10.0% and 9.0%, respectively, followed by C, which rose 4.6%."
+  (6 Dec 2026 figures; Saad, 9 Dec 2026).
 - Opening: "TASI [verb] X% (N points) to close at N." The down day keeps the minus on points,
   e.g. "TASI edged down 0.7% (-76.8 points) to close at 10,283.96." (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
