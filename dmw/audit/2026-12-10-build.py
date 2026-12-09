@@ -41,6 +41,13 @@ def series(name):
 T, N = series('TASI'), series('Nomu')
 assert M in T and M in N
 dd = json.load(open(A + 'detailed-daily-extract.json'))
+# Company % change, rounded once (B4.6, Saad 9 Dec 2026 11:08 PM): close / previous session close - 1 at full precision,
+# previous close from the 8 Dec Detailed Daily report. Must tie to Tadawul's printed 2 dp, else stop.
+PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open('dmw/audit/data/2026-12-08/detailed-daily-close-extract.csv'))}
+def full_chg(row):
+    v = (f(row[2]) / PREV[row[0]] - 1) * 100
+    assert abs(round(v, 2) - f(row[3])) < 0.0051, f'{row[1]}: computed {v:.4f}% does not tie to printed {row[3]}'
+    return v
 SEC = json.load(open(A + 'indices-performance-extract.json'))
 
 # ---------- slide 1: cards + Index Performance (B4.4, computed exactly as check_slots.py) ----------
@@ -92,7 +99,7 @@ for key, rr, what in blocks:
         area = 'Slide 3 companies'
         fill(area, f's3.tasi.r{r}c6.0', name, f'A2.1/E1.1 {what}; H5.1 trading name as printed')
         fill(area, f's3.tasi.r{r}c7.0', num(f(close), 1), 'B4.2 slide 3 Last Close 1 dp')
-        fill(area, f's3.tasi.r{r}c8.0', pct(f(chg)), 'E1.1 % Change as printed; B4.2 1 dp')
+        fill(area, f's3.tasi.r{r}c8.0', pct(full_chg(row)), 'B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
 
@@ -109,7 +116,7 @@ vchg = pt[3]
 val_s = f"Trading value {'increased' if vchg >= 0 else 'decreased'} by {pct(abs(vchg))} compared with the previous session."
 lag = dd['losers' if dn else 'gainers'][:3]
 CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
-cp = [f(x[3]) for x in lag]; nm = [f"{CO[x[0]]['Long Name - English']} ({CO[x[0]]['Bloomberg Ticker']})" for x in lag]  # history: Long Name + (ticker), 100 of 100
+cp = [full_chg(x) for x in lag]; nm = [f"{CO[x[0]]['Long Name - English']} ({CO[x[0]]['Bloomberg Ticker']})" for x in lag]  # history: Long Name + (ticker), 100 of 100
 b0, b1, b2 = (band(x) for x in cp)
 if b1 == b2:
     comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} {FIRST[b0][dn]} {pct(abs(cp[0]))}, followed by {nm[1]} and {nm[2]}, which {WHICH[b1][dn]} {pct(abs(cp[1]))[:-1]}% and {pct(abs(cp[2]))}, respectively."

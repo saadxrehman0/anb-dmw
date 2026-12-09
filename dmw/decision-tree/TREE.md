@@ -365,8 +365,14 @@ Cut: the run does not do this.
    Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
-   consensus variance (I3), and the TASI, Nomu and sector figures below.
+   consensus variance (I3), company % change (below), and the TASI, Nomu and sector figures below.
    Scaling to mn or bn is house format. No other exception.
+   - Company % change (TASI bullet and the slide 3 company tables) = the company's Close in the
+     latest Detailed Daily / its Close in the previous session's Detailed Daily - 1, at full
+     precision, rounded once to 1 decimal. It must tie to Tadawul's printed 2-decimal % Change;
+     IF it does not (for example an ex-dividend day): TK and message Saad. Tadawul's printed %
+     is never rounded again (B4.6). Example 9 Dec 2026: LIVA printed 5.85%, true 5.8488%, shows
+     5.8% (Saad, 9 Dec 2026).
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
    - TASI points change = the latest session's Close - the Close of the session before it, from
      the TASI history CSV, shown at 1 decimal (Saad, 9 Dec 2026).
@@ -667,8 +673,9 @@ Other rules:
    Example: TASI shows 0.0% and -1.7 points: decliners.
 - Always exactly 3 stocks. IF more than 3 tie: take the first 3 in Tadawul's table order.
 - Main Market only. Tadawul's table decides, not a team mapping file. REITs count like any stock.
-- Order: as in Tadawul's report (2 decimals). Shown at 1 decimal. "Each" wording only when the
-  shown figures are equal. Example: AMANA 9.92% then CGS 9.89%, both shown 9.9% each.
+- Order: as in Tadawul's report. The % shown is the B4.4 company % change, rounded once. "Each"
+  wording only when the shown figures are equal. Example: AMANA 9.92% then CGS 9.89%, both shown
+  9.9% each.
 
 Sector:
 1. The top mover among the 22 sectors (TASI50, cap indices, IPO, MSCI 30 excluded): the top

@@ -89,102 +89,102 @@ Sector ties on the printed 1D %: none.
 | Slide 3 sectors | s3.tasi.r16c4.0 | -20.6% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
 | Slide 3 companies | s3.tasi.r4c6.0 | MEFIC REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r4c7.0 | 2.9 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r4c8.0 | 9.8% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r4c8.0 | 9.8% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r4c9.0 | 3.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r4c10.0 | 8.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r5c6.0 | AL AZIZIAH REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r5c7.0 | 3.8 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r5c8.0 | 7.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r5c8.0 | 7.3% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r5c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r5c10.0 | 0.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r6c6.0 | SUMOU | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r6c7.0 | 30.0 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r6c8.0 | 6.1% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r6c8.0 | 6.1% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r6c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r6c10.0 | 6.4 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r7c6.0 | LIVA | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r7c7.0 | 14.8 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r7c8.0 | 5.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r7c8.0 | 5.8% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r7c9.0 | 0.8 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r7c10.0 | 12.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r8c6.0 | ALISTITHMAR REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r8c7.0 | 6.7 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r8c8.0 | 4.5% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r8c8.0 | 4.5% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r8c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r8c10.0 | 1.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r12c6.0 | SAUDI CABLE | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r12c7.0 | 203.0 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r12c8.0 | -3.8% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r12c8.0 | -3.8% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r12c9.0 | 0.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r12c10.0 | 5.9 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r13c6.0 | CHEMANOL | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r13c7.0 | 20.3 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r13c8.0 | -3.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r13c8.0 | -3.2% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r13c9.0 | 0.1 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r13c10.0 | 1.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r14c6.0 | FLYNAS | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r14c7.0 | 39.9 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r14c8.0 | -3.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r14c8.0 | -3.0% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r14c9.0 | 0.3 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r14c10.0 | 11.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r15c6.0 | GACO | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r15c7.0 | 11.8 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r15c8.0 | -3.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r15c8.0 | -3.0% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r15c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r15c10.0 | 2.1 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r16c6.0 | MRNA | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r16c7.0 | 7.6 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r16c8.0 | -2.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r16c8.0 | -2.9% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r16c9.0 | 0.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r16c10.0 | 0.4 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r20c6.0 | ALRAJHI | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r20c7.0 | 60.6 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r20c8.0 | -0.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r20c8.0 | -0.2% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r20c9.0 | 4.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r20c10.0 | 241.8 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r21c6.0 | SNB | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r21c7.0 | 37.0 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r21c8.0 | -0.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r21c8.0 | -0.3% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r21c9.0 | 4.7 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r21c10.0 | 173.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r22c6.0 | SAUDI ARAMCO | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r22c7.0 | 26.7 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r22c8.0 | -0.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r22c8.0 | -0.1% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r22c9.0 | 3.1 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r22c10.0 | 83.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r23c6.0 | JABAL OMAR | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r23c7.0 | 17.4 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r23c8.0 | -2.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r23c8.0 | -2.0% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r23c9.0 | 3.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r23c10.0 | 69.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r24c6.0 | STC | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r24c7.0 | 41.3 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r24c8.0 | 0.7% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r24c8.0 | 0.7% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r24c9.0 | 1.5 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r24c10.0 | 61.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r28c6.0 | AMERICANA | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r28c7.0 | 2.7 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r28c8.0 | -2.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r28c8.0 | -2.2% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r28c9.0 | 10.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r28c10.0 | 29.2 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r29c6.0 | SAUDI DARB | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r29c7.0 | 1.9 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r29c8.0 | 0.5% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r29c8.0 | 0.5% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r29c9.0 | 6.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r29c10.0 | 13.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r30c6.0 | APC | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r30c7.0 | 5.2 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r30c8.0 | 0.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r30c8.0 | 0.2% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r30c9.0 | 6.6 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r30c10.0 | 34.5 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r31c6.0 | WATANI STEEL | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r31c7.0 | 3.0 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r31c8.0 | -0.7% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r31c8.0 | -0.7% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r31c9.0 | 5.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r31c10.0 | 17.8 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | Slide 3 companies | s3.tasi.r32c6.0 | EIC | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r32c7.0 | 9.9 | B4.2 slide 3 Last Close 1 dp |
-| Slide 3 companies | s3.tasi.r32c8.0 | -2.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r32c8.0 | -2.9% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r32c9.0 | 4.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r32c10.0 | 49.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
 | TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. The Food & Beverages sector was the top laggard, falling 2.1%. Among the top decliners, Saudi Cable Co. (SCACO AB) fell 3.8%, followed by Methanol Chemicals Co. (CHEMANOL AB) and Flynas Co. (FLYNAS AB), which decreased 3.2% and 3.0%, respectively. (Tadawul) | E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); B4.4 points and value change from TASI CSV. History DB (100 editions): sector frame "The X sector was the top gainer/laggard, <E3 sector verb> Y%." (Tadawul sector name), names Long Name + (Bloomberg ticker) 100/100, credit "(Tadawul)" 99/100 |
