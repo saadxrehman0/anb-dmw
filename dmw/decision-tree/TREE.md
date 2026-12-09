@@ -632,7 +632,7 @@ Sector:
   | 5.0% to under 9.5% | jumped | slumped | jumping / slumping |
   | 9.5% to 10.0% | surged | plunged | surging / plunging |
 - Opening: "TASI [verb] X% (N points) to close at N." The down day keeps the minus on points,
-  e.g. "TASI edged down 0.4% (-38.0 points) to close at 10,182.37." (Saad, 9 Dec 2026).
+  e.g. "TASI edged down 0.7% (-76.8 points) to close at 10,283.96." (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
