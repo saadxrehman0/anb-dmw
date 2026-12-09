@@ -1,0 +1,2192 @@
+{
+"E1": {
+"mine": "OT/X",
+"votes": [
+"OT/X",
+"OT/X",
+"OT/X",
+"OT/X",
+"OT/X"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/X",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E2": {
+"mine": "OT/B",
+"votes": [
+"OT/B",
+"OT/B",
+"OT/B",
+"OT/B",
+"OT/B"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/B",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E3": {
+"mine": "DV/P",
+"votes": [
+"DV/P",
+"DV/P",
+"DV/P",
+"DV/P",
+"DV/P"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "DV/P",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E4": {
+"mine": "RI/S",
+"votes": [
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/S",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E5": {
+"mine": "RI/R",
+"votes": [
+"RI/R",
+"RI/R",
+"RI/R",
+"RI/R",
+"RI/R"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/R",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E6": {
+"mine": "RS/C",
+"votes": [
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/C",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E7": {
+"mine": "RS/C",
+"votes": [
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/C",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E8": {
+"mine": "RS/C",
+"votes": [
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C",
+"RS/C"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/C",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E9": {
+"mine": "RI/E",
+"votes": [
+"RI/E",
+"RI/E",
+"RI/E",
+"RI/E",
+"RI/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E10": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E11": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E12": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E13": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E14": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E15": {
+"mine": "BO/E",
+"votes": [
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E",
+"BO/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BO/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E16": {
+"mine": "DV/E",
+"votes": [
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "DV/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E17": {
+"mine": "DV/E",
+"votes": [
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "DV/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E18": {
+"mine": "RI/E",
+"votes": [
+"RI/E",
+"RI/E",
+"RI/E",
+"RI/E",
+"RI/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E19": {
+"mine": "DV/E",
+"votes": [
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E",
+"DV/E"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "DV/E",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E20": {
+"mine": "RI/S",
+"votes": [
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/S",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E21": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E22": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E23": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E24": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E25": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E26": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E27": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E28": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E29": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E30": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E31": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E32": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E33": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E34": {
+"mine": "GM/R",
+"votes": [
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/R",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E35": {
+"mine": "GM/R",
+"votes": [
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/R",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E36": {
+"mine": "GM/R",
+"votes": [
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R",
+"GM/R"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/R",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E37": {
+"mine": "GM/N",
+"votes": [
+"GM/N",
+"GM/N",
+"GM/N",
+"GM/N",
+"GM/N"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/N",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E38": {
+"mine": "GM/I",
+"votes": [
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I",
+"GM/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E39": {
+"mine": "RS/D",
+"votes": [
+"RS/D",
+"RS/D",
+"RS/D",
+"RS/D",
+"RS/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/D",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E40": {
+"mine": "LS/L",
+"votes": [
+"LS/L",
+"LS/L",
+"LS/L",
+"LS/L",
+"LS/L"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LS/L",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E41": {
+"mine": "LS/T",
+"votes": [
+"LS/T",
+"LS/T",
+"LS/T",
+"LS/T",
+"LS/T"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LS/T",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E42": {
+"mine": "LS/T",
+"votes": [
+"LS/T",
+"LS/T",
+"LS/T",
+"LS/T",
+"LS/T"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LS/T",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E43": {
+"mine": "OT/C",
+"votes": [
+"OT/C",
+"OT/C",
+"OT/C",
+"OT/C",
+"OT/C"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/C",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E44": {
+"mine": "RI/R",
+"votes": [
+"RI/R",
+"RI/R",
+"RI/R",
+"RI/R",
+"RI/R"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/R",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E45": {
+"mine": "RI/S",
+"votes": [
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S",
+"RI/S"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RI/S",
+"topn": 5,
+"outcome": "confirmed"
+},
+"E46": {
+"mine": "OT/C",
+"votes": [
+"OT/C",
+"OT/C",
+"OT/C",
+"OT/C",
+"OT/C"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/C",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C1": {
+"mine": "OT/N",
+"votes": [
+"OT/N",
+"OT/N",
+"OT/N",
+"OT/N",
+"OT/N"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/N",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C2": {
+"mine": "GS/N",
+"votes": [
+"GS/N",
+"GS/N",
+"GS/N",
+"GS/N",
+"GS/N"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/N",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C3": {
+"mine": "GS/N",
+"votes": [
+"GS/N",
+"GS/N",
+"GS/N",
+"GS/N",
+"GS/N"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/N",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C4": {
+"mine": "OT/G",
+"votes": [
+"OT/G",
+"OT/G",
+"OT/G",
+"OT/G",
+"OT/G"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "OT/G",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C5": {
+"mine": "BC/N",
+"votes": [
+"BC/N",
+"BC/N",
+"BC/U",
+"BC/U",
+"BC/N"
+],
+"agree": 3,
+"type_agree": 5,
+"top": "BC/N",
+"topn": 3,
+"outcome": "type_only"
+},
+"C6": {
+"mine": "BC/N",
+"votes": [
+"BC/N",
+"BC/N",
+"BC/U",
+"BC/U",
+"BC/N"
+],
+"agree": 3,
+"type_agree": 5,
+"top": "BC/N",
+"topn": 3,
+"outcome": "type_only"
+},
+"C7": {
+"mine": "BC/N",
+"votes": [
+"BC/N",
+"BC/N",
+"BC/U",
+"BC/U",
+"BC/N"
+],
+"agree": 3,
+"type_agree": 5,
+"top": "BC/N",
+"topn": 3,
+"outcome": "type_only"
+},
+"C8": {
+"mine": "GS/K",
+"votes": [
+"GS/K",
+"GS/K",
+"GS/K",
+"GS/K",
+"GS/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C9": {
+"mine": "CP/K",
+"votes": [
+"CP/K",
+"CP/K",
+"CP/K",
+"CP/K",
+"CP/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C10": {
+"mine": "CP/K",
+"votes": [
+"CP/K",
+"CP/K",
+"CP/K",
+"CP/K",
+"CP/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C11": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C12": {
+"mine": "FS/K",
+"votes": [
+"FS/K",
+"FS/K",
+"FS/K",
+"FS/K",
+"FS/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "FS/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C13": {
+"mine": "NA/K",
+"votes": [
+"NA/K",
+"NA/K",
+"NA/K",
+"NA/K",
+"NA/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C14": {
+"mine": "NA/K",
+"votes": [
+"NA/K",
+"NA/K",
+"NA/K",
+"NA/K",
+"NA/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C15": {
+"mine": "EA/K",
+"votes": [
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C16": {
+"mine": "EA/K",
+"votes": [
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C17": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C18": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C19": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C20": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C21": {
+"mine": "HM/K",
+"votes": [
+"HM/K",
+"HM/K",
+"HM/K",
+"HM/K",
+"HM/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "HM/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C22": {
+"mine": "BC/K",
+"votes": [
+"BC/K",
+"BC/K",
+"BC/K",
+"BC/K",
+"BC/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C23": {
+"mine": "MS/K",
+"votes": [
+"MS/K",
+"MS/K",
+"MS/K",
+"MS/K",
+"MS/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C24": {
+"mine": "MS/K",
+"votes": [
+"MS/K",
+"MS/K",
+"MS/K",
+"MS/K",
+"MS/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C25": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C26": {
+"mine": "ES/K",
+"votes": [
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K",
+"ES/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C27": {
+"mine": "LM/K",
+"votes": [
+"LM/K",
+"LM/K",
+"LM/K",
+"LM/K",
+"LM/K"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/K",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C28": {
+"mine": "EN/G",
+"votes": [
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/G",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C29": {
+"mine": "BC/N",
+"votes": [
+"BC/N",
+"BC/N",
+"BC/N",
+"BC/N",
+"BC/N"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/N",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C30": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C31": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C32": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C33": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C34": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C35": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C36": {
+"mine": "GS/U",
+"votes": [
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U",
+"GS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C37": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C38": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C39": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C40": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C41": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C42": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C43": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C44": {
+"mine": "NA/U",
+"votes": [
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C45": {
+"mine": "NA/U",
+"votes": [
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C46": {
+"mine": "NA/U",
+"votes": [
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C47": {
+"mine": "MS/U",
+"votes": [
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C48": {
+"mine": "CC/U",
+"votes": [
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C49": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C50": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C51": {
+"mine": "EA/U",
+"votes": [
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C52": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C53": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C54": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C55": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C56": {
+"mine": "CP/U",
+"votes": [
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U",
+"CP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C57": {
+"mine": "RS/U",
+"votes": [
+"RS/U",
+"RS/U",
+"RS/U",
+"RS/U",
+"RS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C58": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C59": {
+"mine": "EA/U",
+"votes": [
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C60": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C61": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C62": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C63": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C64": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C65": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C66": {
+"mine": "HM/U",
+"votes": [
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "HM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C67": {
+"mine": "PP/U",
+"votes": [
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "PP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C68": {
+"mine": "MS/U",
+"votes": [
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C69": {
+"mine": "MS/U",
+"votes": [
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C70": {
+"mine": "MS/U",
+"votes": [
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "MS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C71": {
+"mine": "NA/U",
+"votes": [
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U",
+"NA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "NA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C72": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C73": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C74": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C75": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C76": {
+"mine": "PP/U",
+"votes": [
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "PP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C77": {
+"mine": "EA/U",
+"votes": [
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C78": {
+"mine": "EA/U",
+"votes": [
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U",
+"EA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C79": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C80": {
+"mine": "LM/U",
+"votes": [
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U",
+"LM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C81": {
+"mine": "LI/U",
+"votes": [
+"LI/U",
+"LI/U",
+"LI/U",
+"LI/U",
+"LI/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "LI/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C82": {
+"mine": "HM/U",
+"votes": [
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "HM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C83": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C84": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C85": {
+"mine": "CC/U",
+"votes": [
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C86": {
+"mine": "CC/U",
+"votes": [
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U",
+"CC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C87": {
+"mine": "HM/U",
+"votes": [
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "HM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C88": {
+"mine": "EN/G",
+"votes": [
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/G",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C89": {
+"mine": "EN/G",
+"votes": [
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G",
+"EN/G"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/G",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C90": {
+"mine": "PP/U",
+"votes": [
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U",
+"PP/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "PP/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C91": {
+"mine": "HM/U",
+"votes": [
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U",
+"HM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "HM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C92": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C93": {
+"mine": "RS/U",
+"votes": [
+"RS/U",
+"RS/U",
+"RS/U",
+"RS/U",
+"RS/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RS/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C94": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C95": {
+"mine": "BC/U",
+"votes": [
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U",
+"BC/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "BC/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C96": {
+"mine": "ES/U",
+"votes": [
+"ES/U",
+"ES/U",
+"ES/U",
+"ES/U",
+"ES/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "ES/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C97": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C98": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C99": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"C100": {
+"mine": "EN/U",
+"votes": [
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U",
+"EN/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "EN/U",
+"topn": 5,
+"outcome": "confirmed"
+}
+}

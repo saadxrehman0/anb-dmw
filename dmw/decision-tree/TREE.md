@@ -94,12 +94,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ## Files the run may open
 
 - The run's own files: its archive, its database, the history database
-  (dmw/history/dmw_history.sqlite, comes into main with its own PR), its holiday list, the saved Argaam
+  (dmw/history/dmw_history.sqlite), its holiday list, the saved Argaam
   calendar, its saved Tadawul pages and quote pages, and the quote link table in F4.
 - Saad's own files: the Technicals PPT, the Bloomberg Excel and the
   coverage list (dmw/coverage/anb_coverage.csv).
-- Files the run needs that are not in this repo yet and come into main next: the coverage list
-  and the Tadawul seed report (dmw/archive/tadawul/2026-12-06, see E1).
 - Mapping.xlsx: the run's own file (source of tickers). It comes into this repo with the
   scripts that use it.
 - Never: any team file, the team drive (G:), the work drive.
@@ -569,7 +567,7 @@ Value traded change (one of the three calculations B4 allows):
   - 1, both copied from saved Detailed Daily reports. The earlier value comes from the run's
   own archive.
 - Seed: the Detailed Daily report for 6 Dec 2026 (SAR 1,802,056,457.25), saved in
-  dmw/archive/tadawul/2026-12-06. This file is not in the repo yet and comes into main next.
+  dmw/archive/tadawul/2026-12-06.
 1. IF the earlier session's report is missing: the line gives the value only, and the news Doc
    says why.
 
@@ -785,8 +783,7 @@ Cut: the run does not do this.
 2. Then the rest the same way: profits largest first, then losses.
 3. Rows for another period go at the end, starred, with a footnote.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
-  coverage changes. ANB itself sits with "the rest". The file is not in the repo yet and comes
-  into main next.
+  coverage changes. ANB itself sits with "the rest".
 - Period labels follow a fixed format, for example 3Q26, 1H26, FY26 (off-calendar years by the
   company's own fiscal year, for example 1Q27). No question.
 

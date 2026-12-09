@@ -1,0 +1,1866 @@
+{
+ "editions": [
+  {
+   "edition": "2026-07-15",
+   "lang": "EN",
+   "deck_pieces": 532,
+   "db_pieces": 511,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-15",
+   "lang": "AR",
+   "deck_pieces": 528,
+   "db_pieces": 509,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-19",
+   "lang": "EN",
+   "deck_pieces": 521,
+   "db_pieces": 500,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-19",
+   "lang": "AR",
+   "deck_pieces": 517,
+   "db_pieces": 498,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-20",
+   "lang": "EN",
+   "deck_pieces": 535,
+   "db_pieces": 514,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-20",
+   "lang": "AR",
+   "deck_pieces": 531,
+   "db_pieces": 512,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-21",
+   "lang": "EN",
+   "deck_pieces": 571,
+   "db_pieces": 550,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-21",
+   "lang": "AR",
+   "deck_pieces": 568,
+   "db_pieces": 549,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-22",
+   "lang": "EN",
+   "deck_pieces": 593,
+   "db_pieces": 572,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-22",
+   "lang": "AR",
+   "deck_pieces": 590,
+   "db_pieces": 571,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-23",
+   "lang": "EN",
+   "deck_pieces": 568,
+   "db_pieces": 547,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-23",
+   "lang": "AR",
+   "deck_pieces": 564,
+   "db_pieces": 546,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-26",
+   "lang": "EN",
+   "deck_pieces": 564,
+   "db_pieces": 543,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-26",
+   "lang": "AR",
+   "deck_pieces": 560,
+   "db_pieces": 541,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-27",
+   "lang": "EN",
+   "deck_pieces": 570,
+   "db_pieces": 549,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-27",
+   "lang": "AR",
+   "deck_pieces": 566,
+   "db_pieces": 547,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-28",
+   "lang": "EN",
+   "deck_pieces": 588,
+   "db_pieces": 567,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-28",
+   "lang": "AR",
+   "deck_pieces": 589,
+   "db_pieces": 570,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-29",
+   "lang": "EN",
+   "deck_pieces": 646,
+   "db_pieces": 625,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-29",
+   "lang": "AR",
+   "deck_pieces": 642,
+   "db_pieces": 623,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-30",
+   "lang": "EN",
+   "deck_pieces": 697,
+   "db_pieces": 676,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-07-30",
+   "lang": "AR",
+   "deck_pieces": 694,
+   "db_pieces": 675,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-02",
+   "lang": "EN",
+   "deck_pieces": 727,
+   "db_pieces": 706,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-02",
+   "lang": "AR",
+   "deck_pieces": 724,
+   "db_pieces": 705,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-03",
+   "lang": "EN",
+   "deck_pieces": 624,
+   "db_pieces": 603,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-03",
+   "lang": "AR",
+   "deck_pieces": 621,
+   "db_pieces": 602,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-04",
+   "lang": "EN",
+   "deck_pieces": 753,
+   "db_pieces": 732,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-04",
+   "lang": "AR",
+   "deck_pieces": 750,
+   "db_pieces": 731,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-05",
+   "lang": "EN",
+   "deck_pieces": 770,
+   "db_pieces": 749,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-05",
+   "lang": "AR",
+   "deck_pieces": 767,
+   "db_pieces": 748,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-06",
+   "lang": "EN",
+   "deck_pieces": 754,
+   "db_pieces": 733,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-06",
+   "lang": "AR",
+   "deck_pieces": 751,
+   "db_pieces": 732,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-09",
+   "lang": "EN",
+   "deck_pieces": 833,
+   "db_pieces": 812,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-09",
+   "lang": "AR",
+   "deck_pieces": 830,
+   "db_pieces": 811,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-10",
+   "lang": "EN",
+   "deck_pieces": 716,
+   "db_pieces": 694,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-10",
+   "lang": "AR",
+   "deck_pieces": 714,
+   "db_pieces": 695,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-11",
+   "lang": "EN",
+   "deck_pieces": 716,
+   "db_pieces": 694,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-11",
+   "lang": "AR",
+   "deck_pieces": 714,
+   "db_pieces": 695,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-12",
+   "lang": "EN",
+   "deck_pieces": 772,
+   "db_pieces": 750,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-12",
+   "lang": "AR",
+   "deck_pieces": 770,
+   "db_pieces": 751,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-13",
+   "lang": "EN",
+   "deck_pieces": 551,
+   "db_pieces": 529,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-13",
+   "lang": "AR",
+   "deck_pieces": 548,
+   "db_pieces": 529,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-16",
+   "lang": "EN",
+   "deck_pieces": 541,
+   "db_pieces": 519,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-16",
+   "lang": "AR",
+   "deck_pieces": 538,
+   "db_pieces": 519,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-17",
+   "lang": "EN",
+   "deck_pieces": 538,
+   "db_pieces": 516,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-17",
+   "lang": "AR",
+   "deck_pieces": 535,
+   "db_pieces": 516,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-18",
+   "lang": "EN",
+   "deck_pieces": 584,
+   "db_pieces": 562,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-18",
+   "lang": "AR",
+   "deck_pieces": 581,
+   "db_pieces": 562,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-19",
+   "lang": "EN",
+   "deck_pieces": 512,
+   "db_pieces": 490,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-19",
+   "lang": "AR",
+   "deck_pieces": 509,
+   "db_pieces": 490,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-20",
+   "lang": "EN",
+   "deck_pieces": 567,
+   "db_pieces": 545,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-20",
+   "lang": "AR",
+   "deck_pieces": 564,
+   "db_pieces": 545,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-23",
+   "lang": "EN",
+   "deck_pieces": 569,
+   "db_pieces": 547,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-23",
+   "lang": "AR",
+   "deck_pieces": 566,
+   "db_pieces": 547,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-24",
+   "lang": "EN",
+   "deck_pieces": 527,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-24",
+   "lang": "AR",
+   "deck_pieces": 525,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-25",
+   "lang": "EN",
+   "deck_pieces": 546,
+   "db_pieces": 523,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-25",
+   "lang": "AR",
+   "deck_pieces": 544,
+   "db_pieces": 524,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-26",
+   "lang": "EN",
+   "deck_pieces": 615,
+   "db_pieces": 591,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-26",
+   "lang": "AR",
+   "deck_pieces": 615,
+   "db_pieces": 595,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-27",
+   "lang": "EN",
+   "deck_pieces": 600,
+   "db_pieces": 577,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-27",
+   "lang": "AR",
+   "deck_pieces": 602,
+   "db_pieces": 582,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-30",
+   "lang": "EN",
+   "deck_pieces": 633,
+   "db_pieces": 610,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-30",
+   "lang": "AR",
+   "deck_pieces": 630,
+   "db_pieces": 610,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-31",
+   "lang": "EN",
+   "deck_pieces": 674,
+   "db_pieces": 651,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-08-31",
+   "lang": "AR",
+   "deck_pieces": 626,
+   "db_pieces": 606,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-01",
+   "lang": "EN",
+   "deck_pieces": 605,
+   "db_pieces": 582,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-01",
+   "lang": "AR",
+   "deck_pieces": 617,
+   "db_pieces": 597,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-02",
+   "lang": "EN",
+   "deck_pieces": 620,
+   "db_pieces": 597,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-02",
+   "lang": "AR",
+   "deck_pieces": 617,
+   "db_pieces": 597,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-03",
+   "lang": "EN",
+   "deck_pieces": 527,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-03",
+   "lang": "AR",
+   "deck_pieces": 524,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-06",
+   "lang": "EN",
+   "deck_pieces": 501,
+   "db_pieces": 479,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-06",
+   "lang": "AR",
+   "deck_pieces": 499,
+   "db_pieces": 479,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-07",
+   "lang": "EN",
+   "deck_pieces": 523,
+   "db_pieces": 501,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-07",
+   "lang": "AR",
+   "deck_pieces": 521,
+   "db_pieces": 501,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-08",
+   "lang": "EN",
+   "deck_pieces": 527,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-08",
+   "lang": "AR",
+   "deck_pieces": 525,
+   "db_pieces": 505,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-09",
+   "lang": "EN",
+   "deck_pieces": 506,
+   "db_pieces": 484,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-09",
+   "lang": "AR",
+   "deck_pieces": 504,
+   "db_pieces": 484,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-10",
+   "lang": "EN",
+   "deck_pieces": 541,
+   "db_pieces": 519,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-10",
+   "lang": "AR",
+   "deck_pieces": 539,
+   "db_pieces": 519,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-13",
+   "lang": "EN",
+   "deck_pieces": 535,
+   "db_pieces": 513,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-13",
+   "lang": "AR",
+   "deck_pieces": 533,
+   "db_pieces": 513,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-14",
+   "lang": "EN",
+   "deck_pieces": 523,
+   "db_pieces": 501,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-14",
+   "lang": "AR",
+   "deck_pieces": 521,
+   "db_pieces": 501,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-15",
+   "lang": "EN",
+   "deck_pieces": 521,
+   "db_pieces": 499,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-15",
+   "lang": "AR",
+   "deck_pieces": 519,
+   "db_pieces": 499,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-16",
+   "lang": "EN",
+   "deck_pieces": 520,
+   "db_pieces": 498,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-16",
+   "lang": "AR",
+   "deck_pieces": 518,
+   "db_pieces": 498,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-17",
+   "lang": "EN",
+   "deck_pieces": 531,
+   "db_pieces": 509,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-17",
+   "lang": "AR",
+   "deck_pieces": 529,
+   "db_pieces": 509,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-20",
+   "lang": "EN",
+   "deck_pieces": 501,
+   "db_pieces": 479,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-20",
+   "lang": "AR",
+   "deck_pieces": 499,
+   "db_pieces": 479,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-21",
+   "lang": "EN",
+   "deck_pieces": 497,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-21",
+   "lang": "AR",
+   "deck_pieces": 495,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-22",
+   "lang": "EN",
+   "deck_pieces": 507,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-22",
+   "lang": "AR",
+   "deck_pieces": 505,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-24",
+   "lang": "EN",
+   "deck_pieces": 502,
+   "db_pieces": 480,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-24",
+   "lang": "AR",
+   "deck_pieces": 500,
+   "db_pieces": 480,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-27",
+   "lang": "EN",
+   "deck_pieces": 539,
+   "db_pieces": 517,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-27",
+   "lang": "AR",
+   "deck_pieces": 537,
+   "db_pieces": 517,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-28",
+   "lang": "EN",
+   "deck_pieces": 497,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-28",
+   "lang": "AR",
+   "deck_pieces": 495,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-29",
+   "lang": "EN",
+   "deck_pieces": 503,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-29",
+   "lang": "AR",
+   "deck_pieces": 501,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-30",
+   "lang": "EN",
+   "deck_pieces": 524,
+   "db_pieces": 502,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-09-30",
+   "lang": "AR",
+   "deck_pieces": 522,
+   "db_pieces": 502,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-01",
+   "lang": "EN",
+   "deck_pieces": 542,
+   "db_pieces": 520,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-01",
+   "lang": "AR",
+   "deck_pieces": 540,
+   "db_pieces": 520,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-04",
+   "lang": "EN",
+   "deck_pieces": 513,
+   "db_pieces": 491,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-04",
+   "lang": "AR",
+   "deck_pieces": 511,
+   "db_pieces": 491,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-05",
+   "lang": "EN",
+   "deck_pieces": 508,
+   "db_pieces": 486,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-05",
+   "lang": "AR",
+   "deck_pieces": 506,
+   "db_pieces": 486,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-06",
+   "lang": "EN",
+   "deck_pieces": 515,
+   "db_pieces": 496,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-06",
+   "lang": "AR",
+   "deck_pieces": 514,
+   "db_pieces": 496,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-07",
+   "lang": "EN",
+   "deck_pieces": 508,
+   "db_pieces": 489,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-07",
+   "lang": "AR",
+   "deck_pieces": 507,
+   "db_pieces": 489,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-08",
+   "lang": "EN",
+   "deck_pieces": 489,
+   "db_pieces": 470,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-08",
+   "lang": "AR",
+   "deck_pieces": 488,
+   "db_pieces": 470,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-11",
+   "lang": "EN",
+   "deck_pieces": 486,
+   "db_pieces": 467,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-11",
+   "lang": "AR",
+   "deck_pieces": 485,
+   "db_pieces": 467,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-12",
+   "lang": "EN",
+   "deck_pieces": 484,
+   "db_pieces": 465,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-12",
+   "lang": "AR",
+   "deck_pieces": 483,
+   "db_pieces": 465,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-13",
+   "lang": "EN",
+   "deck_pieces": 491,
+   "db_pieces": 472,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-13",
+   "lang": "AR",
+   "deck_pieces": 490,
+   "db_pieces": 472,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-14",
+   "lang": "EN",
+   "deck_pieces": 495,
+   "db_pieces": 476,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-14",
+   "lang": "AR",
+   "deck_pieces": 494,
+   "db_pieces": 476,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-15",
+   "lang": "EN",
+   "deck_pieces": 500,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-15",
+   "lang": "AR",
+   "deck_pieces": 499,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-18",
+   "lang": "EN",
+   "deck_pieces": 517,
+   "db_pieces": 498,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-18",
+   "lang": "AR",
+   "deck_pieces": 516,
+   "db_pieces": 498,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-19",
+   "lang": "EN",
+   "deck_pieces": 494,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-19",
+   "lang": "AR",
+   "deck_pieces": 493,
+   "db_pieces": 475,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-20",
+   "lang": "EN",
+   "deck_pieces": 569,
+   "db_pieces": 550,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-20",
+   "lang": "AR",
+   "deck_pieces": 568,
+   "db_pieces": 550,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-21",
+   "lang": "EN",
+   "deck_pieces": 579,
+   "db_pieces": 560,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-21",
+   "lang": "AR",
+   "deck_pieces": 578,
+   "db_pieces": 560,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-22",
+   "lang": "EN",
+   "deck_pieces": 617,
+   "db_pieces": 598,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-22",
+   "lang": "AR",
+   "deck_pieces": 616,
+   "db_pieces": 598,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-25",
+   "lang": "EN",
+   "deck_pieces": 564,
+   "db_pieces": 545,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-25",
+   "lang": "AR",
+   "deck_pieces": 563,
+   "db_pieces": 545,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-26",
+   "lang": "EN",
+   "deck_pieces": 581,
+   "db_pieces": 562,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-26",
+   "lang": "AR",
+   "deck_pieces": 580,
+   "db_pieces": 562,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-27",
+   "lang": "EN",
+   "deck_pieces": 577,
+   "db_pieces": 558,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-27",
+   "lang": "AR",
+   "deck_pieces": 576,
+   "db_pieces": 558,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-28",
+   "lang": "EN",
+   "deck_pieces": 588,
+   "db_pieces": 569,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-28",
+   "lang": "AR",
+   "deck_pieces": 587,
+   "db_pieces": 569,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-29",
+   "lang": "EN",
+   "deck_pieces": 678,
+   "db_pieces": 659,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-10-29",
+   "lang": "AR",
+   "deck_pieces": 677,
+   "db_pieces": 659,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-01",
+   "lang": "EN",
+   "deck_pieces": 631,
+   "db_pieces": 612,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-01",
+   "lang": "AR",
+   "deck_pieces": 630,
+   "db_pieces": 612,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-02",
+   "lang": "EN",
+   "deck_pieces": 657,
+   "db_pieces": 638,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-02",
+   "lang": "AR",
+   "deck_pieces": 656,
+   "db_pieces": 638,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-03",
+   "lang": "EN",
+   "deck_pieces": 731,
+   "db_pieces": 712,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-03",
+   "lang": "AR",
+   "deck_pieces": 730,
+   "db_pieces": 712,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-04",
+   "lang": "EN",
+   "deck_pieces": 714,
+   "db_pieces": 695,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-04",
+   "lang": "AR",
+   "deck_pieces": 713,
+   "db_pieces": 695,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-05",
+   "lang": "EN",
+   "deck_pieces": 692,
+   "db_pieces": 673,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-05",
+   "lang": "AR",
+   "deck_pieces": 691,
+   "db_pieces": 673,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-08",
+   "lang": "EN",
+   "deck_pieces": 929,
+   "db_pieces": 910,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-08",
+   "lang": "AR",
+   "deck_pieces": 928,
+   "db_pieces": 910,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-09",
+   "lang": "EN",
+   "deck_pieces": 708,
+   "db_pieces": 689,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-09",
+   "lang": "AR",
+   "deck_pieces": 708,
+   "db_pieces": 690,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-10",
+   "lang": "EN",
+   "deck_pieces": 755,
+   "db_pieces": 736,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-10",
+   "lang": "AR",
+   "deck_pieces": 754,
+   "db_pieces": 736,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-11",
+   "lang": "EN",
+   "deck_pieces": 704,
+   "db_pieces": 685,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-11",
+   "lang": "AR",
+   "deck_pieces": 702,
+   "db_pieces": 684,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-12",
+   "lang": "EN",
+   "deck_pieces": 643,
+   "db_pieces": 624,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-12",
+   "lang": "AR",
+   "deck_pieces": 643,
+   "db_pieces": 624,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-15",
+   "lang": "EN",
+   "deck_pieces": 504,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-15",
+   "lang": "AR",
+   "deck_pieces": 503,
+   "db_pieces": 484,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-16",
+   "lang": "EN",
+   "deck_pieces": 503,
+   "db_pieces": 484,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-16",
+   "lang": "AR",
+   "deck_pieces": 502,
+   "db_pieces": 483,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-17",
+   "lang": "EN",
+   "deck_pieces": 510,
+   "db_pieces": 491,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-17",
+   "lang": "AR",
+   "deck_pieces": 509,
+   "db_pieces": 490,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-18",
+   "lang": "EN",
+   "deck_pieces": 514,
+   "db_pieces": 495,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-18",
+   "lang": "AR",
+   "deck_pieces": 513,
+   "db_pieces": 494,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-19",
+   "lang": "EN",
+   "deck_pieces": 498,
+   "db_pieces": 479,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-19",
+   "lang": "AR",
+   "deck_pieces": 497,
+   "db_pieces": 478,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-22",
+   "lang": "EN",
+   "deck_pieces": 490,
+   "db_pieces": 471,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-22",
+   "lang": "AR",
+   "deck_pieces": 489,
+   "db_pieces": 471,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-23",
+   "lang": "EN",
+   "deck_pieces": 490,
+   "db_pieces": 471,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-23",
+   "lang": "AR",
+   "deck_pieces": 489,
+   "db_pieces": 471,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-24",
+   "lang": "EN",
+   "deck_pieces": 493,
+   "db_pieces": 474,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-24",
+   "lang": "AR",
+   "deck_pieces": 492,
+   "db_pieces": 474,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-25",
+   "lang": "EN",
+   "deck_pieces": 523,
+   "db_pieces": 504,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-25",
+   "lang": "AR",
+   "deck_pieces": 522,
+   "db_pieces": 504,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-26",
+   "lang": "EN",
+   "deck_pieces": 504,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-26",
+   "lang": "AR",
+   "deck_pieces": 503,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-29",
+   "lang": "EN",
+   "deck_pieces": 504,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-29",
+   "lang": "AR",
+   "deck_pieces": 503,
+   "db_pieces": 485,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-30",
+   "lang": "EN",
+   "deck_pieces": 500,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-11-30",
+   "lang": "AR",
+   "deck_pieces": 499,
+   "db_pieces": 481,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-01",
+   "lang": "EN",
+   "deck_pieces": 508,
+   "db_pieces": 489,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-01",
+   "lang": "AR",
+   "deck_pieces": 507,
+   "db_pieces": 489,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-02",
+   "lang": "EN",
+   "deck_pieces": 501,
+   "db_pieces": 482,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-02",
+   "lang": "AR",
+   "deck_pieces": 500,
+   "db_pieces": 482,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-03",
+   "lang": "EN",
+   "deck_pieces": 513,
+   "db_pieces": 494,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-03",
+   "lang": "AR",
+   "deck_pieces": 512,
+   "db_pieces": 494,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-06",
+   "lang": "EN",
+   "deck_pieces": 493,
+   "db_pieces": 474,
+   "missing": [],
+   "extra": [],
+   "match": true
+  },
+  {
+   "edition": "2026-12-06",
+   "lang": "AR",
+   "deck_pieces": 492,
+   "db_pieces": 474,
+   "missing": [],
+   "extra": [],
+   "match": true
+  }
+ ],
+ "template_text_ignored": {
+  "DAILY REPORT | SAUDI ARABIA": 303,
+  "المملكة العربية السعودية | التقرير اليومي": 303,
+  "أهم أخبار الشركات": 203,
+  "MAJOR CORPORATE NEWS": 202,
+  "2": 202,
+  "1": 168,
+  "MARKETS PERFORMANCE & NEWS": 158,
+  "MAJOR ECONOMIC/SECTOR NEWS": 158,
+  "EVENT CALENDAR": 151,
+  "3": 111,
+  "Daily Market Watch": 101,
+  "Index Performance": 101,
+  "TASI Performance": 101,
+  "Historical Tadawul P/E & DY": 101,
+  "Source: Bloomberg": 101,
+  "SECTOR PERFORMANCE YTD – TOP PERFORMERS & LAGGARDS": 101,
+  "TASI PERFORMANCE": 101,
+  "GLOBAL DATA SNAPSHOT": 101,
+  "المتابعة اليومية للسوق": 101,
+  "أداء الأسواق/الأخبار": 101,
+  "أخبار اقتصادية/قطاعية رئيسية": 101,
+  "مكرر الأرباح والعائد على التوزيع التاريخي لتداول": 101,
+  "أداء مؤشر تاسي": 101,
+  "أداء القطاعات منذ بداية العام – أبرز الرابحين والخاسرين": 101,
+  "لمحة موجزة عن البيانات العالمية": 101,
+  "المصدر: بلومبرغ": 101,
+  "أداء المؤشرات": 98,
+  "*Forward P/E sourced from Bloomberg, based on 2026 earnings estimates.": 84,
+  "*مضاعف السعر إلى الربحية المستقبلي (Forward P/E) مصدره بلومبرغ، ويستند إلى تقديرات الأرباح لعام 2026.": 84,
+  "أداء مؤشر السوق الرئيسي - تاسي": 69,
+  "أداء مؤشر السوق الرئيسي — تاسي": 32,
+  "*Forward P/E sourced from Bloomberg, based on 2027 earnings estimates.": 17,
+  "*مضاعف السعر إلى الربحية المستقبلي (Forward P/E) مصدره بلومبرغ، ويستند إلى تقديرات الأرباح لعام 2027.": 11,
+  "Source: Argaam, Bloomberg": 8,
+  "المصدر: أرقام، بلومبرغ": 6,
+  "*مضاعف السعر إلى الربحية المستقبلي (Forward P/E) مصدره بلومبرغ، ويستند إلى تقديرات الأرباح لعام7202.": 6
+ },
+ "summary": {
+  "editions": 101,
+  "editions_full_match": 101,
+  "decks": 202,
+  "decks_full_match": 202
+ }
+}

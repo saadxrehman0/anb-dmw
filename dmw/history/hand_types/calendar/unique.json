@@ -1,0 +1,586 @@
+{
+"E1": [
+"event",
+""
+],
+"E2": [
+"event",
+"Board Meeting"
+],
+"E3": [
+"event",
+"Cash Dividend Distribution"
+],
+"E4": [
+"event",
+"Closing Of Rights Issue"
+],
+"E5": [
+"event",
+"Compensation for Unsubscribed Rights Shares"
+],
+"E6": [
+"event",
+"Earning Call"
+],
+"E7": [
+"event",
+"Earnings Call"
+],
+"E8": [
+"event",
+"Earnings call"
+],
+"E9": [
+"event",
+"Eligibility For Subscription To Rights Issue"
+],
+"E10": [
+"event",
+"Eligibility for Bonus Shares (1:1)"
+],
+"E11": [
+"event",
+"Eligibility for Bonus Shares (1:12)"
+],
+"E12": [
+"event",
+"Eligibility for Bonus Shares (1:3)"
+],
+"E13": [
+"event",
+"Eligibility for Bonus Shares (1:4)"
+],
+"E14": [
+"event",
+"Eligibility for Bonus Shares (1:5)"
+],
+"E15": [
+"event",
+"Eligibility for Bonus Shares (1:6.5)"
+],
+"E16": [
+"event",
+"Eligibility for Cash Dividend"
+],
+"E17": [
+"event",
+"Eligibility for Dividend"
+],
+"E18": [
+"event",
+"Eligibility for Subscription to Rights Issue"
+],
+"E19": [
+"event",
+"Eligibility of Cash Dividend"
+],
+"E20": [
+"event",
+"End of Subscription to New Shares"
+],
+"E21": [
+"event",
+"Extraordinary General Meeting (Capital Hike of SAR 163.5 mn)"
+],
+"E22": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 1,208.9 mn)"
+],
+"E23": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 102.0 mn)"
+],
+"E24": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 141 mn)"
+],
+"E25": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 15.00 bn)"
+],
+"E26": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 2.25 bn)"
+],
+"E27": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 252 mn)"
+],
+"E28": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 300 mn)"
+],
+"E29": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 401.92 mn)"
+],
+"E30": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 5.18 bn)"
+],
+"E31": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 555 mn)"
+],
+"E32": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 58 mn)"
+],
+"E33": [
+"event",
+"Extraordinary General Meeting (Capital Hike to SAR 90 mn)"
+],
+"E34": [
+"event",
+"Extraordinary General Meeting (Capital Reduction to SAR 45.43 mn)"
+],
+"E35": [
+"event",
+"Extraordinary General Meeting (Capital Reduction to SAR 76.5 mn)"
+],
+"E36": [
+"event",
+"Extraordinary General Meeting (Capital Reduction to SAR 76.52 mn)"
+],
+"E37": [
+"event",
+"Extraordinary general meeting"
+],
+"E38": [
+"event",
+"Extraordinary general meeting (capital hike to SAR 401.9 mn)"
+],
+"E39": [
+"event",
+"Financial Results Disclosure"
+],
+"E40": [
+"event",
+"Listing Date"
+],
+"E41": [
+"event",
+"Listing Upgrade to TASI"
+],
+"E42": [
+"event",
+"Listing upgrade to TASI"
+],
+"E43": [
+"event",
+"Press Conference"
+],
+"E44": [
+"event",
+"Rump Offering of 2.97 mn Shares"
+],
+"E45": [
+"event",
+"Start of rights issue and subscription to new shares"
+],
+"E46": [
+"event",
+"conferences"
+],
+"C1": [
+"economic",
+""
+],
+"C2": [
+"economic",
+"3-Month Bill Auction"
+],
+"C3": [
+"economic",
+"6-Month Bill Auction"
+],
+"C4": [
+"economic",
+"IMF Meetings"
+],
+"C5": [
+"economic",
+"ISM Manufacturing PMI"
+],
+"C6": [
+"economic",
+"ISM Manufacturing Prices"
+],
+"C7": [
+"economic",
+"ISM Non-Manufacturing PMI"
+],
+"C8": [
+"economic",
+"KSA Budget Balance"
+],
+"C9": [
+"economic",
+"KSA CPI (YoY)"
+],
+"C10": [
+"economic",
+"KSA CPI YoY"
+],
+"C11": [
+"economic",
+"KSA Current Account Balance (USD)"
+],
+"C12": [
+"economic",
+"KSA FTSE Russell Implements Changes to Saudi Market"
+],
+"C13": [
+"economic",
+"KSA GDP Constant Prices (YoY)"
+],
+"C14": [
+"economic",
+"KSA GDP Constant Prices YoY"
+],
+"C15": [
+"economic",
+"KSA Industrial Production (YoY)"
+],
+"C16": [
+"economic",
+"KSA Industrial Production YoY"
+],
+"C17": [
+"economic",
+"KSA Official Reserve Asset (SAR)"
+],
+"C18": [
+"economic",
+"KSA Official Reserve Assets (SAR)"
+],
+"C19": [
+"economic",
+"KSA Official Reserve Assets SAR"
+],
+"C20": [
+"economic",
+"KSA Official Reverse Assets (SAR)"
+],
+"C21": [
+"economic",
+"KSA Real Estate Price Index"
+],
+"C22": [
+"economic",
+"KSA S&P Global Saudi Arabia PMI"
+],
+"C23": [
+"economic",
+"KSA SAMA Monthly"
+],
+"C24": [
+"economic",
+"KSA SAMA Monthly Report"
+],
+"C25": [
+"economic",
+"KSA Trade Balance"
+],
+"C26": [
+"economic",
+"KSA Trade Balance (SAR)"
+],
+"C27": [
+"economic",
+"KSA Unemployment Rate (Saudis)"
+],
+"C28": [
+"economic",
+"OPEC Meeting"
+],
+"C29": [
+"economic",
+"S&P Global Manufacturing PMI"
+],
+"C30": [
+"economic",
+"US 10-Year Note Auction"
+],
+"C31": [
+"economic",
+"US 2-Year Note Auction"
+],
+"C32": [
+"economic",
+"US 20-Year Bond Auction"
+],
+"C33": [
+"economic",
+"US 3-Month Bill Auction"
+],
+"C34": [
+"economic",
+"US 3-Year Note Auction"
+],
+"C35": [
+"economic",
+"US 30-Year Bond Auction"
+],
+"C36": [
+"economic",
+"US 6-Month Bill Auction"
+],
+"C37": [
+"economic",
+"US ADP Employment Change"
+],
+"C38": [
+"economic",
+"US ADP Employment Change Weekly"
+],
+"C39": [
+"economic",
+"US ADP Nonfarm Employment Change"
+],
+"C40": [
+"economic",
+"US ADP Weekly Employment Change"
+],
+"C41": [
+"economic",
+"US API Report on Crude Oil Inventories - Weekly"
+],
+"C42": [
+"economic",
+"US API Weekly Crude Oil Stock"
+],
+"C43": [
+"economic",
+"US API Weekly Report on Crude Oil Inventories"
+],
+"C44": [
+"economic",
+"US Atlanta Fed GDPNow"
+],
+"C45": [
+"economic",
+"US Atlanta Fed GDPNow (3Q26)"
+],
+"C46": [
+"economic",
+"US Atlanta Fed GDPNow (Q4)"
+],
+"C47": [
+"economic",
+"US Beige Book"
+],
+"C48": [
+"economic",
+"US CB Consumer Confidence"
+],
+"C49": [
+"economic",
+"US CPI (YoY)"
+],
+"C50": [
+"economic",
+"US CPI (YoY) (Oct)"
+],
+"C51": [
+"economic",
+"US Chicago Fed National Activity"
+],
+"C52": [
+"economic",
+"US Chicago PMI"
+],
+"C53": [
+"economic",
+"US Core CPI (MoM)"
+],
+"C54": [
+"economic",
+"US Core PCE Price Index (MoM)"
+],
+"C55": [
+"economic",
+"US Core PCE Price Index (YoY)"
+],
+"C56": [
+"economic",
+"US Core PCE Price Index (YoY) (Sep)"
+],
+"C57": [
+"economic",
+"US Core Retail Sales (MoM)"
+],
+"C58": [
+"economic",
+"US Dallas Fed Mfg Business Index"
+],
+"C59": [
+"economic",
+"US Durable Goods Orders (MoM)"
+],
+"C60": [
+"economic",
+"US EIA Crude Oil Inventories"
+],
+"C61": [
+"economic",
+"US EIA Report on Crude Oil Inventories"
+],
+"C62": [
+"economic",
+"US EIA Report on US Crude Oil Inventories"
+],
+"C63": [
+"economic",
+"US EIA Short-Term Energy Outlook"
+],
+"C64": [
+"economic",
+"US EIA Weekly Crude Oil Inventories"
+],
+"C65": [
+"economic",
+"US EIA Weekly Report on Crude Oil Inventories"
+],
+"C66": [
+"economic",
+"US Existing Home Sales"
+],
+"C67": [
+"economic",
+"US Export Price Index (MoM)"
+],
+"C68": [
+"economic",
+"US FOMC Meeting Minutes"
+],
+"C69": [
+"economic",
+"US FOMC Statement"
+],
+"C70": [
+"economic",
+"US Fed Interest Rate Decision"
+],
+"C71": [
+"economic",
+"US GDP (QoQ)"
+],
+"C72": [
+"economic",
+"US ISM Manufacturing PMI"
+],
+"C73": [
+"economic",
+"US ISM Manufacturing Prices"
+],
+"C74": [
+"economic",
+"US ISM Non-Manufacturing PMI"
+],
+"C75": [
+"economic",
+"US ISM Non-Manufacturing Prices"
+],
+"C76": [
+"economic",
+"US Import Price Index (MoM)"
+],
+"C77": [
+"economic",
+"US Industrial Production (MoM)"
+],
+"C78": [
+"economic",
+"US Industrial Production (YoY)"
+],
+"C79": [
+"economic",
+"US Initial Jobless Claims"
+],
+"C80": [
+"economic",
+"US JOLTS Job Openings"
+],
+"C81": [
+"economic",
+"US Leading Index (MoM)"
+],
+"C82": [
+"economic",
+"US NAHB Housing Market Index"
+],
+"C83": [
+"economic",
+"US NY Empire State Manufacturing Index"
+],
+"C84": [
+"economic",
+"US NY Empire State Manufacturing Index (Nov)"
+],
+"C85": [
+"economic",
+"US NY Fed 1-Year Consumer Inflation Expectations"
+],
+"C86": [
+"economic",
+"US NY Fed 1-Year Consumer Inflation Expectations (Oct)"
+],
+"C87": [
+"economic",
+"US New Home Sales"
+],
+"C88": [
+"economic",
+"US OPEC Meeting"
+],
+"C89": [
+"economic",
+"US OPEC Monthly Report"
+],
+"C90": [
+"economic",
+"US PPI (MoM)"
+],
+"C91": [
+"economic",
+"US Pending Home Sales (MoM)"
+],
+"C92": [
+"economic",
+"US Philadelphia Fed Manufacturing Index"
+],
+"C93": [
+"economic",
+"US Retail Sales (MoM)"
+],
+"C94": [
+"economic",
+"US S&P Global Manufacturing PMI"
+],
+"C95": [
+"economic",
+"US S&P Global Services PMI"
+],
+"C96": [
+"economic",
+"US Trade Balance"
+],
+"C97": [
+"economic",
+"US Weekly API Report on Crude Oil Inventories"
+],
+"C98": [
+"economic",
+"US Weekly API report on Crude Oil Inventories"
+],
+"C99": [
+"economic",
+"US Weekly EIA Crude Oil Inventories"
+],
+"C100": [
+"economic",
+"US Weekly EIA Report on Crude Oil Inventories"
+]
+}
