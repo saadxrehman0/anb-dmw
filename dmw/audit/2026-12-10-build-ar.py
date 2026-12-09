@@ -109,8 +109,9 @@ LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin o
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 DAY = {'Sunday': 'الأحد', 'Monday': 'الاثنين', 'Tuesday': 'الثلاثاء', 'Wednesday': 'الأربعاء', 'Thursday': 'الخميس', 'Friday': 'الجمعة', 'Saturday': 'السبت'}
 EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-def ar_cal_date(v):                      # EN dd-Mmm-yy -> dd-<Arabic month>-yy (Claude's format, Saad: "that is something you do")
-    d, mo, y = v.split('-'); return f'{d}-{MON[EN_MON.index(mo)]}-{y}'
+AD = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
+def ar_cal_date(v):                      # EN dd-Mmm-yy -> "٩- ديسمبر-٢٠٢٦" (Saad's sample, 10 Dec 2026 00:16 PKT)
+    d, mo, y = v.split('-'); return f'{str(int(d)).translate(AD)}- {MON[EN_MON.index(mo)]}-{str(2000 + int(y)).translate(AD)}'
 # slide 1 date: changes daily like EN (edition date); Arabic weekday, D Month YYYY (Argaam's Arabic date style)
 wd, rest = E['s1.title.r1c3.0'].split(', ', 1); mo, d_ = rest.split(', ')[0].split(' '); yr = rest.split(', ')[1]
 EN_MONF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

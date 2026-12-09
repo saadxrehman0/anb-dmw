@@ -1066,7 +1066,7 @@ Arabic deck (Saad, 10 Dec 2026): mimic every EN step with the source site switch
 (Tadawul, Argaam). Figures are the English figures (K2), K/M/B figures as in EN. Where no Arabic
 source prints the words, Claude translates the way the history DB's Arabic finals usually do it and
 tests against them: slide 1 date = edition date as "weekday، D Month YYYY"; calendar dates
-dd-<Arabic month>-yy; event wording from the Argaam Arabic calendar, amount as
+like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero, 4-digit year; Saad's sample); event wording from the Argaam Arabic calendar, amount as
 "(ريال سعودي x/للسهم)" (history 60 of 73); economic names in the history's "country – name (period)"
 form; source lines translated ("تداول", "الهيئة العامة للإحصاء"); TASI bullet learned from the
 history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.

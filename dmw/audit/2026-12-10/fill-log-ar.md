@@ -325,27 +325,27 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r9c2.0 | -1.1% | = EN s3.markets.r9c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r9c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r9c0.0 | 17.9% | = EN s3.markets.r9c4.0 (K2: Arabic figure equals English) |
-| ar.s2.flow.r6c4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r6c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r6c3.0 | شركة محمد هادي الرشيد وشركاه | Tadawul issuer calendar (Arabic site), 9601, eligibility 10 Dec, SAR 2.00 |
 | ar.s2.flow.r6c0.0 | أحقية أرباح نقدية (ريال سعودي 2.00/للسهم) | Argaam AR calendar wording; amount form from history (60 of 73 "أحقية أرباح نقدية" rows) |
 | ar.s2.flow.r9c0.0 | تداول | EN "Tadawul" translated |
-| ar.s2.flow.r13c4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r13c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r13c2.0 | السعودية – الإنتاج الصناعي (سنويًا) | history AR row for "KSA Industrial Production YoY" (country – name form, most used since Oct) |
 | ar.s2.flow.r13c1.0 | -10.9% | = EN s2.flow.r13c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r13c0.0 | - | = EN s2.flow.r13c4.0 (K2: Arabic figure equals English) |
-| ar.s2.flow.r14c4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r14c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r14c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك الأساسي (شهريًا) | history AR row for "US Core CPI (MoM)" (country – name form, most used since Oct) |
 | ar.s2.flow.r14c1.0 | 0.3% | = EN s2.flow.r14c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r14c0.0 | 0.2% | = EN s2.flow.r14c4.0 (K2: Arabic figure equals English) |
-| ar.s2.flow.r15c4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r15c4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r15c2.0 | الولايات المتحدة – مؤشر أسعار المستهلك (سنويًا) | history AR row for "US CPI (YoY)" (country – name form, most used since Oct) |
 | ar.s2.flow.r15c1.0 | 3.7% | = EN s2.flow.r15c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15c0.0 | 3.7% | = EN s2.flow.r15c4.0 (K2: Arabic figure equals English) |
-| ar.s2.flow.r15bc4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r15bc4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r15bc2.0 | الولايات المتحدة – طلبات إعانة البطالة الأولية | history AR row for "US Initial Jobless Claims" (country – name form, most used since Oct) |
 | ar.s2.flow.r15bc1.0 | 181.0K | = EN s2.flow.r15bc3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15bc0.0 | 192.0K | = EN s2.flow.r15bc4.0 (K2: Arabic figure equals English) |
-| ar.s2.flow.r15cc4.0 | 10-ديسمبر-26 | EN 10-Dec-26; Arabic month |
+| ar.s2.flow.r15cc4.0 | ١٠- ديسمبر-٢٠٢٦ | EN 10-Dec-26; Arabic month |
 | ar.s2.flow.r15cc2.0 | الولايات المتحدة – مزاد سندات الخزانة لأجل 30 عامًا | history AR row for "US 30-Year Bond Auction" (country – name form, most used since Oct) |
 | ar.s2.flow.r15cc1.0 | 5.4% | = EN s2.flow.r15cc3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r15cc0.0 | - | = EN s2.flow.r15cc4.0 (K2: Arabic figure equals English) |
