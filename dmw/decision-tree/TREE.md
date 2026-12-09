@@ -387,6 +387,15 @@ Cut: the run does not do this.
    - Sector % and YTD %, only when Tadawul's Indices Performance page no longer shows that
      session (E1.3): the same DoD and YTD rules as TASI, from the sector's history CSV. Each
      close is checked against Tadawul's "Prev. Close" first. Every % at one decimal.
+6. Rounding (Saad, 9 Dec 2026, after a double-rounding error on slide 3: Health Care YTD
+   -19.4465% was shown -19.5% instead of -19.4%):
+   - Every calculated number is computed from full-precision inputs and rounded ONCE, at display,
+     by the shared formatter dmw/lib/fmt.py (half away from zero, like Excel ROUND).
+   - Never round an intermediate result. Never round a figure that was already printed rounded.
+     Never type a calculated figure by hand: the code writes it into the deck.
+   - Before every publish, the tie-out check (dmw/audit/check_slots.py for the audit edition)
+     recomputes every calculated slot and compares it with the deck. Any mismatch stops the
+     publish. The check states what it covers and what it does not.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
