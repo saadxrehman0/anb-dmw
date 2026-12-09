@@ -383,6 +383,8 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r14c10.0 | الادوية | Indices Performance (Arabic site), TPBI = EN "Pharma, Biotech & Life Science" |
 | ar.s3.tasi.r15c10.0 | النقل | Indices Performance (Arabic site), TTNI = EN "Transportation" |
 | ar.s3.tasi.r16c10.0 | الرعاية الصحية | Indices Performance (Arabic site), THEI = EN "Health Care Equipment & Svc" |
+| ar.s2.flow.r6c3.0 | شركة محمد هادي الرشيد وشركاه | Tadawul issuer calendar (Arabic site), 9601, eligibility 10 Dec, SAR 2.00 |
+| ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية أكبر الخاسرين بتراجعه بنسبة 2.1%. ومن بين الأسهم الأكثر انخفاضاً، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، بانخفاضهما بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet: same figures; names companies.csv Long Name - Arabic + ticker; sector Tadawul Arabic; wording Claude translation (history AR bullets have no fixed frame) |
 | ar.s1.news.r2c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p1.0 | TK | EN twin empty or no rule |

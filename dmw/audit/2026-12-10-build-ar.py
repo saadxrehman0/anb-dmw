@@ -88,6 +88,21 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
     n = E.get(f's3.tasi.r{r}c0.0'); a = f'ar.s3.tasi.r{r}c10.0'
     if n and n != 'TK' and n in code:
         A[a] = SA[code[n]]; LOG.append((a, A[a], f'Indices Performance (Arabic site), {code[n]} = EN "{n}"'))
+# Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
+# Arabic, Nomu list (#marketsList S): 9601, eligibility 2026-12-10, 2.00 (read 10 Dec 2026 00:14 PKT).
+A['ar.s2.flow.r6c3.0'] = 'شركة محمد هادي الرشيد وشركاه'
+LOG.append(('ar.s2.flow.r6c3.0', A['ar.s2.flow.r6c3.0'], 'Tadawul issuer calendar (Arabic site), 9601, eligibility 10 Dec, SAR 2.00'))
+# TASI bullet (K2: the Arabic is written from the English and the source figures). Figures are the EN
+# bullet's; names = Long Name - Arabic (companies.csv) + Bloomberg ticker, as EN uses Long Name - English;
+# sector = Tadawul Arabic sector name; credit "(تداول)" (history: 100 of 101 AR TASI bullets).
+en_b = E['s1.news.r2c0.p1.0']
+m = re.match(r'TASI edged down ([\d.]+)% \((-[\d.,]+) points\) to close at ([\d,.]+)\. Trading value increased by ([\d.]+)% .*?The Food & Beverages sector was the top laggard, falling ([\d.]+)%\. .*?\(SCACO AB\) fell ([\d.]+)%.*?decreased ([\d.]+)% and ([\d.]+)%', en_b)
+assert m, en_b
+g = m.groups()
+A['ar.s1.news.r2c0.p1.0'] = (f'تراجع المؤشر العام بنسبة {g[0]}% ({g[1]} نقطة) ليغلق عند {g[2]} نقطة. وارتفعت قيمة التداول بنسبة {g[3]}% مقارنة بالجلسة السابقة. '
+    f'وكان قطاع {SA["TFBI"]} أكبر الخاسرين بتراجعه بنسبة {g[4]}%. ومن بين الأسهم الأكثر انخفاضاً، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة {g[5]}%، '
+    f'تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، بانخفاضهما بنسبة {g[6]}% و{g[7]}% على التوالي. (تداول)')
+LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet: same figures; names companies.csv Long Name - Arabic + ticker; sector Tadawul Arabic; wording Claude translation (history AR bullets have no fixed frame)'))
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec:
         A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')
