@@ -173,13 +173,20 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
   once the data readers are built and approved.
 
-### A2c. Chart designs (from the team's "DMW Graphs - EN/AR.pptx", 9 Dec 2026)
+### A2c. Chart designs (9 Dec 2026, redesigned to the deck theme with Saad)
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
+Deck colors: navy #002060, text #241F20, rules #D9D9D9, light blue #BDD6EE, grey labels #7F7F7F,
+green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-charts-v2.py.
 1. TASI Performance (slide 1, left):
-   - TASI close: light-blue line (#61A8FF), left axis "#,##0".
-   - Value traded in SAR bn (Saad, 9 Dec 2026: matches the TASI card), right axis 0 to 20. Cards keep their own units: TASI bn, Nomu mn.
-   - 52W High and 52W Low: dotted green and dotted red lines across the chart.
-   - Date axis "mmm-yy", one label a month, vertical. Legend on top. Labels 7 pt.
+   - TASI close: navy line, left axis "#,##0", from the nearest 1,000 below the low to the nearest
+     1,000 above the high, a label every 1,000. Navy tag with the last close at the line's end.
+   - Value traded in SAR bn (Saad, 9 Dec 2026: matches the TASI card), light-blue area, right axis
+     0 to 20. Cards keep their own units: TASI bn, Nomu mn.
+   - 52W High and 52W Low: dashed green and dashed red lines across the chart; highest and lowest
+     close in the 52 weeks to the latest session.
+   - Light grey horizontal gridlines. Date axis "mmm-yy", a label each quarter, horizontal.
+   - Legend on one line, centered on top, title case: "TASI", "Value Traded, SAR bn (RHS)",
+     "52W High", "52W Low" (no values). Labels 6 pt grey.
    - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
 2. Historical Tadawul P/E & DY (slide 1, right):
    - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
@@ -187,10 +194,14 @@ Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Fon
    - DY: smooth grey line, right axis "DY(%)" one decimal.
    - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
    - DY: left EMPTY for now (Saad, 9 Dec 2026). OPEN item to solve later: no source found ("dmw data.xlsx" has none; Tadawul publishes none; team history = Bloomberg SASEIDX Index GROSS_AGGTE_DVD_YLD, 2 Jan 2010 to 6 Nov 2025 only).
+   - This chart keeps the team design until its data is solved; restyle to the deck theme then.
 3. Sector Performance YTD (slide 3):
-   - Columns for the 5 best and 5 worst of the 22 sectors by YTD %, best to worst.
-   - Navy (#002060) when YTD is up, red (#FF0000) when down. Value label on each column, 0.0%.
-   - Vertical sector labels under the axis. Left axis 0.0%. No legend. Labels 6 pt.
+   - Horizontal bars for the 5 best and 5 worst of the 22 sectors by YTD %, best at the top.
+   - YTD % = latest close / last close of the previous year - 1, from each sector's history.
+   - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
+   - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
+   - Sector names = short names from Mapping.xlsx, sheet appendix, column "Preferred sector".
+   - Labels 6 pt. No legend.
 - Arabic deck: the same three charts with Arabic labels.
 
 ### A2b. Schedule and Desktop copies

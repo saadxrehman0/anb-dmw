@@ -54,8 +54,6 @@ SHORT={'Banks': 'Banks', 'Capital Goods': 'Capital Goods', 'Consumer Durables & 
 ax.set_yticks(ys); ax.set_yticklabels([SHORT[k] for k,_ in sel],fontsize=6,color=TXT)
 ax.invert_yaxis(); ax.axvline(0,color=GRY,lw=0.6)
 ax.axhline(4.8,color=RULE,lw=0.5,ls=(0,(2,2)))
-ax.text(1.0,-0.95,'Top 5',transform=ax.get_yaxis_transform(),ha='right',fontsize=6,color=GRY)
-ax.text(1.0,4.85,'Bottom 5',transform=ax.get_yaxis_transform(),ha='right',va='top',fontsize=6,color=GRY)
 m=max(abs(min(vals)),max(vals)); ax.set_xlim(min(vals)*1.22, max(max(vals)*1.6,12))
 ax.xaxis.set_major_formatter(FuncFormatter(lambda a,p:f'{a:.0f}%')); ax.tick_params(axis='x',labelsize=6,colors=GRY); ax.grid(axis='x',color=RULE,lw=0.4); ax.set_axisbelow(True); ax.tick_params(length=0)
 for s in ax.spines.values(): s.set_visible(False)
