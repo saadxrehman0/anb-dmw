@@ -173,6 +173,25 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
   once the data readers are built and approved.
 
+### A2c. Chart designs (from the team's "DMW Graphs - EN/AR.pptx", 9 Dec 2026)
+Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
+1. TASI Performance (slide 1, left):
+   - TASI close: light-blue line (#61A8FF), left axis "#,##0".
+   - Value traded (SAR mn): grey area, right axis 0 to 20,000, step 4,000, legend "Val RHS (SAR mn)".
+   - 52W High and 52W Low: dotted green and dotted red lines across the chart.
+   - Date axis "mmm-yy", one label a month, vertical. Legend on top. Labels 7 pt.
+   - OPEN: the window's start date (1 Jan 2025 in the team file) is fixed or rolls.
+2. Historical Tadawul P/E & DY (slide 1, right):
+   - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
+   - DY: smooth grey line, right axis "DY(%)" one decimal.
+   - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
+   - OPEN: where the DY series lives and its source.
+3. Sector Performance YTD (slide 3):
+   - Columns for the 5 best and 5 worst of the 22 sectors by YTD %, best to worst.
+   - Navy (#002060) when YTD is up, red (#FF0000) when down. Value label on each column, 0.0%.
+   - Vertical sector labels under the axis. Left axis 0.0%. No legend. Labels 6 pt.
+- Arabic deck: the same three charts with Arabic labels.
+
 ### A2b. Schedule and Desktop copies
 Evening before:
 - The calendar stage saves Argaam's calendar for the coming days.
