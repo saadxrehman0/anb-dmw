@@ -695,4 +695,5 @@ Sector tables (Saad, 5:21 PM): normal mornings copy Last Close, 1D % and YTD % f
 No-wrap rule (Saad, 5:31 PM): no table row on slides 1 to 3 wraps; added at the top of H5.
 H5.2 shrink-to-fit removed (Saad, 5:32 PM): text is never shrunk. Open: what to do when a name is wider than its column.
 Sector short names (Saad, 5:42 PM): Tadawul names except Consumer Discretionary and Consumer Staples (the two that did not fit one line).
+Slide 3 (Saad, 5:46-5:47 PM): every Last Close at one decimal (B4.2); EN template slide 3 name columns all 1.75 in, data columns 0.50/0.45/0.50/0.50 (s3.tasi both halves, s3.markets, s3.global).
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).

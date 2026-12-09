@@ -321,6 +321,7 @@ Cut: the run does not do this.
    notes, even where the source's own math is off.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
+   Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
    consensus variance (I3), and the TASI, Nomu and sector figures below.
