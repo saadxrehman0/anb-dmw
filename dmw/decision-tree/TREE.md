@@ -323,7 +323,7 @@ Cut: the run does not do this.
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
-   consensus variance (I3), and the TASI and Nomu figures on the cards and in Index Performance below.
+   consensus variance (I3), and the TASI, Nomu and sector figures below.
    Scaling to mn or bn is house format. No other exception.
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
@@ -345,6 +345,9 @@ Cut: the run does not do this.
      history CSV. Value Traded shown in SAR mn, one decimal (for example SAR 11.0 mn).
    - Nomu Index Performance: the same DoD, MTD, YTD, Value Traded DoD, 3M, 6M, 1Y, 3Y and 5Y
      rules as TASI, from the run's Nomu history CSV. Every % at one decimal.
+   - Sector % and YTD %, only when Tadawul's Indices Performance page no longer shows that
+     session (E1.3): the same DoD and YTD rules as TASI, from the sector's history CSV. Each
+     close is checked against Tadawul's "Prev. Close" first. Every % at one decimal.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
@@ -563,7 +566,10 @@ Sources, all on saudiexchange.sa, saved by the run each day:
      IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
    - Read from 9:10 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
      session.
-   - The indices-performance dropdown page is not used.
+   - Sector tables (Top Performers and Top Laggards, Sectors): Tadawul's Indices Performance
+     page (main-market-watch/indices-performance), one sector at a time from its dropdown,
+     read before the open: Index Level = Last Close, 1D Return = %, YTD from its "31 Dec.
+     Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
    - No tile check against the Detailed Daily report: each day's figures are appended to the
      dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
 4. Company names: the "Key Constituents" table on the same market summary page lists every

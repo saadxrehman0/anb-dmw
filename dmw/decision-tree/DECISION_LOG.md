@@ -691,4 +691,5 @@ average-vs-previous-average method, with two fixes: no fake Fri/Sat rows (the fi
 6M -17.5% (file -17.6%).
 Nomu card (Saad, 4:54 PM): same rules as the TASI card, from the Nomu history; value in SAR mn.
 Nomu Index Performance (Saad, 4:56 PM): same 9 rules as TASI Index Performance, from the Nomu history.
+Sector tables (Saad, 5:21 PM): normal mornings copy Last Close, 1D % and YTD % from Tadawul's Indices Performance page per sector (E1.3 line "not used" replaced). When that session is no longer shown, B4.4 allows sector DoD and YTD from the sector history CSV, each close checked against Tadawul's Prev. Close.
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
