@@ -68,8 +68,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en.
   It shows all 29 index tiles and the Key Constituents table (E1).
 - Code: Tadawul's number for a listed company.
-- Trading name: the company name Tadawul publishes in its tables, copied exactly. The deck uses
-  trading names (H5).
+- Trading name: the company name Tadawul publishes in its tables, copied exactly. Slide 3 tables
+  use trading names (H5); the TASI bullet uses Long Name + Bloomberg ticker (E3).
 - House format: the fixed number style: SAR first, mn or bn, one decimal (B4). Scaling a
   number to mn or bn is house format, not a calculation.
 - Economic, Corporate: the deck's two news sections (C5).
@@ -164,6 +164,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
    Sector Performance YTD chart.
+   Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
+   highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
+   5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).
 2. Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled. OPEN: whether it can
    be pulled.
 3. From Yahoo Finance: whatever it covers of International Markets, Regional Markets,
@@ -172,6 +175,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    forward P/E and every item Yahoo does not cover.
    On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
    International Markets, Regional Markets, Commodity Prices, Interest Rates, and sector forward P/E.
+5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
+   day, year). History DB printed dates, 100 of 100.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
   once the data readers are built and approved.
 
@@ -697,6 +702,15 @@ Sector:
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
+- Sector sentence (after the trading value sentence): "The [sector] sector was the top gainer,
+  [sector verb] X%." on an up day, "... was the top laggard, [sector verb] X%." on a down day.
+  The sector is Tadawul's full sector name. Two tied sectors: "The A and B sectors were the top
+  laggards, falling X%." Example, 9 Dec 2026: "The Food & Beverages sector was the top laggard,
+  falling 2.1%." History DB: last 30 editions all use this frame.
+- Company names in the bullet: Long Name - English + Bloomberg ticker from dmw/data/companies.csv,
+  e.g. "Saudi Cable Co. (SCACO AB)". History DB: 100 of 100 (Saad, 9 Dec 2026).
+- The bullet ends with the credit "(Tadawul)". History DB: 99 of 100.
+- Sentence order: opening, trading value, sector, companies, credit.
 
 ---
 
@@ -986,13 +1000,25 @@ Cut: the run does not do this.
 3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
    Estimate like any other row.
 4. US rows carry the US Eastern date.
-5. Rows run in release-time order, as investing.com lists them (Saad, 9 Dec 2026).
+5. Saudi rows come first, then US rows in release-time order, as investing.com lists them
+   (Saad, 9 Dec 2026; Saudi first: history DB, 28 of 28 editions with both).
 6. Saudi rows: Prior = the previous period's figure as the official publisher FIRST printed it
    (GASTAT release for CPI, Trade, Industrial Production, GDP and the rest; SAMA's Reserve Assets
    file, sama.gov.sa reserve_assets page, for Official Reserve Assets). Later revisions are ignored.
    Estimate shows "-". Example: 10 Dec 2026 Industrial Production (Oct) Prior = Sep first print
    -10.9%. Checked against history: IPI Jun -16.3, Jul -8.1, Aug -23.5; Trade Aug 15,598.1M;
    Reserves Jun-Oct 2026 all match (Saad, 9 Dec 2026).
+7. A US row with no forecast on investing.com shows "-" as Estimate (history DB: all 42 auction
+   rows).
+
+### L4. How calendar rows are written (from the history DB, 9 Dec 2026, at Saad's request)
+1. Date column: dd-Mmm-yy, e.g. 10-Dec-26 (652 of 654 rows).
+2. Event wording, e.g. "Eligibility for Cash Dividend (SAR 2.00/sh)" and "Cash Dividend
+   Distribution (SAR 2.00/sh)"; SAR per share always at 2 decimals (285 of 286).
+3. Economic event names: "US " or "KSA " before the release name, with the period dropped,
+   e.g. "US CPI (YoY)", "KSA Industrial Production YoY" (259 of 265).
+4. Prior and Estimate at one decimal, units kept: 181K shows 181.0K, 5.441% shows 5.4% (115 of 117
+   K/M/B figures).
 
 ---
 

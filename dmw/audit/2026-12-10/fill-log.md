@@ -1,6 +1,6 @@
 # 10 Dec 2026 audit edition: fill log
 
-Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3). Each slot: value and the TREE rule it follows, or TK and why.
+Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
 
 Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
  Tadawul Dividends Calendar (Main, Nomu), General Assembly Calendar (Main, Nomu), Corporate Actions (Main, Nomu);
@@ -187,34 +187,35 @@ Sector ties on the printed 1D %: none.
 | Slide 3 companies | s3.tasi.r32c8.0 | -2.9% | E1.1 % Change as printed; B4.2 1 dp |
 | Slide 3 companies | s3.tasi.r32c9.0 | 4.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r32c10.0 | 49.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
-| TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. TK. Among the top decliners, SAUDI CABLE fell 3.8%, followed by CHEMANOL and FLYNAS, which decreased 3.2% and 3.0%, respectively. TK | E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); B4.4 points and value change from TASI CSV; glossary/H5.1 trading names. TK 1 = sector sentence: E2 picks the sector (Food & Beverages, -2.1%, E3 form "falling") but TREE has no sentence frame (9 Dec text: "The X sector was the top laggard, falling Y%." is not in TREE). TK 2 = closing credit "(Tadawul)": no TREE rule for the TASI bullet credit |
+| TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. The Food & Beverages sector was the top laggard, falling 2.1%. Among the top decliners, Saudi Cable Co. (SCACO AB) fell 3.8%, followed by Methanol Chemicals Co. (CHEMANOL AB) and Flynas Co. (FLYNAS AB), which decreased 3.2% and 3.0%, respectively. (Tadawul) | E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); B4.4 points and value change from TASI CSV. History DB (100 editions): sector frame "The X sector was the top gainer/laggard, <E3 sector verb> Y%." (Tadawul sector name), names Long Name + (Bloomberg ticker) 100/100, credit "(Tadawul)" 99/100 |
 | Charts | s1.chart1 | (SVG chart) | A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026 |
 | Charts | s1.chart2 | (empty) | TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source) |
 | Charts | s3.chart1 | (SVG chart) | A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector |
 | Slide 3 global tables | 144 slots in s3.markets and s3.global | TK | TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo |
-| Event calendar | s2.flow.r6c0.0 | TK | TK: no TREE rule for the date format (9 Dec used dd-Mmm-yy) (source value: 2026-12-10) |
+| Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
-| Event calendar | s2.flow.r6c2.0 | TK | TK: no TREE rule for event wording (history DB form "Eligibility for Cash Dividend (SAR x/sh)") (source value: eligibility date 2026-12-10, dividend ^2.00) |
+| Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |
 | Event calendar | s2.flow.r9c0.0 | Tadawul | B4.8 source line names the sources used |
 | Economic calendar | (left out) |  | L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2) |
-| Economic calendar | s2.flow.r13c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
-| Economic calendar | s2.flow.r13c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: GASTAT: Industrial Production Index, October 2026, 9:00 Riyadh (01:00 US Eastern)) |
+| Economic calendar | s2.flow.r13c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy (652 of 654) |
+| Economic calendar | s2.flow.r13c1.0 | KSA Industrial Production YoY | History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); 9:00 Riyadh (01:00 US Eastern) |
 | Economic calendar | s2.flow.r13c3.0 | -10.9% | L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-" |
 | Economic calendar | s2.flow.r13c4.0 | - | L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-" |
-| Economic calendar | s2.flow.r14c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
-| Economic calendar | s2.flow.r14c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: Core CPI (MoM) (Nov), 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r14c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy (652 of 654) |
+| Economic calendar | s2.flow.r14c1.0 | US Core CPI (MoM) | History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); 08:30 ET, 3 stars |
 | Economic calendar | s2.flow.r14c3.0 | 0.3% | L3.1 3-star, series in history (US Core CPI (MoM)) |
 | Economic calendar | s2.flow.r14c4.0 | 0.2% | L3.1 3-star, series in history (US Core CPI (MoM)) |
-| Economic calendar | s2.flow.r15c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
-| Economic calendar | s2.flow.r15c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: CPI (YoY) (Nov), 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r15c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy (652 of 654) |
+| Economic calendar | s2.flow.r15c1.0 | US CPI (YoY) | History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); 08:30 ET, 3 stars |
 | Economic calendar | s2.flow.r15c3.0 | 3.7% | L3.1 3-star, series in history (US CPI (YoY)) |
 | Economic calendar | s2.flow.r15c4.0 | 3.7% | L3.1 3-star, series in history (US CPI (YoY)) |
-| Economic calendar | s2.flow.r15bc0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
-| Economic calendar | s2.flow.r15bc1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: Initial Jobless Claims, 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r15bc0.0 | 10-Dec-26 | History DB: dd-Mmm-yy (652 of 654) |
+| Economic calendar | s2.flow.r15bc1.0 | US Initial Jobless Claims | History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); 08:30 ET, 3 stars |
 | Economic calendar | s2.flow.r15bc3.0 | 181.0K | L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K |
 | Economic calendar | s2.flow.r15bc4.0 | 192.0K | L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K |
-| Economic calendar | s2.flow.r15cc0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
-| Economic calendar | s2.flow.r15cc1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: 30-Year Bond Auction, 13:00 ET, 3 stars) |
-| Economic calendar | s2.flow.r15cc3.0 | 5.4% | L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441% |
-| Economic calendar | s2.flow.r15cc4.0 | TK | TK: B4.3 no source number: investing.com shows no forecast (L3.6 "-" is for Saudi rows only) |
+| Economic calendar | s2.flow.r15cc0.0 | 10-Dec-26 | History DB: dd-Mmm-yy (652 of 654) |
+| Economic calendar | s2.flow.r15cc1.0 | US 30-Year Bond Auction | History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); 13:00 ET, 3 stars |
+| Economic calendar | s2.flow.r15cc3.0 | 5.4% | L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%; Estimate "-": history shows "-" on all 42 auction rows |
+| Economic calendar | s2.flow.r15cc4.0 | - | L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%; Estimate "-": history shows "-" on all 42 auction rows |
+| Slide 1 date | s1.title.r1c3.0 | Thursday, December 10, 2026 | History DB printed_date: Weekday, Month D, YYYY (edition date) |
 | Economic calendar | s2.flow.r16c0.0 | GASTAT, Investing.com | B4.8 sources actually used |

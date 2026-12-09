@@ -108,19 +108,25 @@ open_s = f"TASI {FIRST[band(d)][dn]} {pct(abs(d))} ({num(pts, 1)} points) to clo
 vchg = pt[3]
 val_s = f"Trading value {'increased' if vchg >= 0 else 'decreased'} by {pct(abs(vchg))} compared with the previous session."
 lag = dd['losers' if dn else 'gainers'][:3]
-cp = [f(x[3]) for x in lag]; nm = [x[1] for x in lag]
+CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+cp = [f(x[3]) for x in lag]; nm = [f"{CO[x[0]]['Long Name - English']} ({CO[x[0]]['Bloomberg Ticker']})" for x in lag]  # history: Long Name + (ticker), 100 of 100
 b0, b1, b2 = (band(x) for x in cp)
 if b1 == b2:
     comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} {FIRST[b0][dn]} {pct(abs(cp[0]))}, followed by {nm[1]} and {nm[2]}, which {WHICH[b1][dn]} {pct(abs(cp[1]))[:-1]}% and {pct(abs(cp[2]))}, respectively."
 else:
     comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} and {nm[1]} {FIRST[b0][dn]} {pct(abs(cp[0]))} and {pct(abs(cp[1]))}, respectively, followed by {nm[2]}, which {WHICH[b2][dn]} {pct(abs(cp[2]))}."
-topsec = (bot if dn else top)[0]
-bullet = f"{open_s} {val_s} TK. {comp} TK"
+SECF = [('edging up', 'edging down'), ('rising', 'falling'), ('jumping', 'slumping'), ('surging', 'plunging')]
+lead = (bot if dn else top); tied = [z for z in lead if pct(z[2]) == pct(lead[0][2])]
+role = 'top laggard' if dn else 'top gainer'
+if len(tied) == 1:
+    sec_s = f"The {tied[0][0]} sector was the {role}, {SECF[band(tied[0][2])][dn]} {pct(abs(tied[0][2]))}."
+else:
+    sec_s = f"The {' and '.join(z[0] for z in tied)} sectors were the {role}s, {SECF[band(tied[0][2])][dn]} {pct(abs(tied[0][2]))}."
+bullet = f"{open_s} {val_s} {sec_s} {comp} (Tadawul)"
 fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
      'E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); '
-     'B4.4 points and value change from TASI CSV; glossary/H5.1 trading names. TK 1 = sector sentence: E2 picks the sector '
-     f'({topsec[0]}, {pct(topsec[2])}, E3 form "{"falling" if dn else "rising"}") but TREE has no sentence frame (9 Dec text: '
-     '"The X sector was the top laggard, falling Y%." is not in TREE). TK 2 = closing credit "(Tadawul)": no TREE rule for the TASI bullet credit')
+     'B4.4 points and value change from TASI CSV. History DB (100 editions): sector frame "The X sector was the top '
+     'gainer/laggard, <E3 sector verb> Y%." (Tadawul sector name), names Long Name + (Bloomberg ticker) 100/100, credit "(Tadawul)" 99/100')
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
@@ -141,26 +147,27 @@ CAL = """Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
  Argaam calendar (marketid 3); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar;
  investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time)."""
 # Event calendar: one row on 10 Dec (Nomu 9601 eligibility SAR 2.00; Argaam agrees: ALRASHEED)
-tk('Event calendar', 's2.flow.r6c0.0', 'no TREE rule for the date format (9 Dec used dd-Mmm-yy)', '2026-12-10')
+fill('Event calendar', 's2.flow.r6c0.0', '10-Dec-26', 'History DB: dd-Mmm-yy on 652 of 654 calendar rows')
 fill('Event calendar', 's2.flow.r6c1.0', 'Mohammed Hadi Al Rasheed and Partners Co.', 'L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary)')
-tk('Event calendar', 's2.flow.r6c2.0', 'no TREE rule for event wording (history DB form "Eligibility for Cash Dividend (SAR x/sh)")', 'eligibility date 2026-12-10, dividend ^2.00')
+fill('Event calendar', 's2.flow.r6c2.0', 'Eligibility for Cash Dividend (SAR 2.00/sh)', 'History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286)')
 fill('Event calendar', 's2.flow.r9c0.0', 'Tadawul', 'B4.8 source line names the sources used')
 # Economic calendar: 5 rows in release-time order (L3.5)
 ECON = [  # (slot row, source name, release time, prior, estimate, rule)
-    ('r13', 'GASTAT: Industrial Production Index, October 2026', '9:00 Riyadh (01:00 US Eastern)', '-10.9%', '-', 'L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-"'),
-    ('r14', 'investing.com: Core CPI (MoM) (Nov)', '08:30 ET, 3 stars', '0.3%', '0.2%', 'L3.1 3-star, series in history (US Core CPI (MoM))'),
-    ('r15', 'investing.com: CPI (YoY) (Nov)', '08:30 ET, 3 stars', '3.7%', '3.7%', 'L3.1 3-star, series in history (US CPI (YoY))'),
-    ('r15b', 'investing.com: Initial Jobless Claims', '08:30 ET, 3 stars', '181.0K', '192.0K', 'L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K'),
-    ('r15c', 'investing.com: 30-Year Bond Auction', '13:00 ET, 3 stars', '5.4%', None, 'L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%'),
+    ('r13', 'KSA Industrial Production YoY', '9:00 Riyadh (01:00 US Eastern)', '-10.9%', '-', 'L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-"'),
+    ('r14', 'US Core CPI (MoM)', '08:30 ET, 3 stars', '0.3%', '0.2%', 'L3.1 3-star, series in history (US Core CPI (MoM))'),
+    ('r15', 'US CPI (YoY)', '08:30 ET, 3 stars', '3.7%', '3.7%', 'L3.1 3-star, series in history (US CPI (YoY))'),
+    ('r15b', 'US Initial Jobless Claims', '08:30 ET, 3 stars', '181.0K', '192.0K', 'L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K'),
+    ('r15c', 'US 30-Year Bond Auction', '13:00 ET, 3 stars', '5.4%', '-', 'L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%; Estimate "-": history shows "-" on all 42 auction rows'),
 ]
 LOG.append(('Economic calendar', '(left out)', '', 'L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; '
             'Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2)'))
 for rid, name, when, prior, est, rule in ECON:
-    tk('Economic calendar', f's2.flow.{rid}c0.0', 'no TREE rule for the date format', '2026-12-10')
-    tk('Economic calendar', f's2.flow.{rid}c1.0', 'no TREE rule for the event name (history adds "US"/"KSA" and drops the period)', f'{name}, {when}')
+    fill('Economic calendar', f's2.flow.{rid}c0.0', '10-Dec-26', 'History DB: dd-Mmm-yy (652 of 654)')
+    fill('Economic calendar', f's2.flow.{rid}c1.0', name, f'History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); {when}')
     fill('Economic calendar', f's2.flow.{rid}c3.0', prior, rule)
     if est is None: tk('Economic calendar', f's2.flow.{rid}c4.0', 'B4.3 no source number: investing.com shows no forecast (L3.6 "-" is for Saudi rows only)')
     else: fill('Economic calendar', f's2.flow.{rid}c4.0', est, rule)
+fill('Slide 1 date', 's1.title.r1c3.0', 'Thursday, December 10, 2026', 'History DB printed_date: Weekday, Month D, YYYY (edition date)')
 fill('Economic calendar', 's2.flow.r16c0.0', 'GASTAT, Investing.com', 'B4.8 sources actually used')
 
 # rows: Event table carries 1 row (delete r7, r8); Economic table 5 rows (add r15b, r15c) (B4.7, L table rule)
@@ -187,8 +194,8 @@ out = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude
 open(f'{OUT}/index.html', 'w').write(out)
 
 # ---------- log ----------
-L = ['# 10 Dec 2026 audit edition: fill log', '', 'Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3). '
-     'Each slot: value and the TREE rule it follows, or TK and why.', '', CAL, '',
+L = ['# 10 Dec 2026 audit edition: fill log', '', 'Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3), plus the history DB where Saad asked (9 Dec 11 PM PKT). '
+     'Each slot: value and the TREE rule or history count it follows, or TK and why.', '', CAL, '',
      f'Sector ties on the printed 1D %: {ties or "none"}.', '', '| Area | Slot | Value | Rule |', '|---|---|---|---|']
 for a, s, v, r in LOG:
     v = v if not v.startswith('data:') else '(SVG chart)'
