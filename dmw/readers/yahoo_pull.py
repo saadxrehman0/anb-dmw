@@ -80,11 +80,18 @@ def main():
         # previous close: Yahoo's bar ON the CSV's last date. Gulf and MSCI series skip days on Yahoo
         # (9 Dec test: ADX's bar before 9 Dec was 7 Dec), so a missing bar falls back to fast_info.
         prev_y = float(s[csv_prev[0]]) if s is not None and csv_prev and csv_prev[0] in s.index else None
-        if prev_y is None or close is None:
+        bar_ok = prev_y is not None and csv_prev and abs(prev_y - csv_prev[1]) <= TOL
+        if not bar_ok or close is None:
+            # Yahoo's daily bars for Gulf and MSCI rows are shifted a day (9 Dec test: ADX bar dated 8 Dec
+            # = the 7 Dec close; MSCI EM 1477.59 vs 1488.39); the quote panel's previous close is right.
             fi = yf.Ticker(t).fast_info
-            prev_y = prev_y if prev_y is not None else fi.get('previousClose')
-            close = close if close is not None else fi.get('lastPrice')
-            rec['note'] = 'fast_info used'
+            if not bar_ok:
+                prev_y = fi.get('previousClose')
+                close = fi.get('lastPrice')
+                rec['note'] = 'quote (fast_info) used: daily bar did not tie'
+            else:
+                close = fi.get('lastPrice')
+                rec['note'] = 'close from quote (fast_info)'
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
         if not ended:
