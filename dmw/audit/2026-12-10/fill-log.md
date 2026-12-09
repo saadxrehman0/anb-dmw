@@ -1,0 +1,220 @@
+# 10 Dec 2026 audit edition: fill log
+
+Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3). Each slot: value and the TREE rule it follows, or TK and why.
+
+Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
+ Tadawul Dividends Calendar (Main, Nomu), General Assembly Calendar (Main, Nomu), Corporate Actions (Main, Nomu);
+ Argaam calendar (marketid 3); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar;
+ investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time).
+
+Sector ties on the printed 1D %: none.
+
+| Area | Slot | Value | Rule |
+|---|---|---|---|
+| TASI card | s1.cards.r2c1.0 | 10,127.69 | B4.4 TASI close at 2 decimals, from TASI CSV |
+| TASI card | s1.cards.r2c1.1 | -0.5% | B4.4 TASI DoD % |
+| TASI card | s1.cards.r3c1.0 | SAR 2.5 bn | B4.2 house format (SAR bn, 1 dp), A2c.1 TASI card in bn |
+| TASI card | s1.cards.r4c1.0 | -3.5% | B4.4 TASI YTD % |
+| Index Performance TASI | s1.index.r5c0.0 | -0.5% | B4.4 TASI DoD |
+| Index Performance TASI | s1.index.r5c1.0 | 0.1% | B4.4 TASI MTD |
+| Index Performance TASI | s1.index.r5c2.0 | -3.5% | B4.4 TASI YTD |
+| Index Performance TASI | s1.index.r5c3.0 | 0.4% | B4.4 TASI Value Traded DoD |
+| Index Performance TASI | s1.index.r5c4.0 | -18.2% | B4.4 TASI Value Traded 3M |
+| Index Performance TASI | s1.index.r5c5.0 | -18.8% | B4.4 TASI Value Traded 6M |
+| Index Performance TASI | s1.index.r5c6.0 | -5.3% | B4.4 TASI 1Y |
+| Index Performance TASI | s1.index.r5c7.0 | -9.8% | B4.4 TASI 3Y |
+| Index Performance TASI | s1.index.r5c8.0 | -7.4% | B4.4 TASI 5Y |
+| Nomu card | s1.cards.r2c5.0 | 21,330.62 | B4.4 Nomu card: same Close rule (2 dp) |
+| Nomu card | s1.cards.r2c5.1 | -0.2% | B4.4 Nomu card DoD % |
+| Nomu card | s1.cards.r3c5.0 | SAR 8.3 mn | B4.4 Nomu Value Traded in SAR mn, 1 dp |
+| Nomu card | s1.cards.r4c5.0 | -8.4% | B4.4 Nomu card YTD % |
+| Index Performance Nomu | s1.index.r5c9.0 | -0.2% | B4.4 Nomu DoD |
+| Index Performance Nomu | s1.index.r5c10.0 | 0.4% | B4.4 Nomu MTD |
+| Index Performance Nomu | s1.index.r5c11.0 | -8.4% | B4.4 Nomu YTD |
+| Index Performance Nomu | s1.index.r5c12.0 | -24.5% | B4.4 Nomu Value Traded DoD |
+| Index Performance Nomu | s1.index.r5c13.0 | 25.7% | B4.4 Nomu Value Traded 3M |
+| Index Performance Nomu | s1.index.r5c14.0 | -24.6% | B4.4 Nomu Value Traded 6M |
+| Index Performance Nomu | s1.index.r5c15.0 | -10.8% | B4.4 Nomu 1Y |
+| Index Performance Nomu | s1.index.r5c16.0 | -10.9% | B4.4 Nomu 3Y |
+| Index Performance Nomu | s1.index.r5c17.0 | -9.6% | B4.4 Nomu 5Y |
+| Slide 3 sectors | s3.tasi.r4c0.0 | REITs | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r4c1.0 | 2,516.9 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r4c2.0 | 0.4% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r4c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r4c4.0 | -13.9% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r5c0.0 | Telecommunication Services | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r5c1.0 | 8,132.9 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r5c2.0 | 0.3% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r5c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r5c4.0 | -7.2% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r6c0.0 | Energy | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r6c1.0 | 5,123.3 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r6c2.0 | -0.2% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r6c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r6c4.0 | 12.7% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r7c0.0 | Banks | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r7c1.0 | 11,873.4 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r7c2.0 | -0.2% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r7c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r7c4.0 | -3.1% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r8c0.0 | Consumer Durables & Apparel | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r8c1.0 | 2,850.7 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r8c2.0 | -0.3% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r8c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r8c4.0 | -19.4% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r12c0.0 | Food & Beverages | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r12c1.0 | 4,037.2 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r12c2.0 | -2.1% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r12c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r12c4.0 | -7.1% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r13c0.0 | Capital Goods | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r13c1.0 | 12,105.9 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r13c2.0 | -1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r13c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r13c4.0 | -18.9% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r14c0.0 | Pharma, Biotech & Life Science | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r14c1.0 | 3,787.0 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r14c2.0 | -1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r14c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r14c4.0 | -13.4% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r15c0.0 | Transportation | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r15c1.0 | 3,594.5 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r15c2.0 | -1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r15c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r15c4.0 | -27.2% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r16c0.0 | Health Care Equipment & Svc | E1.3 Tadawul sector name; H5.3 two short names |
+| Slide 3 sectors | s3.tasi.r16c1.0 | 7,833.5 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
+| Slide 3 sectors | s3.tasi.r16c2.0 | -1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r16c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
+| Slide 3 sectors | s3.tasi.r16c4.0 | -20.6% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r4c6.0 | MEFIC REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r4c7.0 | 2.9 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r4c8.0 | 9.8% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r4c9.0 | 3.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r4c10.0 | 8.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r5c6.0 | AL AZIZIAH REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r5c7.0 | 3.8 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r5c8.0 | 7.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r5c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r5c10.0 | 0.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r6c6.0 | SUMOU | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r6c7.0 | 30.0 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r6c8.0 | 6.1% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r6c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r6c10.0 | 6.4 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r7c6.0 | LIVA | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r7c7.0 | 14.8 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r7c8.0 | 5.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r7c9.0 | 0.8 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r7c10.0 | 12.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r8c6.0 | ALISTITHMAR REIT | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r8c7.0 | 6.7 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r8c8.0 | 4.5% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r8c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r8c10.0 | 1.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r12c6.0 | SAUDI CABLE | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r12c7.0 | 203.0 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r12c8.0 | -3.8% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r12c9.0 | 0.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r12c10.0 | 5.9 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r13c6.0 | CHEMANOL | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r13c7.0 | 20.3 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r13c8.0 | -3.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r13c9.0 | 0.1 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r13c10.0 | 1.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r14c6.0 | FLYNAS | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r14c7.0 | 39.9 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r14c8.0 | -3.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r14c9.0 | 0.3 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r14c10.0 | 11.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r15c6.0 | GACO | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r15c7.0 | 11.8 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r15c8.0 | -3.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r15c9.0 | 0.2 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r15c10.0 | 2.1 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r16c6.0 | MRNA | A2.1/E1.1 Top Laggards - Companies = Detailed Daily Top Losers; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r16c7.0 | 7.6 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r16c8.0 | -2.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r16c9.0 | 0.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r16c10.0 | 0.4 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r20c6.0 | ALRAJHI | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r20c7.0 | 60.6 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r20c8.0 | -0.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r20c9.0 | 4.0 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r20c10.0 | 241.8 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r21c6.0 | SNB | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r21c7.0 | 37.0 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r21c8.0 | -0.3% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r21c9.0 | 4.7 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r21c10.0 | 173.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r22c6.0 | SAUDI ARAMCO | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r22c7.0 | 26.7 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r22c8.0 | -0.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r22c9.0 | 3.1 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r22c10.0 | 83.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r23c6.0 | JABAL OMAR | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r23c7.0 | 17.4 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r23c8.0 | -2.0% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r23c9.0 | 3.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r23c10.0 | 69.7 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r24c6.0 | STC | A2.1/E1.1 Value Leaders = Detailed Daily Most Active By Value; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r24c7.0 | 41.3 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r24c8.0 | 0.7% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r24c9.0 | 1.5 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r24c10.0 | 61.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r28c6.0 | AMERICANA | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r28c7.0 | 2.7 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r28c8.0 | -2.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r28c9.0 | 10.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r28c10.0 | 29.2 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r29c6.0 | SAUDI DARB | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r29c7.0 | 1.9 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r29c8.0 | 0.5% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r29c9.0 | 6.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r29c10.0 | 13.3 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r30c6.0 | APC | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r30c7.0 | 5.2 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r30c8.0 | 0.2% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r30c9.0 | 6.6 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r30c10.0 | 34.5 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r31c6.0 | WATANI STEEL | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r31c7.0 | 3.0 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r31c8.0 | -0.7% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r31c9.0 | 5.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r31c10.0 | 17.8 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| Slide 3 companies | s3.tasi.r32c6.0 | EIC | A2.1/E1.1 Volume Leaders = Detailed Daily Most Active By Volume; H5.1 trading name as printed |
+| Slide 3 companies | s3.tasi.r32c7.0 | 9.9 | B4.2 slide 3 Last Close 1 dp |
+| Slide 3 companies | s3.tasi.r32c8.0 | -2.9% | E1.1 % Change as printed; B4.2 1 dp |
+| Slide 3 companies | s3.tasi.r32c9.0 | 4.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
+| Slide 3 companies | s3.tasi.r32c10.0 | 49.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
+| TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. TK. Among the top decliners, SAUDI CABLE fell 3.8%, followed by CHEMANOL and FLYNAS, which decreased 3.2% and 3.0%, respectively. TK | E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); B4.4 points and value change from TASI CSV; glossary/H5.1 trading names. TK 1 = sector sentence: E2 picks the sector (Food & Beverages, -2.1%, E3 form "falling") but TREE has no sentence frame (9 Dec text: "The X sector was the top laggard, falling Y%." is not in TREE). TK 2 = closing credit "(Tadawul)": no TREE rule for the TASI bullet credit |
+| Charts | s1.chart1 | (SVG chart) | A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026 |
+| Charts | s1.chart2 | (empty) | TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source) |
+| Charts | s3.chart1 | (SVG chart) | A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector |
+| Slide 3 global tables | 144 slots in s3.markets and s3.global | TK | TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo |
+| Event calendar | s2.flow.r6c0.0 | TK | TK: no TREE rule for the date format (9 Dec used dd-Mmm-yy) (source value: 2026-12-10) |
+| Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
+| Event calendar | s2.flow.r6c2.0 | TK | TK: no TREE rule for event wording (history DB form "Eligibility for Cash Dividend (SAR x/sh)") (source value: eligibility date 2026-12-10, dividend ^2.00) |
+| Event calendar | s2.flow.r9c0.0 | Tadawul | B4.8 source line names the sources used |
+| Economic calendar | (left out) |  | L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2) |
+| Economic calendar | s2.flow.r13c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
+| Economic calendar | s2.flow.r13c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: GASTAT: Industrial Production Index, October 2026, 9:00 Riyadh (01:00 US Eastern)) |
+| Economic calendar | s2.flow.r13c3.0 | -10.9% | L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-" |
+| Economic calendar | s2.flow.r13c4.0 | - | L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-" |
+| Economic calendar | s2.flow.r14c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
+| Economic calendar | s2.flow.r14c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: Core CPI (MoM) (Nov), 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r14c3.0 | 0.3% | L3.1 3-star, series in history (US Core CPI (MoM)) |
+| Economic calendar | s2.flow.r14c4.0 | 0.2% | L3.1 3-star, series in history (US Core CPI (MoM)) |
+| Economic calendar | s2.flow.r15c0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
+| Economic calendar | s2.flow.r15c1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: CPI (YoY) (Nov), 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r15c3.0 | 3.7% | L3.1 3-star, series in history (US CPI (YoY)) |
+| Economic calendar | s2.flow.r15c4.0 | 3.7% | L3.1 3-star, series in history (US CPI (YoY)) |
+| Economic calendar | s2.flow.r15bc0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
+| Economic calendar | s2.flow.r15bc1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: Initial Jobless Claims, 08:30 ET, 3 stars) |
+| Economic calendar | s2.flow.r15bc3.0 | 181.0K | L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K |
+| Economic calendar | s2.flow.r15bc4.0 | 192.0K | L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K |
+| Economic calendar | s2.flow.r15cc0.0 | TK | TK: no TREE rule for the date format (source value: 2026-12-10) |
+| Economic calendar | s2.flow.r15cc1.0 | TK | TK: no TREE rule for the event name (history adds "US"/"KSA" and drops the period) (source value: investing.com: 30-Year Bond Auction, 13:00 ET, 3 stars) |
+| Economic calendar | s2.flow.r15cc3.0 | 5.4% | L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441% |
+| Economic calendar | s2.flow.r15cc4.0 | TK | TK: B4.3 no source number: investing.com shows no forecast (L3.6 "-" is for Saudi rows only) |
+| Economic calendar | s2.flow.r16c0.0 | GASTAT, Investing.com | B4.8 sources actually used |

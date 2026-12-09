@@ -1,0 +1,198 @@
+"""10 Dec 2026 audit edition (market date 9 Dec 2026): build the empty DMW EN template copy and fill it.
+Rulebook: dmw/decision-tree/TREE.md only. Every fill below names its TREE rule; a slot with no rule
+shows TK and its reason goes to the fill log. Numbers are formatted once by dmw/lib/fmt.py (B4.6).
+Usage: python dmw/audit/2026-12-10-build.py <9 Dec artifact html> <out dir> <charts dir>
+Writes <out>/empty.html (the template: 9 Dec artifact with EDITION cleared and the deleted Event row
+put back), <out>/index.html (10 Dec fill) and dmw/audit/2026-12-10/fill-log.md.
+Inputs: market CSVs (9 Dec rows appended by 2026-12-10-append-0909.py), the 9 Dec Tadawul extracts in
+dmw/audit/data/2026-12-09/, calendar reads listed in CAL below (read 9 Dec evening, built-in browser)."""
+import sys, re, json, csv, base64, datetime as dt
+sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
+BASE, OUT, CH = sys.argv[1:4]
+M = dt.date(2026, 12, 9)
+A = 'dmw/audit/data/2026-12-09/'
+f = lambda s: float(s.replace(',', '').replace('%', '').strip())
+E, LOG = {}, []          # EDITION map; log rows (area, slot(s), value, rule or TK reason)
+def fill(area, slot, val, rule):
+    E[slot] = val; LOG.append((area, slot, val, rule))
+def tk(area, slot, reason, would=''):
+    E[slot] = 'TK'; LOG.append((area, slot, 'TK', 'TK: ' + reason + (f' (source value: {would})' if would else '')))
+
+# ---------- template ----------
+h = open(BASE).read()
+data_m = re.search(r'(<script id="data" type="application/json">)(.*?)(</script>)', h, re.S)
+D = json.loads(data_m.group(2))
+s2 = D['slides'][1]
+tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
+r7 = tr('r7')
+if 's2.flow.r8c0.0' not in s2:                       # put back the Event row deleted on 9 Dec (B4.7)
+    s2 = s2.replace(r7, r7 + r7.replace('s2.flow.r7', 's2.flow.r8'))
+D['slides'][1] = s2
+def put(html, d, edition):
+    html = re.sub(r'(<script id="data" type="application/json">).*?(</script>)', lambda m: m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(2), html, flags=re.S)
+    return re.sub(r'const EDITION=\{.*?\};', lambda m: 'const EDITION=' + json.dumps(edition, ensure_ascii=False) + ';', html, flags=re.S)
+empty = put(h, D, {})
+empty = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', '/* Empty template. The daily fill goes in EDITION. */', empty, flags=re.S)
+open(f'{OUT}/empty.html', 'w').write(empty)
+
+# ---------- inputs ----------
+def series(name):
+    return {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open(f'dmw/data/market/{name}.csv', encoding='utf-8')) if r['Close']}
+T, N = series('TASI'), series('Nomu')
+assert M in T and M in N
+dd = json.load(open(A + 'detailed-daily-extract.json'))
+SEC = json.load(open(A + 'indices-performance-extract.json'))
+
+# ---------- slide 1: cards + Index Performance (B4.4, computed exactly as check_slots.py) ----------
+cs_src = open('dmw/audit/check_slots.py').read()
+calc = cs_src[cs_src.index('def series(name):'):cs_src.index("T = series('TASI')")]
+g = {'D': dt.date, 'M': M, 'csv': csv, 'calendar': __import__('calendar'), 'st': __import__('statistics')}
+exec(calc, g)
+TS, NS = g['series']('TASI'), g['series']('Nomu')
+pt, pn = g['perf'](TS), g['perf'](NS)
+names = ['DoD', 'MTD', 'YTD', 'Value Traded DoD', 'Value Traded 3M', 'Value Traded 6M', '1Y', '3Y', '5Y']
+fill('TASI card', 's1.cards.r2c1.0', num(TS[M][0], 2), 'B4.4 TASI close at 2 decimals, from TASI CSV')
+fill('TASI card', 's1.cards.r2c1.1', pct(pt[0]), 'B4.4 TASI DoD %')
+fill('TASI card', 's1.cards.r3c1.0', 'SAR ' + num(TS[M][1] / 1e9, 1) + ' bn', 'B4.2 house format (SAR bn, 1 dp), A2c.1 TASI card in bn')
+fill('TASI card', 's1.cards.r4c1.0', pct(pt[2]), 'B4.4 TASI YTD %')
+for i, x in enumerate(pt): fill('Index Performance TASI', f's1.index.r5c{i}.0', pct(x), f'B4.4 TASI {names[i]}')
+fill('Nomu card', 's1.cards.r2c5.0', num(NS[M][0], 2), 'B4.4 Nomu card: same Close rule (2 dp)')
+fill('Nomu card', 's1.cards.r2c5.1', pct(pn[0]), 'B4.4 Nomu card DoD %')
+fill('Nomu card', 's1.cards.r3c5.0', 'SAR ' + num(NS[M][1] / 1e6, 1) + ' mn', 'B4.4 Nomu Value Traded in SAR mn, 1 dp')
+fill('Nomu card', 's1.cards.r4c5.0', pct(pn[2]), 'B4.4 Nomu card YTD %')
+for i, x in enumerate(pn): fill('Index Performance Nomu', f's1.index.r5c{9+i}.0', pct(x), f'B4.4 Nomu {names[i]}')
+
+# ---------- slide 3: sector tables (E1.3 copy from Indices Performance; H5.3 names; B4.2 1 dp) ----------
+SHORT = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary', 'Consumer Staples Distribution & Retail': 'Consumer Staples'}
+secs = []
+for code, txt in SEC.items():
+    m = re.match(r"(.+?) (-?[\d,]+\.\d+) (-?[\d.]+)% \|\|", txt)
+    ytd = re.search(r'% Change (-?[\d.,]+)', txt).group(1)
+    secs.append((m.group(1), f(m.group(2)), f(m.group(3)), f(ytd)))
+secs.sort(key=lambda z: -z[2])
+top, bot = secs[:5], sorted(secs, key=lambda z: z[2])[:5]
+ties = [a for a in secs if sum(1 for b in secs if b[2] == a[2]) > 1]
+for rows_, tbl in ((top, range(4, 9)), (bot, range(12, 17))):
+    for (name, lvl, d1, y), r in zip(rows_, tbl):
+        area = 'Slide 3 sectors'
+        fill(area, f's3.tasi.r{r}c0.0', SHORT.get(name, name), 'E1.3 Tadawul sector name; H5.3 two short names')
+        fill(area, f's3.tasi.r{r}c1.0', num(lvl, 1), 'E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp')
+        fill(area, f's3.tasi.r{r}c2.0', pct(d1), 'E1.3 1D Return as printed; B4.2 1 dp')
+        tk(area, f's3.tasi.r{r}c3.0', 'sector forward P/E comes from Saad\'s Bloomberg Excel (A2.4), not given yet')
+        fill(area, f's3.tasi.r{r}c4.0', pct(y), 'E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp')
+
+# ---------- slide 3: company tables (A2.1, E1.1 Detailed Daily; H5.1 trading names; B4.2) ----------
+blocks = (('gainers', range(4, 9), 'Top Performers - Companies = Detailed Daily Top Gainers'),
+          ('losers', range(12, 17), 'Top Laggards - Companies = Detailed Daily Top Losers'),
+          ('val', range(20, 25), 'Value Leaders = Detailed Daily Most Active By Value'),
+          ('vol', range(28, 33), 'Volume Leaders = Detailed Daily Most Active By Volume'))
+for key, rr, what in blocks:
+    for row, r in zip(dd[key], rr):
+        code, name, close, chg, vol, val, mcap = row
+        area = 'Slide 3 companies'
+        fill(area, f's3.tasi.r{r}c6.0', name, f'A2.1/E1.1 {what}; H5.1 trading name as printed')
+        fill(area, f's3.tasi.r{r}c7.0', num(f(close), 1), 'B4.2 slide 3 Last Close 1 dp')
+        fill(area, f's3.tasi.r{r}c8.0', pct(f(chg)), 'E1.1 % Change as printed; B4.2 1 dp')
+        fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
+        fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
+
+# ---------- slide 1: TASI bullet (E2, E3, B4.4) ----------
+def band(x):
+    a = abs(float(pct(x)[:-1]))
+    return 0 if a < 1 else 1 if a < 5 else 2 if a < 9.5 else 3
+FIRST = [('edged up', 'edged down'), ('rose', 'fell'), ('jumped', 'slumped'), ('surged', 'plunged')]
+WHICH = [('inched up', 'inched down'), ('increased', 'decreased'), ('climbed', 'dropped'), ('soared', 'tumbled')]
+d = pt[0]; dn = 1 if float(pct(d)[:-1]) < 0 else 0
+pts = TS[M][0] - g['last_before'](TS, M)
+open_s = f"TASI {FIRST[band(d)][dn]} {pct(abs(d))} ({num(pts, 1)} points) to close at {num(TS[M][0], 2)}."
+vchg = pt[3]
+val_s = f"Trading value {'increased' if vchg >= 0 else 'decreased'} by {pct(abs(vchg))} compared with the previous session."
+lag = dd['losers' if dn else 'gainers'][:3]
+cp = [f(x[3]) for x in lag]; nm = [x[1] for x in lag]
+b0, b1, b2 = (band(x) for x in cp)
+if b1 == b2:
+    comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} {FIRST[b0][dn]} {pct(abs(cp[0]))}, followed by {nm[1]} and {nm[2]}, which {WHICH[b1][dn]} {pct(abs(cp[1]))[:-1]}% and {pct(abs(cp[2]))}, respectively."
+else:
+    comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} and {nm[1]} {FIRST[b0][dn]} {pct(abs(cp[0]))} and {pct(abs(cp[1]))}, respectively, followed by {nm[2]}, which {WHICH[b2][dn]} {pct(abs(cp[2]))}."
+topsec = (bot if dn else top)[0]
+bullet = f"{open_s} {val_s} TK. {comp} TK"
+fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
+     'E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); '
+     'B4.4 points and value change from TASI CSV; glossary/H5.1 trading names. TK 1 = sector sentence: E2 picks the sector '
+     f'({topsec[0]}, {pct(topsec[2])}, E3 form "{"falling" if dn else "rising"}") but TREE has no sentence frame (9 Dec text: '
+     '"The X sector was the top laggard, falling Y%." is not in TREE). TK 2 = closing credit "(Tadawul)": no TREE rule for the TASI bullet credit')
+
+# ---------- charts (A2c) ----------
+svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), 'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026')
+LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source)'))
+fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector')
+
+# ---------- slide 3 global tables: A2.4 Saad's Excel ----------
+gl = sorted(k for k in json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1)) if k.startswith(('s3.markets.', 's3.global.')))
+for k in gl: E[k] = 'TK'
+LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.global', 'TK',
+            "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
+            'morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo'))
+
+# ---------- calendars (L1, L2, L3) ----------
+CAL = """Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
+ Tadawul Dividends Calendar (Main, Nomu), General Assembly Calendar (Main, Nomu), Corporate Actions (Main, Nomu);
+ Argaam calendar (marketid 3); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar;
+ investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time)."""
+# Event calendar: one row on 10 Dec (Nomu 9601 eligibility SAR 2.00; Argaam agrees: ALRASHEED)
+tk('Event calendar', 's2.flow.r6c0.0', 'no TREE rule for the date format (9 Dec used dd-Mmm-yy)', '2026-12-10')
+fill('Event calendar', 's2.flow.r6c1.0', 'Mohammed Hadi Al Rasheed and Partners Co.', 'L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary)')
+tk('Event calendar', 's2.flow.r6c2.0', 'no TREE rule for event wording (history DB form "Eligibility for Cash Dividend (SAR x/sh)")', 'eligibility date 2026-12-10, dividend ^2.00')
+fill('Event calendar', 's2.flow.r9c0.0', 'Tadawul', 'B4.8 source line names the sources used')
+# Economic calendar: 5 rows in release-time order (L3.5)
+ECON = [  # (slot row, source name, release time, prior, estimate, rule)
+    ('r13', 'GASTAT: Industrial Production Index, October 2026', '9:00 Riyadh (01:00 US Eastern)', '-10.9%', '-', 'L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-"'),
+    ('r14', 'investing.com: Core CPI (MoM) (Nov)', '08:30 ET, 3 stars', '0.3%', '0.2%', 'L3.1 3-star, series in history (US Core CPI (MoM))'),
+    ('r15', 'investing.com: CPI (YoY) (Nov)', '08:30 ET, 3 stars', '3.7%', '3.7%', 'L3.1 3-star, series in history (US CPI (YoY))'),
+    ('r15b', 'investing.com: Initial Jobless Claims', '08:30 ET, 3 stars', '181.0K', '192.0K', 'L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K'),
+    ('r15c', 'investing.com: 30-Year Bond Auction', '13:00 ET, 3 stars', '5.4%', None, 'L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%'),
+]
+LOG.append(('Economic calendar', '(left out)', '', 'L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; '
+            'Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2)'))
+for rid, name, when, prior, est, rule in ECON:
+    tk('Economic calendar', f's2.flow.{rid}c0.0', 'no TREE rule for the date format', '2026-12-10')
+    tk('Economic calendar', f's2.flow.{rid}c1.0', 'no TREE rule for the event name (history adds "US"/"KSA" and drops the period)', f'{name}, {when}')
+    fill('Economic calendar', f's2.flow.{rid}c3.0', prior, rule)
+    if est is None: tk('Economic calendar', f's2.flow.{rid}c4.0', 'B4.3 no source number: investing.com shows no forecast (L3.6 "-" is for Saudi rows only)')
+    else: fill('Economic calendar', f's2.flow.{rid}c4.0', est, rule)
+fill('Economic calendar', 's2.flow.r16c0.0', 'GASTAT, Investing.com', 'B4.8 sources actually used')
+
+# rows: Event table carries 1 row (delete r7, r8); Economic table 5 rows (add r15b, r15c) (B4.7, L table rule)
+s2 = D['slides'][1]
+s2 = s2.replace(tr('r8') if 's2.flow.r8c0.0' in s2 else '', '', 1)
+s2 = s2.replace(tr('r7'), '', 1)
+r15 = tr('r15')
+s2 = s2.replace(r15, r15 + r15.replace('s2.flow.r15', 's2.flow.r15b') + r15.replace('s2.flow.r15', 's2.flow.r15c'))
+D['slides'][1] = s2
+specs = {s['id']: s for s in D['slots']}
+for rid in ('r15b', 'r15c'):
+    for c in ('c0', 'c1', 'c3', 'c4'):
+        sp = dict(specs[f's2.flow.r15{c}.0']); sp['id'] = f's2.flow.{rid}{c}.0'; D['slots'].append(sp)
+D['slots'] = [s for s in D['slots'] if not re.match(r's2\.flow\.r[78]c', s['id'])]
+
+out = put(h, D, E)
+# glossary: a TK is shown in yellow on the slide (the template had no TK style)
+out = out.replace("el.textContent=v==null?'':String(v);", "el.textContent=v==null?'':String(v);el.style.background=String(v)==='TK'?'#FFFF00':'';")
+out = out.replace("function signColor(v){const t=String(v).trim();", "function signColor(v){const t=String(v).trim();if(t==='TK')return SIGN.zero;")
+assert out.count("'#FFFF00'") == 1 and out.count("if(t==='TK')") == 1
+out = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', '/* 10 Dec 2026 edition (market date 9 Dec 2026), audit fill from TREE.md only. Log: dmw/audit/2026-12-10/fill-log.md */', out, flags=re.S)
+out = out.replace('<title>DMW EN template, slides 1 to 3</title>', '<title>DMW EN, 10 Dec 2026 audit edition</title>')
+out = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="A page-accurate web version of the first three pages of a daily equity market report in English, filled for one edition. Cards, index performance, sector and company tables, charts and calendars carry values; slots the rulebook does not cover show TK in yellow. Hover a cell to read its slot spec.">', out)
+open(f'{OUT}/index.html', 'w').write(out)
+
+# ---------- log ----------
+L = ['# 10 Dec 2026 audit edition: fill log', '', 'Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3). '
+     'Each slot: value and the TREE rule it follows, or TK and why.', '', CAL, '',
+     f'Sector ties on the printed 1D %: {ties or "none"}.', '', '| Area | Slot | Value | Rule |', '|---|---|---|---|']
+for a, s, v, r in LOG:
+    v = v if not v.startswith('data:') else '(SVG chart)'
+    L.append(f'| {a} | {s} | {v.replace("|", "/")} | {r.replace("|", "/")} |')
+open('dmw/audit/2026-12-10/fill-log.md', 'w').write('\n'.join(L) + '\n')
+print(f'{len(E)} slots set ({sum(1 for v in E.values() if v == "TK")} TK); log rows {len(LOG)}')
+print(bullet)

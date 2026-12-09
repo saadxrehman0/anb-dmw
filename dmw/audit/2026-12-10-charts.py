@@ -1,0 +1,79 @@
+"""Charts for the 10 Dec 2026 audit edition (market date 9 Dec), TREE A2c designs.
+Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from the repo market
+CSVs (dmw/data/market) up to the market date, and sector short names from Mapping.xlsx appendix.
+Usage: python dmw/audit/2026-12-10-charts.py <market date> <out dir>
+Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
+import csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
+matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
+import matplotlib.pyplot as plt, matplotlib.dates as md
+from matplotlib.ticker import FuncFormatter, MultipleLocator
+M = dt.date.fromisoformat(sys.argv[1]); OUT = sys.argv[2]
+plt.rcParams.update({'font.family': ['Segoe UI', 'Inter', 'DejaVu Sans'], 'svg.fonttype': 'none', 'font.size': 7, 'svg.hashsalt': 'dmw'})
+NAVY, TXT, RULE, LB, GRN, RED, GRY = '#002060', '#241F20', '#D9D9D9', '#BDD6EE', '#00B050', '#FF0000', '#7F7F7F'
+W, H = 3.75, 2.20
+def rows(n):
+    return [(dt.date.fromisoformat(r['Date']), float(r['Close']), float(r['Value (SAR)'] or 'nan'))
+            for r in csv.DictReader(open(f'dmw/data/market/{n}.csv', encoding='utf-8')) if r['Close'] and dt.date.fromisoformat(r['Date']) <= M]
+# --- A2c.1 TASI Performance
+t = rows('TASI'); last = t[-1][0]; assert last == M, f'TASI CSV ends {last}, not {M}'
+win = [r for r in t if r[0] >= dt.date(2025, 1, 1)]
+y52 = [r[1] for r in t if r[0] > last - dt.timedelta(weeks=52)]
+hi, lo = max(y52), min(y52)
+x = [r[0] for r in win]; c = [r[1] for r in win]; v = [r[2] / 1e9 for r in win]
+fig, ax = plt.subplots(figsize=(W, H), dpi=300)
+ax2 = ax.twinx(); ax.set_zorder(ax2.get_zorder() + 1); ax.patch.set_visible(False)
+ax2.fill_between(x, v, color=LB, lw=0, label='Value Traded, SAR bn (RHS)')
+ax2.set_ylim(0, 20); ax2.yaxis.set_major_locator(MultipleLocator(5))
+ax.plot(x, c, color=NAVY, lw=0.9, label='TASI', zorder=5)
+for y, col, lab in ((hi, GRN, '52W High'), (lo, RED, '52W Low')):
+    ax.axhline(y, color=col, lw=0.6, ls=(0, (3, 2)), label=lab)
+ax.annotate(f'{c[-1]:,.0f}', (x[-1], c[-1]), xytext=(3, 0), textcoords='offset points', fontsize=6, color='white', va='center', ha='left',
+            bbox=dict(boxstyle='square,pad=0.15', fc=NAVY, ec='none'), annotation_clip=False)
+ax.set_ylim(math.floor(min(c + [lo]) / 1000) * 1000, math.ceil(max(c + [hi]) / 1000) * 1000)
+ax.yaxis.set_major_locator(MultipleLocator(1000))
+ax.grid(axis='y', color=RULE, lw=0.4); ax.set_axisbelow(True)
+for a in (ax, ax2):
+    a.yaxis.set_major_formatter(FuncFormatter(lambda q, p: f'{q:,.0f}')); a.tick_params(labelsize=6, length=0, colors=GRY)
+    for s in a.spines.values(): s.set_visible(False)
+ax.spines['bottom'].set_visible(True); ax.spines['bottom'].set_color(RULE); ax.spines['bottom'].set_linewidth(0.6)
+ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1, 4, 7, 10])); ax.xaxis.set_major_formatter(md.DateFormatter('%b-%y'))
+ax.set_xlim(x[0], x[-1] + dt.timedelta(days=2))
+h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+fig.legend([h1[0], h2[0]] + h1[1:], [l1[0], l2[0]] + l1[1:], loc='upper center', ncol=4, fontsize=6, frameon=False, bbox_to_anchor=(0.5, 1.0),
+           handlelength=1.4, columnspacing=0.7, handletextpad=0.4, labelcolor=TXT)
+fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
+fig.savefig(f'{OUT}/tasi_perf.svg'); plt.close(fig)
+print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
+# --- A2c.3 Sector Performance YTD
+FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional SVC': 'Commercial and Prof Svc',
+        'Transportation': 'Transportation', 'Consumer Durables & Apparel': 'Consumer Durables and Apparel', 'Consumer Services': 'Consumer Services',
+        'Media and Entertainment': 'Media and Entertainment', 'Consumer Discretionary Distribution & Retail': 'Cons Disc Dist and Retail',
+        'Consumer Staples Distribution & Retail': 'Cons Staples Dist and Retail', 'Food & Beverages': 'Food and Beverages',
+        'Household & Personal Products': 'Household and Personal Products', 'Health Care Equipment & Svc': 'Health Care Equip and Svc',
+        'Pharma, Biotech & Life Science': 'Pharma Biotech and Life Sci', 'Banks': 'Banks', 'Financial Services': 'Financial Services',
+        'Insurance': 'Insurance', 'Software & Services': 'Software and Services', 'Telecommunication Services': 'Telecom Services',
+        'Utilities': 'Utilities', 'REITs': 'REITs', "Real Estate Mgmt & Dev't": 'Real Estate Mgmt and Dev'}
+ws = openpyxl.load_workbook('dmw/lessons/old-files/data/Mapping.xlsx', read_only=True)['appendix']
+SHORT = {str(a).lower(): b for a, b, *_ in list(ws.iter_rows(values_only=True))[1:] if a and b}
+ytd = []
+for tad, f in FILE.items():
+    s = rows(f); assert s[-1][0] == M, f
+    base = [r for r in s if r[0] < dt.date(M.year, 1, 1)][-1][1]
+    ytd.append((SHORT[tad.lower()], (s[-1][1] / base - 1) * 100))
+r = sorted(ytd, key=lambda z: -z[1]); sel = r[:5] + r[-5:]
+fig, ax = plt.subplots(figsize=(W, H), dpi=300)
+ys = [0, 1, 2, 3, 4, 5.6, 6.6, 7.6, 8.6, 9.6]; vals = [v for _, v in sel]
+ax.barh(ys, vals, height=0.62, color=[GRN if v >= 0 else RED for v in vals])
+ax.set_yticks(ys); ax.set_yticklabels([k for k, _ in sel], fontsize=6, color=TXT)
+ax.invert_yaxis(); ax.axvline(0, color=GRY, lw=0.6); ax.axhline(4.8, color=RULE, lw=0.5, ls=(0, (2, 2)))
+ax.set_xlim(math.floor(min(vals) / 10) * 10, max(math.ceil(max(vals) / 10) * 10, 10))
+ax.xaxis.set_major_locator(MultipleLocator(20 if max(vals) - min(vals) > 40 else 10))
+ax.xaxis.set_major_formatter(FuncFormatter(lambda a, p: f'{a:.0f}%')); ax.tick_params(axis='x', labelsize=6, colors=GRY)
+ax.grid(axis='x', color=RULE, lw=0.4); ax.set_axisbelow(True); ax.tick_params(length=0)
+for s in ax.spines.values(): s.set_visible(False)
+fig.subplots_adjust(left=0.30, right=0.98, top=0.93, bottom=0.10)
+fig.canvas.draw(); rr = fig.canvas.get_renderer()
+lw = max(tl.get_window_extent(rr).width for tl in ax.get_yticklabels()) / fig.dpi
+fig.subplots_adjust(left=(lw + 0.12) / W, right=0.96)
+fig.savefig(f'{OUT}/sector_ytd.svg'); plt.close(fig)
+print('Sector YTD chart:', ', '.join(f'{k} {v:.2f}%' for k, v in sel))
