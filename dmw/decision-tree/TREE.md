@@ -1,420 +1,561 @@
-# DMW decision tree (settled by Saad, 6 to 8 Dec 2026)
+# DMW rulebook
 
-Status: all 51 branches settled by Saad (36 changed, 12 approved, 3 cut). Copied from DRAFT.md on 8 Dec 2026; DRAFT.md keeps the working history.
+This file is the rulebook for the ANB Capital Daily Market Watch run. On each run day an
+automated run builds the Daily Market Watch, a PowerPoint report on the Saudi market in
+English (EN) and Arabic (AR), puts copies on Saad's Desktop for review, and delivers the final
+decks, PDFs and a sales email doc. The run follows the branches below exactly and does nothing
+else. Each branch is a short list of IF / ELSE IF / ELSE lines that ends in a fixed action. The
+run messages Saad only where a branch says so. A gap found in a branch is fixed in this file
+with Saad, never asked live during a run. Lines marked OPEN are not settled yet. The history,
+reasons and evidence behind each branch are in DECISION_LOG.md.
 
-How the run uses the tree:
-- Each branch is an if-else. The run follows it exactly and does nothing else.
-- Every branch ends in a fixed action. Telegram questions are rare: only for exceptions
-  Saad has agreed to by name (Saad, 6 Dec 2026). A gap found in a branch is fixed in the
-  tree with Saad here, not asked live during the run.
-- Every default below is copied from an existing written rule. "None written" means
-  no rule existed and Saad sets the default.
+## Glossary
 
-Sources (read 6 Dec 2026, dmw-run main): rules/*.md, orchestrator/prompts/S0-S6 and
-_common.md, orchestrator/stages.json, tasks/ (anb-dmw-daily skill copy), project memory
-dmw-*.md. Each branch names its source.
+- Edition: one day's report: the EN and AR decks, their PDFs and the sales email doc. The
+  edition date is the day it is published.
+- Run: everything the automated system does for one edition, from 9:10 to the final files.
+- Run day: a day the run works (A1).
+- Trading week: Sunday to Thursday.
+- Stage: one job inside the run, done by one agent (for example the news sweep, the TASI
+  section or the builder).
+- Builder: the one stage that writes the PowerPoint files. Every other stage writes its own
+  section file.
+- Session: one trading day of a market. The previous session is the latest trading day before
+  the edition date.
+- Market date: the trading day a Tadawul report covers.
+- Sweep: one pass over the news and results sources to find new items. Sweeps run every
+  10 minutes from 9:10 (A2b).
+- Last sweep: the final sweep of an edition: 10:00, or 10:10 on a results day (A2b).
+- Results day: an edition where one or more results were filed since the last edition (A2b,
+  test at 10:05).
+- Window: the period an item must fall in to be used in this edition: from the previous
+  edition's last sweep to this edition's last sweep (B1).
+- Cut-off: wherever this file says cut-off, it means the end of the window, the time of this
+  edition's last sweep.
+- TK: a placeholder for a figure or text the run does not have. It is shown in yellow on the
+  slide and listed on the TK list. "Flagged" in this file means the same.
+- TK list: the list of every TK in a Desktop copy. It goes with copy 1 and copy 2.
+- News Doc (also "the Doc"): the run's working document for each edition. It holds every
+  candidate item, what ran, the Left out list, and every note a branch asks for.
+- Left out list: the part of the news Doc that lists every item not used, with its reason. No
+  item is dropped without a line here.
+- Final check list: the list that goes with the final files. It holds what the final checks
+  could not fix (K1), Arabic bullets that still differ (K2) and items held for the next edition
+  (J2).
+- Desktop copy: a copy of the decks the run puts in the root of Saad's Desktop. Copy 1 at 9:30
+  to 9:35, copy 2 at 10:00 to 10:05, then the final files (A2b).
+- Message Saad: the run sends Saad a short message. OPEN: the channel is not set (A2b).
+- Saad: the report's owner. He receives the run's messages and owns his own input files
+  (Files the run may open).
+- Pick card: a list of candidate news sent to Saad to choose from. The run does not send one
+  (G1).
+- Team file: any file made by the research or data team. The run never opens one (R1).
+- Team drive (G:) and work drive: the team's shared drives. The run never reads or writes
+  them. Saad saves the finals to the work drive himself.
+- Tadawul, Saudi Exchange: the same thing, the Saudi stock exchange and its website,
+  saudiexchange.sa.
+- Main Market: Tadawul's main market. TASI (Tadawul All Share Index) is its index.
+- Nomu: Tadawul's parallel market.
+- Sector: one of the 22 Tadawul sector indices (E1). TASI50, the cap indices, IPO and MSCI
+  Tadawul 30 are not sectors.
+- Detailed Daily: Tadawul's daily report at
+  saudiexchange.sa Reports-v2/DetailedDaily_en.html: TASI close, points, %, value traded,
+  top gainers and losers, every company's % change and market cap.
+- Daily Financial Indicators: Tadawul's daily report at
+  saudiexchange.sa Reports-v2/DailyFinancialIndicators_en.html: each company's sector,
+  market P/E and P/B.
+- Market summary page: Tadawul's page
+  saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en.
+  It shows all 29 index tiles and the Key Constituents table (E1).
+- Code: Tadawul's number for a listed company.
+- Trading name: the company name Tadawul publishes in its tables, copied exactly. The deck uses
+  trading names (H5).
+- House format: the fixed number style: SAR first, mn or bn, one decimal (B4). Scaling a
+  number to mn or bn is house format, not a calculation.
+- Economic, Corporate: the deck's two news sections (C5).
+- Results table: the table of company results (I).
+- Slides 1 to 3: built by the run. Slides 4 and 5: the Technicals, taken from Saad's
+  Technicals PPT.
+- Technicals PPT: Saad's own PowerPoint file holding slides 4 and 5.
+- Bloomberg Excel: Saad's own Excel file exported from the Bloomberg terminal (last close,
+  forward P/E, daily change, MTD, YTD, consensus net profit).
+- Coverage list: Saad's own list of ANB-covered companies, dmw/coverage/anb_coverage.csv.
+- Holiday list: the run's own list of Tadawul holidays (A1).
+- Archive: the run's own store of every page and file it saved, kept by market date or
+  edition date.
+- Database: where the run saves the inputs Saad gives it (A2b).
+- Reuters lede: the opening sentence of the Global bullet, taken from Reuters (F2).
+- Mixed: the word the Global line uses when its indices move in different directions (F6).
+- Office-PC test: the first test of the run on the office PC it runs on. Items marked "set at
+  the first office-PC test" are fixed then.
+- PKT: Pakistan time (UTC+5). Every time in this file is PKT.
+- Riyadh time: Saudi time, PKT minus 2 hours.
 
-Times are PKT.
+## Files the run may open
+
+- The run's own files: its archive, its database, its holiday list, the saved Argaam
+  calendar, its saved Tadawul pages and quote pages, and the quote link table in F4.
+- Saad's own files: the Technicals PPT, the Bloomberg Excel and the
+  coverage list (dmw/coverage/anb_coverage.csv).
+- Files the run needs that are not in this repo yet and come into main next: the coverage list
+  and the Tadawul seed report (dmw/archive/tadawul/2026-12-06, see E1).
+- Mapping.xlsx: the run's own file (source of tickers). It comes into this repo with the
+  scripts that use it.
+- Never: any team file, the team drive (G:), the work drive.
+- Where the run writes: the Desktop root, Desktop\Archive, and its own archive (K3).
+- OPEN: the drop folder for Saad's files, the file names, and the Bloomberg sheet and columns
+  (A2b).
+
+## Times
+
+- Every time in this file is PKT.
+- Tadawul and Argaam stamp their times in Riyadh time (PKT minus 2 hours). Every source time
+  is converted to PKT before any window or cut-off test.
+- US calendar rows carry the US Eastern date (L3).
+- The full schedule is in A2b. Key times: 9:10 run starts; 9:27 hard stop; 9:30 to 9:35 copy 1;
+  9:35 to 10:00 Saad's review; 10:00 to 10:05 copy 2; 10:05 results-day test; last sweep 10:00
+  (10:10 on a results day); final files 10:15 to 10:20 (10:30 to 10:35 on a results day).
 
 ---
 
 ## R. Rules over the whole run
 
-### R1. The run does its own work (Saad, 6 Dec 2026)
-- The run never opens any team-made file. There is no list of allowed team files.
-- The run has no access to the team drive (G:).
-- The run builds slides 1 to 3 only. Slides 4 and 5 (Technicals) are not part of the run;
-  Saad pastes them in by hand.
-- Why: every earlier build filled the slide 2 calendars from the team's
-  Manual File-Calendar.xlsx instead of its own work.
+### R1. The run does its own work
+1. The run never opens any team file. There is no list of allowed team files.
+2. The run has no access to the team drive (G:).
+3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
+   list (dmw/coverage/anb_coverage.csv).
+4. The run builds slides 1 to 3. It inserts slides 4 and 5 unchanged from Saad's Technicals
+   PPT, in the 10:00 copy (A2b).
 
-### R2. Model and effort for every stage (Saad, 6 Dec 2026)
-- Every run stage is pinned in code to Opus 5.5 (claude-opus-5-5) at low effort.
-- A stage moves to Opus medium only after Saad approves that stage by name.
-- Fable is never used.
-- Each stage logs its model and effort. IF a stage would start on any other model or
-  effort: the run refuses to start it and sends Saad a message.
-- Why: the old run's deck stage ran on Fable on 26 Nov, 30 Nov, 1 Dec and 2 Dec.
+### R2. Model and effort for every stage
+1. Every stage is pinned in code to Opus 5.5 (claude-opus-5-5) at low effort.
+2. A stage moves to Opus medium only after Saad approves that stage by name.
+3. Fable is never used.
+4. Each stage logs its model and effort.
+5. IF a stage would start on any other model or effort: the run refuses to start it and
+   messages Saad.
 
 ---
 
 ## A. Before the run
 
 ### A1. Is today a run day?
-- IF the edition date is a Friday or Saturday: no run.
-- ELSE IF the date is in holidays.json: no run.
-- ELSE: run.
-- Gap: holidays.json is empty for 2026 and 2027 (no list was ever filled).
-- Ask-default: run.
-- Source: orchestrator/holidays.json, rules/config.md (trading week Sun to Thu).
+1. IF the edition date is a Friday or Saturday: no run.
+2. ELSE IF the edition date is on the holiday list: no run.
+3. ELSE: run.
+- Holiday list: kept by the run, filled from Tadawul's official holiday notices. Saad checks
+  it once.
 
-### A2. Where slide 1 and slide 3 data come from (Saad, 6 Dec 2026)
-- The data team's file is no longer used. The run makes the data and charts itself.
-- From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector
-  top performers and laggards, company top performers, laggards, value and volume leaders,
-  and the Sector Performance YTD chart.
-- Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled (being checked).
-- From Yahoo Finance: whatever it covers of International Markets, Regional Markets,
-  Commodity Prices and Interest Rates (being checked).
-- From Saad's Bloomberg sheet (last close, forward P/E, daily change, MTD, YTD): sector
-  forward P/E and every item Yahoo does not cover.
-- Detailed IF-ELSE for each source still to be written once the checks are done.
+### A2. Where slide 1 and slide 3 data come from
+- The data team's file is not used. The run makes the data and charts itself.
+1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
+   performers and laggards, company top performers, laggards, value and volume leaders, and the
+   Sector Performance YTD chart.
+2. Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled. OPEN: whether it can
+   be pulled.
+3. From Yahoo Finance: whatever it covers of International Markets, Regional Markets,
+   Commodity Prices and Interest Rates. OPEN: which of these Yahoo covers.
+4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
+   forward P/E and every item Yahoo does not cover.
+- OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
+  once the data readers are built and approved.
 
-### A2b. Schedule and Desktop copies (Saad, 7 Dec 2026: corrected timeline approved)
-Tested in SCHEDULE_STRESS.md (schedule_stress.py, slowest replay stage times).
-- Evening before: the calendar agent saves Argaam's calendar for the coming days.
-- 9:10: the scheduler starts the run on its own (PC left on). Nothing needs Saad before 9:35.
-- 9:10 to 9:27, agents in parallel: TASI, US and Asia, news, both calendars, data part 1
-  (what the run reaches itself). Asia read once at 9:10, never re-read. News and results swept
-  every 10 minutes from 9:10.
-- 9:27: hard stop. Missing parts go in as yellow TK. 9:27 to 9:30: one builder fills EN and AR
-  (each agent writes its own section file; only the builder writes the PPT).
-- 9:30 to 9:35: copy 1 to the Desktop, with the TK list.
-- 9:35 to 10:00: Saad reviews and makes or asks for changes. He gives the run the
-  Technicals and the Bloomberg figures (data part 2); the run saves both to the database.
-  Formats (Saad, 7 Dec 2026): Technicals as a PPT file (slides 4 and 5); Bloomberg figures as
-  an Excel file exported from the Bloomberg terminal. These two are Saad's own files, named
-  here under R1. Drop folder and file names: set at the first Mac test.
-- 10:00 to 10:05: the run adds the Technicals, the Bloomberg figures, Saad's changes and its
-  own news and results since 9:30 to the PPT: copy 2 to the Desktop. Anything Saad has not
-  given by 10:00 stays yellow TK and is listed.
-- 10:05: results-day test: one or more results filed since the last edition = results day.
-- No results day (finish 10:30):
-  - 10:00: last news sweep (done about 10:09). 10:09 to 10:15: insert, final checks (K1).
-  - 10:15 to 10:20: final PPT, PDFs and sales email doc to the Desktop, with a list of what
-    the checks could not fix.
-  - 10:20 to 10:23: Saad's final review; fixes made or asked by 10:23.
-  - 10:23 to 10:27: the run redoes PDFs and the email if anything changed.
-  - 10:27 to 10:30: Saad saves to the work drive.
-- Results day (finish 10:45):
-  - 10:10: last sweep for news and results (done about 10:20). 10:20 to 10:30: insert, checks.
-  - 10:30 to 10:35: final PPT, PDFs and sales email doc to the Desktop, with the check list.
-  - 10:35 to 10:38: final review; fixes by 10:38. 10:38 to 10:42: PDFs and email redone.
-  - 10:42 to 10:45: Saad saves to the work drive.
-- Fixed actions:
-  - News or a result filed after the last sweep goes to the next edition. The next edition's
-    window starts at the exact time of this edition's last sweep (no gap, no double).
-  - A stronger Economic item before the last sweep: D1 re-picks the 2, Arabic rewritten.
-  - Tadawul down: retry every 5 minutes until the last sweep; still down = TK stays, the
-    checks list it, files go out on time.
-  - A stage crashes or the PC sleeps: heartbeat every 5 minutes, one automatic restart;
-    still down = message Saad at once, other sections carry on.
-  - Any change after the final checks: the run redoes PDFs and the sales email from the final PPT.
+### A2b. Schedule and Desktop copies
+Evening before:
+- The calendar stage saves Argaam's calendar for the coming days.
+
+Morning:
+1. 9:10: the scheduler starts the run on its own (PC left on). Nothing needs Saad before 9:35.
+2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
+   the run reaches itself). Asia is read once at 9:10, never re-read. News and results are
+   swept every 10 minutes from 9:10.
+3. 9:27: hard stop. Missing parts go in as yellow TK.
+4. 9:27 to 9:30: one builder fills EN and AR. Each stage writes its own section file; only the
+   builder writes the PPT.
+5. 9:30 to 9:35: copy 1 to the Desktop, with the TK list.
+6. 9:35 to 10:00: Saad reviews and makes or asks for changes. He gives the run the Technicals
+   and the Bloomberg figures (data part 2); the run saves both to the database. The Technicals
+   come as a PPT file (slides 4 and 5). The Bloomberg figures come as an Excel file exported
+   from the Bloomberg terminal. Both are Saad's own files (R1).
+7. 10:00 to 10:05: the run adds to the PPT the Technicals (slides 4 and 5, inserted unchanged
+   from Saad's Technicals PPT), the Bloomberg figures, Saad's changes, and its own news and
+   results since 9:30: copy 2 to the Desktop.
+8. IF Saad has not given something by 10:00: it stays yellow TK and is listed. Technicals not
+   sent by 10:00: slides 4 and 5 are yellow TK, listed.
+9. 10:05: results-day test. IF one or more results were filed since the last edition: results
+   day. ELSE: no results day.
+
+No results day (finish 10:30):
+1. 10:00: last news sweep (done about 10:09).
+2. 10:09 to 10:15: insert, final checks (K1).
+3. 10:15 to 10:20: final PPT, PDFs and sales email doc to the Desktop, with the final check
+   list.
+4. 10:20 to 10:23: Saad's final review; fixes made or asked by 10:23.
+5. 10:23 to 10:27: the run redoes the PDFs and the email IF anything changed.
+6. 10:27 to 10:30: Saad saves to the work drive.
+
+Results day (finish 10:45):
+1. 10:10: last sweep for news and results (done about 10:20).
+2. 10:20 to 10:30: insert, final checks (K1).
+3. 10:30 to 10:35: final PPT, PDFs and sales email doc to the Desktop, with the final check
+   list.
+4. 10:35 to 10:38: Saad's final review; fixes by 10:38.
+5. 10:38 to 10:42: the run redoes the PDFs and the email IF anything changed.
+6. 10:42 to 10:45: Saad saves to the work drive.
+
+Working on Saad's file:
+1. From 10:00 the run builds on Saad's Desktop file and only adds to it. It never rebuilds it.
+2. IF that file is open or locked: the run saves its copy beside it with "-run" in the name
+   and messages Saad.
+- Saad asks the run for changes in the run's chat thread (the project chat with Claude).
+- OPEN: the channel the run uses to message Saad.
+
+Fixed actions:
+1. News or a result filed after the last sweep goes to the next edition. The next edition's
+   window starts at the exact time of this edition's last sweep (no gap, no double).
+2. A stronger Economic item found before the last sweep: D1 re-picks the 2, and the Arabic is
+   rewritten.
+3. Tadawul down: retry every 5 minutes until the last sweep. Still down: the TK stays, the
+   final checks list it, and the files go out on time.
+4. A stage crashes or the PC sleeps: heartbeat every 5 minutes, one automatic restart. Still
+   down: message Saad at once; other sections carry on.
+5. Any change after the final checks: the run redoes the PDFs and the sales email from the
+   final PPT.
+
+Files:
 - Files always go to the Desktop root, never only to a Drive folder.
-- First live week: log every stage's time; if a news sweep passes about 15 minutes, the 9:27
-  stop is the first thing to slip.
+- OPEN: the drop folder, the file names of Saad's two input files, the Bloomberg sheet and
+  columns, and the output file names. Set at the first office-PC test as a table for Saad's
+  approval.
+
+First live week:
+- The run logs every stage's time. IF a news sweep passes about 15 minutes: the 9:27 stop is
+  the first thing to slip.
 
 ### A3. A file arrives under a name the run does not know
-- CUT by Saad, 6 Dec 2026: the run reads no team files, so there is nothing to recognise.
+Cut: the run does not do this.
 
 ### A4. Calendar file missing at deck build
-- CUT by Saad, 6 Dec 2026: the run never reads the team's Manual File-Calendar.xlsx.
-  It builds its own calendars from scratch (see L1 to L3).
+Cut: the run does not do this.
 
 ---
 
-## B. Collecting the news (S1, 9:00)
+## B. Collecting the news (from 9:10)
 
 ### B1. Which items are in the window
-- Window: previous edition 09:00 to this edition 09:00.
-- IF the article's own page date is inside the window: in.
-- ELSE: Left out, reason "dated dd/mm, outside the window". Never dropped silently.
+- Window: from the previous edition's last sweep to this edition's last sweep (A2b). Every
+  "cut-off" in this file means that time.
+- The page time is converted to PKT before the test (Times).
+1. IF the page shows no date: Left out, reason "no date on page".
+2. ELSE IF the article's own page date and time is inside the window: in.
+3. ELSE: Left out, reason "dated dd/mm, outside the window".
 - The page date decides, never the article ID or a list-page date.
-- IF the page shows no date: Left out, reason "no date on page". Never dropped silently.
-  (No example of an undated Argaam page was found in the rules, replays or run logs,
-  6 Dec 2026. The old script skipped such pages without a record.)
-- Source: S1 step 1.
+- No item is dropped without a line on the Left out list.
 
-### B2. Which news sources, in what order (rewritten 6 Dec 2026)
-- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya,
-  Arab News, and the official Saudi sources SPA, GASTAT and SAMA.
-1. Tadawul company announcements first. (Approved by Saad.)
-2. Argaam next. Skip any item with a lock icon or a bar-chart icon. (Approved by Saad.)
+### B2. Which news sources, in what order
+- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya, Arab
+  News, and the official Saudi sources SPA, GASTAT and SAMA.
+1. Tadawul company announcements first.
+2. Argaam next. Skip any item with a lock icon or a bar-chart icon.
 3. Zawya and Arab News: use an article only IF the thing it reports (the deal, the data
-   release, the announcement) happened after the previous edition's cut-off.
-   Example: on 3 Dec Zawya writes about a contract Company X announced on Tadawul on 28 Nov.
-   The article is new, but the contract is old news, so it is left out.
-4. Official data Argaam has not reported yet: the run checks the SPA, GASTAT and SAMA
-   websites directly for releases published inside the window.
+   release, the announcement) happened after the previous edition's last sweep.
+   Example: Zawya writes today about a contract Company X announced on Tadawul before the
+   window opened. The article is new, but the contract is old news, so it is left out.
+4. Official data Argaam has not reported yet: the run checks the SPA, GASTAT and SAMA websites
+   directly for releases published inside the window.
    Example: GASTAT posts October inflation on its own site at 8:30 and Argaam has not written
    it up yet. The run takes it from GASTAT's page.
-- IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam
-  for company news until it is back.
-- Source: rules/news-selection.md, rules/argaam.md, S1 step 1; Saad, 6 Dec 2026.
+5. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
+   company news until it is back.
 
-### B3. The same news in two places (rewritten 6 Dec 2026)
-- IF Tadawul and Argaam report the same event: it runs once, with Tadawul's figures and
-  time, tagged (Tadawul).
-  Example: Company X files a SAR 120 mn contract on Tadawul at 4:10 PM and Argaam writes it
-  up at 4:30 PM. One bullet, Tadawul's figures, tag (Tadawul).
-- IF both sides of one deal file on Tadawul (the company and its client): each filing is its
-  own bullet, and the Doc notes that the two are the same deal.
-  Example: Company X and Company Y both file the same supply contract.
-- IF those two filings give different figures or dates: each bullet uses its own company's
-  filing, and the Doc shows both figures side by side for Saad to see. No question is sent.
-- Source: S1 step 1, news-selection.md overlap check; fixed action proposed 6 Dec 2026.
+### B3. The same news in two places
+1. IF Tadawul and Argaam report the same event: it runs once, with Tadawul's figures and time,
+   tagged (Tadawul).
+   Example: Company X files a SAR 120 mn contract on Tadawul at 4:10 PM and Argaam writes it
+   up at 4:30 PM. One bullet, Tadawul's figures, tag (Tadawul).
+2. IF both sides of one deal file on Tadawul (the company and its client): each filing is its
+   own bullet, and the news Doc notes that the two are the same deal.
+   Example: Company X and Company Y both file the same supply contract.
+3. IF those two filings give different figures or dates: each bullet uses its own company's
+   filing, and the news Doc shows both figures side by side for Saad to see. No message is
+   sent.
 
-### B4. Where each number comes from (Saad, 6 Dec 2026: absolute rule)
-- Every number is copied exactly as the bullet's own source publishes it (the Tadawul filing
-  or the Argaam article). No recalculation, no fixing the source's mistakes, no correction
-  notes, even where the source's own math is off.
-- Only the house format is applied, to the source's own number: SAR first, mn or bn, one
-  decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
-- IF there is no source for a number: TK.
-- No exception, ever (Saad, 6 Dec 2026).
-- Source: Saad, 6 Dec 2026 (replaces the 30 Nov "recompute in code" rule).
+### B4. Where each number comes from
+1. Every number is copied exactly as the bullet's own source publishes it (the Tadawul filing
+   or the Argaam article). No recalculation, no fixing the source's mistakes, no correction
+   notes, even where the source's own math is off.
+2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
+   decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
+3. IF there is no source for a number: TK.
+4. The only calculations allowed are these three: value traded change (E1), results change
+   column (I2) and consensus variance (I3). Scaling to mn or bn is house format. No other
+   exception.
 
-### B5. News that already ran (approved, Saad 6 Dec 2026)
-- IF the same event ran in one of the run's own past editions (its own archive only): it goes to the Doc's Left out list, reason "ran on dd/mm".
-- Example: Company X's SAR 120 mn contract ran on 3 Dec. Argaam writes a follow-up on 4 Dec
-  with the same contract and no new facts. It is left out on 4 Dec.
-- Source: S1 step 2, news-selection.md triage row 1.
+### B5. News that already ran
+1. IF the same event ran in one of the run's own past editions (its own archive only): it goes
+   to the Left out list, reason "ran on dd/mm".
+   Example: Company X's SAR 120 mn contract ran in an earlier edition. Argaam writes a
+   follow-up with the same contract and no new facts. It is left out.
 
 ---
 
-## C. Triage (first match decides)
+## C. Triage
 
-### C1. News types that are always left out (rewritten 6 Dec 2026)
-Each goes to the Doc's Left out list with its type as the reason.
-- Market wrap-ups: index closes, 52-week lows, the daily negotiated-deals list, weekly market
-  value or traded value, major shareholder stake changes, index weights, ex-dividend lists,
-  commodity or crypto prices.
-- Fund rankings and fund, ETF or REIT filings.
-- Index weight-only changes. MSCI and FTSE Russell additions, removals and size moves of
-  Saudi stocks RUN in Corporate (Saad, 7 Dec 2026). Example in: MSCI removes ADES from the
-  Global Standard Index, 15 Nov.
-- Foreign news with no Saudi link.
-- Board, CEO or committee appointments and resignations.
-- Dividend announcements and dividend policies, any company, Aramco and big banks included
-  (confirmed by Saad 7 Dec 2026; the 3 bank dividends on 21 Jul were a one-off).
-- Sukuk return-payment notices and missed-payment notices. Sukuk and bond issue plans,
-  prospectuses, completed issues and securitizations RUN in Corporate (Saad, 7 Dec 2026).
-  Example in: Al Rajhi Bank 7 Sep, USD 600.0 mn Tier 2 sukuk completed.
-- Share buybacks, employee share plans.
-- Interviews or outlook pieces with no new figure (Saad, 7 Dec 2026). A boss's comment that
-  gives a new figure (backlog, guidance, capex, target) RUNS in Corporate. Example out:
-  SABIC CEO 14 Oct on "the importance of new solutions". Example in: Arabian Drilling CFO
-  9 Nov raising 2026 capex to SAR 750.0 mn to 800.0 mn.
-- Notices of when a company will announce results.
-- Results themselves (they go in the Results table, not the news).
-- Bonus shares (not part of Saad's capital-change call; these go in the calendar).
-- Routine exchange notices, broker notes, analyst views, correction notices on their own,
-  routine invitations to shareholder meetings.
-- A move from Nomu to the Main Market is NOT a routine notice: board approval, application
-  and first trading day each RUN in Corporate (Saad, 7 Dec 2026). Example: Ladun 27 Aug,
-  trading on TASI from 31 Aug. B5 still blocks a repeat of the same step.
-- Credit ratings from rating agencies are NOT analyst views: new ratings, upgrades,
-  downgrades, outlook changes and affirmations RUN in Corporate (Saad, 7 Dec 2026).
-  Example: Moody's downgrades Al-Etihad Cooperative Insurance to B1, 23 Nov.
-- Name changes (Saad, 7 Dec 2026): a listed company's own new name OR a subsidiary rename
-  RUNS in Corporate. Examples: Al Kuzama to Ethrad Trading 15 Nov; Al-Babtain subsidiary to
-  FERROSOL 14 Oct. Sharia compliance reports (Lazurde 20 Aug, Al Sagr 8 Sep) stay OUT.
-- Example: "Al Rajhi Bank declares SAR 1.00 per share dividend" is left out.
-- Court cases (Saad, 7 Dec 2026): a court ruling, or a claim with a SAR amount, RUNS in
-  Corporate. A plain hearing or filing update with neither goes to Left out.
-  Past examples that ran: Cenomi 22 Oct (ruling, SAR 523.0 mn claim dismissed),
-  Saudi Cable 3 Dec (SAR 334.7 mn guarantees).
-- Capital changes (Saad, 7 Dec 2026): a listed company's OWN capital increase, rights issue
-  or capital cut RUNS as a normal Corporate item. Past examples: JADCO 28 Jul, SPPC 5 Nov,
-  Retal 6 Dec (increases); Chemanol 20 Jul, Naseej 30 Nov (cuts).
-  A capital item that is really about a deal or a subsidiary (Keir 23 Jul, SVCP 17 Sep,
-  Retal 4 Nov) follows the deal rules in C2 instead.
-- Source: news-selection.md triage table and "Also excluded".
+- Order: C6 (red line) and C7 (war) are tested first on every item and override any include
+  rule. After that, the first match decides.
+- A C6 hit removes the whole item; the news Doc notes it.
 
-### C2. Included types and their section (redrafted 7 Dec 2026 to match Saad's C1, C3, C5 calls)
+### C1. News types that are left out, and the exceptions that run
+Left out, each with its type as the reason on the Left out list:
+1. Market wrap-ups: index closes, 52-week lows, the daily negotiated-deals list, weekly market
+   value or traded value, major shareholder stake changes, ex-dividend lists, commodity or
+   crypto prices.
+2. Fund rankings and fund, ETF or REIT filings.
+3. Index weight-only changes.
+4. Foreign news with no Saudi link.
+5. Board, CEO or committee appointments and resignations.
+6. Dividend announcements and dividend policies, any company, Aramco and big banks included.
+   Example: "Al Rajhi Bank declares SAR 1.00 per share dividend" is left out.
+7. Sukuk return-payment notices and missed-payment notices.
+8. Share buybacks, employee share plans.
+9. Interviews or outlook pieces with no new figure. Example: a SABIC CEO interview on "the
+   importance of new solutions" is left out.
+10. Notices of when a company will announce results.
+11. Results themselves (they go in the Results table, not the news).
+12. Bonus shares (they go in the calendar).
+13. Routine exchange notices, broker notes, analyst views, correction notices on their own,
+    routine invitations to shareholder meetings.
+14. Sharia compliance reports.
+15. Court cases: a plain hearing or filing update with no ruling and no SAR amount.
+
+These run in Corporate, as exceptions to the list above:
+1. MSCI and FTSE Russell additions, removals and size moves of Saudi stocks. Example: MSCI
+   removes ADES from the Global Standard Index.
+2. Sukuk and bond issue plans, prospectuses, completed issues and securitizations. Example: Al
+   Rajhi Bank completes a USD 600.0 mn Tier 2 sukuk.
+3. A boss's comment that gives a new figure (backlog, guidance, capex, target). Example:
+   Arabian Drilling's CFO raises 2026 capex to SAR 750.0 mn to 800.0 mn.
+4. A move from Nomu to the Main Market: board approval, application and first trading day each
+   run. B5 still blocks a repeat of the same step. Example: Ladun moves to TASI.
+5. Credit ratings from rating agencies (these are not analyst views): new ratings, upgrades,
+   downgrades, outlook changes and affirmations. Example: Moody's downgrades Al-Etihad
+   Cooperative Insurance to B1.
+6. Name changes: a listed company's own new name or a subsidiary rename. Examples: Al Kuzama to
+   Ethrad Trading; an Al-Babtain subsidiary to FERROSOL.
+7. Court cases: a court ruling, or a claim with a SAR amount. Examples: Cenomi (ruling, SAR
+   523.0 mn claim dismissed); Saudi Cable (SAR 334.7 mn guarantees).
+8. Capital changes: a listed company's own capital increase, rights issue or capital cut runs
+   as a normal Corporate item. A capital item that is really about a deal or a subsidiary
+   follows the deal rules in C2 instead.
+
+### C2. Included types and their section
 Order inside each section is set in D, not here.
-- Weekly foreign flows (Mon) and non-institutional foreign ownership (Tue, Wed): Corporate,
-  slot 1. History: 36 ran, 35 of them in slot 1.
-- Official macro data (PMI, GDP, CPI, budget, SAMA monthly, GASTAT) and ministry or
-  authority sector statistics: Economic candidates, ranked by C5's topic order; extras go
-  to Corporate.
-- Contracts, awards and work orders: Corporate. History: 204 ran.
-- Credit facilities and other financing: Corporate. History: 70 ran.
-- M&A, stakes, asset sales and leases, PIF and giga-project companies: Corporate.
-  History: 37 M&A and 39 asset sales or leases ran.
-- Also Corporate, each of these ran in the history (count of bullets):
-  business expansion, showrooms, branches and openings (46); tax, Zakat and tariff impact
-  (42); projects (34); joint ventures and partnerships (23); updates on an earlier
-  announcement (20); disposals (18); licenses and regulatory approvals (17);
-  terminations or cancellations (16); oil and gas (13); PIF (7); board-approved strategy
-  plans (5); IPO plans (2); incidents such as fires (1).
-- Already settled elsewhere and not repeated here: boss comments with a new figure, credit
-  ratings, MSCI and FTSE changes, sukuk issues, name changes, Nomu moves, court rulings,
-  own capital changes (all C1); MoUs and penalties (C3).
+1. Weekly foreign flows (Monday) and non-institutional foreign ownership (Tuesday, Wednesday):
+   Corporate, slot 1 (the first Corporate item).
+2. Official macro data (PMI, GDP, CPI, budget, SAMA monthly money supply, credit and deposits,
+   GASTAT) and ministry or authority sector statistics: Economic candidates, ranked by C5's
+   topic order. Extras go to Corporate.
+3. Contracts, awards and work orders: Corporate.
+4. Credit facilities and other financing: Corporate.
+5. M&A, stakes, asset sales and leases, PIF and giga-project companies: Corporate.
+6. Also Corporate: business expansion, showrooms, branches and openings; tax, Zakat and tariff
+   impact; projects; joint ventures and partnerships; updates on an earlier announcement;
+   disposals; licenses and regulatory approvals; terminations or cancellations; oil and gas;
+   PIF; board-approved strategy plans; IPO plans; incidents such as fires.
+7. Also Corporate, set in other branches: boss comments with a new figure, credit ratings, MSCI
+   and FTSE changes, sukuk issues, name changes, Nomu moves, court rulings, own capital changes
+   (all C1); MoUs and penalties (C3).
+8. IF an item's type is named in neither C1 nor C2: Left out, reason "type not listed", shown
+   in the news Doc.
 - Example: "SAL Zones signs SAR 2.5 bn credit facility with SAB" runs in Corporate.
-- Source: news-selection.md; history check 7 Dec 2026.
 
-### C3. MoUs and penalties (changed by Saad, 7 Dec 2026)
-- Tax or regulatory penalty, fine or suspension on a listed name: runs as a normal Corporate item.
-- MoU, letter of intent or cooperation deal, with or without a value: runs as a normal Corporate item.
-- No Maybe list and no question to Saad. History: 34 MoUs and 5 penalty items ran
-  (e.g. SFDA fines 24 Aug, Insurance Authority suspends UCA 24 Sep).
-- Source: news-selection.md rows 19, 20; Saad's card 7 Dec 2026.
+### C3. MoUs and penalties
+1. Tax or regulatory penalty, fine or suspension on a listed name: runs as a normal Corporate
+   item.
+2. MoU, letter of intent or cooperation deal, with or without a value: runs as a normal
+   Corporate item.
+3. No question to Saad.
 
 ### C4. Estimated results
-- IF a filing is "estimated financial results": Left out with the reason "estimated results";
-  the Doc notes the company reported. No message to Saad (Saad, 7 Dec 2026).
-- Source: news-selection.md row 14.
+1. IF a filing is "estimated financial results": Left out, reason "estimated results"; the
+   news Doc notes the company reported. No message to Saad.
 
 ### C5. Economic or Corporate
 - Economic: macro and statistical data, regulator or ministry action, sector-wide statistics
-  (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items stay
-  Economic even when a ministry signs or awards.
+  (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items stay Economic
+  even when a ministry signs or awards.
 - Corporate: any company or project story, listed or not.
-- Never Economic: bilateral MoUs, royal calls and visits, foreign reserves, remittances,
-  port throughput, weekly POS, OPEC / IEA forecasts.
-- IF unsure whether a national-level statement is Economic (Saad, 7 Dec 2026): treat it as
-  Economic. It competes for the 2 slots by the topic order; if it loses, it runs in Corporate.
-- Economic holds exactly 2 items (true in all 100 past editions). Once it has 2, any further
-  sector statistic or regulator statement runs in Corporate (Saad, 7 Dec 2026). Example: the
-  team ran 14 sector statistics and 14 regulator statements in Corporate.
-- Which 2 win Economic (Saad, 7 Dec 2026), fixed topic order:
-  1 real economy (GDP, PMI, inflation, housing, energy), 2 budget and government debt,
-  3 trade and foreign investment, 4 banking and money, 5 sector statistics.
-  Same topic: the newer release wins. Example: GDP and a housing index beat a banking
-  statistic; the banking statistic runs in Corporate.
-- Saudi holdings of US Treasuries (Saad, 7 Dec 2026): Economic, topic 3 (trade and foreign
-  investment), despite the "foreign reserves" line above. Example: 20 Sep, holdings fell
-  USD 120.0 mn MoM to USD 142.4 bn.
-- Source: news-selection.md "Economic or Corporate"; Saad's cards 7 Dec 2026.
+- Never Economic: bilateral MoUs, royal calls and visits, foreign reserves, remittances, port
+  throughput, weekly POS, OPEC / IEA forecasts. These go to the Left out list.
+- SAMA monthly data: only money supply, credit and deposits count (topic 4, banking and money).
+- Saudi holdings of US Treasuries: Economic, topic 3 (trade and foreign investment), even though
+  foreign reserves are never Economic. Example: holdings fell USD 120.0 mn MoM to USD 142.4 bn.
+- Topic order for the 2 Economic slots:
+  1. Real economy (GDP, PMI, inflation, housing, energy), regulator or ministry actions, OPEC+
+     decisions. Energy means oil and gas output and prices; crude output is topic 1.
+  2. Budget and government debt.
+  3. Trade and foreign investment.
+  4. Banking and money.
+  5. Sector statistics.
+1. IF unsure whether a national-level statement is Economic: treat it as Economic. It competes
+   for the 2 slots by the topic order; IF it loses: it runs in Corporate.
+2. Economic holds exactly 2 items. IF there are fewer than 2 candidates: run only what exists;
+   the news Doc notes it.
+3. Once Economic has 2: any further sector statistic or regulator statement runs in Corporate.
+4. Which 2 win: the topic order above. Same topic: the newer release wins.
+   Example: GDP and a housing index beat a banking statistic; the banking statistic runs in
+   Corporate.
 
 ### C6. The red line: criticism of Saudi Arabia
-- ABSOLUTE rule, approved by Saad 7 Dec 2026. No exception, ever.
-- IF an article, sentence or quote criticizes Saudi Arabia, its government, leadership or
-  policies: leave it out.
-- Straight reports of events that hit Saudi Arabia are not criticism.
-- Unconfirmed claims of damage to Saudi facilities: out.
-- IF in doubt: leave it out and tell Saad.
-- Source: rules/core-style.md.
+- Tested first on every item, before C1 to C5, and overrides any include rule. Absolute rule,
+  no exception.
+1. IF an article, sentence or quote criticizes Saudi Arabia, its government, leadership or
+   policies: the whole item is left out; the news Doc notes it.
+2. Straight reports of events that hit Saudi Arabia are not criticism.
+3. IF an item makes unconfirmed claims of damage to Saudi facilities: the whole item is left
+   out; the news Doc notes it.
+4. IF in doubt: leave it out and message Saad.
 
 ### C7. War and conflict
-- War named only as backdrop to an economic or company story, attributed, neutral.
-- Standalone war-event reports with no market or company angle: out.
-- Source: news-selection.md.
+- Tested first on every item, before C1 to C5, and overrides any include rule.
+1. IF war is named only as backdrop to an economic or company story: the story may run; the war
+   is mentioned attributed and neutral.
+2. ELSE IF the item is a standalone war-event report with no market or company angle: out.
 
 ---
 
 ## D. Ranking
 
-### D1. Economic: which two run and in what order (Saad, 7 Dec 2026)
-- Exactly 2 Economic items run (true in all 100 past editions).
-- Which 2 and which goes first both follow C5's topic order: 1 real economy (GDP, PMI,
-  inflation, housing, energy), 2 budget and government debt, 3 trade and foreign investment
-  (incl. US Treasury holdings), 4 banking and money, 5 sector statistics.
-- Same topic: the newer release goes first.
-- Example (18 Aug 2026): construction PMI (topic 1) goes first, GASTAT crude output (topic 5)
-  second. The team had run them the other way round.
-- Extra macro items run in Corporate (C5, D2 group 5).
-- Source: Saad's pick A, 7 Dec 2026; pages "D1 mock-up" and "D check by month".
+### D1. Economic: which two run and in what order
+1. Exactly 2 Economic items run. IF there are fewer than 2 candidates: run only what exists;
+   the news Doc notes it.
+2. Which 2 and which goes first both follow C5's topic order: 1 real economy (GDP, PMI,
+   inflation, housing, energy), regulator or ministry actions, OPEC+ decisions; 2 budget and
+   government debt; 3 trade and foreign investment (incl. US Treasury holdings); 4 banking and
+   money; 5 sector statistics.
+3. Same topic: the newer release goes first.
+4. Extra macro items run in Corporate (C5, D2 group 5).
+- Example: a construction PMI and GASTAT crude output are both topic 1 (crude output is
+  energy), so the newer release goes first.
 
-### D2. Corporate order (approved by Saad 7 Dec 2026: reader-first redraft)
+### D2. Corporate order
 Groups, top to bottom:
 1. Foreign flows and ownership.
 2. MSCI and FTSE index changes.
-3. News that can move earnings or value: contracts and awards, M&A and stake deals, asset
-   sales and leases, guidance or bosses' comments with a figure, tax or tariff impact with a
-   figure, suspensions and penalties, terminations, court rulings.
-4. Capital events: own capital changes, rating upgrades, downgrades and new ratings, sukuk,
-   IPO plans, Nomu moves.
+3. News that can move earnings or value: contracts and awards, M&A and stake deals, asset sales
+   and leases, guidance or bosses' comments with a figure, tax or tariff impact with a figure,
+   suspensions and penalties, terminations, court rulings.
+4. Capital events: own capital changes, rating upgrades, downgrades and new ratings, sukuk, IPO
+   plans, Nomu moves.
 5. Slow news: projects, JVs and partnerships, MoUs, strategy plans, business expansion and
-   openings, licenses and approvals, ratings affirmed, sector stats that didn't fit in Economic.
+   openings, licenses and approvals, ratings affirmed, sector stats that did not fit in
+   Economic.
 6. Routine: updates on earlier news, name changes, other events, then financing last.
+
 Within a group:
-- Items with a SAR value first, ranked by value divided by the company's market cap
-  (Tadawul close on the day before the edition), largest first.
-- Company not listed in Saudi Arabia: use the listed counterparty's market cap; none, then the
-  item goes after the valued ones.
-- Items with no SAR value next, newest publish time first.
-- Example (9 Nov 2026): ADES SAR 439.6 mn rig contracts vs Al Sagr about SAR 29.6 mn policy:
-  whichever is larger against its own market cap goes first; the SIDC MoU sits below both.
-- Source: Saad's approval 7 Dec 2026; page "D2 redraft" (D2_PROPOSAL.md).
+1. Items with a SAR value first, ranked by value divided by the company's market cap (Tadawul
+   close on the day before the edition), largest first.
+2. IF the company is not listed in Saudi Arabia: use the listed counterparty's market cap. IF
+   there is none: the item goes after the valued ones.
+3. Items with no SAR value next, newest publish time first.
+- Example: ADES SAR 439.6 mn rig contracts against Al Sagr about SAR 29.6 mn policy: whichever is
+  larger against its own market cap goes first; the SIDC MoU sits below both.
 
 ---
 
 ## E. TASI bullet
 
-### E1. TASI figures source (approved by Saad 7 Dec 2026, with no secondary source)
-- Sources, all on saudiexchange.sa, saved by the run each day:
-  1. Detailed Daily report (Reports-v2/DetailedDaily_en.html): TASI close, points, %,
-     value traded, top gainers and losers, every company's % change and market cap.
-  2. Daily Financial Indicators (Reports-v2/DailyFinancialIndicators_en.html): each
-     company's sector, market P/E and P/B.
-  3. Tadawul market summary page (Saad, 7 Dec 2026):
-     saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en
-     One page shows all 29 index tiles with Tadawul's own % change, so the run copies the
-     figures and calculates nothing (B4). It uses the 22 sector tiles and skips 7: TASI,
-     TASI50, Large, Medium and Small Cap, IPO, MSCI Tadawul 30. "Household & Personal
-     Products Index" is the Household sector. Read at 9:00 PKT (7:00 Riyadh), before the
-     open, so it still shows the previous session. The page shows no date, so the run checks
-     the TASI tile against the Detailed Daily report (6 Dec: 10,190.03, -0.33% on both) and
-     stops on a mismatch. The indices-performance dropdown page is not used.
-  4. Company names (Saad, 7 Dec 2026): the "Key Constituents" table on the same market
-     summary page lists every company's symbol, full name and sector. The run saves it each
-     day, so new listings and renames come in by themselves. Never a team file.
-     Arabic names: the same page with locale=ar, saved the same day and matched by symbol.
-- Check the report's market date is the previous session before using it.
-- Data history (Saad, 7 Dec 2026): every saved page is kept for good, by market date, so past
-  work can be audited when a client asks or challenges a figure.
-- Value traded change (Saad, 7 Dec 2026, the one calculation allowed besides house format):
-  % change = today's Value Traded / previous session's Value Traded - 1, both copied from
-  saved Detailed Daily reports. Previous value comes from the run's own archive. Seed: the
-  6 Dec 2026 report (SAR 1,802,056,457.25), saved in dmw/archive/tadawul/2026-12-06. If the
-  previous session's report is missing, the line gives the value only and the Doc says why.
-- The bullet and slide 1 use the same fetched figures, so they can't disagree.
-- IF Saudi Exchange can't be reached (Saad, 7 Dec 2026): message Saad at once. There is NO
-  secondary source: the TASI figures stay TK, flagged, until Tadawul is reachable again.
-- Source: S1 step 3; Saad's A2 (no team data file), B2, B4.
+### E1. TASI figures: sources
+Sources, all on saudiexchange.sa, saved by the run each day:
+1. Detailed Daily report (Reports-v2/DetailedDaily_en.html): TASI close, points, %, value
+   traded, top gainers and losers, every company's % change and market cap.
+2. Daily Financial Indicators (Reports-v2/DailyFinancialIndicators_en.html): each company's
+   sector, market P/E and P/B.
+3. Market summary page:
+   saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en
+   - One page shows all 29 index tiles with Tadawul's own % change, so the run copies the
+     figures and calculates nothing (B4).
+   - The run uses the 22 sector tiles and skips 7: TASI, TASI50, Large, Medium and Small Cap,
+     IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
+   - Read from 9:10 PKT, before the Riyadh open, so it still shows the previous session.
+   - The indices-performance dropdown page is not used.
+   - The page shows no date, so the run checks the TASI tile against the Detailed Daily
+     report. IF they do not match: TASI and sector figures stay TK, the run messages Saad, and
+     other sections carry on. The run does not stop.
+4. Company names: the "Key Constituents" table on the same market summary page lists every
+   company's symbol, full name and sector. The run saves it each day, so new listings and
+   renames come in by themselves. Never a team file. Arabic names: the same page with
+   locale=ar, saved the same day and matched by symbol.
+
+Market date check:
+1. IF the Tadawul report's market date is not the previous session: TASI figures stay TK and
+   the run messages Saad.
+2. ELSE: use the report.
+
+Value traded change (one of the three calculations B4 allows):
+- % change = the latest session's Value Traded / the Value Traded of the session before it
+  - 1, both copied from saved Detailed Daily reports. The earlier value comes from the run's
+  own archive.
+- Seed: the Detailed Daily report for 6 Dec 2026 (SAR 1,802,056,457.25), saved in
+  dmw/archive/tadawul/2026-12-06. This file is not in the repo yet and comes into main next.
+1. IF the earlier session's report is missing: the line gives the value only, and the news Doc
+   says why.
+
+Other rules:
+- Every saved page is kept for good, by market date.
+- The TASI bullet and slide 1 use the same fetched figures.
+1. IF Saudi Exchange cannot be reached: message Saad at once. There is no secondary source: the
+   TASI figures stay TK until Tadawul is reachable again.
 
 ### E2. Which companies and sector
-- IF TASI up: three top gainers. IF down: three top decliners.
-- IF flat (TASI shows 0.0%) (Saad, 7 Dec 2026): follow the points change. Points up: gainers;
-  points down: decliners; exactly 0.0 points: gainers. Example: 17 Sep, closed flat
-  (-1.7 points), so decliners.
-- Always exactly 3 stocks (Saad, 7 Dec 2026). If more than 3 tie, take the first 3 in
-  Tadawul's table order. Example: 27 Oct, 5 stocks up 10.0%, bullet names 3.
-- Main Market only; Tadawul's table decides, not a mapping file. REITs count like any stock
-  (history: named both times one was in the top 3, 20 Sep and 1 Nov).
-- Order: as in Tadawul's report (2 decimals). Shown at 1 decimal; "each" wording only when the
+1. IF TASI is up: three top gainers.
+2. ELSE IF TASI is down: three top decliners.
+3. ELSE IF TASI is flat (shows 0.0%): follow the points change. Points up: gainers. Points
+   down: decliners. Exactly 0.0 points: gainers.
+   Example: TASI shows 0.0% and -1.7 points: decliners.
+- Always exactly 3 stocks. IF more than 3 tie: take the first 3 in Tadawul's table order.
+- Main Market only. Tadawul's table decides, not a mapping file. REITs count like any stock.
+- Order: as in Tadawul's report (2 decimals). Shown at 1 decimal. "Each" wording only when the
   shown figures are equal. Example: AMANA 9.92% then CGS 9.89%, both shown 9.9% each.
-- Sector: top mover among the 22 true sectors (TASI50, cap indices, IPO, MSCI 30 excluded).
-- IF two sectors tie on the displayed %: name both.
-- Source: rules/global-tasi.md TASI rules.
+
+Sector:
+1. The top mover among the 22 sectors (TASI50, cap indices, IPO, MSCI 30 excluded).
+2. IF two sectors tie on the displayed %: name both.
 
 ---
 
 ## F. Global bullet
 
 ### F1. What each day covers
-- Sunday: US Friday close + Asia Friday close (no "morning").
-- Monday: Asia only.
-- Tue to Thu: prior US close + that morning's Asia.
-- IF US markets were closed the day before (holiday): Asia only, as on Mon (8 Sep 2026, Labor Day).
-- Approved by Saad 7 Dec 2026 (99 of 100 past days match).
-- Source: global-tasi.md.
+1. Sunday: US Friday close + Asia Friday close (no "morning").
+2. Monday: Asia only.
+3. Tuesday to Thursday: prior US close + that morning's Asia.
+4. IF the latest US session is the one the previous edition already reported: Asia only.
+- A market had no session (is closed) when the quote's date is not the expected session date.
 
-### F2. Where the lede sentence comes from (Saad, 7 Dec 2026: Reuters only)
-- Reuters is the only source. Never Bloomberg or any other agency. Credit is always "(Reuters)".
-  History: 93 of 100 credited Reuters alone; 3 used Bloomberg (20 Jul, 19 and 20 Aug), 4 had no credit.
+### F2. Where the lede sentence comes from
+- Reuters is the only source. Never Bloomberg or any other agency. Credit is always
+  "(Reuters)".
 1. Reuters newsletters in Gmail (tradingday@, morningbid@ only).
-2. IF none: alert, then a Reuters-credited copy (gvwire.com, virginiabusiness.com first),
-   lede lifted word for word, fidelity check. Still Reuters text, credited "(Reuters)".
-3. IF none: TK, FLAG.
-- One retry at fill time (S3) for a TK lede.
-- Source: S1 step 3, S3 step 0b.
+2. IF none: message Saad, then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
+   first), with the lede lifted word for word and a fidelity check. It is still Reuters text,
+   credited "(Reuters)".
+3. IF none: TK.
+- A TK lede gets one retry when the builder fills the deck (9:27 to 9:30).
 
-### F3. Which Reuters version (Saad, 7 Dec 2026)
-- Asia: the latest Asia-session update.
-- US: the version whose lede opens "U.S. stocks", "U.S. stock indexes" or "Wall Street"
-  (78 of 79 past days). IF none does: the newest version, noted in the Doc. No message.
-- Source: global-tasi.md.
+### F3. Which Reuters version
+1. Asia: the latest Asia-session update.
+2. US: the version whose lede opens "U.S. stocks", "U.S. stock indexes" or "Wall Street".
+3. IF no US version does: the newest version, noted in the news Doc. No message.
 
-### F4. Index figures (Saad, 7 Dec 2026)
+### F4. Index figures
 - The Reuters story does not always carry every index, so figures come from quote pages.
-- Order (Saad, 7 Dec 2026): Yahoo first, then the Reuters quote page, then Investing.com. Copy the
-  % as the page shows it. Yahoo was the only site a script could read on all 7 indices.
-  Weak point: the bullet credits "(Reuters)" for its text while figures come from Yahoo; the
-  saved page and time answer any client question.
-- IF all three fail for an index: that index is TK, flagged.
+- Source order for each index: Yahoo first, then the Reuters quote page, then Investing.com.
+  Copy the % as the page shows it.
+1. For every source, the run checks the quote's date.
+2. IF the date is not the session needed: go to the next source in the order.
+3. IF all three fail for an index: that index is TK.
 - The run saves each quote page it used, with the time read, to the day's archive.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
@@ -422,257 +563,221 @@ Within a group:
 | Nikkei 225 | finance.yahoo.com/quote/%5EN225/ | reuters.com/markets/quote/.N225/ | investing.com/indices/japan-ni225 |
 | Hang Seng | finance.yahoo.com/quote/%5EHSI/ | reuters.com/markets/quote/.HSI/ | investing.com/indices/hang-sen-40 |
 | CSI 300 | finance.yahoo.com/quote/000300.SS/ | reuters.com/markets/quote/.CSI000300/ | investing.com/indices/csi300 |
-| MSCI AC Asia Pacific | finance.yahoo.com/quote/%5E302000-USD-STRD/ (Saad) | reuters.com/markets/quote/.dMIAP00000PUS/ (end of day only) | investing.com/indices/msci-ac-asia-pacific (Saad) |
+| MSCI AC Asia Pacific | finance.yahoo.com/quote/%5E302000-USD-STRD/ | reuters.com/markets/quote/.dMIAP00000PUS/ (end of day only) | investing.com/indices/msci-ac-asia-pacific |
 | S&P 500 | finance.yahoo.com/quote/%5EGSPC/ | reuters.com/markets/quote/.SPX/ | investing.com/indices/us-spx-500 |
 | Nasdaq | finance.yahoo.com/quote/%5EIXIC/ | reuters.com/markets/quote/.IXIC/ | investing.com/indices/nasdaq-composite |
 | Dow Jones | finance.yahoo.com/quote/%5EDJI/ | reuters.com/markets/quote/.DJI/ | investing.com/indices/us-30 |
 
-- Tested 7 Dec 2026 in Chrome (office PC). Yahoo and Investing.com: all pages open and show
-  price and %. Reuters: all pages open with the right index name, but no price or % appeared
-  in Claude's tab. Saad's own screen showed it (Nikkei 59,621.24, -0.54%, same as Yahoo), so the
-  page works for a visible window. The run reads the % and the "Delayed quote as of" time;
-  if the time is older than the session it needs, it moves to Yahoo. The first Mac test
-  confirms the run's own window gets the figure.
-- Saad's Reuters MSCI link (.dMIAPSHD0NHK) is the Select High Dividend index, not the broad
-  index; replaced by .dMIAP00000PUS, which is end of day only (no morning figure). Index used:
-  MSCI AC Asia Pacific (broad, Japan included). Yahoo ^302000-USD-STRD read 245.13, -1.22% at the
-  same time Investing.com read 245.16, -1.21% (7 Dec 2026).
+- MSCI Asia Pacific in this file means MSCI AC Asia Pacific (broad, Japan included). Its
+  Reuters page is end of day only (no morning figure).
 - Saved list: this table. The run uses only these links and reports any that break.
-- IF a market is closed: it drops out of the line (F1 holiday rule).
+- OPEN: whether the run's own browser window can read the price and % on the Reuters quote
+  pages. Confirmed at the first office-PC test.
 
-- Asia: always exactly 3 indices (Saad, 7 Dec 2026). The 8 past days with 2 or fewer were
-  errors and are marked "don't learn from this": 2026-08-18, 2026-09-27, 2026-10-01, 2026-10-12, 2026-10-15, 2026-10-27, 2026-11-04, 2026-11-09.
+Asia:
+- Always exactly 3 indices.
+1. IF one of the 3 Asian markets had no session: MSCI Asia Pacific takes its place.
+2. Which 3: by default Nikkei 225, Hang Seng, CSI 300.
+3. IF one of the three moves the other way from the other two AND MSCI Asia Pacific moves with
+   the two: drop the odd one and use MSCI Asia Pacific. The line then reads one way.
+4. ELSE: the default three ("mixed" if they differ, F6).
+- OPEN: when all three sources show an older date for an Asian index, the rules do not say
+  whether that market had no session (MSCI Asia Pacific takes its place) or the index is TK.
 
-- Which 3 Asia indices (Saad, 7 Dec 2026):
-  1. Default: Nikkei 225, Hang Seng, CSI 300.
-  2. IF one of the three moves the other way from the other two AND MSCI Asia Pacific moves
-     with the two: drop the odd one, use MSCI Asia Pacific. The line then reads one way.
-  3. Otherwise: the default three ("mixed" if they differ, F6).
-  History: 38 of 45 days with MSCI Asia Pacific read one way; 7 were mixed (16 Aug, 1 Oct,
-  5 Oct, 12 Oct, 19 Oct, 27 Oct, 3 Nov), 3 of them already error days.
+### F5. An index that moved less than 0.05%
+1. IF an index moved less than 0.05% and not exactly 0.00%: show it with 2 decimals (for example
+   "Dow Jones rose 0.02%") and keep all 3 indices.
+2. IF it moved exactly 0.00%: it "was flat".
+- Never print 0.0%. No dropping, no "mostly".
 
-- More past errors (Saad, 7 Dec 2026), also "don't learn from this": MSCI used but still mixed
-  on 16 Aug, 5 Oct, 19 Oct, 3 Nov; Dow left out with no index flat on 13 Aug, 25 Aug.
-  Global error days in total: 14.
-
-### F5. An index that moved less than 0.05% (Saad, 7 Dec 2026)
-- Show it with 2 decimals (for example "Dow Jones rose 0.02%") and keep all 3 indices.
-- Only an exact 0.00% reads "was flat". Never print 0.0%. No dropping, no "mostly".
-- History: 2 decimals 12 days, "flat" 3, dropped with "mostly" 3 (28 Sep, 14 Oct, 21 Oct).
-
-### F6. Order of indices (Saad, 7 Dec 2026)
-- Fixed order by direction: up first, then down, then flat (exactly 0.00%). Never fails:
-  tested on all 24 mixed up/down/flat cases (f6_stress.py).
-- Within a direction: largest move first (98 of 100 past checks).
-- IF the indices move in different directions: the line says "mixed".
-- Example (3 Dec 2026): "Asian stocks were mixed. The Nikkei 225 rose 1.7%, while the Hang Seng
-  and CSI 300 fell 0.8% and 0.2%, respectively."
+### F6. Order of indices
+1. Fixed order by direction: up first, then down, then flat (exactly 0.00%).
+2. Within a direction: largest move first.
+3. IF the indices move in different directions: the line says "mixed".
+- Example: "Asian stocks were mixed. The Nikkei 225 rose 1.7%, while the Hang Seng and CSI 300
+  fell 0.8% and 0.2%, respectively."
 
 ---
 
 ## G. The pick
 
-History (7 Dec 2026, G_HISTORY.md, g_history_check.py): in 6 practice runs (26 Nov, 30 Nov,
-1, 2, 3, 6 Dec) Saad never answered the pick card; the run went with its own list each time.
-Economic = 2 on 100/100 finals; Corporate 0 to 19 (median 8), set by room (median 4 on days
-with 11+ results rows, 0 on 9 Aug and 8 Nov).
+### G1. No pick card
+1. No pick card goes out. The run decides which news runs, the order and every other choice on
+   its own, by sections C and D. Saad is not asked.
+- Saad's say comes in the 9:35 to 10:00 review and the final review (A2b).
 
-### G1. No pick card (Saad, 7 Dec 2026)
-- No pick card goes out. The run decides which news runs, the order and every other choice
-  on its own, by sections C and D. Saad is not asked.
-- Saad's say comes in the 9:35 to 10:00 review (A2b) and the final review.
-- Why: in 6 practice runs the card was never answered; the run's 9:25 default always decided.
-
-### G2. The run's list (Saad, 7 Dec 2026)
-- Economic: the 2 chosen by D1. Corporate: every item that passes C, in D2 order.
+### G2. The run's list
+1. Economic: the items chosen by D1.
+2. Corporate: every item that passes C, in D2 order.
 - Where the list stops is set by room on the page (H3), not by a fixed count.
 
 ### G3. Saad's changes
-- 9:35 to 10:00 and the final review (A2b): Saad makes changes himself or asks the run;
-  the run applies what he asks, and the next Desktop copy carries it.
+1. In the 9:35 to 10:00 review and the final review (A2b): Saad makes changes himself or asks
+   the run. The run applies what he asks, and the next Desktop copy carries it.
+- The run builds on Saad's Desktop file from 10:00 (A2b).
+- Saad asks for changes in the run's chat thread (A2b).
 
 ---
 
 ## H. Decks
 
-History (7 Dec 2026, H_HISTORY.md, h_history_check.py): all 20 Mondays repeat Sunday's slide 3
-(Friday close and change); 8 Sep carried 10 rows (US holiday); other days 1 to 4 rows. Slide 1
-held no Corporate on all 61 results days; 2 to 4 items on no-results days (1 item once, 30 Sep).
-
-### H1. Two inputs disagree (approved with change by Saad, 7 Dec 2026)
-- The only real overlap: a slide 3 row that both Yahoo and Saad's Bloomberg Excel give.
-- IF they differ: Saad's Bloomberg file wins; the Doc notes the Yahoo value. No TK, no message.
-- TASI tile vs Detailed Daily is not H1: E1 stops the run on that mismatch.
-- Source: Saad's card, 7 Dec 2026 (old rule asked Saad and left a TK).
+### H1. Two inputs disagree
+- The only overlap: a slide 3 row that both Yahoo and Saad's Bloomberg Excel give.
+1. IF they differ: the Bloomberg Excel wins; the news Doc notes the Yahoo value. No TK, no
+   message.
+- The TASI tile against the Detailed Daily report is not H1. E1 handles that mismatch: TASI and
+  sector figures stay TK, the run messages Saad, and other sections carry on.
 
 ### H2. Technicals late or missing
-- CUT by Saad, 6 Dec 2026: slides 4 and 5 are not built by the run.
-- Updated 7 Dec 2026: Saad sends the Technicals PPT between 9:35 and 10:00; the run adds
-  slides 4 and 5 in the 10:00 copy. Not sent by 10:00 = yellow TK, listed (A2b).
+Cut: the run does not do this.
 
-### H3. Not enough room (approved by Saad, 7 Dec 2026)
-- Corporate fills slide 1 to the bottom margin, then slide 2 to its bottom margin, in D2 order.
-  The next item always goes on if it fits, so no white space is left behind (the 30 Sep case).
-- Economic always holds 2 (C5). IF an Economic item overflows slide 1: its short version.
-- IF slide 2 is full: the lowest-ranked Corporate items go to Left out, reason "no room",
-  noted in the Doc. No question.
-- Calendar rows are never cut for room (old rule asked Saad on results days).
-- Source: deck-house-rules.md, S5 step 0; Saad's G and D calls (no questions, D2 order).
+### H3. Not enough room
+1. Corporate fills slide 1 to the bottom margin, then slide 2 to its bottom margin, in D2
+   order. The next item always goes on if it fits, so no white space is left behind.
+2. Economic always holds the items D1 picks (2, unless fewer exist). IF an Economic item
+   overflows slide 1: its short version.
+3. IF slide 2 is full: the lowest-ranked Corporate items go to the Left out list, reason "no
+   room". No question.
+4. Calendar rows are never cut for room.
 
-### H4. Slide 3 carry-over (approved by Saad, 8 Dec 2026)
-- A row whose market has not traded since the last edition (weekend, holiday, source not
-  updated) shows the last close and last day change exactly as the source gives them (B4).
-- Monday: all of slide 3 repeats Sunday's. This is standing practice (20 of 20 Mondays),
-  not flagged.
-- Other days: carried rows are kept, and the Doc lists them with "no new close since <date>".
-  No flag on the slide, no question.
-- Source: deck-house-rules.md (Saad, 10 Nov 2026); H history check.
+### H4. Slide 3 carry-over
+1. IF a row's market has not traded since the last edition (weekend, holiday, source not
+   updated): the row shows the last close and last day change exactly as the source gives
+   them (B4).
+2. Monday: all of slide 3 repeats Sunday's. Not flagged.
+3. Other days: carried rows are kept, and the news Doc lists them with "no new close since
+   <date>". No flag on the slide, no question.
 
-### H5. Slide 3 name too wide (approved by Saad, 8 Dec 2026)
-- Company names are Tadawul's trading names, copied as Tadawul publishes them (E1). Never a
-  hand-made short name; the old name_overrides list is retired.
-- IF a name is wider than its column: the text shrinks to fit that cell only, and the Doc
-  notes it. No flag, no question.
-- The first Mac test checks the longest names seen so far (29 characters, "A.Saad Moh A.Moati
-  Bookstores") against the columns.
-- Source: deck-house-rules.md; H history check.
+### H5. Slide 3 name too wide
+1. Company names are Tadawul's trading names, copied as Tadawul publishes them (E1). Never a
+   hand-made short name.
+2. IF a name is wider than its column: the text shrinks to fit that cell only, and the news Doc
+   notes it. No flag, no question.
+- The first office-PC test checks the longest names seen so far (29 characters, "A.Saad Moh
+  A.Moati Bookstores") against the columns.
 
 ---
 
-## I. Results (S4, 10:05 and 10:10)
+## I. Results (10:05 and 10:10)
 
-### I1. Which filings are results (approved by Saad, 8 Dec 2026)
-- Every actual results filing on Tadawul: quarter, half-year or full year, including companies
-  with off-calendar years. Never estimated results (C4).
-- Cut-off: the last sweep (10:10 on a results day, A2b). Filed later: next edition.
-- History (I_HISTORY.md): 613 rows; 494 quarters, 100 half-year, 6 full year, 9 off-calendar.
-- Source: S4 step 2, stages.json; A2b.
+### I1. Which filings are results
+1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
+   with off-calendar years.
+2. Never estimated results (C4).
+3. Cut-off: the last sweep (10:10 on a results day, A2b). IF filed later: next edition.
 
-### I2. Results figures (approved by Saad, 8 Dec 2026)
-- Current and prior net profit and the % change are copied from the Tadawul filing's own
-  table cells (B4). Units turned to SAR mn, 1 decimal (house format).
-- Change column (SAR mn) = current - prior (Saad, 8 Dec 2026: allowed as the second B4
-  exception; the first is value traded). Tied on all 613 history rows.
-- Check: the filing's % must fit its own figures once rounding is allowed for (history: 426 of
-  426 fit). IF it doesn't fit: the row runs as the filing publishes it, the Doc notes it.
-  No question, no hold.
-- Turned to loss / turned to profit: % cell blank, as the team did (91 rows).
-- Source: S4 step 2, task-10; B4; I history check.
+### I2. Results figures
+1. Results use the current quarter against the same quarter of the previous year.
+2. Current and prior net profit and the % change are copied from the Tadawul filing's own
+   table cells (B4). Units turned to SAR mn, 1 decimal (house format).
+3. Change column (SAR mn) = current - prior, worked out from the rounded figures. This is one
+   of the three calculations B4 allows.
+4. Check: the filing's % must fit its own figures once rounding is allowed for. IF it does not
+   fit: the row runs as the filing publishes it, and the news Doc notes it. No question, no
+   hold.
+5. IF the company turned to loss or turned to profit: the % cell is blank.
 
-### I3. Consensus (approved by Saad, 8 Dec 2026)
-- History: 269 of 613 rows had consensus (Beat 125, Miss 144); none on half-year filers.
-- Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which
-  lists every company that may report that day. Variance % = current / consensus - 1, the
-  team's way (negative consensus: divide by the signed figure). Beat if above, Miss if below.
-  Variance is the third B4 exception (Saad, 8 Dec 2026).
-- Company not in the Excel, or no Excel by 10:00: consensus and variance cells are "-".
-- Old rule: always "-" (no source on the runner, 25 Nov 2026).
+### I3. Consensus
+- Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
+  company that may report that day. Its sheet and columns: OPEN (A2b).
+- Variance % = current / consensus - 1 (negative consensus: divide by the signed figure). This
+  is one of the three calculations B4 allows.
+1. IF current is above consensus: Beat. IF below: Miss.
+2. IF the company is not in the Excel, or there is no Excel by 10:00: the consensus and
+   variance cells are "-".
 
-### I4. Results row order (approved by Saad, 8 Dec 2026)
-- ANB-covered companies first: profits largest first, then covered losses, smallest loss first
-  (Saad, 8 Dec 2026). Then the rest the same way: profits largest first, then losses. Rows for another period go at the end, starred, with a footnote.
-- Coverage list: given by Saad 8 Dec 2026 (39 companies, dmw/coverage/anb_coverage.csv; his
-  own list, R1); he sends changes when coverage changes. ANB itself sits with "the rest".
-- Period labels are fixed: 3Q26, 1H26, FY26 (off-calendar years by the company's own fiscal
-  year, e.g. 1Q27). No question.
-- Coverage test (i4_coverage_check.py): exact order on 54 of 61 editions; breaks 29 Jul, 25 Aug,
-  8 Nov. Earlier check: one or two largest-first runs on 43 of 45 editions; losses below profits 27 of 31;
-  other periods at the end 17 of 19.
-- Source: task-10 step 5; I history check.
+### I4. Results row order
+1. ANB-covered companies first: profits largest first, then covered losses, smallest loss
+   first.
+2. Then the rest the same way: profits largest first, then losses.
+3. Rows for another period go at the end, starred, with a footnote.
+- Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
+  coverage changes. ANB itself sits with "the rest". The file is not in the repo yet and comes
+  into main next.
+- Period labels follow a fixed format, for example 3Q26, 1H26, FY26 (off-calendar years by the
+  company's own fiscal year, for example 1Q27). No question.
 
 ---
 
 ## J. Late news
 
-### J1. Filed during the run (settled by A2b, 7 Dec 2026)
-- News or results found by any sweep up to the last one (10:00, or 10:10 on a results day)
-  go through C and join at their D2 rank. No tiers, no Maybe, no question to Saad (G).
-- Source: A2b schedule approved 7 Dec 2026; old S4 step 3.
+### J1. Filed during the run
+1. News or results found by any sweep up to the last one (10:00, or 10:10 on a results day) go
+   through C and join at their D2 rank. No question to Saad (G1).
 
-### J2. Filed after the last sweep (approved by Saad, 8 Dec 2026)
-- Goes to the next edition (A2b). No alert to Saad, nothing added to today's files.
-- The final Desktop list names it ("filed 10:14, held for tomorrow") so Saad sees it.
-- Old rule: alert Saad with a drafted bullet for Include-tier filings (S5 step 1b).
-- History: the finals hold no filing times, so they can't show late filings.
+### J2. Filed after the last sweep
+1. It goes to the next edition (A2b). No message to Saad, nothing added to today's files.
+2. The final check list names it ("filed 10:14, held for the next edition") so Saad sees it.
 
 ---
 
-## K. Finals (10:15, results day 10:30)
+## K. Finals (checks from 10:09, results day 10:20)
 
-### K1. A final check fails (settled by A2b, 7 Dec 2026)
-- Checks run at 10:09 (10:20 on a results day). What they fix goes in; what they can't fix goes
-  on the list sent with the final files. Files go out on time. No alert before the PDFs.
-- Source: A2b; old S5 steps 1, 1a.
+### K1. A final check fails
+1. Checks run at 10:09 (10:20 on a results day).
+2. What they fix goes in. What they cannot fix goes on the final check list sent with the
+   final files.
+3. Files go out on time. No message to Saad before the PDFs.
 
-### K2. Arabic does not match English (approved by Saad, 8 Dec 2026)
-- History (K_HISTORY.md): 8 real Arabic figure errors in the finals (6 TASI, 1 Global,
-  1 Corporate where the English was wrong).
+### K2. Arabic does not match English
 - Every figure in the Arabic is checked against the English and the source, and every Arabic
   bullet is checked to be the twin of its English bullet.
-- IF they differ: the run rewrites the Arabic from the English and the source figures, then
-  checks again. Still off: the bullet goes on the final check list with both texts. No question.
-- Source: S5 step 4; K history check.
+1. IF they differ: the run rewrites the Arabic from the English and the source figures, then
+   checks again.
+2. IF it is still off: the bullet goes on the final check list with both texts. No question.
 
-### K3. Where the files go (approved by Saad, 8 Dec 2026)
-- Each Desktop copy (A2b) goes to the Desktop root under fixed names. Before a new copy lands,
-  the previous one moves to Desktop\Archive\<edition date>\<time>. Nothing is ever deleted.
-- The run never writes to G: or any work drive; Saad saves the finals himself (A2b).
-- The run also keeps its own copy of every final in its archive, by edition date.
-- Source: S5 step 5, 5b; config.md; A2b.
+### K3. Where the files go
+1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (OPEN, A2b).
+2. Before a new copy lands, the previous one moves to Desktop\Archive\<edition date>\<time>.
+   Nothing is ever deleted.
+3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
+4. The run also keeps its own copy of every final in its archive, by edition date.
 
-### K4. Cut-off (settled by A2b, 7 Dec 2026)
-- Final files on the Desktop at 10:15 (10:30 on a results day); Saad saves by 10:30 (10:45).
-- Source: A2b.
+### K4. Delivery times
+1. Final files on the Desktop by 10:20 (10:35 on a results day).
+2. Saad saves by 10:30 (10:45 on a results day).
 
-### K5. Sales email (EMAIL MB) (approved by Saad, 8 Dec 2026)
-- Built only from the final decks, after K2. A doc on the Desktop; Saad sends it himself (A2b).
-- Calendar: every event row except extraordinary general meetings.
-- Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
-  loss narrowed / widened). Consensus clause from I3's variance: up to 2% "in line", 2% to 5%
-  "broadly in line", over 5% "exceeded" / "fell short". No consensus: clause left out.
-- History: no past sales emails in the database or in Saad's Gmail (checked 8 Dec 2026), so
-  these old rules can't be tested.
-- Source: rules/email-mb.md.
+### K5. Sales email (EMAIL MB)
+1. Built only from the final decks, after K2. A doc on the Desktop; Saad sends it himself
+   (A2b).
+2. Calendar: every event row except extraordinary general meetings.
+3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
+   loss narrowed / widened).
+4. Consensus clause from I3's variance: up to 2% "in line", 2% to 5% "broadly in line", over
+   5% "exceeded" / "fell short". IF there is no consensus: the clause is left out.
 
 ---
 
-## L. Next edition prep (after 10:30)
+## L. Calendars (built 9:10 to 9:27, A2b)
 
-### L1. Which dates the calendars cover (approved by Saad, 8 Dec 2026)
-- The run builds both calendars itself from scratch, never from the team's file (A4).
-- Each calendar shows the edition day only. IF the edition day has no items: the next day
-  that has items, with its real date. Never a mix of days.
-- History (L_HISTORY.md): edition day only on 95 event and 89 economic calendars; the rest
-  showed the next day (all 11 economic ones on Sundays). No row ever dated Friday or Saturday.
-- IF sources disagree on a date: the official publisher wins (Tadawul for company events,
-  GASTAT or SAMA for Saudi data, investing.com for US data). No Bloomberg on the runner.
-- Dropped: the "1-star with no figures, skip to a 3-star day" rule (history can't show stars).
-- Source: rules/calendar.md; L history check.
+### L1. Which dates the calendars cover
+- The run builds both calendars itself from scratch, never from a team file.
+1. Each calendar shows the edition day only.
+2. IF the edition day has no items: the next day that has items, with its real date. Never a
+   mix of days.
+3. IF sources disagree on a date: the official publisher wins (Tadawul for company events,
+   GASTAT or SAMA for Saudi data, investing.com for US data). Bloomberg is not used.
 
-### L2. Which events go in (approved by Saad, 8 Dec 2026)
-- In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,
-  earnings calls and results dates, listing events (listing date, move to TASI, index
-  events). Nomu alongside Main Market.
-- General meetings only for a corporate action on the agenda (history: 20 of 21 were capital
-  changes).
-- Out: conferences, board meetings and other non-actions (history: 4 rows ran).
-- IF Argaam and Tadawul disagree on an event: Tadawul wins (B2), the Doc notes it. No question.
-- History (L_HISTORY.md): dividends 289, calls/results 52, GMs 21, bonus 12, rights 9, listing 4.
-- Source: rules/calendar.md; L history check.
+### L2. Which events go in
+1. In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,
+   earnings calls and results dates, listing events (listing date, move to TASI, index
+   events). Nomu alongside the Main Market.
+2. General meetings: only for a corporate action on the agenda.
+3. Out: conferences, board meetings and other non-actions.
+4. IF Argaam and Tadawul disagree on an event: Tadawul wins (B2), and the news Doc notes it. No
+   question.
 
-### L3. Which economic releases go in (approved by Saad, 8 Dec 2026)
-- US from investing.com: the day's 3-star releases; IF none, 2-star; IF none, 1-star.
-- Saudi from GASTAT and SAMA's own release calendars (B2: official sites directly), any tier.
-- API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), no figures.
-  History: API on 12 of 19 Tuesdays, EIA on 18 of 20 Wednesdays, so the team missed some.
-- US rows carry the US Eastern date.
-- History (L_HISTORY.md): US 207 rows, Saudi 43, other 13; 1 to 6 rows per edition.
-- Source: rules/calendar.md, S6; L history check.
+### L3. Which economic releases go in
+1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
+2. Saudi from GASTAT and SAMA's own release calendars (B2: official sites directly), any tier.
+3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), no figures.
+4. US rows carry the US Eastern date.
 
 ---
 
 ## Not branches: fixed writing rules
 
-House style (one decimal, SAR first, tickers from Mapping.xlsx, bullet templates, Global and
-TASI sentence frames, Arabic rules) are fixed formats, not choices. They stay in the style
-files and are checked by scripts. They come over with the scripts, one at a time.
+House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
+Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by
+scripts. The style files come into this repo with the scripts, one at a time. Mapping.xlsx (the
+source of tickers) is the run's own file and comes in with them.

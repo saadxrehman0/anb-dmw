@@ -1,0 +1,593 @@
+# DMW decision log
+
+This file keeps the history, reasons, dates, sources and past-edition evidence that were taken
+out of TREE.md when it was rewritten as a plain rulebook on 9 Dec 2026. Text in quotes is
+copied verbatim from the old TREE.md (commit e43639d, "DMW decision tree (settled by Saad,
+6 to 8 Dec 2026)"). The rules themselves live only in TREE.md; this file explains where they
+came from. Branch IDs match TREE.md.
+
+## Whole file
+
+Old title: "DMW decision tree (settled by Saad, 6 to 8 Dec 2026)".
+
+Old status line: "Status: all 51 branches settled by Saad (36 changed, 12 approved, 3 cut).
+Copied from DRAFT.md on 8 Dec 2026; DRAFT.md keeps the working history."
+
+Old "How the run uses the tree":
+- "Each branch is an if-else. The run follows it exactly and does nothing else."
+- "Every branch ends in a fixed action. Telegram questions are rare: only for exceptions Saad
+  has agreed to by name (Saad, 6 Dec 2026). A gap found in a branch is fixed in the tree with
+  Saad here, not asked live during the run."
+- "Every default below is copied from an existing written rule. \"None written\" means no rule
+  existed and Saad sets the default."
+
+Old sources line: "Sources (read 6 Dec 2026, dmw-run main): rules/*.md,
+orchestrator/prompts/S0-S6 and _common.md, orchestrator/stages.json, tasks/ (anb-dmw-daily
+skill copy), project memory dmw-*.md. Each branch names its source."
+
+Old stage names and the clock times that replace them in TREE.md (from A2b):
+- S1 (news collection, "9:00"): sweeps from 9:10, last sweep 10:00 (10:10 on a results day).
+- S3 (fill time): the builder fills the deck, 9:27 to 9:30.
+- S4 (results, "10:05 and 10:10"): results-day test at 10:05, last results sweep 10:10.
+- S5 (finals, "10:15, results day 10:30"): checks from 10:09 (10:20), files by 10:20 (10:35).
+- S6 (calendar, "after 10:30"): calendars built 9:10 to 9:27, Argaam calendar saved the evening
+  before.
+
+Old closing section "Not branches: fixed writing rules": "House style (one decimal, SAR first,
+tickers from Mapping.xlsx, bullet templates, Global and TASI sentence frames, Arabic rules) are
+fixed formats, not choices. They stay in the style files and are checked by scripts. They come
+over with the scripts, one at a time."
+- 9 Dec 2026 (owner fix H13): whether Mapping.xlsx is the run's own file is OPEN; until
+  settled, the run does not open it.
+
+Review: /tmp/fable-review/pr3-review.md (findings F01 to F40) reviewed the old tree on PR 3.
+
+Owner-approved fixes, 9 Dec 2026 (labels are the fix card labels, not branch IDs): C1/A2,
+C2/B1, H1 to H14. Each is listed under the branches it changed. Wording-only clean-ups from the
+review's Medium and Low findings are also noted.
+
+---
+
+## R. Rules over the whole run
+
+### R1. The run does its own work
+- Heading date: "(Saad, 6 Dec 2026)".
+- Reason: "Why: every earlier build filled the slide 2 calendars from the team's Manual
+  File-Calendar.xlsx instead of its own work."
+- Old line replaced: "The run builds slides 1 to 3 only. Slides 4 and 5 (Technicals) are not
+  part of the run; Saad pastes them in by hand."
+- 9 Dec 2026 (fix H2): the run inserts slides 4 and 5 unchanged from Saad's Technicals PPT in
+  the 10:00 copy. R1 now lists Saad's own files the run may open: Technicals PPT, Bloomberg
+  Excel, coverage list. Team files stay banned. (Review F04.)
+
+### R2. Model and effort for every stage
+- Heading date: "(Saad, 6 Dec 2026)".
+- Reason: "Why: the old run's deck stage ran on Fable on 26 Nov, 30 Nov, 1 Dec and 2 Dec."
+- Wording: "sends Saad a message" is now "messages Saad".
+
+---
+
+## A. Before the run
+
+### A1. Is today a run day?
+- Old lines: "ELSE IF the date is in holidays.json: no run."; "Gap: holidays.json is empty for
+  2026 and 2027 (no list was ever filled)."; "Ask-default: run."
+- Source: "orchestrator/holidays.json, rules/config.md (trading week Sun to Thu)." The trading
+  week is now in the TREE.md glossary.
+- 9 Dec 2026 (fix H4): the run keeps a holiday list filled from Tadawul's official holiday
+  notices; Saad checks it once. The market-date check in E1 gets an ELSE. (Review F06.)
+
+### A2. Where slide 1 and slide 3 data come from
+- Heading date: "(Saad, 6 Dec 2026)".
+- Old wording: "Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled (being
+  checked)."; "From Yahoo Finance: whatever it covers of International Markets, Regional
+  Markets, Commodity Prices and Interest Rates (being checked)."; "From Saad's Bloomberg sheet
+  ..."; "Detailed IF-ELSE for each source still to be written once the checks are done."
+- 9 Dec 2026 (fix C1/A2): A2 marked OPEN: each slide 1 and slide 3 element gets source, page,
+  field and TK-if-missing once the data readers are built and approved. What A2 already decided
+  is kept. (Review F01.)
+
+### A2b. Schedule and Desktop copies
+- Heading date: "(Saad, 7 Dec 2026: corrected timeline approved)".
+- Evidence: "Tested in SCHEDULE_STRESS.md (schedule_stress.py, slowest replay stage times)."
+- Old line: "Evening before: the calendar agent saves Argaam's calendar for the coming days."
+  ("agent" is now "stage".)
+- Old line: "Formats (Saad, 7 Dec 2026): Technicals as a PPT file (slides 4 and 5); Bloomberg
+  figures as an Excel file exported from the Bloomberg terminal. These two are Saad's own
+  files, named here under R1. Drop folder and file names: set at the first Mac test."
+- Old line: "First live week: log every stage's time; if a news sweep passes about 15 minutes,
+  the 9:27 stop is the first thing to slip."
+- Old line: "10:15 to 10:20: final PPT, PDFs and sales email doc to the Desktop, with a list of
+  what the checks could not fix." ("a list of what the checks could not fix" and "the check
+  list" are now "the final check list".)
+- From SCHEDULE_STRESS.md (not in the old tree): "From 10:00 the run builds on your file and
+  only adds to it, never rebuilds."
+- 9 Dec 2026 (fix H2): the Technicals rule from H2 moved here: slides 4 and 5 inserted
+  unchanged from Saad's Technicals PPT in the 10:00 copy; not sent by 10:00 = yellow TK,
+  listed.
+- 9 Dec 2026 (fix H3): drop folder, file names, Bloomberg sheet and columns, output names are
+  OPEN, set at the first office-PC test as a table for Saad's approval. (Review F05.)
+- 9 Dec 2026 (fix H12): from 10:00 the run builds on Saad's Desktop file and only adds to it;
+  IF the file is open or locked, it saves beside it with "-run" in the name and messages Saad.
+  How Saad asks for changes is OPEN. (Review F14.)
+- Machine: the old tree said "first Mac test" here and in F4 and H5, and "office PC" in F4.
+  TREE.md now says "first office-PC test" throughout, following fix H3.
+
+### A3. A file arrives under a name the run does not know
+- Old text: "CUT by Saad, 6 Dec 2026: the run reads no team files, so there is nothing to
+  recognise."
+
+### A4. Calendar file missing at deck build
+- Old text: "CUT by Saad, 6 Dec 2026: the run never reads the team's Manual
+  File-Calendar.xlsx. It builds its own calendars from scratch (see L1 to L3)."
+- The live rule (own calendars from scratch, never a team file) is in L1.
+
+---
+
+## B. Collecting the news
+
+Old section heading: "B. Collecting the news (S1, 9:00)". Now "(from 9:10)".
+
+### B1. Which items are in the window
+- Old window: "Window: previous edition 09:00 to this edition 09:00."
+- Evidence: "(No example of an undated Argaam page was found in the rules, replays or run logs,
+  6 Dec 2026. The old script skipped such pages without a record.)"
+- Source: "S1 step 1."
+- 9 Dec 2026 (fix C2/B1): window = from the previous edition's last sweep to this edition's
+  last sweep; every "cut-off" in the tree means that time. (Review F02.)
+- 9 Dec 2026 (fix H1): every source time (Tadawul and Argaam are Riyadh time, PKT minus 2 h) is
+  converted to PKT before any window or cut-off test. (Review F03.)
+
+### B2. Which news sources, in what order
+- Heading date: "(rewritten 6 Dec 2026)".
+- Approval notes: "(Approved by Saad.)" on Tadawul first and on Argaam next.
+- Old example: "Example: on 3 Dec Zawya writes about a contract Company X announced on Tadawul
+  on 28 Nov. The article is new, but the contract is old news, so it is left out."
+- Old wording: "happened after the previous edition's cut-off".
+- Source: "rules/news-selection.md, rules/argaam.md, S1 step 1; Saad, 6 Dec 2026."
+- 9 Dec 2026 (fix C2/B1): "cut-off" now reads "the previous edition's last sweep".
+
+### B3. The same news in two places
+- Heading date: "(rewritten 6 Dec 2026)".
+- Source: "S1 step 1, news-selection.md overlap check; fixed action proposed 6 Dec 2026."
+- Wording: "the Doc" is now "the news Doc"; "No question is sent" is now "No message is sent".
+
+### B4. Where each number comes from
+- Heading: "(Saad, 6 Dec 2026: absolute rule)".
+- Old line: "No exception, ever (Saad, 6 Dec 2026)."
+- Source: "Saad, 6 Dec 2026 (replaces the 30 Nov \"recompute in code\" rule)."
+- 9 Dec 2026 (fix H8): B4 names its only three calculations: value traded change (E1), results
+  change column (I2), consensus variance (I3). Scaling to mn or bn is house format. (Review
+  F10.)
+
+### B5. News that already ran
+- Heading: "(approved, Saad 6 Dec 2026)".
+- Old example: "Company X's SAR 120 mn contract ran on 3 Dec. Argaam writes a follow-up on 4 Dec
+  with the same contract and no new facts. It is left out on 4 Dec."
+- Source: "S1 step 2, news-selection.md triage row 1."
+
+---
+
+## C. Triage
+
+Old section heading: "C. Triage (first match decides)".
+- 9 Dec 2026 (fix H5): C6 (red line) and C7 (war) are tested first on every item and override
+  any include rule; a C6 hit removes the whole item, noted in the news Doc. (Review F07.)
+
+### C1. News types that are always left out
+- Heading date: "(rewritten 6 Dec 2026)".
+- Dated rulings and examples, verbatim:
+  - "MSCI and FTSE Russell additions, removals and size moves of Saudi stocks RUN in Corporate
+    (Saad, 7 Dec 2026). Example in: MSCI removes ADES from the Global Standard Index, 15 Nov."
+  - "Dividend announcements and dividend policies, any company, Aramco and big banks included
+    (confirmed by Saad 7 Dec 2026; the 3 bank dividends on 21 Jul were a one-off)."
+  - "Sukuk and bond issue plans, prospectuses, completed issues and securitizations RUN in
+    Corporate (Saad, 7 Dec 2026). Example in: Al Rajhi Bank 7 Sep, USD 600.0 mn Tier 2 sukuk
+    completed."
+  - "Interviews or outlook pieces with no new figure (Saad, 7 Dec 2026). ... Example out: SABIC
+    CEO 14 Oct on \"the importance of new solutions\". Example in: Arabian Drilling CFO 9 Nov
+    raising 2026 capex to SAR 750.0 mn to 800.0 mn."
+  - "Bonus shares (not part of Saad's capital-change call; these go in the calendar)."
+  - "A move from Nomu to the Main Market is NOT a routine notice: board approval, application
+    and first trading day each RUN in Corporate (Saad, 7 Dec 2026). Example: Ladun 27 Aug,
+    trading on TASI from 31 Aug."
+  - "Credit ratings ... RUN in Corporate (Saad, 7 Dec 2026). Example: Moody's downgrades
+    Al-Etihad Cooperative Insurance to B1, 23 Nov."
+  - "Name changes (Saad, 7 Dec 2026) ... Examples: Al Kuzama to Ethrad Trading 15 Nov;
+    Al-Babtain subsidiary to FERROSOL 14 Oct. Sharia compliance reports (Lazurde 20 Aug, Al
+    Sagr 8 Sep) stay OUT."
+  - "Court cases (Saad, 7 Dec 2026) ... Past examples that ran: Cenomi 22 Oct (ruling, SAR
+    523.0 mn claim dismissed), Saudi Cable 3 Dec (SAR 334.7 mn guarantees)."
+  - "Capital changes (Saad, 7 Dec 2026) ... Past examples: JADCO 28 Jul, SPPC 5 Nov, Retal 6 Dec
+    (increases); Chemanol 20 Jul, Naseej 30 Nov (cuts). A capital item that is really about a
+    deal or a subsidiary (Keir 23 Jul, SVCP 17 Sep, Retal 4 Nov) follows the deal rules in C2
+    instead."
+- Source: "news-selection.md triage table and \"Also excluded\"."
+- Wording only (review F22): "index weights" appeared twice (in market wrap-ups and as "Index
+  weight-only changes"); TREE.md keeps it once. The dividend example, which sat under the
+  name-change bullet, now sits under the dividend line. The out types and the RUN exceptions
+  are now two lists; no rule changed.
+
+### C2. Included types and their section
+- Heading: "(redrafted 7 Dec 2026 to match Saad's C1, C3, C5 calls)".
+- Past-edition counts, verbatim: "History: 36 ran, 35 of them in slot 1." (foreign flows);
+  "History: 204 ran." (contracts); "History: 70 ran." (credit facilities); "History: 37 M&A
+  and 39 asset sales or leases ran."; "Also Corporate, each of these ran in the history (count
+  of bullets): business expansion, showrooms, branches and openings (46); tax, Zakat and tariff
+  impact (42); projects (34); joint ventures and partnerships (23); updates on an earlier
+  announcement (20); disposals (18); licenses and regulatory approvals (17); terminations or
+  cancellations (16); oil and gas (13); PIF (7); board-approved strategy plans (5); IPO plans
+  (2); incidents such as fires (1)."
+- Source: "news-selection.md; history check 7 Dec 2026."
+- 9 Dec 2026 (fix H6): a type named in neither C1 nor C2 goes to Left out with reason "type
+  not listed", shown in the news Doc. (Review F08.)
+- 9 Dec 2026 (fix H7): SAMA monthly counts only for money supply, credit and deposits.
+
+### C3. MoUs and penalties
+- Heading: "(changed by Saad, 7 Dec 2026)".
+- Old line: "No Maybe list and no question to Saad. History: 34 MoUs and 5 penalty items ran
+  (e.g. SFDA fines 24 Aug, Insurance Authority suspends UCA 24 Sep)."
+- Source: "news-selection.md rows 19, 20; Saad's card 7 Dec 2026."
+
+### C4. Estimated results
+- Old: "No message to Saad (Saad, 7 Dec 2026)."
+- Source: "news-selection.md row 14."
+
+### C5. Economic or Corporate
+- Dated rulings, verbatim: "IF unsure whether a national-level statement is Economic (Saad, 7
+  Dec 2026) ..."; "Economic holds exactly 2 items (true in all 100 past editions). Once it has
+  2, any further sector statistic or regulator statement runs in Corporate (Saad, 7 Dec 2026).
+  Example: the team ran 14 sector statistics and 14 regulator statements in Corporate."; "Which
+  2 win Economic (Saad, 7 Dec 2026), fixed topic order"; "Saudi holdings of US Treasuries
+  (Saad, 7 Dec 2026): Economic, topic 3 (trade and foreign investment), despite the \"foreign
+  reserves\" line above. Example: 20 Sep, holdings fell USD 120.0 mn MoM to USD 142.4 bn."
+- Source: "news-selection.md \"Economic or Corporate\"; Saad's cards 7 Dec 2026."
+- 9 Dec 2026 (fix H7): fewer than 2 candidates = run only what exists, news Doc notes it; OPEC+
+  decisions and regulator or ministry actions = topic 1; "never Economic" items go to Left
+  out; SAMA monthly counts only for money supply, credit and deposits (topic 4); crude output =
+  topic 1 (energy = oil and gas output and prices). (Review F09.) The whole "Never Economic"
+  list now goes to Left out, read from the fix's "never Economic items (reserves, remittances,
+  POS) = Left out".
+
+### C6. The red line: criticism of Saudi Arabia
+- Old line: "ABSOLUTE rule, approved by Saad 7 Dec 2026. No exception, ever."
+- Old line: "IF in doubt: leave it out and tell Saad." ("tell" is now "message".)
+- Source: "rules/core-style.md."
+- 9 Dec 2026 (fix H5): tested first; a hit removes the whole item, noted in the news Doc.
+
+### C7. War and conflict
+- Old text: "War named only as backdrop to an economic or company story, attributed, neutral.";
+  "Standalone war-event reports with no market or company angle: out."
+- Source: "news-selection.md."
+- 9 Dec 2026 (fix H5): tested first, overrides include rules. Wording only (review F39):
+  reworded as IF / ELSE IF.
+
+---
+
+## D. Ranking
+
+### D1. Economic: which two run and in what order
+- Heading: "(Saad, 7 Dec 2026)".
+- Evidence: "Exactly 2 Economic items run (true in all 100 past editions)."
+- Old example: "Example (18 Aug 2026): construction PMI (topic 1) goes first, GASTAT crude
+  output (topic 5) second. The team had run them the other way round."
+- Source: "Saad's pick A, 7 Dec 2026; pages \"D1 mock-up\" and \"D check by month\"."
+- 9 Dec 2026 (fix H7): fewer than 2 = run only what exists; regulator or ministry actions and
+  OPEC+ decisions = topic 1; crude output = topic 1, so the example now ranks the two by the
+  newer release.
+
+### D2. Corporate order
+- Heading: "(approved by Saad 7 Dec 2026: reader-first redraft)".
+- Old example date: "Example (9 Nov 2026): ADES SAR 439.6 mn rig contracts vs Al Sagr about SAR
+  29.6 mn policy ..."
+- Source: "Saad's approval 7 Dec 2026; page \"D2 redraft\" (D2_PROPOSAL.md)."
+
+---
+
+## E. TASI bullet
+
+### E1. TASI figures source
+- Heading: "(approved by Saad 7 Dec 2026, with no secondary source)".
+- Old lines: "Tadawul market summary page (Saad, 7 Dec 2026)"; "Read at 9:00 PKT (7:00 Riyadh),
+  before the open, so it still shows the previous session. The page shows no date, so the run
+  checks the TASI tile against the Detailed Daily report (6 Dec: 10,190.03, -0.33% on both) and
+  stops on a mismatch."; "Company names (Saad, 7 Dec 2026)"; "Check the report's market date is
+  the previous session before using it."; "Data history (Saad, 7 Dec 2026): every saved page is
+  kept for good, by market date, so past work can be audited when a client asks or challenges a
+  figure."; "Value traded change (Saad, 7 Dec 2026, the one calculation allowed besides house
+  format): % change = today's Value Traded / previous session's Value Traded - 1 ... Seed: the 6
+  Dec 2026 report (SAR 1,802,056,457.25) ... If the previous session's report is missing, the
+  line gives the value only and the Doc says why."; "The bullet and slide 1 use the same
+  fetched figures, so they can't disagree."; "IF Saudi Exchange can't be reached (Saad, 7 Dec
+  2026): message Saad at once. There is NO secondary source: the TASI figures stay TK, flagged,
+  until Tadawul is reachable again."
+- Source: "S1 step 3; Saad's A2 (no team data file), B2, B4."
+- 9 Dec 2026 (fix H4): IF the Tadawul report's market date is not the previous session: TASI
+  figures stay TK and the run messages Saad. (Review F06.)
+- 9 Dec 2026 (fix H8): value traded change is "one of three" calculations. (Review F10.)
+- 9 Dec 2026 (fix H11): TASI tile against Detailed Daily mismatch: TASI and sector figures stay
+  TK, the run messages Saad, other sections carry on; no run stop. (Review F13.)
+- 9 Dec 2026 (fix H13): the seed report comes into main as the next piece.
+- Wording only: "Read at 9:00 PKT (7:00 Riyadh)" is now "Read from 9:10 PKT, before the Riyadh
+  open" (review F26). "today's / previous session's Value Traded" is now "the latest session's
+  / the session before it" (review F24, same meaning).
+
+### E2. Which companies and sector
+- Dated rulings and examples, verbatim: "IF flat (TASI shows 0.0%) (Saad, 7 Dec 2026) ...
+  Example: 17 Sep, closed flat (-1.7 points), so decliners."; "Always exactly 3 stocks (Saad, 7
+  Dec 2026). ... Example: 27 Oct, 5 stocks up 10.0%, bullet names 3."; "REITs count like any
+  stock (history: named both times one was in the top 3, 20 Sep and 1 Nov)."
+- Old wording: "the 22 true sectors".
+- Source: "rules/global-tasi.md TASI rules."
+
+---
+
+## F. Global bullet
+
+### F1. What each day covers
+- Old line: "IF US markets were closed the day before (holiday): Asia only, as on Mon (8 Sep
+  2026, Labor Day)."
+- Evidence: "Approved by Saad 7 Dec 2026 (99 of 100 past days match)."
+- Source: "global-tasi.md."
+- 9 Dec 2026 (fix H9): IF the latest US session is the one the previous edition already
+  reported: Asia only. "Closed" = the quote's date is not the expected session date. (Review
+  F11.)
+
+### F2. Where the lede sentence comes from
+- Heading: "(Saad, 7 Dec 2026: Reuters only)".
+- Evidence: "History: 93 of 100 credited Reuters alone; 3 used Bloomberg (20 Jul, 19 and 20
+  Aug), 4 had no credit."
+- Old lines: "IF none: alert, then a Reuters-credited copy ..."; "IF none: TK, FLAG."; "One
+  retry at fill time (S3) for a TK lede."
+- Source: "S1 step 3, S3 step 0b."
+- Wording only: "alert" is now "message Saad"; "TK, FLAG" is now "TK" (the glossary says a TK
+  is always flagged); "fill time (S3)" is now "when the builder fills the deck (9:27 to
+  9:30)" (review F28, stage names).
+
+### F3. Which Reuters version
+- Heading: "(Saad, 7 Dec 2026)".
+- Evidence: "(78 of 79 past days)".
+- Source: "global-tasi.md."
+
+### F4. Index figures
+- Heading: "(Saad, 7 Dec 2026)"; "Order (Saad, 7 Dec 2026)".
+- Reason: "Yahoo was the only site a script could read on all 7 indices. Weak point: the
+  bullet credits \"(Reuters)\" for its text while figures come from Yahoo; the saved page and
+  time answer any client question."
+- Table markers removed: "(Saad)" after the MSCI AC Asia Pacific Yahoo and Investing.com links.
+- Test notes, verbatim: "Tested 7 Dec 2026 in Chrome (office PC). Yahoo and Investing.com: all
+  pages open and show price and %. Reuters: all pages open with the right index name, but no
+  price or % appeared in Claude's tab. Saad's own screen showed it (Nikkei 59,621.24, -0.54%,
+  same as Yahoo), so the page works for a visible window. The run reads the % and the
+  \"Delayed quote as of\" time; if the time is older than the session it needs, it moves to
+  Yahoo. The first Mac test confirms the run's own window gets the figure."
+- MSCI link note, verbatim: "Saad's Reuters MSCI link (.dMIAPSHD0NHK) is the Select High
+  Dividend index, not the broad index; replaced by .dMIAP00000PUS, which is end of day only (no
+  morning figure). Index used: MSCI AC Asia Pacific (broad, Japan included). Yahoo
+  ^302000-USD-STRD read 245.13, -1.22% at the same time Investing.com read 245.16, -1.21% (7 Dec
+  2026)."
+- Old line: "IF a market is closed: it drops out of the line (F1 holiday rule)."
+- Error days: "Asia: always exactly 3 indices (Saad, 7 Dec 2026). The 8 past days with 2 or
+  fewer were errors and are marked \"don't learn from this\": 2026-08-18, 2026-09-27,
+  2026-10-01, 2026-10-12, 2026-10-15, 2026-10-27, 2026-11-04, 2026-11-09."
+- MSCI history: "History: 38 of 45 days with MSCI Asia Pacific read one way; 7 were mixed (16
+  Aug, 1 Oct, 5 Oct, 12 Oct, 19 Oct, 27 Oct, 3 Nov), 3 of them already error days."
+- More error days: "More past errors (Saad, 7 Dec 2026), also \"don't learn from this\": MSCI
+  used but still mixed on 16 Aug, 5 Oct, 19 Oct, 3 Nov; Dow left out with no index flat on 13
+  Aug, 25 Aug. Global error days in total: 14."
+- 9 Dec 2026 (fix H9): IF one of the 3 Asian markets had no session: MSCI Asia Pacific takes its
+  place. (Review F11.)
+- 9 Dec 2026 (fix H10): every quote source's date is checked; wrong date = next source in order;
+  all fail = TK. This replaces the Reuters-only "Delayed quote as of" check. (Review F12.)
+
+### F5. An index that moved less than 0.05%
+- Heading: "(Saad, 7 Dec 2026)".
+- Evidence: "History: 2 decimals 12 days, \"flat\" 3, dropped with \"mostly\" 3 (28 Sep, 14
+  Oct, 21 Oct)."
+
+### F6. Order of indices
+- Heading: "(Saad, 7 Dec 2026)".
+- Evidence: "Never fails: tested on all 24 mixed up/down/flat cases (f6_stress.py)."; "(98 of
+  100 past checks)".
+- Old example date: "Example (3 Dec 2026)".
+
+---
+
+## G. The pick
+
+Old section history, verbatim: "History (7 Dec 2026, G_HISTORY.md, g_history_check.py): in 6
+practice runs (26 Nov, 30 Nov, 1, 2, 3, 6 Dec) Saad never answered the pick card; the run went
+with its own list each time. Economic = 2 on 100/100 finals; Corporate 0 to 19 (median 8), set
+by room (median 4 on days with 11+ results rows, 0 on 9 Aug and 8 Nov)."
+
+### G1. No pick card
+- Heading: "(Saad, 7 Dec 2026)".
+- Reason: "Why: in 6 practice runs the card was never answered; the run's 9:25 default always
+  decided."
+
+### G2. The run's list
+- Heading: "(Saad, 7 Dec 2026)".
+- Old line: "Economic: the 2 chosen by D1." Now "the items chosen by D1" (fix H7: fewer than 2
+  can run).
+
+### G3. Saad's changes
+- 9 Dec 2026 (fix H12): points to A2b for building on Saad's file; how Saad asks is OPEN.
+
+---
+
+## H. Decks
+
+Old section history, verbatim: "History (7 Dec 2026, H_HISTORY.md, h_history_check.py): all
+20 Mondays repeat Sunday's slide 3 (Friday close and change); 8 Sep carried 10 rows (US
+holiday); other days 1 to 4 rows. Slide 1 held no Corporate on all 61 results days; 2 to 4 items
+on no-results days (1 item once, 30 Sep)."
+
+### H1. Two inputs disagree
+- Heading: "(approved with change by Saad, 7 Dec 2026)".
+- Old line: "TASI tile vs Detailed Daily is not H1: E1 stops the run on that mismatch."
+- Source: "Saad's card, 7 Dec 2026 (old rule asked Saad and left a TK)."
+- 9 Dec 2026 (fix H11): the TASI mismatch no longer stops the run (see E1).
+
+### H2. Technicals late or missing
+- Old text: "CUT by Saad, 6 Dec 2026: slides 4 and 5 are not built by the run."; "Updated 7 Dec
+  2026: Saad sends the Technicals PPT between 9:35 and 10:00; the run adds slides 4 and 5 in the
+  10:00 copy. Not sent by 10:00 = yellow TK, listed (A2b)."
+- 9 Dec 2026 (fix H2): the live rule moved to A2b (and R1).
+
+### H3. Not enough room
+- Heading: "(approved by Saad, 7 Dec 2026)".
+- Old lines: "so no white space is left behind (the 30 Sep case)."; "Economic always holds 2
+  (C5)."; "Calendar rows are never cut for room (old rule asked Saad on results days)."
+- Source: "deck-house-rules.md, S5 step 0; Saad's G and D calls (no questions, D2 order)."
+- 9 Dec 2026 (fix H7): "Economic always holds 2" now reads "the items D1 picks (2, unless fewer
+  exist)".
+
+### H4. Slide 3 carry-over
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old line: "Monday: all of slide 3 repeats Sunday's. This is standing practice (20 of 20
+  Mondays), not flagged."
+- Source: "deck-house-rules.md (Saad, 10 Nov 2026); H history check."
+
+### H5. Slide 3 name too wide
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old line: "Never a hand-made short name; the old name_overrides list is retired."
+- Old line: "The first Mac test checks the longest names seen so far ..."
+- Source: "deck-house-rules.md; H history check."
+
+---
+
+## I. Results
+
+Old section heading: "I. Results (S4, 10:05 and 10:10)".
+
+### I1. Which filings are results
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "History (I_HISTORY.md): 613 rows; 494 quarters, 100 half-year, 6 full year, 9
+  off-calendar."
+- Source: "S4 step 2, stages.json; A2b."
+
+### I2. Results figures
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old lines: "Change column (SAR mn) = current - prior (Saad, 8 Dec 2026: allowed as the second
+  B4 exception; the first is value traded). Tied on all 613 history rows."; "(history: 426 of
+  426 fit)"; "Turned to loss / turned to profit: % cell blank, as the team did (91 rows)."
+- Source: "S4 step 2, task-10; B4; I history check."
+- 9 Dec 2026 (fix H14): results use the current quarter against the same quarter of the
+  previous year; the change column is worked out from the rounded figures. (Review F16.)
+- 9 Dec 2026 (fix H8): the change column is one of the three named B4 calculations.
+
+### I3. Consensus
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "History: 269 of 613 rows had consensus (Beat 125, Miss 144); none on half-year
+  filers."
+- Old lines: "Variance % = current / consensus - 1, the team's way (negative consensus: divide
+  by the signed figure)."; "Variance is the third B4 exception (Saad, 8 Dec 2026)."; "Old rule:
+  always \"-\" (no source on the runner, 25 Nov 2026)."
+- 9 Dec 2026 (fix H8): variance is one of the three named B4 calculations. Fix H3: the
+  Bloomberg sheet and columns are OPEN (A2b).
+
+### I4. Results row order
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old lines: "covered losses, smallest loss first (Saad, 8 Dec 2026)"; "Coverage list: given by
+  Saad 8 Dec 2026 (39 companies, dmw/coverage/anb_coverage.csv; his own list, R1); he sends
+  changes when coverage changes."; "Period labels are fixed: 3Q26, 1H26, FY26 ..."
+- Evidence: "Coverage test (i4_coverage_check.py): exact order on 54 of 61 editions; breaks 29
+  Jul, 25 Aug, 8 Nov. Earlier check: one or two largest-first runs on 43 of 45 editions; losses
+  below profits 27 of 31; other periods at the end 17 of 19."
+- Source: "task-10 step 5; I history check."
+- 9 Dec 2026 (fix H13): the coverage list comes into main as the next piece.
+- Wording only (review F40): "Period labels are fixed" is now "Period labels follow a fixed
+  format, for example".
+
+---
+
+## J. Late news
+
+### J1. Filed during the run
+- Heading: "(settled by A2b, 7 Dec 2026)".
+- Old line: "No tiers, no Maybe, no question to Saad (G)."
+- Source: "A2b schedule approved 7 Dec 2026; old S4 step 3."
+
+### J2. Filed after the last sweep
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old lines: "No alert to Saad ..."; "The final Desktop list names it (\"filed 10:14, held for
+  tomorrow\") so Saad sees it."; "Old rule: alert Saad with a drafted bullet for Include-tier
+  filings (S5 step 1b)."; "History: the finals hold no filing times, so they can't show late
+  filings."
+- Wording only: "held for tomorrow" is now "held for the next edition" (review F21); "final
+  Desktop list" is now "final check list".
+
+---
+
+## K. Finals
+
+Old section heading: "K. Finals (10:15, results day 10:30)". Now "(checks from 10:09, results
+day 10:20)".
+
+### K1. A final check fails
+- Heading: "(settled by A2b, 7 Dec 2026)".
+- Old line: "No alert before the PDFs."
+- Source: "A2b; old S5 steps 1, 1a."
+
+### K2. Arabic does not match English
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "History (K_HISTORY.md): 8 real Arabic figure errors in the finals (6 TASI, 1
+  Global, 1 Corporate where the English was wrong)."
+- Source: "S5 step 4; K history check."
+
+### K3. Where the files go
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Source: "S5 step 5, 5b; config.md; A2b."
+- 9 Dec 2026 (fix H3): output names are OPEN (A2b).
+
+### K4. Cut-off
+- Old title "Cut-off" is now "Delivery times" (fix C2/B1 gives "cut-off" one meaning: the last
+  sweep).
+- Heading: "(settled by A2b, 7 Dec 2026)".
+- Old line: "Final files on the Desktop at 10:15 (10:30 on a results day); Saad saves by 10:30
+  (10:45)."
+- Source: "A2b."
+- Wording only (review F19): delivery times now match A2b: by 10:20 (10:35 on a results day).
+
+### K5. Sales email (EMAIL MB)
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "History: no past sales emails in the database or in Saad's Gmail (checked 8 Dec
+  2026), so these old rules can't be tested."
+- Source: "rules/email-mb.md."
+
+---
+
+## L. Calendars
+
+Old section heading: "L. Next edition prep (after 10:30)". Now "Calendars (built 9:10 to 9:27,
+A2b)" (review F20, wording only).
+
+### L1. Which dates the calendars cover
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Old line: "The run builds both calendars itself from scratch, never from the team's file
+  (A4)."
+- Evidence: "History (L_HISTORY.md): edition day only on 95 event and 89 economic calendars; the
+  rest showed the next day (all 11 economic ones on Sundays). No row ever dated Friday or
+  Saturday."
+- Old line: "No Bloomberg on the runner." Now "Bloomberg is not used."
+- Dropped rule: "Dropped: the \"1-star with no figures, skip to a 3-star day\" rule (history
+  can't show stars)."
+- Source: "rules/calendar.md; L history check."
+
+### L2. Which events go in
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "General meetings only for a corporate action on the agenda (history: 20 of 21 were
+  capital changes)."; "Out: conferences, board meetings and other non-actions (history: 4 rows
+  ran)."; "History (L_HISTORY.md): dividends 289, calls/results 52, GMs 21, bonus 12, rights 9,
+  listing 4."
+- Source: "rules/calendar.md; L history check."
+
+### L3. Which economic releases go in
+- Heading: "(approved by Saad, 8 Dec 2026)".
+- Evidence: "History: API on 12 of 19 Tuesdays, EIA on 18 of 20 Wednesdays, so the team missed
+  some."; "History (L_HISTORY.md): US 207 rows, Saudi 43, other 13; 1 to 6 rows per edition."
+- Source: "rules/calendar.md, S6; L history check."
+
+## 9 Dec 2026, Saad's answers to the two open fix cards
+- H12: Saad asks for changes during the run in this chat (the project chat with Claude).
+- H13: Mapping.xlsx is the run's own file, not a team file.
