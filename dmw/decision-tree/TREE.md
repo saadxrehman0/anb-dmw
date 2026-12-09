@@ -962,7 +962,8 @@ Cut: the run does not do this.
 
 ### L3. Which economic releases go in
 1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
-2. Saudi from the Argaam calendar and the investing.com calendar with the KSA option selected.
+2. Saudi from GASTAT's statistical release calendar (stats.gov.sa/en/statistical-calendar-releases),
+   the Argaam calendar, and the investing.com calendar with the KSA option selected.
 3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
    Estimate like any other row.
 4. US rows carry the US Eastern date.
