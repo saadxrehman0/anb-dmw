@@ -751,3 +751,7 @@ Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart le
 Saad: the daily report can be viewed in Arabic by switching Tadawul to Arabic first. Rule: AR company
 table names come from the Arabic Detailed Daily, as printed, matched to the EN row by list and position
 with a close and % tie check. 9 Dec: 20 of 20 rows tie.
+
+## 10 Dec 2026 00:09 PKT: Arabic sector names (E1.3/E1.4)
+Saad: same process as EN, with the website switched to Arabic. AR sector names = Indices Performance page
+in Arabic, as printed, matched by index code. 9 Dec: 10 of 10 rows.

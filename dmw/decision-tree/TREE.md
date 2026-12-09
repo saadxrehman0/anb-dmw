@@ -673,6 +673,9 @@ Sources, all on saudiexchange.sa, saved by the run each day:
      the Market Reports page opened in Arabic), names copied as printed. Each row is matched
      to its English Detailed Daily row by list and position; the printed close and % must be
      the same in both, else TK (Saad, 10 Dec 2026).
+   - Arabic sector names in the slide 3 sector tables: the same Indices Performance page with
+     the site switched to Arabic, names as printed, matched to the English row by index code
+     (Saad, 10 Dec 2026).
 
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.

@@ -78,6 +78,16 @@ for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value
             A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily 9 Dec, {key} #{i+1}; close and % tie to EN row'))
         else:
             A[a] = 'TK'; LOG.append((a, 'TK', f'Arabic Detailed Daily {key} #{i+1} ({name}) does not tie to EN row'))
+# AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
+# names as printed, matched to the EN row by index code.
+SA = json.load(open('dmw/audit/data/2026-12-09/indices-performance-ar-names.json'))
+SE = json.load(open('dmw/audit/data/2026-12-09/indices-performance-extract.json'))
+code = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1): k for k, t in SE.items()}
+code.update({'Consumer Discretionary': 'TRLI', 'Consumer Staples': 'TFSI'})   # EN short names (build.py SHORT)
+for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
+    n = E.get(f's3.tasi.r{r}c0.0'); a = f'ar.s3.tasi.r{r}c10.0'
+    if n and n != 'TK' and n in code:
+        A[a] = SA[code[n]]; LOG.append((a, A[a], f'Indices Performance (Arabic site), {code[n]} = EN "{n}"'))
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec:
         A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')

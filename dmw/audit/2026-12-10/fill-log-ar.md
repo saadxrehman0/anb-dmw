@@ -373,6 +373,16 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r30c4.0 | أنابيب | Arabic Detailed Daily 9 Dec, volume #3; close and % tie to EN row |
 | ar.s3.tasi.r31c4.0 | حدید وطني | Arabic Detailed Daily 9 Dec, volume #4; close and % tie to EN row |
 | ar.s3.tasi.r32c4.0 | الصناعات الكهربائية | Arabic Detailed Daily 9 Dec, volume #5; close and % tie to EN row |
+| ar.s3.tasi.r4c10.0 | الصناديق العقارية المتداولة | Indices Performance (Arabic site), TRTI = EN "REITs" |
+| ar.s3.tasi.r5c10.0 | الإتصالات | Indices Performance (Arabic site), TTSI = EN "Telecommunication Services" |
+| ar.s3.tasi.r6c10.0 | الطاقة | Indices Performance (Arabic site), TENI = EN "Energy" |
+| ar.s3.tasi.r7c10.0 | البنوك | Indices Performance (Arabic site), TBNI = EN "Banks" |
+| ar.s3.tasi.r8c10.0 | السلع طويلة الاجل | Indices Performance (Arabic site), TDAI = EN "Consumer Durables & Apparel" |
+| ar.s3.tasi.r12c10.0 | إنتاج الأغذية | Indices Performance (Arabic site), TFBI = EN "Food & Beverages" |
+| ar.s3.tasi.r13c10.0 | السلع الرأسمالية | Indices Performance (Arabic site), TCGI = EN "Capital Goods" |
+| ar.s3.tasi.r14c10.0 | الادوية | Indices Performance (Arabic site), TPBI = EN "Pharma, Biotech & Life Science" |
+| ar.s3.tasi.r15c10.0 | النقل | Indices Performance (Arabic site), TTNI = EN "Transportation" |
+| ar.s3.tasi.r16c10.0 | الرعاية الصحية | Indices Performance (Arabic site), THEI = EN "Health Care Equipment & Svc" |
 | ar.s1.news.r2c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p0.0 | TK | EN twin empty or no rule |
 | ar.s1.news.r6c0.p1.0 | TK | EN twin empty or no rule |
