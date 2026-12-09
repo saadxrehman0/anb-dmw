@@ -330,6 +330,7 @@ Cut: the run does not do this.
    - Both closes come from the Close column of the run's TASI history CSV in this repo (one
      UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
      The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
+   - Both are shown at one decimal (house style), for example -0.37% is shown -0.4%.
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
