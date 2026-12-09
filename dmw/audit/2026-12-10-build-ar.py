@@ -144,7 +144,7 @@ for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.
 A['ar.s1.chart1'] = svg(f'{CH}/tasi_perf_ar.svg'); A['ar.s3.chart1'] = svg(f'{CH}/sector_ytd_ar.svg')
 LOG += [('ar.s1.chart1', '(SVG)', 'A2c.1 with Arabic labels'), ('ar.s3.chart1', '(SVG)', 'A2c.3, Tadawul Arabic sector names')]
 for s in slots:                                   # AR slots with no filled EN twin
-    if s['id'] not in A and s['id'] in spec:
+    if s['id'] not in A and s['id'] in spec and not s.get('kind', '').startswith('Static'):
         A[s['id']] = 'TK' if s['id'].startswith(('ar.s1.title', 'ar.s1.news', 'ar.s2.flow')) else A.get(s['id'], '')
         if A[s['id']] == 'TK': LOG.append((s['id'], 'TK', 'EN twin empty or no rule'))
 A = {k: v for k, v in A.items() if v != '' and not (k.startswith('ar.s2.flow.r') and k.endswith('.1') and 'c0.1' in k and k.split('.')[3] in ('r9c0', 'r16c0'))}
@@ -170,6 +170,6 @@ L = ['# 10 Dec 2026 audit edition: AR fill log', '', 'AR slot = EN twin value (K
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
 open('dmw/audit/2026-12-10/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
 tk = sum(1 for k, v in A.items() if v == 'TK')
-print(f'AR slots {len(slots)}; filled {len(A) - tk}; TK {tk}; unmapped {sum(1 for x in LOG if x[0] == "no AR slot")}')
+print(f'AR slots {sum(1 for x in slots if not x.get("kind", "").startswith("Static"))} (+{sum(1 for x in slots if x.get("kind", "").startswith("Static"))} fixed-text specs); filled {len(A) - tk}; TK {tk}; unmapped {sum(1 for x in LOG if x[0] == "no AR slot")}')
 for x in LOG:
     if x[0] == 'no AR slot': print('  unmapped', x[1], x[2])

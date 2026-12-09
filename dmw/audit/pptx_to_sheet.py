@@ -135,10 +135,16 @@ def para(p, cid, pi, multi, theme, slots):
             sid = f'{cid}.p{pi}.{k}' if multi else f'{cid}.{k}'; k += 1
             sign = '%' in t or 'bps' in t
             if not re.search('[\u0600-\u06FF]', t): css.append('direction:ltr;unicode-bidi:isolate')
-            slots.append({'id': sid, 'size_pt': sz, 'bold': 'font-weight:700' in css[1], 'color': col or '#241F20', 'align': algn, 'sample': t} | ({'color_rule': '+ve #00B050, -ve #FF0000, zero #241F20'} if sign else {}))
+            slots.append({'id': sid, 'font': 'Segoe UI', 'italic': False, 'size_pt': sz, 'bold': 'font-weight:700' in css[1], 'color': col or '#241F20', 'align': algn, 'sample': t} | ({'color_rule': '+ve #00B050, -ve #FF0000, zero #241F20'} if sign else {}))
             spans.append(f'<span class="slot" data-id="{sid}"{" data-sign=1" if sign else ""} style="{";".join(css)}"></span>')
         else:
-            if t.strip(): only = False
-            spans.append(f'<span style="{";".join(css)}">{html.escape(t)}</span>')
+            if t.strip():
+                only = False
+                fid = f'{cid}.p{pi}.h{len(spans)}'
+                slots.append({'id': fid, 'font': 'Segoe UI', 'size_pt': sz, 'bold': 'font-weight:700' in css[1], 'italic': False,
+                              'color': col or '#241F20', 'align': algn, 'kind': 'Static text (fixed)', 'sample': t})
+                spans.append(f'<span class="fx" data-id="{fid}" style="{";".join(css)}">{html.escape(t)}</span>')
+            else:
+                spans.append(f'<span style="{";".join(css)}">{html.escape(t)}</span>')
     cls = 'p' + (' bu' if bu else '') + (' dataonly' if only else '')
     return f'<div class="{cls}"{" dir=rtl" if rtl else ""} style="{";".join(st)};font-size:{sz:.1f}pt">{"".join(spans)}</div>'
