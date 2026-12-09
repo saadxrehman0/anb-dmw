@@ -591,3 +591,20 @@ A2b)" (review F20, wording only).
 ## 9 Dec 2026, Saad's answers to the two open fix cards
 - H12: Saad asks for changes during the run in this chat (the project chat with Claude).
 - H13: Mapping.xlsx is the run's own file, not a team file.
+
+## 9 Dec 2026, Saad's answers to Fable review 2 (dmw/reviews/2026-12-09-fable-review-2.md)
+Saad, 10:59 AM PKT: "go with suggested for r01, 02 03, 13 to 16", "this chat r11".
+- R01: C test order fixed (C6, C7, C4, C1 exceptions, C1 out list, C3, C2, C5, then "type not
+  listed" last). Regulator or ministry action, OPEC+ and US Treasury holdings added to C2 item
+  2. C5 Corporate line limited to types C1 to C3 include. C1 exception 8 now says a bonus-share
+  capital increase stays out, so the new order keeps the old meaning of out item 12.
+- R02: "only adds" defined in A2b: no rebuild, Saad's edits never changed or undone, the run may
+  insert, reorder or remove its own items and fill its own TKs; a deleted item is never put back.
+- R03: closed market = all three sources load and show the same older date; unreadable or
+  disagreeing sources = TK; two or more Asian markets closed = the line runs with the indices
+  that traded. The F4 OPEN line was removed.
+- R11: the run messages Saad in the project chat with Claude, not Telegram.
+- R13 to R16: approved as written (finals by 10:20, 10:35 on a results day; calendars built 9:10
+  to 9:27; TASI read from 9:10, now with the Riyadh open as 12:00 PKT). R16 changed: missing
+  Reuters newsletters are noted in the news Doc, no message. These four were earlier filed as
+  "wording only"; they are owner-approved changes.

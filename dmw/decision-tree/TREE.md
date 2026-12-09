@@ -44,7 +44,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   (J2).
 - Desktop copy: a copy of the decks the run puts in the root of Saad's Desktop. Copy 1 at 9:30
   to 9:35, copy 2 at 10:00 to 10:05, then the final files (A2b).
-- Message Saad: the run sends Saad a short message. OPEN: the channel is not set (A2b).
+- Message Saad: the run sends Saad a short message in the project chat with Claude (A2b).
 - Saad: the report's owner. He receives the run's messages and owns his own input files
   (Files the run may open).
 - Pick card: a list of candidate news sent to Saad to choose from. The run does not send one
@@ -205,11 +205,16 @@ Results day (finish 10:45):
 6. 10:42 to 10:45: Saad saves to the work drive.
 
 Working on Saad's file:
-1. From 10:00 the run builds on Saad's Desktop file and only adds to it. It never rebuilds it.
+1. From 10:00 the run builds on Saad's Desktop file and only adds to it. "Only adds" means:
+   the run never rebuilds the deck from scratch and never changes or undoes an edit Saad
+   made. It may still insert, reorder or remove its own items (D1, J1, H3, K2) and fill its
+   own TKs.
+   - An item Saad deleted is never put back.
 2. IF that file is open or locked: the run saves its copy beside it with "-run" in the name
    and messages Saad.
 - Saad asks the run for changes in the run's chat thread (the project chat with Claude).
-- OPEN: the channel the run uses to message Saad.
+- The run messages Saad in the same project chat with Claude. No other channel (not
+  Telegram).
 
 Fixed actions:
 1. News or a result filed after the last sweep goes to the next edition. The next edition's
@@ -302,8 +307,17 @@ Cut: the run does not do this.
 
 ## C. Triage
 
-- Order: C6 (red line) and C7 (war) are tested first on every item and override any include
-  rule. After that, the first match decides.
+- Order: every item is tested in this order, and the first match decides:
+  1. C6 (red line).
+  2. C7 (war).
+  3. C4 (estimated results).
+  4. C1 exceptions (the list that runs).
+  5. C1 out list.
+  6. C3 (MoUs and penalties).
+  7. C2 (included types).
+  8. C5 (Economic or Corporate placement).
+  9. Type not listed (C5 end).
+- C6 and C7 override any include rule.
 - A C6 hit removes the whole item; the news Doc notes it.
 
 ### C1. News types that are left out, and the exceptions that run
@@ -346,7 +360,8 @@ These run in Corporate, as exceptions to the list above:
 7. Court cases: a court ruling, or a claim with a SAR amount. Examples: Cenomi (ruling, SAR
    523.0 mn claim dismissed); Saudi Cable (SAR 334.7 mn guarantees).
 8. Capital changes: a listed company's own capital increase, rights issue or capital cut runs
-   as a normal Corporate item. A capital item that is really about a deal or a subsidiary
+   as a normal Corporate item. A capital increase by bonus shares is not one of these; it stays
+   out (out list item 12). A capital item that is really about a deal or a subsidiary
    follows the deal rules in C2 instead.
 
 ### C2. Included types and their section
@@ -354,8 +369,9 @@ Order inside each section is set in D, not here.
 1. Weekly foreign flows (Monday) and non-institutional foreign ownership (Tuesday, Wednesday):
    Corporate, slot 1 (the first Corporate item).
 2. Official macro data (PMI, GDP, CPI, budget, SAMA monthly money supply, credit and deposits,
-   GASTAT) and ministry or authority sector statistics: Economic candidates, ranked by C5's
-   topic order. Extras go to Corporate.
+   GASTAT), ministry or authority sector statistics, regulator or ministry action, OPEC+
+   decisions and Saudi holdings of US Treasuries: Economic candidates, ranked by C5's topic
+   order. Extras go to Corporate.
 3. Contracts, awards and work orders: Corporate.
 4. Credit facilities and other financing: Corporate.
 5. M&A, stakes, asset sales and leases, PIF and giga-project companies: Corporate.
@@ -366,8 +382,6 @@ Order inside each section is set in D, not here.
 7. Also Corporate, set in other branches: boss comments with a new figure, credit ratings, MSCI
    and FTSE changes, sukuk issues, name changes, Nomu moves, court rulings, own capital changes
    (all C1); MoUs and penalties (C3).
-8. IF an item's type is named in neither C1 nor C2: Left out, reason "type not listed", shown
-   in the news Doc.
 - Example: "SAL Zones signs SAR 2.5 bn credit facility with SAB" runs in Corporate.
 
 ### C3. MoUs and penalties
@@ -385,7 +399,7 @@ Order inside each section is set in D, not here.
 - Economic: macro and statistical data, regulator or ministry action, sector-wide statistics
   (incl. banks' pre-Zakat profit, cement sales), OPEC+ decisions. Ministry items stay Economic
   even when a ministry signs or awards.
-- Corporate: any company or project story, listed or not.
+- Corporate: a company or project story, listed or not, of a type C1 to C3 include.
 - Never Economic: bilateral MoUs, royal calls and visits, foreign reserves, remittances, port
   throughput, weekly POS, OPEC / IEA forecasts. These go to the Left out list.
 - SAMA monthly data: only money supply, credit and deposits count (topic 4, banking and money).
@@ -406,6 +420,8 @@ Order inside each section is set in D, not here.
 4. Which 2 win: the topic order above. Same topic: the newer release wins.
    Example: GDP and a housing index beat a banking statistic; the banking statistic runs in
    Corporate.
+5. IF an item's type is named in none of C1 to C5: Left out, reason "type not listed", shown
+   in the news Doc. This test comes last.
 
 ### C6. The red line: criticism of Saudi Arabia
 - Tested first on every item, before C1 to C5, and overrides any include rule. Absolute rule,
@@ -478,7 +494,8 @@ Sources, all on saudiexchange.sa, saved by the run each day:
      figures and calculates nothing (B4).
    - The run uses the 22 sector tiles and skips 7: TASI, TASI50, Large, Medium and Small Cap,
      IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
-   - Read from 9:10 PKT, before the Riyadh open, so it still shows the previous session.
+   - Read from 9:10 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
+     session.
    - The indices-performance dropdown page is not used.
    - The page shows no date, so the run checks the TASI tile against the Detailed Daily
      report. IF they do not match: TASI and sector figures stay TK, the run messages Saad, and
@@ -532,13 +549,14 @@ Sector:
 2. Monday: Asia only.
 3. Tuesday to Thursday: prior US close + that morning's Asia.
 4. IF the latest US session is the one the previous edition already reported: Asia only.
-- A market had no session (is closed) when the quote's date is not the expected session date.
+- A market had no session (is closed) only as F4 defines it (all three sources load and show
+  the same older date).
 
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
 1. Reuters newsletters in Gmail (tradingday@, morningbid@ only).
-2. IF none: message Saad, then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
+2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
    first), with the lede lifted word for word and a fidelity check. It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
@@ -555,7 +573,8 @@ Sector:
   Copy the % as the page shows it.
 1. For every source, the run checks the quote's date.
 2. IF the date is not the session needed: go to the next source in the order.
-3. IF all three fail for an index: that index is TK.
+3. IF all three sources load and all show the same older date: that market had no session.
+4. IF a source cannot be read, or the sources show different dates: that index is TK.
 - The run saves each quote page it used, with the time read, to the day's archive.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
@@ -577,12 +596,11 @@ Sector:
 Asia:
 - Always exactly 3 indices.
 1. IF one of the 3 Asian markets had no session: MSCI Asia Pacific takes its place.
+   IF two or more had no session: the line runs with the indices that traded.
 2. Which 3: by default Nikkei 225, Hang Seng, CSI 300.
 3. IF one of the three moves the other way from the other two AND MSCI Asia Pacific moves with
    the two: drop the odd one and use MSCI Asia Pacific. The line then reads one way.
 4. ELSE: the default three ("mixed" if they differ, F6).
-- OPEN: when all three sources show an older date for an Asian index, the rules do not say
-  whether that market had no session (MSCI Asia Pacific takes its place) or the index is TK.
 
 ### F5. An index that moved less than 0.05%
 1. IF an index moved less than 0.05% and not exactly 0.00%: show it with 2 decimals (for example
