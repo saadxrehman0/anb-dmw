@@ -551,9 +551,8 @@ Sources, all on saudiexchange.sa, saved by the run each day:
    - Read from 9:10 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
      session.
    - The indices-performance dropdown page is not used.
-   - The page shows no date, so the run checks the TASI tile against the Detailed Daily
-     report. IF they do not match: TASI and sector figures stay TK, the run messages Saad, and
-     other sections carry on. The run does not stop.
+   - No tile check against the Detailed Daily report: each day's figures are appended to the
+     dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
 4. Company names: the "Key Constituents" table on the same market summary page lists every
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves. Never a team file. Arabic names: the same page with
@@ -562,7 +561,6 @@ Sources, all on saudiexchange.sa, saved by the run each day:
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
   When they are TK, D2 ranks with the latest saved market caps.
-- "Match" (item 3): TASI close equal to 2 decimals and TASI % equal to 2 decimals.
 
 Market date check (both Tadawul reports, items 1 and 2):
 1. IF either report's market date is not the previous session: TASI figures stay TK and the
@@ -715,8 +713,6 @@ Asia:
 - The only overlap: a slide 3 row that both Yahoo and Saad's Bloomberg Excel give.
 1. IF they differ: the Bloomberg Excel wins; the news Doc notes the Yahoo value. No TK, no
    message.
-- The TASI tile against the Detailed Daily report is not H1. E1 handles that mismatch: TASI and
-  sector figures stay TK, the run messages Saad, and other sections carry on.
 
 ### H2. Technicals late or missing
 Cut: the run does not do this.
