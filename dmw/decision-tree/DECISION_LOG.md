@@ -711,4 +711,5 @@ R1 (Saad, 6:41 PM): Bloomberg tickers come from a list the user pulls from Bloom
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).
 Charts (Saad, 6:56 PM): all three chart boxes 3.75 x 2.20 in. Slide 1: s1.chart2 moves to 4.35 in, middle gap 0.20 in (s1.charts columns 3.75/0.20/3.75); slide 3: s3.chart1 height 2.20 in.
 A2c (Saad, 6:59 PM): chart designs learned from the team DMW Graphs - EN/AR.pptx (TASI Performance, P/E & DY, Sector YTD).
+- 9 Dec 2026: A2c TASI Performance chart window start fixed at 1 Jan 2025 (Saad).
 Still open (Saad, 6:51 PM, due end of Dec 2026): re-pull Bloomberg list with ID_ISIN and LONG_COMP_NAME and Nomu included (9 Dec file: 270 Main Market tickers, ISIN/Long Name "#N/A Review", no Nomu; BURUJ, NAMA, UCA, WATANI in Mapping but not in the list).

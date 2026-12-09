@@ -180,7 +180,7 @@ Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Fon
    - Value traded (SAR mn): grey area, right axis 0 to 20,000, step 4,000, legend "Val RHS (SAR mn)".
    - 52W High and 52W Low: dotted green and dotted red lines across the chart.
    - Date axis "mmm-yy", one label a month, vertical. Legend on top. Labels 7 pt.
-   - OPEN: the window's start date (1 Jan 2025 in the team file) is fixed or rolls.
+   - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
 2. Historical Tadawul P/E & DY (slide 1, right):
    - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
    - DY: smooth grey line, right axis "DY(%)" one decimal.
