@@ -187,6 +187,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
    | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
    | Cotton | OPEN: Investing.com US Cotton #2 matched 8 Dec only; not yet checked over 30 days |
+   Interest Rates: SOFR 3M = FRED SOFR90DAYAVG, SOFR 6M = FRED SOFR180DAYAVG (the NY Fed SOFR
+   averages; equal to the CSV on all 1,731 shared days). SAIBOR 3M/6M: Saad's Bloomberg Excel.
+   Format as history: Last Close 2 decimals; DoD, MTD, YTD in whole bps, negatives in brackets,
+   e.g. "(12) bps" (Saad, 9 Dec 2026).
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).

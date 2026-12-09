@@ -213,6 +213,14 @@ Sector ties on the printed 1D %: none.
 | Slide 3 International | s3.markets.r11c1.0 | 22,443.3 | Yahoo ^HSI close 9 Dec (session closed); B4.2 1 dp |
 | Slide 3 International | s3.markets.r11c2.0 | -0.5% | close / CSV 8 Dec close - 1, rounded once |
 | Slide 3 International | s3.markets.r11c4.0 | -12.4% | close / CSV last 2025 close - 1, rounded once |
+| Slide 3 Rates | s3.global.r19c1.0 | 3.90 | FRED SOFR 90D Avg 9 Dec; history: 2 dp |
+| Slide 3 Rates | s3.global.r19c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
+| Slide 3 Rates | s3.global.r19c3.0 | 3 bps | vs 30 Nov (last of previous month), bps |
+| Slide 3 Rates | s3.global.r19c4.0 | (11) bps | vs 31 Dec 2025, bps |
+| Slide 3 Rates | s3.global.r20c1.0 | 3.79 | FRED SOFR 180D Avg 9 Dec; history: 2 dp |
+| Slide 3 Rates | s3.global.r20c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
+| Slide 3 Rates | s3.global.r20c3.0 | 2 bps | vs 30 Nov (last of previous month), bps |
+| Slide 3 Rates | s3.global.r20c4.0 | (41) bps | vs 31 Dec 2025, bps |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
