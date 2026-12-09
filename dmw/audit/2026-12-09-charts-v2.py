@@ -22,8 +22,7 @@ ax2.fill_between(x,v,color=LB,lw=0,label=f'Value traded, SAR {U} (RHS)')
 ax2.set_ylim(0,20000/(1 if U=='mn' else 1000)); ax2.yaxis.set_major_locator(MultipleLocator(5000/(1 if U=='mn' else 1000)))
 ax.plot(x,c,color=NAVY,lw=0.9,label='TASI',zorder=5)
 for y,col,lab in ((hi,GRN,'52W high'),(lo,RED,'52W low')):
-  ax.axhline(y,color=col,lw=0.6,ls=(0,(3,2)))
-  ax.text(x[0]+dt.timedelta(days=4),y,f'{lab} {y:,.0f}',color=col,fontsize=5.5,va='center',ha='left',zorder=3,bbox=dict(boxstyle='square,pad=0.15',fc='white',ec='none'))
+  ax.axhline(y,color=col,lw=0.6,ls=(0,(3,2)),label=f'{lab} {y:,.0f}')
 ax.annotate(f'{c[-1]:,.0f}',(x[-1],c[-1]),xytext=(3,0),textcoords='offset points',fontsize=6,color='white',va='center',ha='left',
   bbox=dict(boxstyle='square,pad=0.15',fc=NAVY,ec='none'),annotation_clip=False)
 ax.set_ylim(math.floor(min(c+[lo])/1000)*1000, math.ceil(max(c+[hi])/1000)*1000)
@@ -37,7 +36,8 @@ ax.spines['bottom'].set_visible(True); ax.spines['bottom'].set_color(RULE); ax.s
 ax.xaxis.set_major_locator(md.MonthLocator(bymonth=[1,4,7,10])); ax.xaxis.set_major_formatter(md.DateFormatter('%b-%y'))
 ax.set_xlim(x[0],x[-1]+dt.timedelta(days=2))
 h1,l1=ax.get_legend_handles_labels(); h2,l2=ax2.get_legend_handles_labels()
-fig.legend(h1+h2,l1+l2,loc='upper center',ncol=2,fontsize=6,frameon=False,bbox_to_anchor=(0.5,1.0),handlelength=1.4,columnspacing=1.2,labelcolor=TXT)
+h1,l1,h2,l2=[h1[0],h2[0]],[l1[0],l2[0]],h1[1:],l1[1:]
+fig.legend(h1+h2,l1+l2,loc='upper center',ncol=4,fontsize=6,frameon=False,bbox_to_anchor=(0.5,1.0),handlelength=1.4,columnspacing=0.7,handletextpad=0.4,labelcolor=TXT)
 fig.subplots_adjust(left=0.12,right=0.89,top=0.88,bottom=0.10)
 fig.savefig(f'tasi_perf_v2{SUF}.{FMT}'); plt.close(fig)
 
