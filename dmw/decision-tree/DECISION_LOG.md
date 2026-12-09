@@ -704,4 +704,5 @@ E3 (Saad, 6:19 PM): opening "TASI rose X% (N points)" / "TASI fell X% (-N points
 E3 (Saad, 6:22-6:23 PM): verbs follow the size of the move in up/down pairs (under 1.0% edged up/down, 1.0-<5.0% rose/fell, 5.0-<9.5% jumped/slumped, 9.5-10.0% surged/plunged), for TASI opening, sector and companies. Replaces the fixed rose/fell opening.
 E3 (Saad, 6:26 PM): when the 2nd and 3rd companies fall in different bands, the 2nd joins the 1st under its verb; the 3rd gets its own ("A and B surged 10.0% and 9.0%, respectively, followed by C, which rose 4.6%").
 E3 (Saad, 6:30 PM): "which ..." verb column approved (inched up/down, increased/decreased, climbed/dropped, soared/tumbled) so no verb repeats; checked against Reuters/Yahoo headlines and style notes.
+E3 (Saad, 6:32 PM): flat-day opening "TASI closed flat at N (N points)." (one verb; Argaam/Arab News form).
 Still open from this audit: the TASI CSV's path (set by the Market Database import PR).

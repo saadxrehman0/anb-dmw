@@ -638,6 +638,8 @@ Sector:
   (6 Dec 2026 figures; Saad, 9 Dec 2026).
 - Opening: "TASI [verb] X% (N points) to close at N." The down day keeps the minus on points,
   e.g. "TASI edged down 0.7% (-76.8 points) to close at 10,283.96." (Saad, 9 Dec 2026).
+- Flat day (TASI shows 0.0%): "TASI closed flat at N (N points)." with the minus kept, e.g.
+  "TASI closed flat at 10,779.96 (-1.7 points)." No % and no band verb (Saad, 9 Dec 2026).
 - Trading value sentence: "Trading value increased by X% compared with the previous session." /
   "Trading value decreased by X% compared with the previous session." Always "by", always
   "compared with" (Saad, 9 Dec 2026).
