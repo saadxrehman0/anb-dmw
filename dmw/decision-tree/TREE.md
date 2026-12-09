@@ -331,6 +331,11 @@ Cut: the run does not do this.
    - TASI Value Traded DoD % = the latest session's Value / the previous session's Value - 1.
    - TASI 1Y, 3Y, 5Y % = the latest session's Close / the Close on the same date 1, 3 or 5
      years earlier (or the last session before that date) - 1.
+   - TASI Value Traded 3M % = average daily Value over the last 3 months / average daily Value
+     over the 3 months before that - 1. 6M: the same with 6-month windows. Windows by
+     calendar date (for 8 Dec 2026: 3M = after 8 Sep to 8 Dec, compared with 8 Jun to 8 Sep).
+     The boundary date counts in the earlier window only. Only real sessions count: no
+     Friday, Saturday or holiday rows.
    - Every input comes from the Close or Value column of the run's TASI history CSV in this
      repo (one UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
      The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
