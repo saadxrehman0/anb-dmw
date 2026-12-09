@@ -720,4 +720,5 @@ Still open (Saad, 7:07 PM): DY series source for the P/E & DY chart; chart DY le
 - 9 Dec 2026, 8:24 PM: TASI Performance chart value traded switched to SAR bn to match the TASI card; TASI card stays bn, Nomu card stays mn (Saad).
 - 9 Dec 2026, 8:41 PM: Sector YTD chart uses the team short sector names (22, from DMW - Main.xlsx "Sector Index New") (Saad).
 - 9 Dec 2026, 8:42 PM: correction: "our short sector names" = Mapping.xlsx sheet appendix, column Preferred sector (Saudi Exchange sector -> Preferred sector); chart uses that list.
+- 9 Dec 2026, 8:46 PM: short sector names standardised (Saad approved Claude list): plain words, no periods, & for and, max 20 chars; written to Mapping.xlsx appendix Preferred sector + sorted list; sector chart uses them. No published standard found (S&P/MSCI full names; SAMA bulletin has none; CMA uses Tadawul names).
 Still open (Saad, 8:14 PM): year-end P/E source for the P/E & DY chart; chart left empty until solved.
