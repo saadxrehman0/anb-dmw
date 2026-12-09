@@ -195,21 +195,24 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Regional TASI | s3.markets.r15c1.0 | 10,127.7 | A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8) |
 | Slide 3 Regional TASI | s3.markets.r15c2.0 | -0.5% | B4.4 TASI DoD %, same as the TASI card |
 | Slide 3 Regional TASI | s3.markets.r15c4.0 | -3.5% | B4.4 TASI YTD %, same as the TASI card |
-| Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | Yahoo DFMGI.AE close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Regional | s3.markets.r17c1.0 | 10,147.9 | Yahoo FADGI.FGI close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r17c1.0 | 10,147.9 | FADGI.FGI close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r17c2.0 | -0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r17c4.0 | 1.6% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Regional | s3.markets.r18c1.0 | 9,148.0 | Yahoo ^BKP.KW close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r18c1.0 | 9,148.0 | ^BKP.KW close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r18c2.0 | 0.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r18c4.0 | -3.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Regional | s3.markets.r19c1.0 | 10,531.9 | Yahoo ^GNRI.QA close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r19c1.0 | 10,531.9 | ^GNRI.QA close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r19c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r19c4.0 | -2.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Regional | s3.markets.r22c1.0 | 22,770.6 | Yahoo ^EGX100EWI.CA close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r22c1.0 | 22,770.6 | ^EGX100EWI.CA close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r22c2.0 | -1.1% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r22c4.0 | 30.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r24c1.0 | 16,684.0 | investing.com/indices/masi (World Indices page) close 9 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r24c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
+| Slide 3 Regional | s3.markets.r24c4.0 | -11.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |
