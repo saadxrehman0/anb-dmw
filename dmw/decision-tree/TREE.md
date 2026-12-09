@@ -136,6 +136,12 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
    messages Saad.
 
+### R3. Browser: Chrome only
+1. The run uses Google Chrome only: Claude in Chrome, and scripts that drive Chrome. No other
+   browser (Microsoft Edge included) is ever used.
+2. IF a step would open any other browser: the run refuses that step and messages Saad.
+- OPEN: which steps use Claude in Chrome and which use a Chrome script.
+
 ---
 
 ## A. Before the run

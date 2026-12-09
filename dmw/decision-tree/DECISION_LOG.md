@@ -619,3 +619,11 @@ No owner decision changed. S01: F4 rules rewritten so an unreadable source is sk
 first source with the needed session is used (the old fallback, kept with R03's closed-market
 test). S02: "exactly 3" notes the R03 exception. S06: older log lines point to the 9 Dec
 changes. S08: C7 is tested second; a backdrop war match continues to step 3.
+
+## 9 Dec 2026, R3 browser rule (Saad, 11:10 AM PKT)
+Saad: "I want claude in chrome and scripts used from chrome. no other browser use is allowed."
+Claude had objected to moving every source to Claude in Chrome (the TKs came from the code:
+no script read the Detailed Daily report, and tasi_fetch.py parsed the market summary page
+badly; Claude in Chrome needs a live session and signs out daily). Saad heard the objection and
+rejected it. Edge is removed from the run. Which step uses which tool is still open.
+
