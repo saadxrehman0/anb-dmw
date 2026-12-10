@@ -770,3 +770,27 @@ history DB that tiny volumes print 0.0 (13 rows, 25 Aug to 1 Dec 2026); written 
 Saad: "we don't need the page, just the values we care about in csv". Glossary Archive, E1 and F4
 quote-page lines changed: the archive holds the values the deck uses as CSV (source, page, time
 read, value); pages are not kept.
+
+## 10 Dec 2026 10:04-10:05 PKT: Global bullet Asia sentence (F2)
+Backtest of 100 EN finals: the Asia sentence opens "Asian ..." in 99, "on <day> morning" in 74;
+0 of 45 MSCI Asia Pacific bullets show a "mixed" lede over one-way figures. Saad: TREE wrong, apply a
+permanent fix. F2 now: house form "Asian stocks <direction> on <weekday> morning" (Sunday "on Friday") +
+the Reuters reason clause; direction from the figures (F6), never from Reuters. Checks:
+dmw/lib/global_bullet.py check_asia_sentence() and check_asia_direction(), before every publish.
+
+## 10 Dec 2026 10:06 PKT: small index moves (F5)
+Saad: add "marginally" and the 2-decimal rule. F5 now: a move of 0.05% or less (rounded once to 2 dp, not
+0.00%) prints "<verb> marginally by x.xx%" in its own clause; 0.00% "was flat"; never 0.0%. History: 90 of
+100 finals pass the new check (the 10 misses are older wordings). Check: check_small_moves().
+
+## 10 Dec 2026 10:09 PKT: history DB, off-form Asia sentences
+Saad: no looser check; correct the DB by flagging, text kept. dmw/history/apply_style_flags.py adds
+item_flags 'asia_form_off' (wording only; never teaches the Asia sentence form).
+10:09 PKT: Saad flagged US openings other than "U.S. stocks" (US stocks, U.S. stock indexes, Wall Street,
+US equities): item_flags 'us_form_off'; F2 now says the US sentence opens "U.S. stocks" (check_us_opening()).
+10:18 PKT: Saad: add the US rule. F2 US sentence = "U.S. stocks closed higher/lower/mixed on <US weekday>," from
+the figures + Reuters reason clause (check_us_sentence()); bullet built by global_bullet.en()/ar() in the run.
+10:21 PKT: Saad: Asia part must not repeat info from the US part; repeated part removed (F2, check_asia_repeat()).
+10:23 PKT: Saad: flag the past Asia-repeats-US bullets: item_flags asia_repeats_us.
+10:25 PKT: Saad: figure line must be a sequence the history supports. F5 refined: small move alone in its direction = "marginally by"; shared direction = in the respectively list, no marginally (23 Jul, 3 Dec).
+11:03 PKT: Saad: flag 21 Jul and 6 Aug (index order off, same direction): item_flags order_off.

@@ -775,10 +775,31 @@ Sector:
 1. Reuters newsletters in Gmail (Trading Day and Morning Bid only; exact sender addresses read
    from Saad's Gmail at the first office-PC test).
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
-   first), with the lede copied word for word and compared with the Reuters text. It is still Reuters text,
+   first), with the lede copied word for word and compared with the Reuters text (the Asia
+   sentence then takes the house form below). It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
 - A TK lede gets one retry when the builder fills the deck (9:27 to 9:30).
+
+- The Asia sentence keeps the house form (history: 99 of 100 finals open "Asian ..."): it opens
+  "Asian stocks", then the direction, then "on <edition weekday> morning" (Sunday edition: "on
+  Friday", no "morning"), then the reason clause from the Reuters lede. Only the reason clause is
+  Reuters wording. Check: dmw/lib/global_bullet.py check_asia_sentence() runs before every publish.
+- The US sentence opens "U.S. stocks" (history: 58 of 79; Saad 10 Dec flagged the other openings),
+  then "closed higher" / "closed lower" / "closed mixed" from the US figures (all up / all down /
+  different), then "on <US session weekday>,", then the reason clause from the Reuters lede.
+  Example: Reuters "Wall Street ended a choppy session on Wednesday broadly flat, after ..." with
+  Nasdaq and S&P 500 up, Dow down -> "U.S. stocks closed mixed on Wednesday, after ...".
+  Checks: check_us_opening(), check_us_sentence(). Built by global_bullet.en().
+- IF the Asia reason clause repeats a fact already in the US sentence: that part is removed (only
+  the new part stays; nothing new = no reason clause). Example 10 Dec: "after the US Federal Reserve
+  hiked interest rates as expected and AI chipmaker Nvidia released a delayed quarterly report" ->
+  "after AI chipmaker Nvidia released a delayed quarterly report". Check: check_asia_repeat().
+- The direction word comes from the index figures in the line (after F4 swaps), never from the
+  Reuters wording: all up = "rose", all down = "fell", different directions = "were mixed" (F6).
+  History: 0 of 45 MSCI Asia Pacific bullets put a "mixed" lede over one-way figures.
+  Example: Reuters "Stocks were mixed in Asian trading on Thursday after ...", figures CSI 300,
+  Nikkei 225, MSCI Asia Pacific all up -> "Asian stocks rose on Thursday morning after ...".
 
 ### F3. Which Reuters version
 1. Asia: the latest Asia-session update.
@@ -830,11 +851,16 @@ Asia:
    when MSCI Asia Pacific is already in the line.
 4. ELSE: the default three ("mixed" if they differ, F6).
 
-### F5. An index that moved less than 0.05%
-1. IF an index moved less than 0.05% and not exactly 0.00%: show it with 2 decimals (for example
-   "Dow Jones rose 0.02%") and keep all 3 indices.
+### F5. An index that moved 0.05% or less
+1. IF an index's move, rounded once to 2 decimals, is 0.05% or less and not 0.00%: show it with 2
+   decimals. IF it is the only index in its direction: "<verb> marginally by 0.01%" (history 23 Jul:
+   "while the Dow Jones dropped marginally by 0.01%"). IF it shares its direction with others: it
+   stays in the shared list, no "marginally" (history 3 Dec: "fell 0.4% and 0.04%, respectively").
+   Keep all indices.
 2. IF it moved exactly 0.00%: it "was flat".
 - Never print 0.0%. No dropping, no "mostly".
+- History: 12 finals print a 2-decimal move (3 of them 0.05%); 5 use "marginally".
+- Check: dmw/lib/global_bullet.py check_small_moves() runs before every publish.
 
 ### F6. Order of indices
 1. Fixed order by direction: up first, then down, then flat (exactly 0.00%).

@@ -120,6 +120,22 @@ fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
      'E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from '
      'Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)"')
 
+# ---------- slide 1: Global bullet (F1-F6): dmw/lib/global_bullet.py, shared with the Arabic build ----------
+import global_bullet as gbl
+GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
+GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
+GB = dict(us_day='Wednesday', us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')],
+          asia=[('CSI 300', GV['CSI 300']), ('Nikkei 225', GV['Nikkei 225']), ('MSCI Asia Pacific', GV['MSCI AC Asia Pacific'])],
+          asia_day=gbl.asia_day('2026-12-10'), ledes=GL)   # F4.3: Hang Seng -0.02% odd one out, MSCI AP up with the two -> swapped
+gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
+gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
+        + gbl.check_asia_sentence(gtxt, '2026-12-10') + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
+assert not gerr, gerr
+json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
+fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
+     'F1.3 prior US close + Asia morning; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
+     'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
+
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), 'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026')

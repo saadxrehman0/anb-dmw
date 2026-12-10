@@ -181,6 +181,7 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r32c1.0 | 4.9 | = EN s3.tasi.r32c9.0 (K2: Arabic figure equals English) |
 | ar.s3.tasi.r32c0.0 | 49.6 | = EN s3.tasi.r32c10.0 (K2: Arabic figure equals English) |
 | ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية الأكثر تراجعًا، منخفضًا بنسبة 2.1%. ومن بين الأسهم الأكثر تراجعًا، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، اللذان تراجعا بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول) |
+| ar.s1.news.r2c0.p0.0 | أغلقت الأسهم الأمريكية على أداء متباين يوم الأربعاء، بعد أن رفع مجلس الاحتياطي الفيدرالي أسعار الفائدة الأمريكية وأشار إلى مزيد من الرفع العام المقبل لمكافحة التضخم، الذي لا يتوقع المسؤولون عودته إلى المستوى المستهدف قبل عام 2028. وارتفع مؤشرا ناسداك وS&P 500 بنسبة 0.2% و0.01% على التوالي، بينما تراجع مؤشر داو جونز بشكل طفيف بنسبة 0.01%. ارتفعت الأسهم الآسيوية صباح يوم الخميس، بعد أن أصدرت شركة إنفيديا لرقائق الذكاء الاصطناعي تقريرها الفصلي المتأخر. وارتفع مؤشر CSI 300 بنسبة 1.3%، تلاه مؤشرا نيكي 225 وMSCI آسيا والمحيط الهادئ بارتفاع نسبته 1.1% و0.8% على التوالي. (رويترز) | K2 Arabic twin of the EN Global bullet (global_bullet.ar): EN figures; reason clauses translated by Claude (no Arabic Reuters); history-mode frames, credit (رويترز) |
 | ar.s3.global.r10c3.0 | 17.7 | = EN s3.global.r10c1.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r10c2.0 | 0.7% | = EN s3.global.r10c2.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r10c1.0 | -5.2% | = EN s3.global.r10c3.0 (K2: Arabic figure equals English) |
@@ -353,7 +354,6 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s2.flow.r16c0.0 | الهيئة العامة للإحصاء، Investing.com | EN "GASTAT, Investing.com" translated |
 | ar.s1.chart1 | (SVG) | A2c.1 with Arabic labels |
 | ar.s3.chart1 | (SVG) | A2c.3, Tadawul Arabic sector names |
-| ar.s1.news.r2c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
 | ar.s1.news.r6c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
 | ar.s1.news.r6c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
 | ar.s1.news.r10c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |

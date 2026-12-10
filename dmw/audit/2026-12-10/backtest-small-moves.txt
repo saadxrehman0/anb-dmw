@@ -1,0 +1,12 @@
+history: 90 of 100 pass
+  2026-07-15 0.02% lacks 'marginally by'
+  2026-07-21 0.05% lacks 'marginally by'
+  2026-07-26 0.05% lacks 'marginally by'
+  2026-07-30 0.05% lacks 'marginally by'
+  2026-08-03 0.04% lacks 'marginally by'
+  2026-09-15 0.01% lacks 'marginally by'
+  2026-09-17 0.01% lacks 'marginally by'
+  2026-10-11 0.02% lacks 'marginally by'
+  2026-10-28 0.03% lacks 'marginally by'
+  2026-12-03 0.04% lacks 'marginally by'
+10 Dec US line: pass
