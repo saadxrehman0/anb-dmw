@@ -6,5 +6,5 @@ Read dmw/news/WRITERS.md first.
 2. K2: python3 dmw/news/check_bullet.py --edition {edition} checks every picked EN/AR pair. Rewrite any Arabic
    bullet that fails from the English and the source figures, check again; still failing -> final-check.txt
    with both texts.
-3. Apply any open line in {work}/changes.txt (after --only inbox) as in news_live.md.
+3. Changes from Saad that arrive now wait for his final check; list them on final-check.txt.
 One line at the end: what is on final-check.txt.

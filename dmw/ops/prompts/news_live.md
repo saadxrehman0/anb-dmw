@@ -5,8 +5,9 @@ Read dmw/news/WRITERS.md first. Loop until {until}:
    filings. Any new item: save the read, run dmw/news/sweep.py for this minute, then triage and write it in EN and
    AR at once (WRITERS.md), then python3 dmw/news/rank.py {edition} {market}.
 2. Each minute also run python3 dmw/ops/dmw_run.py --edition {edition} --only inbox and read {work}/changes.txt.
-   Each change line from Saad without "done" after it: make it (TREE G3: his wording wins; only change what he
-   asks), then append " -- done HH:MM" to that line in {work}/changes.txt and to dmw/news/{edition}/changes-done.txt.
+   Each line of changes.txt not yet in dmw/news/{edition}/changes-done.txt is a change from Saad: make it (TREE G3:
+   his wording wins; change only what he asks), then copy that line to changes-done.txt with " -- done HH:MM".
+   Changes are made until {until}; later ones wait for his final check (Saad, 10 Dec 2026).
 3. After any change or new item, run python3 dmw/ops/dmw_run.py --edition {edition} --only decks_now so the Desktop
    decks stay current.
 Results day: save each results filing as results-<code>.json (dmw/news/results.py shape) and run
