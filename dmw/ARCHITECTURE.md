@@ -1,45 +1,48 @@
 # DMW architecture
 
-As of 10 Dec 2026, against anb-capital main at b074f3e. Open PRs are marked "pending".
+Updated 10 Dec 2026, 10:30 PM PKT (PRs 19 to 27; 27 open). The health check findings are against main at b074f3e.
 The live version with drawn diagrams, which people can edit and comment on, is the Claude Doc
 "DMW architecture": https://claude.ai/artifact/8wfSqLSBWwveYHSEzSTYyd
 This file is a copy kept next to the code. When they differ, update this file from the Doc.
 
 ## Summary
 
-Only one path runs end to end today: Tadawul reads → market CSVs → charts → EN and AR build →
-tie-out → artifact and partial decks. Everything else is still rules on paper or reads done by
-hand. The rule health check found:
+The run now goes end to end on the Mac: page reads → market CSVs (Tadawul, global, regional) →
+charts → EN and AR build → tie-out → PPTX → Technicals slides 4 and 5 → PDFs → Word sales email →
+dated Desktop copies. The office PC pulls the finals at 10:20 and is the backup. Still missing: the
+9:10 scheduler and the news writers (triage, ranking, bullet text). Of the 30 problems the rule
+health check found, 16 are fixed, 4 are partly fixed and 10 are open:
 
-| Kind | Count | Worst one |
-| --- | --- | --- |
-| Conflicts | 9 | Sector % is "copied as printed" (E1.3), but B4.6 forbids re-rounding a printed figure |
-| Bad or unclear rules | 3 | E1.4 sends the run to a page that has no Key Constituents table |
-| Broken | 8 | No reader for the Bloomberg Excel, so 144 global table slots and 10 sector P/E slots stay TK |
-| Unfinished | 3 groups | News, triage, ranking, results, scheduler, PDFs and email have no code yet |
-| Flow breaks | 7 | The Global bullet needs a Reuters lede, and nothing fetches one |
-
+| Kind | Found | Fixed | Partly | Open | Worst one still open |
+| --- | --- | --- | --- | --- | --- |
+| Conflicts | 9 | 2 | 0 | 7 | Sector % is "copied as printed" (E1.3), but B4.6 forbids re-rounding a printed figure (C3) |
+| Bad or unclear rules | 3 | 2 | 0 | 1 | A2 still marks answered questions OPEN (B2) |
+| Broken | 8 | 6 | 0 | 2 | No Chrome fallback script (K6) |
+| Unfinished | 3 | 1 | 2 | 0 | Scheduler, triage, ranking and bullet writers not built (U2) |
+| Flow breaks | 7 | 5 | 2 | 0 | Sweeps find news, but nothing yet triages, ranks or writes it (F3) |
+| Total | 30 | 16 | 4 | 10 | |
 
 ## Daily flow
 
-Red (`:::bad`) marks a box with a problem from the rule health check below, with its IDs.
+Every box now has code tested on 10 Dec. Red (`:::bad`) would mark a box with an open problem; none is left.
+The news box feeds sweep.py and results.py, but the writers that turn news into bullets are not built yet.
 
 ```mermaid
 flowchart TD
   S1["Tadawul<br/>Detailed Daily, sectors, Nomu; EN and AR pages"]
-  S2["Yahoo, FRED, sites<br/>global and regional indices, SOFR, Bahrain, Oman<br/>K2, U3"]:::bad
-  S3["Saad's files<br/>Bloomberg Excel, Technicals PPT<br/>K1, F7"]:::bad
-  S4["News, calendars<br/>Argaam, Reuters, SAMA, GASTAT, investing.com<br/>F2, F3, F4"]:::bad
-  X["Read and extract, one page at a time<br/>Claude reads each page by hand in the built-in browser,<br/>saves extracts to dmw/audit/data/(market date)<br/>F6, B1"]:::bad
-  D1["Market CSVs<br/>31 series; append.py fills 24<br/>K2"]:::bad
-  D2["companies.csv<br/>Long Name, ticker; seeded once<br/>K7, C7"]:::bad
+  S2["Yahoo, FRED, sites<br/>global and regional indices, SOFR, Bahrain, Oman<br/>K2, U3 fixed (PR 21)"]
+  S3["Saad's files (Claude app chat)<br/>Bloomberg Excel, Technicals PPT<br/>K1, F7 fixed (PR 21, 22)"]
+  S4["News, calendars<br/>Argaam, Reuters (Gmail), SAMA, GASTAT, investing.com<br/>sweep.py, results.py (PR 23)"]
+  X["Read and extract, one page at a time<br/>Claude reads each page in the built-in browser;<br/>save_extract.py writes every read to dmw/audit/data<br/>F6, B1 fixed (PR 22)"]
+  D1["Market CSVs<br/>31 series; append.py, append_global.py"]
+  D2["companies.csv<br/>update_companies.py daily (K7, C7 fixed)"]
   D3["History DB<br/>100 finals, Jul to Dec; settles wording rules"]
-  D4["Archive, news Doc<br/>not built<br/>K4, F5, C1"]:::bad
-  B["Build EN and AR, slides 1 to 3<br/>build.py, build_ar.py, charts.py, lib/fmt.py:<br/>each slot filled by its TREE rule, TK when there is none"]
-  C["check_slots.py: the publish stops on any mismatch<br/>cards, Index Performance, sector tables, TASI opening<br/>K3: global tables and the Global bullet are not checked"]:::bad
+  D4["Archive<br/>archive.csv per day, past editions (K4, F5, C1 fixed)"]
+  B["Build EN and AR, slides 1 to 3<br/>build.py, build_ar.py, charts.py, lib/fmt.py"]
+  C["check_slots.py: the publish stops on any mismatch<br/>cards, Index Performance, sector and global tables, TASI opening, Global bullet<br/>K3 fixed (PR 22)"]
   O1["Artifact, EN and AR<br/>run.sh steps 4 to 6"]
-  O2["PPTX decks<br/>pptx_fill.py, slides 1 to 3; slides 4 and 5 not inserted<br/>U2, K5"]:::bad
-  O3["PDFs, Desktop copies, sales email<br/>not built<br/>U2"]:::bad
+  O2["PPTX decks<br/>pptx_fill.py; slides 4, 5 by finish_decks_mac.py<br/>tested 10 Dec (PR 26); PC = backup"]
+  O3["PDFs, Desktop copies, sales email<br/>PDFs on the Mac, email_mb.py, desktop_copies.py<br/>tested 10 Dec (PR 26, 27)"]
   S1 & S2 & S3 & S4 --> X
   X --> D1 & D2 & D3 & D4
   D1 & D2 & D3 & D4 --> B
@@ -50,41 +53,48 @@ flowchart TD
 
 ## Data stores
 
+Only the results row order (I4) has no code yet.
+
 ```mermaid
 flowchart LR
-  W1["Claude, by hand<br/>built-in browser reads"] --> E["Source extracts<br/>dmw/audit/data/(date)"]
-  E --> W2["append.py<br/>never overwrites a date"] --> T["TASI, Nomu, 22 sectors CSVs<br/>current to 10 Dec"]
-  W3["Bloomberg reader<br/>missing (K1)"]:::bad -.-> G["7 global CSVs<br/>stop at 8 Dec (K2)"]:::bad
-  W4["build_companies.py<br/>one-time seed (K7)"]:::bad --> CO["companies.csv"]
+  W1["Claude, built-in browser reads<br/>save_extract.py"] --> E["Source extracts<br/>dmw/audit/data/(date)"]
+  E --> W2["append.py<br/>never overwrites a date"] --> T["TASI, Nomu, 22 sectors CSVs"]
+  E --> W3["append_global.py<br/>Excel, Yahoo, sites; blanks only"] --> G["7 global CSVs"]
+  E --> W4["update_companies.py<br/>daily, Key Constituents"] --> CO["companies.csv"]
   W5["Saad"] --> CV["anb_coverage.csv"]
   W6["import_finals.py + apply_* labels, flags"] --> H["dmw_history.sqlite"]
   E --> R1["build.py, build_ar.py"]
   T --> R1 & R2["charts.py"] & R3["check_slots.py"]
-  G -.-> R1
+  G --> R1 & R3
   CO --> R1
-  CV --> R5["Results row order<br/>not built (U2)"]:::bad
+  CV --> R5["Results row order<br/>I4 not built (U2)"]:::bad
   H --> R4["lib bullets, calendar wording"]
   classDef bad stroke:#d33,stroke-width:2px
 ```
 
-## Run timeline (TREE A2b, normal day, PKT)
+## Run timeline (TREE A2b, normal day, PKT, all on the Mac)
 
 | Step | Time | State |
 | --- | --- | --- |
 | Scheduler starts the run | 9:10 | Not built |
 | Stages: TASI, Global, calendars | 9:10 to 9:27 | Partly built |
-| News and results sweeps | 9:10 to 10:00 | Not built |
+| News and results sweeps | 9:10 to 10:00 | Partly built (sweep.py, results.py) |
 | Builder fills EN and AR | 9:27 to 9:30 | Built |
-| Copy 1 to the Desktop | 9:30 to 9:35 | Not built |
-| Saad reviews, sends his files | 9:35 to 10:00 | Not built (F7) |
-| Copy 2 with Technicals | 10:00 to 10:05 | Not built |
-| Last news sweep | 10:00 to 10:09 | Not built |
-| Results-day test | 10:05 | Not built |
+| Copy 1 to the Desktop | 9:30 to 9:35 | Built (desktop_copies.py) |
+| Saad reviews, sends his files | 9:35 to 10:00 | Saad's own step (files in the Claude app chat) |
+| Copy 2 with Technicals | 10:00 to 10:05 | Built (finish_decks_mac.py) |
+| Last news sweep | 10:00 to 10:09 | Partly built |
+| Results-day test | 10:05 | Partly built |
 | Final checks (K1) | 10:09 to 10:15 | Partly built |
-| Finals, PDFs, sales email | 10:15 to 10:20 | Not built |
+| Finals, PDFs, sales email | 10:15 to 10:20 | Built (finish_decks_mac.py, email_mb.py) |
+| Office PC pulls the finals | 10:20 | Copy step to build with the scheduler |
 | Saad's final review, saves | 10:20 to 10:30 | Saad's own step |
 
 A results day moves the last sweep to 10:10 and finals to 10:35.
+
+New folders since b074f3e: dmw/output (finish, email, Desktop copies), dmw/news (sweeps, results),
+dmw/ops (preflight, runbooks), dmw/fonts. Templates moved to dmw/templates; dmw/lessons is archive only.
+The Repo map and TREE map below still show main at b074f3e.
 
 ## Repo map
 
@@ -130,8 +140,30 @@ composer with no lede source. R, C, D, G, I and J are rules only.
 
 ## Rule health check
 
-30 problems. The 9 conflicts need Saad's call because two written rules disagree. Broken items
-and flow breaks are build work. This list reports them only and suggests no fixes.
+30 problems against main b074f3e. The tables below keep the original findings. Status on
+10 Dec, 10:30 PM PKT:
+
+| ID | Status | Where |
+| --- | --- | --- |
+| C1 | Fixed | Archive keeps values as CSV, never pages (PR 22) |
+| C2 to C6, C8, C9 | Open | Wait for Saad's call |
+| C7 | Fixed | companies.csv is the only ticker source (PR 22) |
+| B1 | Fixed | Key Constituents named on Indices Performance (PR 22) |
+| B2 | Open | A2 OPEN lines not yet cleaned |
+| B3 | Fixed | Reuters senders and the Gmail connector named in F2.1 (PR 22) |
+| K1, K2 | Fixed | bloomberg_excel.py, append_global.py; TASI P/E from the Excel (PR 21, 22) |
+| K3 | Fixed | check_slots.py recomputes the global tables and Global bullet figures (PR 22) |
+| K4 | Fixed | archive.py writes archive.csv per day (PR 22) |
+| K5 | Fixed | Templates in dmw/templates, sector short names in dmw/data (PR 22) |
+| K6 | Open | No Chrome fallback script |
+| K7 | Fixed | update_companies.py (PR 22) |
+| K8 | Open | Household & Personal Products blank closes before the index existed |
+| U1 | Partly | Drop folder, file names, output names and Bloomberg layout settled; Zawya time zone, Reuters quote pages, P/E and DY source, name width and consensus layout still open |
+| U2 | Partly | Built: sweeps, results, PDFs, sales email, Desktop copies, archive, preflight. Not built: scheduler, model pinning, heartbeat, triage, ranking, writers, late news, Arabic twin check, holiday lists |
+| U3 | Fixed | yahoo_pull.py runs with run.sh --live on the Mac (PR 19, 21) |
+| F1, F2, F5, F6, F7 | Fixed | Global rows, Gmail ledes, seeded archive, save_extract.py, files via the Claude app chat (PR 21, 22) |
+| F3 | Partly | sweep.py writes candidates; triage, ranking and writers not built |
+| F4 | Partly | results.py builds rows; the consensus layout waits for the first Excel that has it |
 
 ### Conflicts: two rules disagree
 
