@@ -162,6 +162,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   it once.
 
 ### A2. Where slide 1 and slide 3 data come from
+- The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
+  change together (Saad, 10 Dec 2026). International: S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei,
+  Shanghai, Hang Seng from Yahoo; MSCI World and EM from Saad's Bloomberg Excel (Saad, 10 Dec 2026).
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
@@ -185,10 +188,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
    | Row | Source |
    |---|---|
-   | WTI, Brent, US Natural Gas, Sugar | Yahoo CL=F, BZ=F, NG=F, SB=F |
+   | WTI, Brent, US Natural Gas, Sugar | Saad's Bloomberg Excel (settlement; FT previous close agrees; Yahoo's last bar is not the settle, Saad 10 Dec 2026) |
    | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
    | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
-   | Cotton | OPEN: Investing.com US Cotton #2 matched 8 Dec only; not yet checked over 30 days |
+   | Cotton | Saad's Bloomberg Excel (Saad, 10 Dec 2026) |
    Interest Rates: SOFR 3M = FRED SOFR90DAYAVG, SOFR 6M = FRED SOFR180DAYAVG (the NY Fed SOFR
    averages; equal to the CSV on all 1,731 shared days). SAIBOR 3M/6M: Saad's Bloomberg Excel.
    Format as history: Last Close 2 decimals; DoD, MTD, YTD in whole bps, negatives in brackets,
