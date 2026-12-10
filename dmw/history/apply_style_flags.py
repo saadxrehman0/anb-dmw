@@ -34,7 +34,7 @@ for iid, t in c.execute("select item_id,text_en from items where section='Global
         k += 1
 c.execute("delete from item_flags where flag='order_off'")
 ORDER_OFF = {'2026-07-21': 'Asia line: MSCI 2.3% named after CSI 1.8% (all up)',
-             '2026-08-06': 'Asia line: Nikkei 1.7% named after Hang Seng 1.2% (all down)'}   # Saad 10 Dec 11:03 PKT
+             '2026-08-06': 'Asia line: Nikkei 1.7% named after Hang Seng 1.2% (all down); US line: Nasdaq -0.8% named after S&P 500 -0.2%'}   # Saad 10 Dec 11:03 PKT
 for d, why in ORDER_OFF.items():
     for (iid,) in c.execute("select item_id from items where section='Global' and edition_date=?", (d,)).fetchall():
         c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'order_off', why, 'wording only; never teaches index order', '2026-12-10T11:03+05:00'))
