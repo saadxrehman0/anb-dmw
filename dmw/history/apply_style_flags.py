@@ -1,0 +1,15 @@
+"""Flag past Global bullets whose Asia sentence is off the house form (TREE F2). Text is never edited.
+Saad 10 Dec 2026 10:09 PKT: flag them, keep text. Re-runnable."""
+import sqlite3, sys
+sys.path.insert(0, 'dmw/lib')
+from global_bullet import check_asia_sentence
+c = sqlite3.connect('dmw/history/dmw_history.sqlite')
+c.execute("delete from item_flags where flag='asia_form_off'")
+n = 0
+for iid, d, t in c.execute("select item_id,edition_date,text_en from items where section='Global' and text_en is not null").fetchall():
+    e = check_asia_sentence(t, d)
+    if e:
+        c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'asia_form_off', '; '.join(e),
+                  'wording only; never teaches the Asia sentence form', '2026-12-10T10:09+05:00'))
+        n += 1
+c.commit(); print('asia_form_off flags:', n)

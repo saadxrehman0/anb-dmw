@@ -782,3 +782,7 @@ dmw/lib/global_bullet.py check_asia_sentence() and check_asia_direction(), befor
 Saad: add "marginally" and the 2-decimal rule. F5 now: a move of 0.05% or less (rounded once to 2 dp, not
 0.00%) prints "<verb> marginally by x.xx%" in its own clause; 0.00% "was flat"; never 0.0%. History: 90 of
 100 finals pass the new check (the 10 misses are older wordings). Check: check_small_moves().
+
+## 10 Dec 2026 10:09 PKT: history DB, off-form Asia sentences
+Saad: no looser check; correct the DB by flagging, text kept. dmw/history/apply_style_flags.py adds
+item_flags 'asia_form_off' (wording only; never teaches the Asia sentence form).
