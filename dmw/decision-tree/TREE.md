@@ -1030,6 +1030,10 @@ Cut: the run does not do this.
    first.
 2. Then the rest the same way: profits largest first, then losses.
 3. Rows for another period go at the end, starred, with a footnote.
+- Deck: dmw/output/insert_results.py (Saad's design, 25 Nov 2026): a "Results Announcements" band takes the place
+  of Major Corporate News on slide 1; rows that do not fit carry to the top of slide 2 under "(cont.)", then Major
+  Corporate News and the calendars. Table look from Saad's results templates (dmw/templates/results/). Names: Tadawul
+  trading name and Bloomberg ticker.
 - Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
   results-day finals follow it exactly.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when

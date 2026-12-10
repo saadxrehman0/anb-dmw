@@ -104,6 +104,8 @@ def decks(tag):
             return 1
         if os.path.exists(f'{NEWS}/picks.csv'):
             sh('python3', 'dmw/news/insert_news.py', f'{d}/{lang}.pptx', ED, lang)
+        if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
+            sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
     log(f'decks made ({tag})')
     return sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')
 

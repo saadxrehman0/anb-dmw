@@ -40,7 +40,9 @@ if os.path.exists(cp):
 RES = 0
 if os.path.exists(f'{D}/results.csv'):
     RES = sum(r['status'] == 'in' for r in csv.DictReader(open(f'{D}/results.csv', encoding='utf-8')))
-ROOM1, ROOM2 = 1300, 5400 - 115 * CAL - 160 * RES
+# Results day (Saad's design 25 Nov 2026): the Results table takes slide 1's Corporate space (ROOM1 = 0); up to 13 rows fit
+# on slide 1 (dmw/output/insert_results.py), the rest go to the top of slide 2, about 160 characters of room each.
+ROOM1, ROOM2 = (0, 5400 - 115 * CAL - 160 * (max(0, RES - 13) + 1 if RES > 13 else 0)) if RES else (1300, 5400 - 115 * CAL)
 
 for i, r in enumerate(items):
     r['_n'] = i   # items.csv row order = source page order, top first (D1.3 / D2 tiebreak, Saad 11 Dec 2026)
