@@ -47,7 +47,7 @@ for iid, t, ta in c.execute("select item_id, text_en, text_ar from items where s
             w = SECF[band(sp)][role in ('laggard', 'loser', 'decliner')]
             if verb != w: off.append(f'sector verb "{verb}" for {sp}%: E3 "{w}"')
             if ' sectors were ' in t:
-                iflag(iid, 'sector_tie_unclear', s.group(0), 'open: E3 tie on shown or source figures; never teaches the tie rule')
+                iflag(iid, 'sector_tie_unclear', s.group(0), 'settled 10 Dec 2026 8:50 PM: tie = same shown (1 dp) figure (E3); wording only')
         else:
             off.append('no E3 sector sentence')
         if off: iflag(iid, 'tasi_form_off', '; '.join(off), 'wording only; never teaches the TASI frame')

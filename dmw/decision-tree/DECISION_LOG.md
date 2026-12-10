@@ -800,3 +800,12 @@ Saad (decision card, 13 Dec edition thread): on a mixed line the direction holdi
 (was: up first). History: largest move first 32 of 42 mixed lines, up first 27 of 42
 (dmw/audit/2026-12-10/global-bullet-study.md). Built in global_bullet.mixed_order() (EN and AR). A tie between the
 biggest up and down move has no rule: the bullet is TK.
+
+## 10 Dec 2026 8:48 PM PKT: Arabic dividend distribution wording and Investing.com in Arabic
+- Dividend distribution rows in the Arabic event calendar read "توزيع أرباح نقدية (x ريال للسهم)", the form of the Nov-Dec 2026 finals (20 of 29 rows). The older "صرف أرباح نقدية (ريال سعودي x/للسهم)" rows are flagged ar_form_old in the history DB.
+- Arabic source lines write Investing.com as "إنفستينغ.كوم", as every Arabic final does.
+- Saad, 13 Dec edition backtest.
+
+## 10 Dec 2026 8:50 PM PKT: sector tie in the TASI bullet (E3)
+- Two sectors tie when they show the same figure at 1 dp, even if Tadawul's 2 dp figures differ. Both are named.
+- History had no consistent rule (9 cases: 3 fit 2 dp, 2 fit 1 dp, 1 true tie, 3 named the smaller mover, now flagged sector_wrong). Saad took Claude's recommendation.

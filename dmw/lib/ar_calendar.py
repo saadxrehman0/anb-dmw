@@ -45,7 +45,7 @@ N = r'\d[\d,]*(?:\.\d+)?'
 TREE_EVENT = {   # TREE Arabic deck rule (Saad, 10 Dec 2026) and the history's matching distribution form
     'Eligibility for Cash Dividend (SAR N/sh)': 'أحقية أرباح نقدية (ريال سعودي N/للسهم)',
     'Eligibility for Dividend (SAR N/sh)': 'أحقية أرباح نقدية (ريال سعودي N/للسهم)',
-    'Cash Dividend Distribution (SAR N/sh)': 'صرف أرباح نقدية (ريال سعودي N/للسهم)',
+    'Cash Dividend Distribution (SAR N/sh)': 'توزيع أرباح نقدية (N ريال للسهم)',   # Saad 10 Dec 2026 8:48 PM PKT
 }
 _V = None
 def event_ar(en, db=DB):

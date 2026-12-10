@@ -334,14 +334,14 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s2.flow.r7c0.0 | أحقية أسهم المنحة (1:6) | history form 4 of 6 |
 | ar.s2.flow.r8c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r8c3.0 | شركة ساحة المجد للتجارة | Tadawul issuer calendar (Arabic site), 9650, Cash Dividend Distribution 2026-12-14 |
-| ar.s2.flow.r8c0.0 | صرف أرباح نقدية (ريال سعودي 0.15/للسهم) | TREE Arabic deck rule form |
+| ar.s2.flow.r8c0.0 | توزيع أرباح نقدية (0.15 ريال للسهم) | TREE Arabic deck rule form |
 | ar.s2.flow.r9c0.0 | تداول، أرقام | EN "Tadawul, Argaam" translated |
 | ar.s2.flow.r13c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r13c2.0 | الولايات المتحدة – التقرير الشهري لمنظمة أوبك | history prefix form, 1 of 1 rows for "US OPEC Monthly Report" |
 | ar.s2.flow.r13c1.0 | - | = EN s2.flow.r13c3.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r13c0.0 | - | = EN s2.flow.r13c4.0 (K2: Arabic figure equals English) |
 | ar.s1.title.r0c0.0 | الأحد، 13 ديسمبر 2026 | edition date, as EN; Arabic weekday، D Month YYYY |
-| ar.s2.flow.r16c0.0 | Investing.com | EN "Investing.com" translated |
+| ar.s2.flow.r16c0.0 | إنفستينغ.كوم | EN "Investing.com" translated |
 | ar.s1.chart1 | (SVG) | A2c.1 with Arabic labels |
 | ar.s3.chart1 | (SVG) | A2c.3, Tadawul Arabic sector names |
 | ar.s1.news.r6c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
