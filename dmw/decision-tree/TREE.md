@@ -1066,8 +1066,11 @@ Cut: the run does not do this.
 2. Saad saves by 10:30 (10:45 on a results day).
 
 ### K5. Sales email (EMAIL MB)
-1. Built only from the final decks, after K2. A doc on the Desktop; Saad sends it himself
-   (A2b).
+1. Built only from the final decks, after K2. A Word file, "EMAIL MB YYYYMMDD.docx", on the
+   Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
+   (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
+   10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
+   Major Corporate News.
 2. Calendar: every event row except extraordinary general meetings.
 3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
    loss narrowed / widened).
