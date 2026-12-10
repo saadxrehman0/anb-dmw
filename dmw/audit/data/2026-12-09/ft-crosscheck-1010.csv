@@ -1,0 +1,6 @@
+row,source,page,time_read_utc,ft_price,ft_today_change,ft_prev_close,ft_hist_9dec,excel,yahoo_0910
+WTI,FT (LSEG),markets.ft.com commodities WTI Crude Oil,2026-12-10T04:12Z,81.87,-0.14,82.01,81.87,82.01,81.93
+Brent,FT (LSEG),markets.ft.com commodities Brent Crude Oil (IB.1:IEU),2026-12-10T04:12Z,89.72,0.02,89.70,89.70,89.70,87.81
+Nat Gas,FT (LSEG),markets.ft.com commodities Natural Gas (NYM),2026-12-10T04:12Z,3.68,0.031,3.649,3.68,3.648,3.676
+Sugar,FT (LSEG),markets.ft.com commodities Sugar #11,2026-12-09T17:59Z,17.69,-0.01,17.70,17.69,17.70,17.69
+S&P 500,FT (LSEG),markets.ft.com indices INX:IOM,2026-12-10T04:20Z,,,,7258.07,7258.07,7258.07

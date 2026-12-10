@@ -163,13 +163,14 @@ for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
 # Saad 10 Dec 09:10 PKT: where Yahoo and his Bloomberg Excel match or are super close, use Yahoo. Re-read at 09:10
 # (yahoo-recheck-1010.json): the 9 Dec bars of MSCI World/EM, WTI, Brent and Nat Gas still move (live session, not a
 # close), so those rows come from the Bloomberg Excel; S&P 500, Nasdaq and Sugar are final and match the Excel.
+# FT cross-check 09:25 PKT (Saad): FT's previous close (price - today's change) = the Excel for WTI 82.01, Brent 89.70,
+# Nat Gas 3.649 and Sugar 17.70 (ICE settle; Yahoo's 17.69 is the last trade), so Sugar comes from the Excel too.
 # Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
 YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows']
 def csvser(f, col):
     return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
 def lastb(S, d): return S[max(x for x in S if x < d)]
-for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0),
-                                ('SB=F', 'Commodities', 'Sugar', 's3.global.r10', 1)):
+for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0)):
     S = csvser(f_, col); y = YU[tkr]
     assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
     v = y['2026-12-09']; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'

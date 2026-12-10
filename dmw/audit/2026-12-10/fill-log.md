@@ -224,10 +224,6 @@ Sector ties on the printed 1D %: none.
 | Slide 3 International | s3.markets.r5c1.0 | 24,063.4 | yfinance ^IXIC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
 | Slide 3 International | s3.markets.r5c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
 | Slide 3 International | s3.markets.r5c4.0 | 3.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r10c1.0 | 17.7 | yfinance SB=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 Commodities | s3.global.r10c2.0 | 0.6% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r10c3.0 | -5.3% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
-| Slide 3 Commodities | s3.global.r10c4.0 | 17.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
@@ -323,6 +319,10 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Bloomberg Excel | s3.global.r9c2.0 | 0.0% | A2.4 Saad's Bloomberg Excel, C55 (Urea (USD/ton)) = 0; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r9c3.0 | -3.6% | A2.4 Saad's Bloomberg Excel, D55 (Urea (USD/ton)) = -0.03614457831325302; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r9c4.0 | 1.9% | A2.4 Saad's Bloomberg Excel, E55 (Urea (USD/ton)) = 0.019108280254777066; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c1.0 | 17.7 | A2.4 Saad's Bloomberg Excel, B56 (Sugar (USD/ton)) = 17.7; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c2.0 | 0.7% | A2.4 Saad's Bloomberg Excel, C56 (Sugar (USD/ton)) = 0.006825938566553003; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c3.0 | -5.2% | A2.4 Saad's Bloomberg Excel, D56 (Sugar (USD/ton)) = -0.05246252676659535; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c4.0 | 17.9% | A2.4 Saad's Bloomberg Excel, E56 (Sugar (USD/ton)) = 0.17921385742838103; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r11c1.0 | 565.5 | A2.4 Saad's Bloomberg Excel, B57 (Wheat (USD/ton)) = 565.5; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r11c2.0 | -2.5% | A2.4 Saad's Bloomberg Excel, C57 (Wheat (USD/ton)) = -0.02457956015523932; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r11c3.0 | -4.0% | A2.4 Saad's Bloomberg Excel, D57 (Wheat (USD/ton)) = -0.03989813242784379; shown once by fmt.py |
@@ -343,7 +343,7 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Bloomberg Excel | s3.global.r18c2.0 | 14 bps | A2.4 Saad's Bloomberg Excel, I49 (KSA SAIBOR 6M) = 13.863999999999965; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r18c3.0 | 79 bps | A2.4 Saad's Bloomberg Excel, J49 (KSA SAIBOR 6M) = 79.298; shown once by fmt.py |
 | Slide 3 Bloomberg Excel | s3.global.r18c4.0 | 198 bps | A2.4 Saad's Bloomberg Excel, K49 (KSA SAIBOR 6M) = 197.621; shown once by fmt.py |
-| Slide 3 Bloomberg Excel | differences | 7 | kept value / Excel shown / Excel raw: LIVA Insurance s3.tasi.r7c8.0: 5.8% / 5.9% / 0.0585; Al Rajhi Bank s3.tasi.r20c8.0: -0.2% / -0.3% / -0.0025; Aramco s3.tasi.r22c8.0: -0.1% / -0.2% / -0.0015; Bahrain (BHBX) s3.markets.r21c1.0: 1,791.2 / 1,790.5 / 1790.48; Bahrain (BHBX) s3.markets.r21c4.0: -13.3% / -13.4% / -0.13358560685977527; Sugar (USD/ton) s3.global.r10c2.0: 0.6% / 0.7% / 0.006825938566553003; Sugar (USD/ton) s3.global.r10c3.0: -5.3% / -5.2% / -0.05246252676659535 |
+| Slide 3 Bloomberg Excel | differences | 5 | kept value / Excel shown / Excel raw: LIVA Insurance s3.tasi.r7c8.0: 5.8% / 5.9% / 0.0585; Al Rajhi Bank s3.tasi.r20c8.0: -0.2% / -0.3% / -0.0025; Aramco s3.tasi.r22c8.0: -0.1% / -0.2% / -0.0015; Bahrain (BHBX) s3.markets.r21c1.0: 1,791.2 / 1,790.5 / 1790.48; Bahrain (BHBX) s3.markets.r21c4.0: -13.3% / -13.4% / -0.13358560685977527 |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 Eligibility for Cash Dividend, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); Tadawul issuer calendar (Nomu); Argaam agrees (ALRASHEED) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |

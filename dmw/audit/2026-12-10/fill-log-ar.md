@@ -182,8 +182,8 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r32c0.0 | 49.6 | = EN s3.tasi.r32c10.0 (K2: Arabic figure equals English) |
 | ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية الأكثر تراجعًا، منخفضًا بنسبة 2.1%. ومن بين الأسهم الأكثر تراجعًا، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، اللذان تراجعا بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول) |
 | ar.s3.global.r10c3.0 | 17.7 | = EN s3.global.r10c1.0 (K2: Arabic figure equals English) |
-| ar.s3.global.r10c2.0 | 0.6% | = EN s3.global.r10c2.0 (K2: Arabic figure equals English) |
-| ar.s3.global.r10c1.0 | -5.3% | = EN s3.global.r10c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r10c2.0 | 0.7% | = EN s3.global.r10c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r10c1.0 | -5.2% | = EN s3.global.r10c3.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r10c0.0 | 17.9% | = EN s3.global.r10c4.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r11c3.0 | 565.5 | = EN s3.global.r11c1.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r11c2.0 | -2.5% | = EN s3.global.r11c2.0 (K2: Arabic figure equals English) |
