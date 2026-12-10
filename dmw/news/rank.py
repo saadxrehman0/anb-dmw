@@ -42,8 +42,10 @@ if os.path.exists(f'{D}/results.csv'):
     RES = sum(r['status'] == 'in' for r in csv.DictReader(open(f'{D}/results.csv', encoding='utf-8')))
 ROOM1, ROOM2 = 1300, 5400 - 115 * CAL - 160 * RES
 
+for i, r in enumerate(items):
+    r['_n'] = i   # items.csv row order = source page order, top first (D1.3 / D2 tiebreak, Saad 11 Dec 2026)
 run = [r for r in items if r['triage'] == 'in']
-eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r)))   # D1
+eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r), r['_n']))   # D1
 picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
 corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
 
@@ -52,10 +54,10 @@ def key(r):
     g = int(r['group'] or 6)
     v = f(r['value_sar']); mc = MC.get(r['company_code'])
     if v is not None and mc:
-        return (g, 0, -v / mc, '')                         # D2 within group: value / market cap, largest first
+        return (g, 0, -v / mc, r['_n'])                         # D2 within group: value / market cap, largest first
     if v is not None:
-        return (g, 1, -v, '')                              # value but no Saudi market cap: after the valued ones
-    return (g, 2, -ts(r), '')                              # no value: newest first
+        return (g, 1, -v, r['_n'])                              # value but no Saudi market cap: after the valued ones
+    return (g, 2, -ts(r), r['_n'])                              # no value: newest first
 
 
 corp.sort(key=key)

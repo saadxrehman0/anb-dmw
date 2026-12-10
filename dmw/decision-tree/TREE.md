@@ -652,7 +652,8 @@ Order inside each section is set in D, not here.
    inflation, housing, energy), regulator or ministry actions, OPEC+ decisions; 2 budget and
    government debt; 3 trade and foreign investment (incl. US Treasury holdings); 4 banking and
    money; 5 sector statistics.
-3. Same topic: the newer release goes first.
+3. Same topic: the newer release goes first. IF the source shows no publish time (date only), the
+   one higher on the source page goes first (Saad, 11 Dec 2026 12:04 AM PKT). Same in D2.
 4. Extra macro items run in Corporate (C5, D2 group 5).
 - Example: a construction PMI and GASTAT crude output are both topic 1 (crude output is
   energy), so the newer release goes first.

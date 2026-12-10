@@ -22,7 +22,9 @@ against the history, and a backtest.
    - AR: company names from the Arabic source page or companies.csv Long Name - Arabic; same figures (K2).
    - No em dashes.
 6. Add the row to dmw/news/<edition>/items.csv (columns in dmw/news/writers.py). Left-out items get a row too,
-   with triage "left out" and the TREE reason; no text needed.
+   with triage "left out" and the TREE reason; no text needed. Paid press releases (Argaam "Ads - PR") are left
+   out, reason "paid press release" (C1.16). Add rows in source page order, top first: rank.py uses that order
+   when no publish time is shown (D1.3).
 7. `python3 dmw/news/writers.py check <edition>`. Fix every failing row and check again. A row that still fails
    after one rewrite keeps its text and goes on final-check.txt with the problem.
 8. `python3 dmw/news/rank.py <edition> <market date>` (order and room; writes picks.csv).
