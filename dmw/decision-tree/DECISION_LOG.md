@@ -833,3 +833,15 @@ biggest up and down move has no rule: the bullet is TK.
 
 ## 10 Dec 2026 10:04 PM PKT: Mac does the whole run
 - A2b: the Mac reads, builds, runs PowerPoint for Mac (slides 4 and 5, PDFs), writes the Desktop copies and pushes the finals; the office PC pulls them at 10:20 and copies them to its Desktop. PC finish script stays as backup. Replaces the 9:30 PM split.
+
+## Scheduler and relative timeline (10 Dec 2026)
+- Saad 10 Dec 2026 10:30 PM PKT: the run's timeline is to be relative, each step starting when the one before it ends, not
+  at fixed clock times. A2b is being reworked in steps; the lines below are settled so far.
+- A2b start: old "9:10: the scheduler starts the run". Now 7:15 AM PKT (Saad approved 10:34 PM PKT). Reason: the Mac is on
+  from 7:00, Trading Day reaches Gmail at about 3:00 AM PKT (Gmail, 3 to 10 Dec), Tadawul pages are up the evening before.
+- A2b Asia: old "Asia is read once at 9:10, never re-read." Now read once at 9:30 AM PKT, fixed (Saad 10:34 PM PKT: "by
+  then reuters article is updated for asia").
+- F2 Asia source: the Reuters Asia markets story on reuters.com, read in the browser at 9:30 (Saad 10:37 PM PKT). Morning
+  Bid reaches Gmail at about 11:00 AM and 4:30 PM PKT, so it is not today's Asia at 9:30.
+- B1 window needs no change: it already runs from the previous edition's last sweep to this edition's last sweep, so it
+  is relative (Saad 10:32 PM PKT rejected a fixed cut-off and one tied to his "go").

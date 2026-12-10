@@ -1,0 +1,40 @@
+"""Is today a run day? (TREE A1) and the edition's dates, for the scheduler.
+Usage: python3 dmw/ops/run_day.py [YYYY-MM-DD]      (default: today on this machine's clock, PKT)
+Prints one line: "run <edition> <market>" or "no-run <date> <reason>".
+Exit 0 = run, 3 = no run, 2 = holiday list has no row for the edition's year (the run still goes,
+but the line says so, so Saad is told the list needs his check; TREE A1).
+- Friday and Saturday: no run. A date in dmw/data/holidays.csv: no run.
+- Market date = the latest Tadawul session before the edition date: the last Sunday to Thursday
+  that is not on the holiday list. The page date read at 7:15 must match it (R3.5); a mismatch stops
+  the run and messages Saad.
+"""
+import csv, datetime as dt, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HOL = os.path.join(HERE, '..', 'data', 'holidays.csv')
+PKT = dt.timezone(dt.timedelta(hours=5))
+
+def holidays(path=HOL):
+    with open(path, encoding='utf-8-sig', newline='') as f:
+        return {dt.date.fromisoformat(r['date']): r['name'] for r in csv.DictReader(f) if r.get('date')}
+
+def is_session(d, hol):
+    return d.weekday() not in (4, 5) and d not in hol
+
+def market_date(ed, hol):
+    m = ed - dt.timedelta(days=1)
+    while not is_session(m, hol): m -= dt.timedelta(days=1)
+    return m
+
+def check(ed, hol):
+    if ed.weekday() in (4, 5): return 3, f'no-run {ed} {ed.strftime("%A")}'
+    if ed in hol: return 3, f'no-run {ed} holiday: {hol[ed]}'
+    line = f'run {ed} {market_date(ed, hol)}'
+    if not any(d.year == ed.year for d in hol):
+        return 2, line + f' (holiday list has no {ed.year} rows: Saad to check dmw/data/holidays.csv)'
+    return 0, line
+
+if __name__ == '__main__':
+    ed = dt.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else dt.datetime.now(PKT).date()
+    code, line = check(ed, holidays())
+    print(line); sys.exit(code)
