@@ -142,9 +142,9 @@ def main():
             continue
         writes.setdefault(fn, {}).setdefault(date, {})[col] = (val, note)
     for s in skipped: print('  not written:', s)
-    if stops:
-        for s in stops: print('  STOP:', s)
-        sys.exit('STOP: a filled cell differs from its source. Nothing written (never overwrite; message Saad).')
+    if stops:   # Saad, 10 Dec 2026 11:25 PM PKT (card): a filled cell is kept, never overwritten; the rest is
+        # written and the run carries on; each difference is printed as an ALERT line for the chat.
+        for s in stops: print('  ALERT kept filled cell:', s)
     n = 0
     for fn, bydate in writes.items():
         hdr, body = tables[fn][0], tables[fn][1:]
