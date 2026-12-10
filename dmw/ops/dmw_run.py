@@ -72,7 +72,7 @@ def claude(stage, until=None, **kw):
         p = p.replace('{' + k + '}', str(v))
     secs = 1500 if not until else max(60, int((hm(until) - now()).total_seconds()) + 120)
     return sh('claude', '-p', p, '--model', MODEL, '--chrome', '--permission-mode', 'acceptEdits',
-              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome__*', timeout=secs)
+              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', timeout=secs)
 
 
 def hm(s):
