@@ -73,5 +73,14 @@ for d, in c.execute('select distinct edition_date from market_data').fetchall():
 for d, t in c.execute("select edition_date, text from printed_labels where ref='printed_date' and lang='AR'").fetchall():
     if re.search('[٠-٩]', t):
         eflag(d, 'AR', 'ar_date_digits', f'"{t}": Arabic-Indic digits', 'since 10 Dec 2026 Western digits (Saad); never teaches the date digits')
+# sector_wrong: the top two sectors showed the same 1 dp figure and the bullet named the SMALLER mover alone
+# (2 dp from the sector CSV closes). Saad 10 Dec 2026 7:42 PM PKT: "yes flag as error".
+c.execute("delete from item_flags where flag='sector_wrong'")
+WRONG = {'2026-07-20': 'named Cons. Disc. Dist & Retail (-2.08%) alone; Household & Personal Products -2.11% moved more (both -2.1%)',
+         '2026-08-16': 'named Health Care Equipment & Svc (-1.70%) alone; Software & Services -1.74% moved more (both -1.7%)',
+         '2026-09-08': 'named Transportation (-1.16%) alone; Household & Personal Products -1.19% moved more (both -1.2%)'}
+for d, why in WRONG.items():
+    for (iid,) in c.execute("select item_id from items where section='TASI' and edition_date=?", (d,)).fetchall():
+        iflag(iid, 'sector_wrong', why, 'error; never teaches the sector pick')
 c.commit(); print(n)
 print('sector names checked against:', len(secs), '| companies:', len(comps))
