@@ -831,7 +831,5 @@ biggest up and down move has no rule: the bullet is TK.
 - F2: Reuters lede from Gmail: tradingday@thomsonreuters.com and morningbid@thomsonreuters.com (Saad allowed the Gmail search).
 - U2: PowerPoint is on the office PC; dmw/output/finish_decks.py inserts the Technicals slides and saves PPTX + PDF (not yet run there).
 
-- 10 Dec 2026, 10:04 PM PKT (Saad): the Mac does the whole run, including PowerPoint (slides 4
-  and 5, PDFs) and Desktop copies; the office PC pulls the finals from the repo at 10:20 and
-  copies them to its Desktop. The PC finish script stays as the backup. Replaces the 9:30 PM
-  split (Mac builds, PC finishes). TREE A2b.
+## 10 Dec 2026 10:04 PM PKT: Mac does the whole run
+- A2b: the Mac reads, builds, runs PowerPoint for Mac (slides 4 and 5, PDFs), writes the Desktop copies and pushes the finals; the office PC pulls them at 10:20 and copies them to its Desktop. PC finish script stays as backup. Replaces the 9:30 PM split.
