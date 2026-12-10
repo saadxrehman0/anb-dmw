@@ -40,7 +40,8 @@ def alert(s):
     """Failure alert (A2b): an ALERT line in the log; the run companion posts it in the project chat (Saad, 10 Dec)."""
     log('ALERT ' + s)
     if not a.dry:
-        subprocess.run(['osascript', '-e', f'display notification "{s[:180]}" with title "DMW run"'], check=False)
+        subprocess.run(['osascript', '-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "DMW run"',
+                        '-e', 'end run', s[:180]], check=False, capture_output=True)   # text passed as data, any quotes
 
 
 def sh(*cmd, ok=(0,), timeout=1800):
