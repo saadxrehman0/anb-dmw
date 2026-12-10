@@ -2,7 +2,7 @@
 the minimum height). Used to place shapes under a table that grows, such as the Results table under the slide 1
 news table on a results day (Saad's Mac test, 11 Dec 2026: the band landed on the economic news).
 Text is measured with the deck's own fonts where installed (~/Library/Fonts, /Library/Fonts, Windows Fonts,
-dmw/fonts); a missing font falls back to DejaVu Sans, scaled for condensed faces, and the estimate errs tall."""
+dmw/fonts); a missing font falls back to DejaVu Sans, and the estimate errs tall."""
 import glob, os
 from functools import lru_cache
 from PIL import ImageFont
@@ -30,7 +30,7 @@ def font(face, bold, arabic):
     fb = '/usr/share/fonts/truetype/dejavu/DejaVuSans' + ('-Bold' if bold else '') + '.ttf'
     if not os.path.exists(fb):
         return ImageFont.load_default(), 1.0
-    return ImageFont.truetype(fb, 1000), (0.82 if 'cond' in key else 1.0)
+    return ImageFont.truetype(fb, 1000), 1.0                 # no scaling: a missing face errs wide, so tall
 
 
 def is_ar(s):
