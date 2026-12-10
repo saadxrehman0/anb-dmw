@@ -818,3 +818,10 @@ biggest up and down move has no rule: the bullet is TK.
 - F5: dmw/archive/seed_from_history.py seeds dmw/archive/editions/<edition>.csv from the history DB's last edition (B5); past_items.py lists them for the repeat test.
 - K3: check_slots.py takes the edition date and recomputes every slide 3 global table figure from the market CSVs, plus each named Global bullet index figure.
 - The Bloomberg Excel's S&P, Nasdaq, FTSE, STOXX, DAX, Nikkei, Shanghai and HSI rows are read as a cross-check: Yahoo's close is written when the Excel's same-day close matches it (Saad, 10 Dec 09:10 PKT).
+
+## 10 Dec 2026 9:26 PM PKT: Saad's answers on the health check questions
+- TASI P/E: the Excel's single TASI forward P/E (J35) goes to "TASI Fwd P/E 2Y"; 1Y is left blank. Finals matched 1Y until October and 2Y from mid-November (Nov 13 of 22, Dec 3 of 4), when Bloomberg rolled the forward year. Claude first recommended 1Y on the whole-history count (75 of 101), then corrected it; Saad picked 2Y on the card (9:27 PM). The 3 Dec 2026 CSV row looks swapped (1Y 13.0611, 2Y 13.6548): flagged, not changed.
+- Technicals PPT: sent in the Claude app chat like the Excel, saved as dmw-technicals-en/-ar.pptx in the day's data folder.
+- K7: companies.csv updated daily from Indices Performance Key Constituents (dmw/data/update_companies.py).
+- K5: live templates in dmw/templates/; sector short names copied to dmw/data/sector_short_names.csv.
+- Consensus (I3): from Saad's Bloomberg Excel; its layout waits for the first Excel that carries it.
