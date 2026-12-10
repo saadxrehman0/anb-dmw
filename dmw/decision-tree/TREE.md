@@ -385,6 +385,8 @@ Cut: the run does not do this.
 3. ELSE: Left out, reason "dated dd/mm, outside the window".
 - The page date decides, never the article ID or a list-page date.
 - No item is dropped without a line on the Left out list.
+- Code: dmw/news/sweep.py applies B1, B2 and the locked rule to the saved news extracts and writes
+  dmw/news/<edition>/candidates.csv; it logs each sweep in dmw/archive/sweeps.csv (10 Dec 2026).
 
 ### B2. Which news sources, in what order
 - Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya, Arab
@@ -981,6 +983,8 @@ Cut: the run does not do this.
    with off-calendar years.
 2. Never estimated results (C4).
 3. Cut-off: the last sweep (10:10 on a results day, A2b). IF filed later: next edition.
+- Code: dmw/news/results.py applies I1 to I3 to the saved results extracts and writes
+  dmw/news/<edition>/results.csv (10 Dec 2026).
 
 ### I2. Results figures
 1. Results use the current quarter against the same quarter of the previous year. A half-year
