@@ -7,6 +7,8 @@ Usage (office PC, from the repo root):
 Rules (TREE A2, F4; Saad 9 Dec 2026):
 - Rows and tickers below are the ones whose Yahoo close equalled the repo CSV on 8 Dec 2026.
 - Close, never Adj Close (auto_adjust=False).
+- Each row's own last close up to the market date (History DB, 21 Sunday finals: Kuwait, Qatar,
+  Oman, Bahrain and Egypt show Thursday's close, UAE and Morocco Friday's). close_date is recorded.
 - A row is used only if its session for the market date has ended (CLOSE_UTC below) and Yahoo's
   previous close equals the CSV's last close before the market date (within 0.06). Otherwise the
   row is TK, with the reason. No row is ever filled or forward-filled.
@@ -83,15 +85,19 @@ def main():
         bar_ok = prev_y is not None and csv_prev and abs(prev_y - csv_prev[1]) <= TOL
         if not bar_ok or close is None:
             # Yahoo's daily bars for Gulf and MSCI rows are shifted a day (9 Dec test: ADX bar dated 8 Dec
-            # = the 7 Dec close; MSCI EM 1477.59 vs 1488.39); the quote panel's previous close is right.
-            fi = yf.Ticker(t).fast_info
-            if not bar_ok:
-                prev_y = fi.get('previousClose')
-                close = fi.get('lastPrice')
-                rec['note'] = 'quote (fast_info) used: daily bar did not tie'
-            else:
-                close = fi.get('lastPrice')
-                rec['note'] = 'close from quote (fast_info)'
+            # = the 7 Dec close), and fast_info previousClose is wrong for ADX and KSE (None, 9123.46).
+            # The chart API's meta (one-day range) was right in the 9 Dec browser read: regularMarketPrice
+            # = close, chartPreviousClose = previous session's close, regularMarketTime = the close's date.
+            tk = yf.Ticker(t); tk.history(period='1d', interval='1d', auto_adjust=False)
+            meta = tk.history_metadata or {}
+            close, prev_y = meta.get('regularMarketPrice'), meta.get('chartPreviousClose')
+            if meta.get('regularMarketTime'):
+                from zoneinfo import ZoneInfo
+                tz = ZoneInfo(meta.get('exchangeTimezoneName') or 'UTC')
+                ts = meta['regularMarketTime']          # yfinance 1.8 gives a pandas Timestamp, older ones epoch seconds
+                ts = ts.timestamp() if hasattr(ts, 'timestamp') else ts
+                rec['close_date'] = str(dt.datetime.fromtimestamp(ts, tz).date())
+            rec['note'] = 'chart meta (one-day range): daily bar did not tie'
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
         if not ended:
