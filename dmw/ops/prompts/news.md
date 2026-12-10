@@ -1,0 +1,13 @@
+DMW run, edition {edition}, market date {market}. Stage: news check (last = {last}).
+Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md. Read WRITERS.md first.
+
+1. Sweep: with Claude in Chrome read the B2 sources in order (Tadawul announcements, Argaam, Zawya, Arab News,
+   SPA, GASTAT, SAMA). Save each list read with dmw/readers/save_extract.py as
+   dmw/audit/data/{market}/news-<source>.json (row shape in dmw/news/sweep.py). Then run
+   python3 dmw/news/sweep.py {edition} {market} "<this sweep's start, YYYY-MM-DD HH:MM>" (add --last if last = yes).
+2. Triage, section, group and value for every new candidate, then write it in EN and AR, exactly as WRITERS.md says.
+   Items already in dmw/news/{edition}/items.csv are not rewritten unless their source changed.
+3. python3 dmw/news/rank.py {edition} {market}   (D1, D2, H3 order and room; writes picks.csv)
+4. Results filings (TREE I1): if any company filed results since the previous edition's last sweep, read each
+   filing's own table and save it as dmw/audit/data/{market}/results-<code>.json (shape in dmw/news/results.py).
+One line at the end: new items, how many written, how many left out.
