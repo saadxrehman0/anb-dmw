@@ -791,6 +791,10 @@ Sector:
   Example: Reuters "Wall Street ended a choppy session on Wednesday broadly flat, after ..." with
   Nasdaq and S&P 500 up, Dow down -> "U.S. stocks closed mixed on Wednesday, after ...".
   Checks: check_us_opening(), check_us_sentence(). Built by global_bullet.en().
+- IF the Asia reason clause repeats a fact already in the US sentence: that part is removed (only
+  the new part stays; nothing new = no reason clause). Example 10 Dec: "after the US Federal Reserve
+  hiked interest rates as expected and AI chipmaker Nvidia released a delayed quarterly report" ->
+  "after AI chipmaker Nvidia released a delayed quarterly report". Check: check_asia_repeat().
 - The direction word comes from the index figures in the line (after F4 swaps), never from the
   Reuters wording: all up = "rose", all down = "fell", different directions = "were mixed" (F6).
   History: 0 of 45 MSCI Asia Pacific bullets put a "mixed" lede over one-way figures.

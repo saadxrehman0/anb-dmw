@@ -158,3 +158,13 @@ def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
     when = f"يوم {AR_DAY['Friday']}" if asia_day_en == "on Friday" else f"صباح يوم {AR_DAY[asia_day_en.split()[1]]}"
     parts.append(f"{head} {when}، {asia_reason_ar}. " + figures_ar(asia_items))
     return " ".join(parts) + " (رويترز)"
+
+_STOP = {"the", "a", "an", "and", "of", "to", "as", "in", "on", "after", "its", "it", "for", "by", "with", "us", "u.s.", "that", "will", "which"}
+def check_asia_repeat(us_reason, asia_reason):
+    """F2: the Asia reason clause must not repeat a fact already in the US sentence.
+    Flags any shared content word pair (e.g. 'interest rates', 'Federal Reserve')."""
+    def pairs(t):
+        w = [x for x in re.findall(r"[a-z0-9.\-']+", t.lower()) if x not in _STOP]
+        return {(w[i], w[i+1]) for i in range(len(w) - 1)}
+    rep = pairs(us_reason) & pairs(asia_reason)
+    return [f"Asia reason repeats the US sentence: {sorted(' '.join(p) for p in rep)}"] if rep else []

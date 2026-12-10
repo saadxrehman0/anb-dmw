@@ -129,7 +129,7 @@ GB = dict(us_day='Wednesday', us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow
           asia_day=gbl.asia_day('2026-12-10'), ledes=GL)   # F4.3: Hang Seng -0.02% odd one out, MSCI AP up with the two -> swapped
 gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
 gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
-        + gbl.check_asia_sentence(gtxt, '2026-12-10') + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt))
+        + gbl.check_asia_sentence(gtxt, '2026-12-10') + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
 assert not gerr, gerr
 json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
 fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
