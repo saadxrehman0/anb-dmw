@@ -78,11 +78,24 @@ for i, x in enumerate(pn): fill('Index Performance Nomu', f's1.index.r5c{9+i}.0'
 
 # ---------- slide 3: sector tables (E1.3 copy from Indices Performance; H5.3 names; B4.2 1 dp) ----------
 SHORT = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary', 'Consumer Staples Distribution & Retail': 'Consumer Staples'}
+# Sector 1D and YTD are computed from the sector CSVs and rounded once (B4.4, Saad 11 Dec 2026 12:11 AM PKT; C3).
+# The Indices Performance page gives the list of sectors and is a cross-check only.
+SFILE = {'energy': 'Energy', 'materials': 'Materials', 'capital goods': 'Capital Goods',
+         'commercial & professional svc': 'Commercial and Prof Svc', 'transportation': 'Transportation',
+         'consumer durables & apparel': 'Consumer Durables and Apparel', 'consumer services': 'Consumer Services',
+         'media and entertainment': 'Media and Entertainment', 'consumer discretionary distribution & retail': 'Cons Disc Dist and Retail',
+         'consumer staples distribution & retail': 'Cons Staples Dist and Retail', 'food & beverages': 'Food and Beverages',
+         'household & personal products': 'Household and Personal Products', 'health care equipment & svc': 'Health Care Equip and Svc',
+         'pharma, biotech & life science': 'Pharma Biotech and Life Sci', 'banks': 'Banks', 'financial services': 'Financial Services',
+         'insurance': 'Insurance', 'software & services': 'Software and Services', 'telecommunication services': 'Telecom Services',
+         'utilities': 'Utilities', 'reits': 'REITs', "real estate mgmt & dev't": 'Real Estate Mgmt and Dev'}
+lb = g['last_before']
 secs = []
 for code, txt in SEC.items():
     m = re.match(r"(.+?) (-?[\d,]+\.\d+) (-?[\d.]+)% \|\|", txt)
-    ytd = re.search(r'% Change (-?[\d.,]+)', txt).group(1)
-    secs.append((m.group(1), f(m.group(2)), f(m.group(3)), f(ytd)))
+    S = g['series'](SFILE[m.group(1).lower()]); c = S[M][0]
+    assert abs(c - f(m.group(2))) < 0.006, f'{m.group(1)}: CSV close {c} differs from Tadawul {m.group(2)}'
+    secs.append((m.group(1), c, (c / lb(S, M) - 1) * 100, (c / lb(S, dt.date(M.year, 1, 1)) - 1) * 100))
 secs.sort(key=lambda z: -z[2])
 top, bot = secs[:5], sorted(secs, key=lambda z: z[2])[:5]
 ties = [a for a in secs if sum(1 for b in secs if b[2] == a[2]) > 1]
@@ -91,9 +104,9 @@ for rows_, tbl in ((top, range(4, 9)), (bot, range(12, 17))):
         area = 'Slide 3 sectors'
         fill(area, f's3.tasi.r{r}c0.0', SHORT.get(name, name), 'E1.3 Tadawul sector name; H5.3 two short names')
         fill(area, f's3.tasi.r{r}c1.0', num(lvl, 1), 'E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp')
-        fill(area, f's3.tasi.r{r}c2.0', pct(d1), 'E1.3 1D Return as printed; B4.2 1 dp')
+        fill(area, f's3.tasi.r{r}c2.0', pct(d1), 'B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3)')
         tk(area, f's3.tasi.r{r}c3.0', 'sector forward P/E comes from Saad\'s Bloomberg Excel (A2.4), not given yet')
-        fill(area, f's3.tasi.r{r}c4.0', pct(y), 'E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp')
+        fill(area, f's3.tasi.r{r}c4.0', pct(y), 'B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3)')
 
 # ---------- slide 3: company tables (A2.1, E1.1 Detailed Daily; H5.1 trading names; B4.2) ----------
 blocks = (('gainers', range(4, 9), 'Top Performers - Companies = Detailed Daily Top Gainers'),

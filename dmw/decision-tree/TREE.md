@@ -13,7 +13,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 - Edition: one day's report: the EN and AR decks, their PDFs and the sales email doc. The
   edition date is the day it is published.
-- Run: everything the automated system does for one edition, from 9:10 to the final files.
+- Run: everything the automated system does for one edition, from 7:15 to the final files.
 - Run day: a day the run works (A1).
 - Trading week: Sunday to Thursday.
 - Stage: one job inside the run, done by one agent (for example the news sweep, the TASI
@@ -23,18 +23,18 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Session: one trading day of a market. The previous session is the latest trading day before
   the edition date.
 - Market date: the trading day a Tadawul report covers.
-- Sweep: one pass over the news and results sources to find new items. Sweeps run every
-  10 minutes from 9:10 (A2b).
-- Last sweep: the final sweep of an edition: 10:00, or 10:10 on a results day (A2b).
-- Results day: an edition where one or more results were filed since the previous edition's
-  last sweep, as found at 10:05 (A2b). Results appear from the 10:05 test on, never in copies 1 and 2.
+- Sweep (news check): one pass over the news and results sources to find new items: 8:00, 9:00,
+  then every minute from 10:00 (A2b).
+- Last sweep: the final sweep of an edition, at 10:15, or 10:30 on a results day (A2b).
+- Results day: an edition where a news check up to 10:15 finds a result filed since the previous
+  edition's last sweep (A2b).
 - Window: the period an item must fall in to be used in this edition: from the previous
   edition's last sweep to this edition's last sweep (B1).
 - Cut-off: wherever this file says cut-off, it means the end of the window, the time of this
   edition's last sweep.
 - TK: a placeholder for a figure or text the run does not have. It is shown in yellow on the
   slide and listed on the TK list. "Flagged" in this file means the same.
-- TK list: the list of every TK in a Desktop copy. It goes with copy 1 and copy 2.
+- TK list: the list of every TK in a Desktop copy. It goes with each set of decks on the Desktop.
 - News Doc (also "the Doc"): the run's working document for each edition. It holds every
   candidate item, what ran, the Left out list, and every note a branch asks for.
 - Left out list: the part of the news Doc that lists every item not used, with its reason. No
@@ -42,8 +42,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Final check list: the list that goes with the final files. It holds what the final checks
   could not fix (K1), Arabic bullets that still differ (K2) and items held for the next edition
   (J2).
-- Desktop copy: a copy of the decks the run puts in the root of Saad's Desktop. Copy 1 at 9:30
-  to 9:35, copy 2 at 10:00 to 10:05, then the final files (A2b).
+- Desktop copy: the decks the run puts in the root of Saad's Desktop: at 7:45, 8:30 and 10:00,
+  then the final files (A2b).
 - Message Saad: the run sends Saad a short message in the project chat with Claude (A2b).
 - Saad: the report's owner. He receives the run's messages and owns his own input files
   (Files the run may open).
@@ -105,8 +105,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   coverage list (dmw/coverage/anb_coverage.csv).
 - dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
   Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
-- dmw/data/sector_short_names.csv: the sector short names for the YTD chart (A2c.3), copied from
-  Mapping.xlsx sheet appendix (10 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
+- dmw/data/sector_short_names.csv: old Mapping.xlsx short names, no longer used (the YTD chart uses the
+  table names, H5.3; Saad, 11 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
 - Never: any team file, the team drive (G:), the work drive.
@@ -122,9 +122,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   2 hours). Every source time is converted to PKT before any window or cut-off test.
 - OPEN: Zawya's time zone, checked at the first office-PC test.
 - US calendar rows carry the US Eastern date (L3).
-- The full schedule is in A2b. Key times: 9:10 run starts; 9:27 hard stop; 9:30 to 9:35 copy 1;
-  9:35 to 10:00 Saad's review; 10:00 to 10:05 copy 2; 10:05 results-day test; last sweep 10:00
-  (10:10 on a results day); final files 10:15 to 10:20 (10:30 to 10:35 on a results day).
+- The full schedule is in A2b. Key times: 7:15 run starts; 9:30 to 10:00 Saad's review; 10:00
+  decks with his files; final files 10:15 to 10:20 (10:30 to 10:35 on a results day).
 
 ---
 
@@ -151,12 +150,14 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
    messages Saad. The other stages carry on; that stage's section is TK and listed.
 
-### R3. Browser: the built-in browser first
-1. Primary: the Claude app's built-in browser on the office PC, one page at a time (Saad,
-   10 Dec 2026: it has worked fine through the 9 and 10 Dec audits). Tadawul, Argaam, Yahoo,
-   Investing.com and the official sites are read there.
-2. Reuters (newsletter copies and quote pages) goes through Claude in Chrome.
-3. A script that drives Chrome is the fallback when the built-in browser cannot open a page.
+### R3. Browser: Claude in Chrome on the Mac
+1. The scheduled run (A2b) reads every page with Claude in Chrome on the Mac (Browser 1, macOS),
+   one page at a time. The Mac's claude CLI cannot drive the built-in browser (Saad approved
+   launchd + claude CLI + Claude in Chrome, 10 Dec 2026). Tadawul, Argaam, Yahoo, Investing.com,
+   Reuters and the official sites are all read there.
+2. Hand work outside the run (audits, tests) may use the Claude app's built-in browser.
+3. IF a page will not open: try again each minute, 3 tries in all. Still failing: skip that source
+   for this check and alert Saad in the chat (Saad, 11 Dec 2026 12:11 AM PKT).
 4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
    refuses that step and messages Saad.
 5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
@@ -215,7 +216,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 2. Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled. OPEN: whether it can
    be pulled.
 3. From Yahoo Finance: whatever it covers of International Markets, Regional Markets,
-   Commodity Prices and Interest Rates. OPEN: which of these Yahoo covers.
+   Commodity Prices and Interest Rates. Which rows: dmw/data/SOURCES.csv (10 Dec 2026).
 4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
    forward P/E and every item Yahoo does not cover.
    On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
@@ -227,13 +228,16 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    only the source dmw/data/SOURCES.csv names for it, after the source's previous close equals the CSV's last
    value. dmw/audit/append_global.py writes them (Saad, 10 Dec 2026 9:13 PM PKT):
    - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
-   - IF a filled cell differs from its source: nothing is written and the run messages Saad.
+   - IF a filled cell differs from its source: that cell is kept as it is, the other cells are written, the run
+     carries on and posts the difference in the project chat (Saad, 10 Dec 2026 11:25 PM PKT).
    - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.sh --live); the cloud
      cannot reach Yahoo.
 5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
    day, year). History DB printed dates, 100 of 100.
-- OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
-  once the data readers are built and approved.
+- Each slide 1 and slide 3 element's source, page and field: dmw/data/SOURCES.csv. A missing
+  value is TK (B4.3).
+- A blank Close before an index existed (Household & Personal Products before Oct 2024) means no
+  data: never filled, never read (K8).
 
 ### A2c. Chart designs (9 Dec 2026, redesigned to the deck theme with Saad)
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
@@ -262,8 +266,8 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-chart
    - YTD % = latest close / last close of the previous year - 1, from each sector's history.
    - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
    - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
-   - Sector names = short names from dmw/data/sector_short_names.csv, column "Preferred sector"
-     (copied from Mapping.xlsx sheet appendix).
+   - Sector names = the same names as the slide 3 tables: Tadawul's names with the two H5.3 short
+     forms (Saad, 11 Dec 2026 12:11 AM PKT).
    - Labels 6 pt. No legend. Names column sized each day to that day's longest name; axis from
      the nearest 10% below the lowest bar to the nearest 10% above the highest (Saad, 9 Dec 2026).
 - Arabic deck: the same three charts with Arabic labels.
@@ -275,52 +279,45 @@ Evening before:
 Morning:
 1. 7:15 AM PKT: the scheduler starts the run on its own on Saad's Mac (Saad, 10 Dec 2026 10:34 PM
    PKT; on from 7:00; reaches Tadawul
-   through the home VPN). Nothing needs Saad before 9:35. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
+   through the home VPN). Nothing needs Saad before 9:30. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
    the Mac does everything (Saad, 10 Dec 2026 10:04 PM PKT): reads, builds, runs PowerPoint for Mac
    (dmw/output/finish_decks_mac.py: slides 4 and 5, PDFs), writes the Desktop copies and pushes
-   the finals to the repo. The office PC (on from 9:10) pulls the finals at 10:20 and copies them
+   the finals to the repo. The office PC pulls the finals from 10:15 and copies them
    to its Desktop, where Saad saves them to G:. Backup only: IF the Mac fails, the office PC
    finishes with dmw/output/finish_decks.py (Windows needs the .ttf fonts in dmw/fonts/).
-2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
-   the run reaches itself). Asia is read once at 9:30 AM PKT, a fixed time, when the Reuters Asia markets story on
-   reuters.com has been updated for Asia (Saad, 10 Dec 2026 10:34 PM and 10:37 PM PKT); never re-read. News and results are
-   swept every 10 minutes from 9:10.
-3. 9:27: hard stop. Missing parts go in as yellow TK.
-4. 9:27 to 9:30: one builder fills EN and AR. Each stage writes its own section file; only the
-   builder writes the PPT.
-5. 9:30 to 9:35: copy 1 to the Desktop, with the TK list.
-6. 9:35 to 10:00: Saad reviews and makes or asks for changes. He gives the run the Technicals
-   and the Bloomberg figures (data part 2); the run saves both to the database. The Technicals
-   come as PPT files (slides 4 and 5), EN and AR, sent in the Claude app chat and saved as
-   dmw-technicals-en.pptx and dmw-technicals-ar.pptx in the day's data folder (Saad, 10 Dec 2026). The Bloomberg figures come as an Excel file exported
-   from the Bloomberg terminal. Both are Saad's own files (R1).
-7. 10:00 to 10:05: the run adds to the PPT the Technicals (slides 4 and 5, inserted unchanged
-   from Saad's Technicals PPT), the Bloomberg figures, Saad's changes, and its own news since
-   9:30: copy 2 to the Desktop.
-8. IF Saad has not given something by 10:00: it stays yellow TK and is listed. Technicals not
-   sent by 10:00: slides 4 and 5 are yellow TK, listed.
-9. 10:05: results-day test. IF one or more results were filed since the previous edition's
-   last sweep: results day. ELSE: no results day.
+2. Clock (Saad, 10 Dec 2026 11:05-11:10 PM PKT; code: dmw/ops/timeline.py, dmw/ops/dmw_run.py).
+   Same on both days until 10:00:
+   - 7:15 to 7:35: read markets, fill slides 1 to 3. No deck.
+   - 7:45: decks made (EN and AR to the Desktop).
+   - 8:00: news check.
+   - 8:30: decks made.
+   - 9:00: news check.
+   - 9:30: Asia sentence, read once from the Reuters Asia markets story on reuters.com; never
+     re-read. No deck.
+   - 9:30 to 10:00: Saad reviews. He sends his files (Technicals EN and AR, Bloomberg Excel) and
+     changes in the project chat by 10:00; they are saved to the dmw-runs branch,
+     runs/<edition>/inbox/, and the Mac pulls them (Saad, 10 Dec 2026 11:19 PM PKT).
+   - 10:00: decks made with his files and changes. Anything he has not sent stays yellow TK.
+3. Results day (Saad, 10 Dec 2026 11:19 PM PKT): IF any news check up to 10:15 finds a result
+   filed since the previous edition's last check: results day. ELSE: no-results day. On a
+   no-results day a result filed after 10:15 goes to the next edition.
+4. Changes Saad asks for after 10:00 are made until 10:15 (10:30 on a results day); later ones
+   wait for his final check (Saad, 10 Dec 2026 11:10 PM PKT).
+5. Alerts: the run writes ALERT lines to its log; the run's Remote Control session posts them in
+   the project chat.
 
-No results day (finish 10:30):
-1. 10:00: last news sweep (done about 10:09).
-2. 10:09 to 10:15: insert, final checks (K1). 10:14: one headline-only check, used only to
-   name late items on the final check list (J2).
-3. 10:15 to 10:20: final PPT, PDFs and sales email doc to the Desktop, with the final check
-   list.
-4. 10:20 to 10:23: Saad's final review; fixes made or asked by 10:23.
-5. 10:23 to 10:27: the run redoes the PDFs and the email IF anything changed.
-6. 10:27 to 10:30: Saad saves to the work drive.
+No-results day (sent by 10:30):
+1. 10:00 to 10:15: news checked every minute; each item written in EN and AR as found.
+2. 10:15 to 10:20: late news, finals, PDFs, sales email doc, push to dmw-runs; the office PC
+   copies them to its Desktop.
+3. 10:20 to 10:25: Saad checks.
+4. 10:25 to 10:30: Saad sends.
 
-Results day (finish 10:45):
-1. 10:10: last sweep for news and results (done about 10:20).
-2. 10:20 to 10:30: insert, final checks (K1). 10:29: one headline-only check, used only to
-   name late items on the final check list (J2).
-3. 10:30 to 10:35: final PPT, PDFs and sales email doc to the Desktop, with the final check
-   list.
-4. 10:35 to 10:38: Saad's final review; fixes by 10:38.
-5. 10:38 to 10:42: the run redoes the PDFs and the email IF anything changed.
-6. 10:42 to 10:45: Saad saves to the work drive.
+Results day (sent by 10:45):
+1. 10:00 to 10:30: news and results checked every minute, written as found.
+2. 10:30 to 10:35: late news, results, finals, PDFs, sales email doc, push.
+3. 10:35 to 10:40: Saad checks.
+4. 10:40 to 10:45: Saad sends.
 
 Working on Saad's file:
 1. From 10:00 the run builds on Saad's Desktop file and only adds to it. "Only adds" means:
@@ -362,8 +359,8 @@ Files:
 
 First live week:
 - The run logs every stage's time.
-- A sweep does not start until the previous one ends. Copy 1 at 9:27 uses whatever sweeps have
-  finished.
+- A sweep does not start until the previous one ends. Each set of decks uses whatever sweeps
+  have finished.
 
 ### A3. A file arrives under a name the run does not know
 Cut: the run does not do this.
@@ -373,7 +370,7 @@ Cut: the run does not do this.
 
 ---
 
-## B. Collecting the news (from 9:10)
+## B. Collecting the news (from 8:00)
 
 ### B1. Which items are in the window
 - Window: from the previous edition's last sweep to this edition's last sweep (A2b). Every
@@ -433,7 +430,8 @@ Cut: the run does not do this.
    shows 0.0 (history DB: 13 company rows printed 0.0, none printed more decimals; Saad, 10 Dec 2026).
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
-   consensus variance (I3), company % change (below), and the TASI, Nomu and sector figures below.
+   consensus variance (I3), company % change (below), the TASI, Nomu and sector figures below, and
+   the slide 3 regional, global and commodity %, MTD and YTD and the rate bps changes (A2.1).
    Scaling to mn or bn is house format. No other exception.
    - Company % change (TASI bullet and the slide 3 company tables) = the company's Close in the
      latest Detailed Daily / its Close in the previous session's Detailed Daily - 1, at full
@@ -442,6 +440,8 @@ Cut: the run does not do this.
      is never rounded again (B4.6). Example 9 Dec 2026: LIVA printed 5.85%, true 5.8488%, shows
      5.8% (Saad, 9 Dec 2026).
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
+   - Sector 1D % = the sector's Close / its Close the session before - 1; sector YTD % = Close / last
+     Close of the previous year - 1; full precision, rounded once to 1 dp (Saad, 11 Dec 2026).
    - TASI points change = the latest session's Close - the Close of the session before it, from
      the TASI history CSV, shown at 1 decimal (Saad, 9 Dec 2026).
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
@@ -455,7 +455,7 @@ Cut: the run does not do this.
      The boundary date counts in the earlier window only. Only real sessions count: no
      Friday, Saturday or holiday rows.
    - Every input comes from the Close or Value column of the run's TASI history CSV in this
-     repo (one UTF-8 CSV per series; TASI rows come from Tadawul through a Chrome script, A2.1, R3).
+     repo (one UTF-8 CSV per series; TASI rows come from Tadawul read in Claude in Chrome, A2.1, R3).
      The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
    - Every % is shown at one decimal (house style), for example -0.37% is shown -0.4%.
    - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
@@ -532,6 +532,9 @@ Left out, each with its type as the reason on the Left out list:
     routine invitations to shareholder meetings.
 14. Sharia compliance reports.
 15. Court cases: a plain hearing or filing update with no ruling and no SAR amount.
+16. Paid press releases (marked as paid or sponsored content on the source), whatever they announce
+    (Saad, 11 Dec 2026 12:03 AM PKT). Reason on the Left out list: "paid press release". Tested
+    first, before the exceptions below: a paid name change, rating, sukuk or capital item is still out.
 
 These run in Corporate, as exceptions to the list above:
 1. MSCI and FTSE Russell additions, removals and size moves of Saudi stocks. Example: MSCI
@@ -649,7 +652,8 @@ Order inside each section is set in D, not here.
    inflation, housing, energy), regulator or ministry actions, OPEC+ decisions; 2 budget and
    government debt; 3 trade and foreign investment (incl. US Treasury holdings); 4 banking and
    money; 5 sector statistics.
-3. Same topic: the newer release goes first.
+3. Same topic: the newer release goes first. IF the source shows no publish time (date only), the
+   one higher on the source page goes first (Saad, 11 Dec 2026 12:04 AM PKT). Same in D2.
 4. Extra macro items run in Corporate (C5, D2 group 5).
 - Example: a construction PMI and GASTAT crude output are both topic 1 (crude output is
   energy), so the newer release goes first.
@@ -697,14 +701,16 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
      figures and calculates nothing (B4).
    - The run uses the 22 sector tiles and skips 7: TASI, TASI50, Large, Medium and Small Cap,
      IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
-   - Read from 9:10 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
+   - Read from 7:15 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
      session.
    - Sector tables (Top Performers and Top Laggards, Sectors): Tadawul's Indices Performance
      page (main-market-watch/indices-performance), one sector at a time from its dropdown,
-     read before the open: Index Level = Last Close, 1D Return = %, YTD from its "31 Dec.
-     Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
+     read before the open. Its Index Level (Last Close) goes into the sector CSV. 1D and YTD
+     are worked out from the sector CSV and rounded once to 1 dp, like companies (B4.4; Saad,
+     11 Dec 2026 12:11 AM PKT). The page's own % figures are not used.
    - No tile check against the Detailed Daily report: each day's figures are appended to the
-     dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
+     dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026). The market date
+     check on the two reports (items 1 and 2, below) still applies.
 4. Company names: the "Key Constituents" table on the Indices Performance page lists every
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves (saved as key-constituents-extract.json; dmw/data/update_companies.py
@@ -729,7 +735,7 @@ Market date check (both Tadawul reports, items 1 and 2):
    run messages Saad.
 2. ELSE: use the report.
 
-Value traded change (one of the three calculations B4 allows):
+Value traded change (a calculation B4.4 lists):
 - % change = the latest session's Value Traded / the Value Traded of the session before it
   - 1, both from the TASI CSV (dmw/data/market/TASI.csv, B4.4). Matches the history DB on 100
   of 100 editions (Saad, 9 Dec 2026).
@@ -823,7 +829,7 @@ Sector:
    sentence then takes the house form below). It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
-- A TK lede gets one retry when the builder fills the deck (9:27 to 9:30).
+- A TK lede gets one retry at the next set of decks.
 
 - The Asia sentence keeps the house form (history: 99 of 100 finals open "Asian ..."): it opens
   "Asian stocks", then the direction, then "on <edition weekday> morning" (Sunday edition: "on
@@ -942,9 +948,11 @@ Asia:
 ## H. Decks
 
 ### H1. Two inputs disagree
-- The only overlap: a slide 3 row that both Yahoo and Saad's Bloomberg Excel give.
-1. IF they differ: the Bloomberg Excel wins; the news Doc notes the Yahoo value. No TK, no
-   message.
+- Each row has one source, named in dmw/data/SOURCES.csv (Saad's calls, 10 Dec 2026: Bloomberg Excel
+  for commodities, MSCI, P/E, SAIBOR and Lebanon; the Bahrain exchange site over Bloomberg; Yahoo
+  only where it matches the Excel).
+1. IF a second source differs: the SOURCES.csv source wins; the log notes the other value. No TK,
+   no message.
 
 ### H2. Technicals late or missing
 Cut: the run does not do this.
@@ -955,8 +963,8 @@ Cut: the run does not do this.
 2. Economic always holds the items D1 picks (2, unless fewer exist).
 3. IF slide 2 is full: the lowest-ranked Corporate items go to the Left out list, reason "no
    room". No question.
-4. Calendar rows and Results table rows are never cut for room. The Results table's font
-   shrinks to fit.
+4. Calendar rows and Results table rows are never cut for room, and no font is ever shrunk
+   (Saad, 11 Dec 2026 12:11 AM PKT). Room for them comes out of Corporate (rule 3).
 
 ### H4. Slide 3 carry-over
 1. IF a row's market has not traded since the last edition (weekend, holiday, source not
@@ -980,7 +988,7 @@ Cut: the run does not do this.
 
 ---
 
-## I. Results (10:05 and 10:10)
+## I. Results (found up to 10:15, written until 10:30)
 
 ### I1. Which filings are results
 - Main Market companies only: Nomu, REIT and fund results are out. The main period is the most
@@ -1012,8 +1020,8 @@ Cut: the run does not do this.
 - Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
   company that may report that day (Saad, 10 Dec 2026). Its sheet and columns: OPEN until Saad's
   first Excel that carries them (the 9 Dec 2026 Excel has none).
-- Variance % = current / consensus - 1 (negative consensus: divide by the signed figure). This
-  is one of the three calculations B4 allows.
+- Variance % = (current - consensus) / size of consensus, so a Beat is always plus and a Miss
+  always minus, also when consensus is a loss (Saad, 11 Dec 2026). This is a calculation B4.4 lists.
 1. IF current is above consensus: Beat. IF below: Miss.
 2. IF the company is not in the Excel, or there is no Excel by 10:00: the consensus and
    variance cells are "-".
@@ -1023,6 +1031,12 @@ Cut: the run does not do this.
    first.
 2. Then the rest the same way: profits largest first, then losses.
 3. Rows for another period go at the end, starred, with a footnote.
+- Deck: dmw/output/insert_results.py (Saad's design, 25 Nov 2026): a "Results Announcements" band takes the place
+  of Major Corporate News on slide 1; rows that do not fit carry to the top of slide 2 under "(cont.)", then Major
+  Corporate News and the calendars. Table look from Saad's results templates (dmw/templates/results/). Names: Tadawul
+  trading name and Bloomberg ticker.
+- Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
+  results-day finals follow it exactly.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
   coverage changes. ANB itself sits with "the rest".
 - Period labels follow a fixed format, for example 3Q26, 1H26, FY26 (off-calendar years by the
@@ -1092,11 +1106,11 @@ Cut: the run does not do this.
 
 ---
 
-## L. Calendars (built 9:10 to 9:27, A2b)
+## L. Calendars (built 7:15 to 7:35, A2b)
 
 ### L1. Which dates the calendars cover
 - The Argaam calendar is saved at 9 PM PKT the night before each run day (Thursday night for
-  Sunday). IF it is missing at 9:10: the run fetches it then.
+  Sunday). IF it is missing at 7:15: the run fetches it then.
 - The run builds both calendars itself from scratch, never from a team file.
 1. Each calendar shows the edition day only.
 2. IF the edition day has no items: the next day that has items, with its real date. Never a

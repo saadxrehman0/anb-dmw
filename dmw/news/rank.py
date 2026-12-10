@@ -1,0 +1,88 @@
+"""Order and room for the news (TREE D1, D2, H3). Reads dmw/news/<edition>/items.csv, writes picks.csv:
+Economic (2, D1), then Corporate in D2 order, each with its slide (1 or 2); items that do not fit go to the
+Left out list, reason "no room" (H3.3).
+Market cap for D2 = Tadawul close on the day before the edition: the "Market Cap" column of
+dmw/audit/data/<market date>/detailed-daily-close-extract.csv (read with the full list at 7:15).
+Room (H3): characters that fit, measured on the history finals (most Corporate text that fitted with the day's
+calendar rows; see ROOM below). An estimate: the final check list says when the last item is within 10% of it.
+Usage: python3 dmw/news/rank.py <edition date> <market date>"""
+import csv, os, sys
+
+ED, M = sys.argv[1], sys.argv[2]
+D = f'dmw/news/{ED}'
+os.makedirs(D, exist_ok=True)
+items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
+MC = {}
+p = f'dmw/audit/data/{M}/detailed-daily-close-extract.csv'
+if os.path.exists(p):
+    for r in csv.DictReader(open(p, encoding='utf-8')):
+        if r.get('Market Cap'):
+            MC[r['Code']] = float(r['Market Cap'].replace(',', ''))
+f = lambda x: float(x) if x not in (None, '') else None
+
+
+def ts(r):
+    """Publish time as minutes for 'newest first'; a date with no time counts as that day's 00:00 (B1 date-only rule)."""
+    import datetime as dt
+    p = (r.get('published_pkt') or '').strip()
+    try:
+        return dt.datetime.strptime(p if len(p) > 10 else p + ' 00:00', '%Y-%m-%d %H:%M').timestamp() / 60
+    except ValueError:
+        return 0
+
+# ROOM, from the history DB (100 finals, 15 Jul-6 Dec 2026): slide 2 Corporate held up to 5,334 characters with
+# 4 calendar rows and 4,652 with 10, about 115 characters per calendar row; slide 1 Corporate up to 1,304.
+CAL = 0
+cp = f'dmw/audit/data/{M}/calendar-extract.json'
+if os.path.exists(cp):
+    import json
+    c = json.load(open(cp, encoding='utf-8')); CAL = len(c.get('event', [])) + len(c.get('economic', []))
+RES = 0
+if os.path.exists(f'{D}/results.csv'):
+    RES = sum(r['status'] == 'in' for r in csv.DictReader(open(f'{D}/results.csv', encoding='utf-8')))
+# Results day (Saad's design 25 Nov 2026): the Results table takes slide 1's Corporate space (ROOM1 = 0); up to 13 rows fit
+# on slide 1 (dmw/output/insert_results.py), the rest go to the top of slide 2, about 160 characters of room each.
+ROOM1, ROOM2 = (0, 5400 - 115 * CAL - 160 * (max(0, RES - 13) + 1 if RES > 13 else 0)) if RES else (1300, 5400 - 115 * CAL)
+
+for i, r in enumerate(items):
+    r['_n'] = i   # items.csv row order = source page order, top first (D1.3 / D2 tiebreak, Saad 11 Dec 2026)
+run = [r for r in items if r['triage'] == 'in']
+eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r), r['_n']))   # D1
+picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
+corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
+
+
+def key(r):
+    g = int(r['group'] or 6)
+    v = f(r['value_sar']); mc = MC.get(r['company_code'])
+    if v is not None and mc:
+        return (g, 0, -v / mc, r['_n'])                         # D2 within group: value / market cap, largest first
+    if v is not None:
+        return (g, 1, -v, r['_n'])                              # value but no Saudi market cap: after the valued ones
+    return (g, 2, -ts(r), r['_n'])                              # no value: newest first
+
+
+corp.sort(key=key)
+used1 = used2 = 0
+left = []
+for i, r in enumerate(corp):
+    n = len(r['text_en'])
+    if used1 + n <= ROOM1:
+        used1 += n; s = '1'
+    elif used2 + n <= ROOM2:
+        used2 += n; s = '2'
+    else:
+        left.append(dict(r, triage='left out', reason='no room')); continue
+    picks.append(dict(r, slot=f'Corporate {i + 1}', slide=s, rank_note=f"D2 group {r['group']}"))
+cols = ['slot', 'slide', 'rank_note', 'id', 'section', 'group', 'topic', 'value_sar', 'company_code', 'source', 'text_en', 'text_ar']
+with open(f'{D}/picks.csv', 'w', newline='', encoding='utf-8') as fh:
+    w = csv.DictWriter(fh, cols, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(picks)
+with open(f'{D}/left-out.csv', 'w', newline='', encoding='utf-8') as fh:
+    w = csv.DictWriter(fh, ['id', 'source', 'title', 'reason'], extrasaction='ignore', lineterminator='\r\n'); w.writeheader()
+    w.writerows([r for r in items if r['triage'] != 'in'] + left)
+near = used2 > 0.9 * ROOM2
+print(f"Economic {len(picks) - len(corp) + len(left) if False else min(2, len(eco))}, Corporate {len(corp) - len(left)} "
+      f"(slide 1 {used1}/{ROOM1} chars, slide 2 {used2}/{ROOM2}), no room {len(left)}"
+      + ('; room estimate within 10%: check slide 2 fit' if near else ''))
+if len(eco) < 2:
+    print(f'Economic has {len(eco)} candidate(s): run only what exists (D1.1)')

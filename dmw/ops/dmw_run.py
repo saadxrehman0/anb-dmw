@@ -1,0 +1,242 @@
+"""The DMW run on Saad's Mac, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
+Started by launchd at 7:15 PKT Sun-Thu (dmw/ops/mac/install.sh). Steps that need page reading or writing run
+`claude -p` with a stage prompt from dmw/ops/prompts/; everything else is a script.
+Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--no-wait] [--dry]
+  --no-wait runs the steps back to back (tests); --dry prints what would run.
+Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
+import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
+import timeline, run_day                                                  # noqa: E402
+PKT = dt.timezone(dt.timedelta(hours=5))
+MODEL = 'claude-opus-5-5'                                                 # project rule: Opus 5.5, medium effort
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--edition'); ap.add_argument('--from', dest='frm'); ap.add_argument('--only')
+ap.add_argument('--no-wait', action='store_true'); ap.add_argument('--dry', action='store_true')
+a = ap.parse_args()
+
+now = lambda: (dt.datetime.fromisoformat(os.environ['DMW_NOW']).replace(tzinfo=PKT) if os.environ.get('DMW_NOW')  # tests only
+               else dt.datetime.now(PKT))
+ED = a.edition or now().strftime('%Y-%m-%d')
+hol = run_day.holidays()
+code, msg = run_day.check(dt.date.fromisoformat(ED), hol)
+if code == 3:
+    print(msg); sys.exit(0)                                               # Fri, Sat or a holiday: no run
+M = run_day.market_date(dt.date.fromisoformat(ED), hol).isoformat()
+WORK = os.path.expanduser(f'~/dmw-work/{ED}'); OUT = f'{WORK}/out'
+for d in (OUT, f'{WORK}/decks', f'{WORK}/final'):
+    os.makedirs(d, exist_ok=True)
+LOG = open(f'{WORK}/log.txt', 'a', encoding='utf-8')
+DATA = f'{REPO}/dmw/audit/data/{M}'
+NEWS = f'{REPO}/dmw/news/{ED}'
+
+
+def log(s):
+    line = f"{now():%H:%M:%S} {s}"; print(line, flush=True); LOG.write(line + '\n'); LOG.flush()
+
+
+def alert(s):
+    """Failure alert (A2b): an ALERT line in the log; the run companion posts it in the project chat (Saad, 10 Dec)."""
+    log('ALERT ' + s)
+    if not a.dry:
+        subprocess.run(['osascript', '-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "DMW run"',
+                        '-e', 'end run', s[:180]], check=False, capture_output=True)   # text passed as data, any quotes
+
+
+def sh(*cmd, ok=(0,), timeout=1800):
+    log('$ ' + (f'claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>' if cmd[0] == 'claude' else ' '.join(cmd)))
+    if a.dry:
+        return 0
+    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
+    LOG.write(r.stdout[-4000:] + r.stderr[-4000:]); LOG.flush()
+    for line in r.stdout.splitlines():
+        if 'ALERT' in line:                                                # a script's own alert line (append_global)
+            alert(line.split('ALERT', 1)[1].strip())
+    if r.returncode not in ok:
+        alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {r.stderr.strip()[-300:]}")
+    return r.returncode
+
+
+def claude(stage, until=None, **kw):
+    """Run one stage prompt with Claude Code on the Mac (Claude in Chrome reads the pages)."""
+    p = ('Browser: Claude in Chrome on this Mac, "Browser 1 (macOS)". If more than one browser is connected, select that '
+         'one yourself (select_browser); never ask a question, nobody is at the keyboard.\n\n'
+         + open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read())
+    prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
+    while run_day.check(prev, hol)[0] == 3:
+        prev -= dt.timedelta(days=1)
+    vals = dict(edition=ED, market=M, out=OUT, work=WORK, until=until or '', now=now().strftime('%Y-%m-%d %H:%M'),
+                window_start=f'{prev.isoformat()} 10:00', **kw)
+    for k, v in vals.items():
+        p = p.replace('{' + k + '}', str(v))
+    secs = 1500 if not until else max(60, int((hm(until) - now()).total_seconds()) + 120)
+    return sh('claude', '-p', p, '--model', MODEL, '--chrome', '--permission-mode', 'acceptEdits',
+              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', timeout=secs)
+
+
+def hm(s):
+    h, m = map(int, s.split(':')); return now().replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def wait_until(s):
+    if a.no_wait or a.dry:
+        return
+    t = hm(s)
+    while now() < t:
+        time.sleep(min(20, (t - now()).total_seconds()))
+
+
+# ---------------------------------------------------------------- steps
+def build():
+    """Slides 1-3 from the repo (append, charts, EN, AR, tie-out). --live pulls yfinance here."""
+    return sh('bash', 'dmw/audit/run.sh', ED, M, OUT, '--live')
+
+
+def decks(tag):
+    """EN + AR decks with the news so far, to the Desktop under the day's names (K3)."""
+    if build():
+        return 1
+    d = f'{WORK}/decks'
+    for lang in ('en', 'ar'):
+        args = ['python3', 'dmw/audit/pptx_fill.py', f'{OUT}/index.html', f'{OUT}/charts', f'{d}/{lang}.pptx'] + (['ar'] if lang == 'ar' else [])
+        if sh(*args):
+            return 1
+        if os.path.exists(f'{NEWS}/picks.csv'):
+            sh('python3', 'dmw/news/insert_news.py', f'{d}/{lang}.pptx', ED, lang)
+        if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
+            sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
+    log(f'decks made ({tag})')
+    sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')   # a failed copy alerts, never stops finals
+    return 0
+
+
+def news(last=False):
+    rc = claude('news', last='yes' if last else 'no')
+    sh('python3', 'dmw/news/rank.py', ED, M)
+    return rc
+
+
+def inbox():
+    """Saad's files and changes (inbox on the office PC, pushed to dmw-runs runs/<edition>/inbox/)."""
+    sh('git', 'fetch', 'origin', 'dmw-runs', ok=(0, 128))
+    for name, to in [('dmw-data-bloomberg.xlsx', DATA), ('dmw-technicals-en.pptx', DATA), ('dmw-technicals-ar.pptx', DATA),
+                     ('changes.txt', WORK)]:
+        r = subprocess.run(['git', 'show', f'origin/dmw-runs:runs/{ED}/inbox/{name}'], cwd=REPO, capture_output=True)
+        if r.returncode == 0:
+            open(f'{to}/{name}', 'wb').write(r.stdout); log(f'inbox: {name}')
+
+
+def results_day():
+    """Saad, 10 Dec 2026 11:19 PM PKT: any result found by any news check up to 10:15 makes it a results day
+    (checks go on to 10:30, send 10:45). None by 10:15: no-results day; a result filed after 10:15 goes to the
+    next edition. The news checks save each result found as results-<code>.json."""
+    return bool(glob.glob(f'{DATA}/results-*.json'))
+
+
+def finals(results):
+    claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
+    sh('python3', 'dmw/news/rank.py', ED, M)
+    if results:
+        sh('python3', 'dmw/news/results.py', ED, M, now().strftime('%Y-%m-%d %H:%M'))
+    if decks('finals'):
+        return 1
+    d, f = f'{WORK}/decks', f'{WORK}/final'
+    rc = sh('python3', 'dmw/audit/check_slots.py', f'{OUT}/index.html', M, ED)
+    for lang in ('en', 'ar'):
+        tech = f'{DATA}/dmw-technicals-{lang}.pptx'
+        sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech if os.path.exists(tech) else '-', f)
+    en = sorted(glob.glob(f'{f}/*en*.pptx')) or [f'{d}/en.pptx']; ar = sorted(glob.glob(f'{f}/*ar*.pptx')) or [f'{d}/ar.pptx']
+    em = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
+    sh('python3', 'dmw/output/email_mb.py', en[0], ED, f, *em)
+    emails = glob.glob(f'{f}/EMAIL MB *.docx')
+    sh('python3', 'dmw/output/desktop_copies.py', ED, en[0], ar[0], *emails[:1])
+    return push() or rc
+
+
+def push():
+    """Finals and the day's reads to branch dmw-runs, runs/<edition>/ (never main)."""
+    if a.dry:
+        log('(dry) push finals to dmw-runs'); return 0
+    tmp = f'{WORK}/dmw-runs'
+    if not os.path.isdir(tmp):
+        has = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True).returncode == 0
+        if has:
+            sh('git', 'worktree', 'add', '-B', 'dmw-runs', tmp, 'origin/dmw-runs')
+        else:                                                              # first run: start the branch empty
+            sh('git', 'worktree', 'add', '--detach', tmp, 'HEAD')
+            subprocess.run(['git', '-C', tmp, 'checkout', '-q', '--orphan', 'dmw-runs'], check=False)
+            subprocess.run(['git', '-C', tmp, 'rm', '-rq', '--cached', '.'], check=False)
+            for x in os.listdir(tmp):
+                if x != '.git':
+                    p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
+    for p in glob.glob(os.path.expanduser('~/Desktop/ANB Daily Market Watch - *')) + glob.glob(os.path.expanduser('~/Desktop/EMAIL MB *')):
+        if ED.replace('-', '') in p:
+            shutil.copy2(p, dst)
+    for p in [f'{NEWS}/{x}' for x in ('items.csv', 'picks.csv', 'candidates.csv', 'results.csv')] + [f'{WORK}/log.txt']:
+        if os.path.exists(p):
+            shutil.copy2(p, dst)
+    g = lambda *c: subprocess.run(['git', '-C', tmp, *c], capture_output=True, text=True)
+    g('pull', '--rebase', 'origin', 'dmw-runs'); g('add', '-A', f'runs/{ED}')
+    g('commit', '-m', f'DMW finals {ED} {now():%H:%M}')
+    r = g('push', 'origin', 'dmw-runs')
+    if r.returncode:
+        alert('push to dmw-runs failed: ' + r.stderr[-300:]); return 1
+    log('finals pushed to dmw-runs'); return 0
+
+
+# ---------------------------------------------------------------- the day
+def main():
+    log(f'run {ED} market {M} ({msg})')
+    if not a.dry and not a.only:
+        sh('git', 'pull', '--ff-only', 'origin', 'main')
+    if a.only in ('decks_now', 'inbox', 'push'):                       # helpers the stage prompts call
+        return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
+    results = results_day() if a.frm in ('news_live', 'finals') else False
+    plan = timeline.steps(results)
+    seen = not a.frm
+    i = 0
+    while i < len(plan):
+        start, end, step = plan[i]; i += 1
+        if step in timeline.SAAD:
+            continue
+        seen = seen or step == a.frm
+        if not seen or (a.only and step != a.only):
+            continue
+        wait_until(start)
+        log(f'step {step} ({start}{"-" + end if end else ""})')
+        if step == 'read':
+            claude('read', until=end); build()
+        elif step == 'decks':
+            decks(start)
+        elif step == 'news':
+            news()
+        elif step == 'asia':
+            claude('asia'); build()
+        elif step == 'decks_files':
+            inbox(); results = results_day()
+            if results:
+                plan = timeline.steps(True); i = [n for _, _, n in plan].index('decks_files') + 1
+                log('results found in the morning checks: results day, finish 10:45')
+            decks('with Saad files')
+        elif step == 'news_live':
+            claude('news_live', until=end, results='yes' if results else 'no')
+            sh('python3', 'dmw/news/rank.py', ED, M)
+            if not results and results_day():                              # a result came in by 10:15
+                results = True; plan = timeline.steps(True)
+                i = [n for _, _, n in plan].index('news_live') + 1
+                log('result found by 10:15: results day, news checks to 10:30, finish 10:45')
+                claude('news_live', until='10:30', results='yes')
+                sh('python3', 'dmw/news/rank.py', ED, M)
+        elif step == 'finals':
+            if finals(results):
+                alert('finals step had errors: check the log')
+    log('run done')
+
+
+try:
+    sys.exit(main() or 0)
+except Exception as e:  # noqa: BLE001
+    alert(f'run stopped: {e!r}'); raise

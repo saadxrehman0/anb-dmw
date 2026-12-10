@@ -1,10 +1,10 @@
 # 13 Dec 2026 edition: fill log
 
-Market date 2026-12-10; global date 2026-12-11. Rulebook: TREE.md (3586fa6), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
+Market date 2026-12-10; global date 2026-12-11. Rulebook: TREE.md (09a782f), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
 
 Reads 10 Dec 2026 7:00-7:40 PM PKT, built-in browser, office PC, one page each: Tadawul issuer calendars (dividends, general assemblies, corporate actions; Main and Nomu; EN and AR), GASTAT release calendar, IMF DSBB SAU advance release calendar, investing.com economic calendar data service (US 5 + Saudi 52, 13-14 Dec 2026, timeZone 8 = US Eastern), Argaam calendar marketid 3 (EN) with event details. L1.2: no 13 Dec items on any source (Argaam: 'No events available'), so both calendars show Mon 14 Dec. Typed from the pages as read; nothing computed.
 
-Sector ties on the printed 1D %: [('Consumer Durables & Apparel', 2874.81, 0.84, -18.71), ('Media and Entertainment', 6217.58, 0.84, -61.63), ('Commercial & Professional Svc', 2793.25, 0.55, -30.77), ('Transportation', 3614.26, 0.55, -26.78)].
+Sector ties on the printed 1D %: none.
 
 | Area | Slot | Value | Rule |
 |---|---|---|---|
@@ -36,54 +36,54 @@ Sector ties on the printed 1D %: [('Consumer Durables & Apparel', 2874.81, 0.84,
 | Index Performance Nomu | s1.index.r5c17.0 | -9.2% | B4.4 Nomu 5Y |
 | Slide 3 sectors | s3.tasi.r4c0.0 | Consumer Services | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r4c1.0 | 3,152.1 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r4c2.0 | 1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r4c2.0 | 1.5% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r4c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r4c4.0 | -10.5% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r4c4.0 | -10.5% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r5c0.0 | Household & Personal Products | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r5c1.0 | 4,281.8 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r5c2.0 | 1.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r5c2.0 | 1.5% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r5c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r5c4.0 | -6.3% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r5c4.0 | -6.3% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r6c0.0 | Utilities | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r6c1.0 | 7,057.4 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r6c2.0 | 1.2% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r6c2.0 | 1.2% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r6c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r6c4.0 | -3.1% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r6c4.0 | -3.1% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r7c0.0 | Real Estate Mgmt & Dev't | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r7c1.0 | 2,806.2 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r7c2.0 | 1.2% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r7c2.0 | 1.2% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r7c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r7c4.0 | -2.5% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r7c4.0 | -2.5% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r8c0.0 | Materials | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r8c1.0 | 4,631.5 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r8c2.0 | 0.9% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r8c2.0 | 0.9% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r8c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r8c4.0 | -6.3% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r8c4.0 | -6.3% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r12c0.0 | Banks | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r12c1.0 | 11,809.6 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r12c2.0 | -0.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r12c2.0 | -0.5% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r12c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r12c4.0 | -3.6% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r12c4.0 | -3.6% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r13c0.0 | Consumer Staples | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r13c1.0 | 4,728.1 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r13c2.0 | -0.5% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r13c2.0 | -0.5% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r13c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r13c4.0 | -17.1% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r13c4.0 | -17.1% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r14c0.0 | Pharma, Biotech & Life Science | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r14c1.0 | 3,778.3 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r14c2.0 | -0.2% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r14c2.0 | -0.2% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r14c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r14c4.0 | -13.6% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r14c4.0 | -13.6% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r15c0.0 | Health Care Equipment & Svc | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r15c1.0 | 7,823.4 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r15c2.0 | -0.1% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r15c2.0 | -0.1% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r15c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r15c4.0 | -20.7% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r15c4.0 | -20.7% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r16c0.0 | Consumer Discretionary | E1.3 Tadawul sector name; H5.3 two short names |
 | Slide 3 sectors | s3.tasi.r16c1.0 | 7,033.8 | E1.3 Index Level = Last Close; B4.2 slide 3 Last Close 1 dp |
-| Slide 3 sectors | s3.tasi.r16c2.0 | -0.1% | E1.3 1D Return as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r16c2.0 | -0.1% | B4.4 sector 1D from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 sectors | s3.tasi.r16c3.0 | TK | TK: sector forward P/E comes from Saad's Bloomberg Excel (A2.4), not given yet |
-| Slide 3 sectors | s3.tasi.r16c4.0 | -5.4% | E1.3 YTD from "31 Dec. Value" / "% Change" as printed; B4.2 1 dp |
+| Slide 3 sectors | s3.tasi.r16c4.0 | -5.4% | B4.4 sector YTD from the sector CSV, rounded once to 1 dp (C3) |
 | Slide 3 companies | s3.tasi.r4c6.0 | CGS | A2.1/E1.1 Top Performers - Companies = Detailed Daily Top Gainers; H5.1 trading name as printed |
 | Slide 3 companies | s3.tasi.r4c7.0 | 7.2 | B4.2 slide 3 Last Close 1 dp |
 | Slide 3 companies | s3.tasi.r4c8.0 | 7.5% | B4.6 close / 9 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
