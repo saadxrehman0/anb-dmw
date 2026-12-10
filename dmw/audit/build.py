@@ -213,9 +213,10 @@ RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data
 for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24)):
     if col not in YR: continue
     rb = lambda d: float(RG[max(k for k in RG if k <= d and RG[k][col])][col])
-    y = YR[col]; c8 = rb(G - dt.timedelta(days=1)); c31 = rb(ylast(G))
+    y = YR[col]; cd = dt.date.fromisoformat(y.get('date', str(G)))           # the row's own close date (Sunday: Kuwait, Qatar,
+    c8 = rb(cd - dt.timedelta(days=1)); c31 = rb(ylast(cd))                     # Oman, Bahrain, Egypt = Thursday; History DB 21 Sundays)
     assert abs(y['prev'] - c8) < 0.06, (col, y['prev'], c8)
-    fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close {edn.short(G)}; B4.2 1 dp')
+    fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close {edn.short(cd)}; B4.2 1 dp')
     fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV previous close - 1 (= source prev close), rounded once')
     fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
