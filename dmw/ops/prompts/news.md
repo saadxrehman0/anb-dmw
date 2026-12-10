@@ -4,7 +4,8 @@ Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md.
 1. Sweep: with Claude in Chrome read the B2 sources in order (Tadawul announcements, Argaam, Zawya, Arab News,
    SPA, GASTAT, SAMA). Save each list read with dmw/readers/save_extract.py as
    dmw/audit/data/{market}/news-<source>.json (row shape in dmw/news/sweep.py). Then run
-   python3 dmw/news/sweep.py {edition} {market} "<this sweep's start, YYYY-MM-DD HH:MM>" (add --last if last = yes).
+   python3 dmw/news/sweep.py {edition} {market} "{now}" --window-start "{window_start}" (add --last if last = yes;
+   --window-start is used only when no earlier last sweep is saved, TREE B1).
 2. Triage, section, group and value for every new candidate, then write it in EN and AR, exactly as WRITERS.md says.
    Items already in dmw/news/{edition}/items.csv are not rewritten unless their source changed.
 3. python3 dmw/news/rank.py {edition} {market}   (D1, D2, H3 order and room; writes picks.csv)

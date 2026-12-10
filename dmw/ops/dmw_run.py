@@ -60,7 +60,11 @@ def sh(*cmd, ok=(0,), timeout=1800):
 def claude(stage, until=None, **kw):
     """Run one stage prompt with Claude Code on the Mac (Claude in Chrome reads the pages)."""
     p = open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read()
-    vals = dict(edition=ED, market=M, out=OUT, work=WORK, until=until or '', **kw)
+    prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
+    while run_day.check(prev, hol)[0] == 3:
+        prev -= dt.timedelta(days=1)
+    vals = dict(edition=ED, market=M, out=OUT, work=WORK, until=until or '', now=now().strftime('%Y-%m-%d %H:%M'),
+                window_start=f'{prev.isoformat()} 10:00', **kw)
     for k, v in vals.items():
         p = p.replace('{' + k + '}', str(v))
     secs = 1500 if not until else max(60, int((hm(until) - now()).total_seconds()) + 120)

@@ -10,6 +10,7 @@ import csv, os, sys
 
 ED, M = sys.argv[1], sys.argv[2]
 D = f'dmw/news/{ED}'
+os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
 MC = {}
 p = f'dmw/audit/data/{M}/detailed-daily-close-extract.csv'
