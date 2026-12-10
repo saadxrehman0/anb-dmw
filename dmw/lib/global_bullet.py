@@ -83,29 +83,45 @@ from decimal import Decimal
 def _names(ns):
     return ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
 
+V1 = {"U": "rose", "D": "fell"}          # first verb of a direction (history: rose/fell lead)
+V2 = {"U": "increased", "D": "declined"} # second verb in the same line (history: "which increased"/"which declined")
+
 def figures(items):
-    """F5/F6 figure sentence (history frames, 23 Jul / 3 Dec / 20 Sep). Up first, then down, then flat;
-    largest first. Several indices in one direction share one list ("A and B rose x% and y%,
-    respectively"), 2-decimal moves included without "marginally". An index alone in its direction
-    with a move of 0.05% or less: "<verb> marginally by x.xx%"."""
-    groups = [("rose", sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])),
-              ("fell", sorted([i for i in items if i[1] < 0], key=lambda x: x[1])),
-              ("was flat", [i for i in items if i[1] == 0])]
-    dirs = []
-    for verb, g in groups:
-        if not g: continue
-        names = [n for n, _ in g]
-        if verb == "was flat":
-            dirs.append(f"the {_names(names)} {'was' if len(g) == 1 else 'were'} flat"); continue
-        vals = [_fig(p) for _, p in g]
-        if len(g) == 1:
-            v, small = vals[0]
-            dirs.append(f"the {names[0]} {verb} marginally by {v}" if small else f"the {names[0]} {verb} {v}")
-        elif len({v for v, _ in vals}) == 1:
-            dirs.append(f"the {_names(names)} {verb} {vals[0][0]} each")
+    """Figure line from the study of all past finals (dmw/audit/2026-12-10/global-bullet-study.md).
+    One direction, 3 indices: "The A rose x%, followed by the B and C, which increased y% and z%, respectively"
+    (equal pair: "which increased y%, each"). One direction, 2: "The A rose x%, followed by the B, which increased y%".
+    Mixed: up first, then down, then flat (F6), joined by ", while": a direction with 2 indices is
+    "the A and B rose x% and y%, respectively"; with 1: "the A rose x%" (0.05% or less alone: "marginally by x.xx%").
+    Flat: "the C ended flat"."""
+    ups = sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])
+    dns = sorted([i for i in items if i[1] < 0], key=lambda x: x[1])
+    flat = [i for i in items if i[1] == 0]
+    def one(n, p, verb):
+        v, small = _fig(p)
+        return f"the {n} {verb} marginally by {v}" if small else f"the {n} {verb} {v}"
+    if not flat and (not ups or not dns):             # one direction
+        g, d = (ups, "U") if ups else (dns, "D")
+        head = one(g[0][0], g[0][1], V1[d])
+        if len(g) == 1: s = head
         else:
-            dirs.append(f"the {_names(names)} {verb} {_names([v for v, _ in vals])}, respectively")
-    s = ", while ".join(dirs) + "."
+            rest = g[1:]; vals = [_fig(p)[0] for _, p in rest]
+            if len(rest) == 1: tail = f"which {V2[d]} {vals[0]}"
+            elif len(set(vals)) == 1: tail = f"which {V2[d]} {vals[0]}, each"
+            else: tail = f"which {V2[d]} {_names(vals)}, respectively"
+            s = f"{head}, followed by the {_names([n for n, _ in rest])}, {tail}"
+    else:
+        parts = []
+        for g, d in ((ups, "U"), (dns, "D")):
+            if not g: continue
+            verb = V1[d] if not parts else ("fell" if d == "D" else "rose")
+            if len(g) == 1: parts.append(one(g[0][0], g[0][1], verb))
+            else:
+                vals = [_fig(p)[0] for _, p in g]
+                tail = f"{vals[0]} each" if len(set(vals)) == 1 else f"{_names(vals)}, respectively"
+                parts.append(f"the {_names([n for n, _ in g])} {verb} {tail}")
+        if flat: parts.append(f"the {_names([n for n, _ in flat])} ended flat")
+        s = ", while ".join(parts)
+    s += "."
     return s[0].upper() + s[1:]
 
 def en(us_reason, us_day, us_items, asia_reason, asia_day_phrase, asia_items):
@@ -126,27 +142,30 @@ def _ar_join(xs):
     return xs[0] if len(xs) == 1 else " و".join(xs)
 
 def figures_ar(items):
-    groups = [(("ارتفع", "ارتفع مؤشرا", "ارتفعت مؤشرات"), sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])),
-              (("تراجع", "تراجع مؤشرا", "تراجعت مؤشرات"), sorted([i for i in items if i[1] < 0], key=lambda x: x[1]))]
-    cl = []
-    for (v1, v2, v3), g in groups:
-        big = [(AR_NAME[n], _fig(p)[0]) for n, p in g if not _fig(p)[1]]
-        small = [(AR_NAME[n], _fig(p)[0]) for n, p in g if _fig(p)[1]]
-        if len(big) == 1: cl.append(f"{v1} مؤشر {big[0][0]} بنسبة {big[0][1]}")
-        elif big:
-            vals = [v for _, v in big]
-            head = v2 if len(big) == 2 else v3
-            tail = f"بنسبة {vals[0]} لكل منها" if len(set(vals)) == 1 else f"بنسبة {_ar_join(vals)} على التوالي"
-            cl.append(f"{head} {_ar_join([n for n, _ in big])} {tail}")
-        for n, v in small:
-            cl.append(f"{v1} مؤشر {n} بشكل طفيف بنسبة {v}")
+    ups = sorted([i for i in items if i[1] > 0], key=lambda x: -x[1]); dns = sorted([i for i in items if i[1] < 0], key=lambda x: x[1])
+    if len(items) == 3 and (len(ups) == 3 or len(dns) == 3):     # history AR (2 Dec, 6 Dec): "وارتفع مؤشر X بنسبة a%، تلاه مؤشرا Y وZ بارتفاع نسبته b% وc% على التوالي"
+        g = ups or dns; v1, noun = ("ارتفع", "بارتفاع نسبته") if ups else ("تراجع", "بتراجع نسبته")
+        vals = [_fig(p)[0] for _, p in g[1:]]
+        tail = f"{noun} {vals[0]} لكل منهما" if vals[0] == vals[1] else f"{noun} {_ar_join(vals)} على التوالي"
+        return f"و{v1} مؤشر {AR_NAME[g[0][0]]} بنسبة {_fig(g[0][1])[0]}، تلاه مؤشرا {_ar_join([AR_NAME[n] for n, _ in g[1:]])} {tail}."
+    return _figures_ar_mixed(items)
+
+def _figures_ar_mixed(items):
+    """History AR (3 Dec): "وارتفع مؤشر داو جونز بنسبة 0.6%، بينما تراجع مؤشرا ناسداك و S&P 500 بنسبة 0.4% و0.04% على التوالي". Same order as EN."""
+    ups = sorted([i for i in items if i[1] > 0], key=lambda x: -x[1]); dns = sorted([i for i in items if i[1] < 0], key=lambda x: x[1])
+    parts = []
+    for g, v in ((ups, "ارتفع"), (dns, "تراجع")):
+        if not g: continue
+        if len(g) == 1:
+            val, small = _fig(g[0][1])
+            parts.append(f"{v} مؤشر {AR_NAME[g[0][0]]} {'بشكل طفيف ' if small else ''}بنسبة {val}")
+        else:
+            vals = [_fig(p)[0] for _, p in g]
+            head = f"{v} مؤشرا" if len(g) == 2 else ("ارتفعت مؤشرات" if v == "ارتفع" else "تراجعت مؤشرات")
+            parts.append(f"{head} {_ar_join([AR_NAME[n] for n, _ in g])} بنسبة {_ar_join(vals)} على التوالي")
     flat = [AR_NAME[n] for n, p in items if p == 0]
-    if flat: cl.append(f"واستقر مؤشر {_ar_join(flat)}")
-    out = "و" + cl[0]
-    for i, c in enumerate(cl[1:], 1):
-        sep = "، بينما " if (c.startswith("تراجع") and not cl[i-1].startswith("تراجع")) else "، و"
-        out += sep + c
-    return out + "."
+    if flat: parts.append(f"استقر مؤشر {_ar_join(flat)}")
+    return "و" + "، بينما ".join(parts) + "."
 
 def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
     parts = []
