@@ -48,3 +48,9 @@ def check_small_moves(text):
     for m in re.finditer(r'(?<![\d.])(\d+\.\d)%', text):
         if float(m.group(1)) < 0.1: errs.append(f"{m.group(0)} should be 2 decimals")
     return errs
+
+def check_us_opening(text):
+    """F2: a bullet with a US sentence opens 'U.S. stocks'. Asia-only bullets pass."""
+    if text.startswith(('Asia', 'However, Asia')):
+        return []
+    return [] if text.startswith('U.S. stocks ') else [f'US sentence does not open "U.S. stocks": {text[:40]!r}']

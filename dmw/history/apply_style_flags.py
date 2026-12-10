@@ -2,7 +2,7 @@
 Saad 10 Dec 2026 10:09 PKT: flag them, keep text. Re-runnable."""
 import sqlite3, sys
 sys.path.insert(0, 'dmw/lib')
-from global_bullet import check_asia_sentence
+from global_bullet import check_asia_sentence, check_us_opening
 c = sqlite3.connect('dmw/history/dmw_history.sqlite')
 c.execute("delete from item_flags where flag='asia_form_off'")
 n = 0
@@ -12,4 +12,12 @@ for iid, d, t in c.execute("select item_id,edition_date,text_en from items where
         c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'asia_form_off', '; '.join(e),
                   'wording only; never teaches the Asia sentence form', '2026-12-10T10:09+05:00'))
         n += 1
-c.commit(); print('asia_form_off flags:', n)
+c.execute("delete from item_flags where flag='us_form_off'")
+m = 0
+for iid, t in c.execute("select item_id,text_en from items where section='Global' and text_en is not null").fetchall():
+    e = check_us_opening(t)
+    if e:
+        c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'us_form_off', '; '.join(e),
+                  'wording only; never teaches the US sentence form', '2026-12-10T10:09+05:00'))
+        m += 1
+c.commit(); print('asia_form_off flags:', n, '| us_form_off flags:', m)

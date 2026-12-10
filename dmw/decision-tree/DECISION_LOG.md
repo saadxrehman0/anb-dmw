@@ -786,3 +786,5 @@ Saad: add "marginally" and the 2-decimal rule. F5 now: a move of 0.05% or less (
 ## 10 Dec 2026 10:09 PKT: history DB, off-form Asia sentences
 Saad: no looser check; correct the DB by flagging, text kept. dmw/history/apply_style_flags.py adds
 item_flags 'asia_form_off' (wording only; never teaches the Asia sentence form).
+10:09 PKT: Saad flagged US openings other than "U.S. stocks" (US stocks, U.S. stock indexes, Wall Street,
+US equities): item_flags 'us_form_off'; F2 now says the US sentence opens "U.S. stocks" (check_us_opening()).
