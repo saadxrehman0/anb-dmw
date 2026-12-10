@@ -6,7 +6,7 @@ REPO=$HOME/anb-capital
 [ -d $REPO/.git ] || git clone https://github.com/saadxrehman0/anb-capital $REPO
 cd $REPO && git pull -q --ff-only origin main
 P=$HOME/Library/LaunchAgents/com.anbcapital.dmw-run.plist
-cp dmw/ops/mac/com.anbcapital.dmw-run.plist $P
+mkdir -p $HOME/dmw-work; sed "s#__HOME__#$HOME#g" dmw/ops/mac/com.anbcapital.dmw-run.plist > $P
 launchctl bootout gui/$(id -u) $P 2>/dev/null || true
 launchctl bootstrap gui/$(id -u) $P
 echo "7:15 start installed: $(launchctl list | grep dmw-run)"
@@ -15,4 +15,4 @@ if [ -f $OLD ]; then   # Saad, 10 Dec 2026 11:21 PM PKT: delete the old dmw-run 
   launchctl bootout gui/$(id -u) $OLD 2>/dev/null || true; rm -f $OLD; echo "old dmw-run 8:55 job deleted"
 fi
 echo "Wake at 7:00 Sun-Thu needs admin once. Run:"
-echo "  sudo pmset repeat wakeorpoweron SMTWR 07:00:00"
+echo "  sudo pmset repeat wakeorpoweron UMTWR 07:00:00"
