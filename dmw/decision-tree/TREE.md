@@ -1104,8 +1104,10 @@ Arabic deck (Saad, 10 Dec 2026): mimic every EN step with the source site switch
 source prints the words, Claude translates the way the history DB's Arabic finals usually do it and
 tests against them: slide 1 date = edition date as "weekday، D Month YYYY"; calendar dates
 like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero, 4-digit year; Saad's sample); event wording from the Argaam Arabic calendar, amount as
-"(ريال سعودي x/للسهم)" (history 60 of 73); economic names in the history's "country – name (period)"
-form; source lines translated ("تداول", "الهيئة العامة للإحصاء"); TASI bullet learned from the
+"(ريال سعودي x/للسهم)" (history 60 of 73), except dividend distribution rows: "توزيع أرباح نقدية (x ريال للسهم)"
+(Saad, 10 Dec 2026 8:48 PM PKT; the form of the Nov-Dec 2026 finals); economic names in the history's "country – name (period)"
+form; source lines translated ("تداول", "الهيئة العامة للإحصاء", Investing.com = "إنفستينغ.كوم" as in every AR
+final; Saad, 10 Dec 2026 8:48 PM PKT); TASI bullet learned from the
 history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,

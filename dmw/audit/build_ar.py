@@ -149,7 +149,7 @@ for rid, r in zip(ec_ids, CX['economic']):
     if A[a_] is None: A[a_] = 'TK'; why = 'TK: ' + why
     LOG.append((a_, A[a_], why))
 # source lines: translated (Argaam AR names GASTAT "الهيئة العامة للإحصاء"; Tadawul "تداول" as in AR bullets)
-SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، Investing.com', 'Tadawul, Argaam': 'تداول، أرقام', 'Investing.com': 'Investing.com'}
+SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، وإنفستينغ.كوم', 'Tadawul, Argaam': 'تداول، أرقام', 'Investing.com': 'إنفستينغ.كوم'}   # AR finals: "إنفستينغ.كوم" (Saad 10 Dec 8:48 PM)
 for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.s2.flow.r16c0.0')):
     A[ar] = SRC_AR[E[en]]; LOG.append((ar, A[ar], f'EN "{E[en]}" translated'))
     r_ = ar.split('.')[3]
