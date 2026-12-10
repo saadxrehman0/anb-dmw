@@ -13,3 +13,5 @@ Read dmw/news/WRITERS.md first. Loop until {until}:
 Results day: save each results filing as results-<code>.json (dmw/news/results.py shape) and run
 python3 dmw/news/results.py {edition} {market} "<now YYYY-MM-DD HH:MM>".
 Stop at {until}. One line at the end: items added, changes made.
+A page that will not open: try again each minute, 3 tries in all; still failing, skip that source and print
+one line "ALERT <source> would not open, skipped" (TREE R3.3).

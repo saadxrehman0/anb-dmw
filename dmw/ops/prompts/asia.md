@@ -13,3 +13,5 @@ Rules: TREE F1-F6 (F2 Asia sentence form), dmw/lib/global_bullet.py.
    python3 dmw/audit/backtest_asia_sentence.py --check {market} if it takes that option; else build and read the
    Asia sentence in {out}/index.html after the run rebuilds.
 Save every read with dmw/readers/save_extract.py too (archive). One line at the end: the sentence's reason clause.
+A page that will not open: try again each minute, 3 tries in all; still failing, skip that source and print
+one line "ALERT <source> would not open, skipped" (TREE R3.3).

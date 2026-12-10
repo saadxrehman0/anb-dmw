@@ -52,7 +52,7 @@ fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
 fig.savefig(f'{OUT}/tasi_perf{SFX}.svg', metadata={'Date': None}); plt.close(fig)
 print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
 # --- A2c.3 Sector Performance YTD
-FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional SVC': 'Commercial and Prof Svc',
+FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional Svc': 'Commercial and Prof Svc',
         'Transportation': 'Transportation', 'Consumer Durables & Apparel': 'Consumer Durables and Apparel', 'Consumer Services': 'Consumer Services',
         'Media and Entertainment': 'Media and Entertainment', 'Consumer Discretionary Distribution & Retail': 'Cons Disc Dist and Retail',
         'Consumer Staples Distribution & Retail': 'Cons Staples Dist and Retail', 'Food & Beverages': 'Food and Beverages',
@@ -60,8 +60,9 @@ FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital 
         'Pharma, Biotech & Life Science': 'Pharma Biotech and Life Sci', 'Banks': 'Banks', 'Financial Services': 'Financial Services',
         'Insurance': 'Insurance', 'Software & Services': 'Software and Services', 'Telecommunication Services': 'Telecom Services',
         'Utilities': 'Utilities', 'REITs': 'REITs', "Real Estate Mgmt & Dev't": 'Real Estate Mgmt and Dev'}
-SHORT = {r['Saudi Exchange sector'].lower(): r['Preferred sector']          # copied from Mapping.xlsx appendix (K5, 10 Dec 2026)
-         for r in csv.DictReader(open('dmw/data/sector_short_names.csv', encoding='utf-8'))}
+# Chart names = the slide 3 table names: Tadawul's names with the two H5.3 short forms (Saad, 11 Dec 2026 12:11 AM PKT; C5).
+H53 = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary', 'Consumer Staples Distribution & Retail': 'Consumer Staples'}
+SHORT = {k.lower(): H53.get(k, k) for k in FILE}
 if AR:
     D_ = f'dmw/audit/data/{M}/'
     SA = json.load(open(D_ + 'indices-performance-ar-names.json'))

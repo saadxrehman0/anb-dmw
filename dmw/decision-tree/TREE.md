@@ -105,8 +105,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   coverage list (dmw/coverage/anb_coverage.csv).
 - dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
   Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
-- dmw/data/sector_short_names.csv: the sector short names for the YTD chart (A2c.3), copied from
-  Mapping.xlsx sheet appendix (10 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
+- dmw/data/sector_short_names.csv: old Mapping.xlsx short names, no longer used (the YTD chart uses the
+  table names, H5.3; Saad, 11 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
 - Never: any team file, the team drive (G:), the work drive.
@@ -156,7 +156,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    launchd + claude CLI + Claude in Chrome, 10 Dec 2026). Tadawul, Argaam, Yahoo, Investing.com,
    Reuters and the official sites are all read there.
 2. Hand work outside the run (audits, tests) may use the Claude app's built-in browser.
-3. IF a page will not open: OPEN, Saad to choose the retry rule (K6).
+3. IF a page will not open: try again each minute, 3 tries in all. Still failing: skip that source
+   for this check and alert Saad in the chat (Saad, 11 Dec 2026 12:11 AM PKT).
 4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
    refuses that step and messages Saad.
 5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
@@ -265,8 +266,8 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-chart
    - YTD % = latest close / last close of the previous year - 1, from each sector's history.
    - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
    - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
-   - Sector names = short names from dmw/data/sector_short_names.csv, column "Preferred sector"
-     (copied from Mapping.xlsx sheet appendix).
+   - Sector names = the same names as the slide 3 tables: Tadawul's names with the two H5.3 short
+     forms (Saad, 11 Dec 2026 12:11 AM PKT).
    - Labels 6 pt. No legend. Names column sized each day to that day's longest name; axis from
      the nearest 10% below the lowest bar to the nearest 10% above the highest (Saad, 9 Dec 2026).
 - Arabic deck: the same three charts with Arabic labels.
@@ -439,6 +440,8 @@ Cut: the run does not do this.
      is never rounded again (B4.6). Example 9 Dec 2026: LIVA printed 5.85%, true 5.8488%, shows
      5.8% (Saad, 9 Dec 2026).
    - TASI DoD % = the latest session's Close / the Close of the session before it - 1.
+   - Sector 1D % = the sector's Close / its Close the session before - 1; sector YTD % = Close / last
+     Close of the previous year - 1; full precision, rounded once to 1 dp (Saad, 11 Dec 2026).
    - TASI points change = the latest session's Close - the Close of the session before it, from
      the TASI history CSV, shown at 1 decimal (Saad, 9 Dec 2026).
    - TASI YTD % = the latest session's Close / the last Close of the previous year - 1.
@@ -701,8 +704,9 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
      session.
    - Sector tables (Top Performers and Top Laggards, Sectors): Tadawul's Indices Performance
      page (main-market-watch/indices-performance), one sector at a time from its dropdown,
-     read before the open: Index Level = Last Close, 1D Return = %, YTD from its "31 Dec.
-     Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
+     read before the open. Its Index Level (Last Close) goes into the sector CSV. 1D and YTD
+     are worked out from the sector CSV and rounded once to 1 dp, like companies (B4.4; Saad,
+     11 Dec 2026 12:11 AM PKT). The page's own % figures are not used.
    - No tile check against the Detailed Daily report: each day's figures are appended to the
      dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026). The market date
      check on the two reports (items 1 and 2, below) still applies.
@@ -958,8 +962,8 @@ Cut: the run does not do this.
 2. Economic always holds the items D1 picks (2, unless fewer exist).
 3. IF slide 2 is full: the lowest-ranked Corporate items go to the Left out list, reason "no
    room". No question.
-4. Calendar rows and Results table rows are never cut for room. The Results table's font
-   shrinks to fit.
+4. Calendar rows and Results table rows are never cut for room, and no font is ever shrunk
+   (Saad, 11 Dec 2026 12:11 AM PKT). Room for them comes out of Corporate (rule 3).
 
 ### H4. Slide 3 carry-over
 1. IF a row's market has not traded since the last edition (weekend, holiday, source not

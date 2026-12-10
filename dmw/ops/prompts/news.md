@@ -14,3 +14,5 @@ Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md.
 4. Results filings (TREE I1): if any company filed results since the previous edition's last sweep, read each
    filing's own table and save it as dmw/audit/data/{market}/results-<code>.json (shape in dmw/news/results.py).
 One line at the end: new items, how many written, how many left out.
+A page that will not open: try again each minute, 3 tries in all; still failing, skip that source and print
+one line "ALERT <source> would not open, skipped" (TREE R3.3).

@@ -21,3 +21,5 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 If a page will not open: retry once, then write the missing part as TK (leave its extract out) and add a line to
 {work}/log.txt starting "MISSING". Stop at {until} whatever is left. Do not build decks; the run does that.
 Finish with one line: what was saved, what is missing.
+A page that will not open: try again each minute, 3 tries in all; still failing, skip that source and print
+one line "ALERT <source> would not open, skipped" (TREE R3.3).
