@@ -54,3 +54,107 @@ def check_us_opening(text):
     if text.startswith(('Asia', 'However, Asia')):
         return []
     return [] if text.startswith('U.S. stocks ') else [f'US sentence does not open "U.S. stocks": {text[:40]!r}']
+
+# ---------- US sentence (F2) and composition ----------
+def us_word(pcts):
+    """F2 US direction from the printed US figures: closed higher / lower / mixed."""
+    up = any(p > 0 for p in pcts); dn = any(p < 0 for p in pcts)
+    return "closed mixed" if up and dn else "closed higher" if up else "closed lower" if dn else "closed flat"
+
+def check_us_sentence(text, pcts, us_day):
+    if text.startswith(('Asia', 'However, Asia')):
+        return []
+    want = f"U.S. stocks {us_word(pcts)} on {us_day}"
+    return [] if text.startswith(want) else [f'US sentence must open "{want}"']
+
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(__file__))
+from fmt import _q
+
+def _fig(p):
+    a = abs(p); r2 = _q(a, 2)
+    if 0 < r2 <= Decimal("0.05"):
+        return f"{r2:.2f}%", True
+    return f"{_q(a, 1):.1f}%", False
+
+from decimal import Decimal
+
+def _names(ns):
+    return ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
+
+def figures(items):
+    """F5/F6 figure sentence. items = [(name, full pct)]. Up first, then down, then flat; largest first.
+    Moves of 0.05% or less: own clause, 'marginally by x.xx%'."""
+    groups = [("rose", sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])),
+              ("fell", sorted([i for i in items if i[1] < 0], key=lambda x: x[1])),
+              ("was flat", [i for i in items if i[1] == 0])]
+    dirs = []
+    for verb, g in groups:
+        if not g: continue
+        cl = []
+        if verb == "was flat":
+            cl.append(f"the {_names([n for n, _ in g])} {'was' if len(g) == 1 else 'were'} flat")
+        else:
+            big = [(n, _fig(p)[0]) for n, p in g if not _fig(p)[1]]
+            small = [(n, _fig(p)[0]) for n, p in g if _fig(p)[1]]
+            if big:
+                vals = [v for _, v in big]
+                if len(big) == 1: cl.append(f"the {big[0][0]} {verb} {vals[0]}")
+                elif len(set(vals)) == 1: cl.append(f"the {_names([n for n, _ in big])} {verb} {vals[0]} each")
+                else: cl.append(f"the {_names([n for n, _ in big])} {verb} {_names(vals)}, respectively")
+            for n, v in small:
+                cl.append(f"the {n} {verb} marginally by {v}")
+        dirs.append(", and ".join(cl))
+    s = ", while ".join(dirs) + "."
+    return s[0].upper() + s[1:]
+
+def en(us_reason, us_day, us_items, asia_reason, asia_day_phrase, asia_items):
+    """Whole EN Global bullet (Tue-Thu form, F1.3). Reasons are the Reuters lede's reason clauses."""
+    parts = []
+    if us_items:
+        parts.append(f"U.S. stocks {us_word([p for _, p in us_items])} on {us_day}, {us_reason}. " + figures(us_items))
+    parts.append(f"Asian stocks {asia_direction([p for _, p in asia_items])} {asia_day_phrase} {asia_reason}. " + figures(asia_items))
+    return " ".join(parts) + " (Reuters)"
+
+# ---------- Arabic twin (K2 figures; history-mode frames, credit (رويترز)) ----------
+AR_NAME = {"S&P 500": "S&P 500", "Nasdaq": "ناسداك", "Dow Jones": "داو جونز", "Nikkei 225": "نيكي 225",
+           "Hang Seng": "هانغ سنغ", "CSI 300": "CSI 300", "MSCI Asia Pacific": "MSCI آسيا والمحيط الهادئ"}
+AR_DAY = {"Monday": "الإثنين", "Tuesday": "الثلاثاء", "Wednesday": "الأربعاء", "Thursday": "الخميس",
+          "Friday": "الجمعة", "Saturday": "السبت", "Sunday": "الأحد"}
+
+def _ar_join(xs):
+    return xs[0] if len(xs) == 1 else " و".join(xs)
+
+def figures_ar(items):
+    groups = [(("ارتفع", "ارتفع مؤشرا", "ارتفعت مؤشرات"), sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])),
+              (("تراجع", "تراجع مؤشرا", "تراجعت مؤشرات"), sorted([i for i in items if i[1] < 0], key=lambda x: x[1]))]
+    cl = []
+    for (v1, v2, v3), g in groups:
+        big = [(AR_NAME[n], _fig(p)[0]) for n, p in g if not _fig(p)[1]]
+        small = [(AR_NAME[n], _fig(p)[0]) for n, p in g if _fig(p)[1]]
+        if len(big) == 1: cl.append(f"{v1} مؤشر {big[0][0]} بنسبة {big[0][1]}")
+        elif big:
+            vals = [v for _, v in big]
+            head = v2 if len(big) == 2 else v3
+            tail = f"بنسبة {vals[0]} لكل منها" if len(set(vals)) == 1 else f"بنسبة {_ar_join(vals)} على التوالي"
+            cl.append(f"{head} {_ar_join([n for n, _ in big])} {tail}")
+        for n, v in small:
+            cl.append(f"{v1} مؤشر {n} بشكل طفيف بنسبة {v}")
+    flat = [AR_NAME[n] for n, p in items if p == 0]
+    if flat: cl.append(f"واستقر مؤشر {_ar_join(flat)}")
+    out = "و" + cl[0]
+    for i, c in enumerate(cl[1:], 1):
+        sep = "، بينما " if (c.startswith("تراجع") and not cl[i-1].startswith("تراجع")) else "، و"
+        out += sep + c
+    return out + "."
+
+def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
+    parts = []
+    if us_items:
+        w = {"closed higher": "على ارتفاع", "closed lower": "على انخفاض", "closed mixed": "على أداء متباين"}[us_word([p for _, p in us_items])]
+        parts.append(f"أغلقت الأسهم الأمريكية {w} يوم {AR_DAY[us_day]}، {us_reason_ar}. " + figures_ar(us_items))
+    d = asia_direction([p for _, p in asia_items])
+    head = {"rose": "ارتفعت الأسهم الآسيوية", "fell": "تراجعت الأسهم الآسيوية", "were mixed": "تباين أداء الأسهم الآسيوية"}[d]
+    when = f"يوم {AR_DAY['Friday']}" if asia_day_en == "on Friday" else f"صباح يوم {AR_DAY[asia_day_en.split()[1]]}"
+    parts.append(f"{head} {when}، {asia_reason_ar}. " + figures_ar(asia_items))
+    return " ".join(parts) + " (رويترز)"

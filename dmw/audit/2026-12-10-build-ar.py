@@ -109,6 +109,11 @@ COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encod
 TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
 TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
 A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
+import global_bullet as gbl
+GB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json'), encoding='utf-8'))
+A['ar.s1.news.r2c0.p0.0'] = gbl.ar(GB['ledes']['US']['reason_clause_ar'], GB['us_day'], [tuple(x) for x in GB['us']],
+                                   GB['ledes']['Asia']['reason_clause_ar'], GB['asia_day'], [tuple(x) for x in GB['asia']])
+LOG.append(('ar.s1.news.r2c0.p0.0', A['ar.s1.news.r2c0.p0.0'], 'K2 Arabic twin of the EN Global bullet (global_bullet.ar): EN figures; reason clauses translated by Claude (no Arabic Reuters); history-mode frames, credit (رويترز)'))
 LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول)'))
 # ---- Saad's answers, 10 Dec 2026 00:13 PKT ----
 MON = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']

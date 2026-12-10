@@ -788,3 +788,5 @@ Saad: no looser check; correct the DB by flagging, text kept. dmw/history/apply_
 item_flags 'asia_form_off' (wording only; never teaches the Asia sentence form).
 10:09 PKT: Saad flagged US openings other than "U.S. stocks" (US stocks, U.S. stock indexes, Wall Street,
 US equities): item_flags 'us_form_off'; F2 now says the US sentence opens "U.S. stocks" (check_us_opening()).
+10:18 PKT: Saad: add the US rule. F2 US sentence = "U.S. stocks closed higher/lower/mixed on <US weekday>," from
+the figures + Reuters reason clause (check_us_sentence()); bullet built by global_bullet.en()/ar() in the run.

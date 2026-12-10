@@ -785,8 +785,12 @@ Sector:
   "Asian stocks", then the direction, then "on <edition weekday> morning" (Sunday edition: "on
   Friday", no "morning"), then the reason clause from the Reuters lede. Only the reason clause is
   Reuters wording. Check: dmw/lib/global_bullet.py check_asia_sentence() runs before every publish.
-- The US sentence opens "U.S. stocks" (history: 58 of 79; Saad 10 Dec flagged the other openings).
-  Check: check_us_opening().
+- The US sentence opens "U.S. stocks" (history: 58 of 79; Saad 10 Dec flagged the other openings),
+  then "closed higher" / "closed lower" / "closed mixed" from the US figures (all up / all down /
+  different), then "on <US session weekday>,", then the reason clause from the Reuters lede.
+  Example: Reuters "Wall Street ended a choppy session on Wednesday broadly flat, after ..." with
+  Nasdaq and S&P 500 up, Dow down -> "U.S. stocks closed mixed on Wednesday, after ...".
+  Checks: check_us_opening(), check_us_sentence(). Built by global_bullet.en().
 - The direction word comes from the index figures in the line (after F4 swaps), never from the
   Reuters wording: all up = "rose", all down = "fell", different directions = "were mixed" (F6).
   History: 0 of 45 MSCI Asia Pacific bullets put a "mixed" lede over one-way figures.
