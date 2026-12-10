@@ -159,7 +159,10 @@ def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
     parts.append(f"{head} {when}، {asia_reason_ar}. " + figures_ar(asia_items))
     return " ".join(parts) + " (رويترز)"
 
-_STOP = {"the", "a", "an", "and", "of", "to", "as", "in", "on", "after", "its", "it", "for", "by", "with", "us", "u.s.", "that", "will", "which"}
+_STOP = {"the", "a", "an", "and", "of", "to", "as", "in", "on", "after", "its", "it", "for", "by", "with", "us", "u.s.", "that", "will", "which",
+         "stocks", "stock", "shares", "markets", "market", "asian", "asia's", "u.s", "were", "was", "closed", "ended", "rose", "fell", "up",
+         "down", "higher", "lower", "mixed", "trend", "showed", "morning", "while", "monday", "tuesday", "wednesday", "thursday", "friday",
+         "investors", "s", "300", "csi"}
 def check_asia_repeat(us_reason, asia_reason):
     """F2: the Asia reason clause must not repeat a fact already in the US sentence.
     Flags any shared content word pair (e.g. 'interest rates', 'Federal Reserve')."""
