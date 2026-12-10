@@ -25,6 +25,22 @@ def check_asia_sentence(text, edition_date):
         errs.append('Sunday edition must not say "morning"')
     return errs
 
+def asia_pick(values):
+    """F4 Asia indices from the day's values {index: full-precision %}; an index missing = no session (F4.3).
+    Default Nikkei 225, Hang Seng, CSI 300. One closed: MSCI AC Asia Pacific takes its place. Two closed: the one
+    that traded + MSCI. F4.3: one of the three moves against the other two and MSCI moves with the two -> MSCI
+    replaces the odd one. Returns [(name as printed, %)]."""
+    MS = 'MSCI AC Asia Pacific'; out = lambda ns: [('MSCI Asia Pacific' if n == MS else n, values[n]) for n in ns]
+    three = [n for n in ('Nikkei 225', 'Hang Seng', 'CSI 300') if n in values]
+    if len(three) < 3:
+        return out(three + [MS])
+    sg = lambda x: (x > 0) - (x < 0)
+    for odd in three:
+        two = [n for n in three if n != odd]
+        if sg(values[two[0]]) == sg(values[two[1]]) != 0 and sg(values[odd]) == -sg(values[two[0]]) and sg(values[MS]) == sg(values[two[0]]):
+            return out(two + [MS])
+    return out(three)
+
 def asia_direction(pcts):
     """F6 direction word from the signed % moves printed in the Asia line."""
     up = any(p > 0 for p in pcts); dn = any(p < 0 for p in pcts)
@@ -86,11 +102,20 @@ def _names(ns):
 V1 = {"U": "rose", "D": "fell"}          # first verb of a direction (history: rose/fell lead)
 V2 = {"U": "increased", "D": "declined"} # second verb in the same line (history: "which increased"/"which declined")
 
+def mixed_order(ups, dns):
+    """F6 (Saad 10 Dec 2026 6:40 PM PKT): on a mixed line the direction holding the biggest move goes first.
+    A tie between the biggest up and biggest down move is not covered by TREE: raises, so the bullet is TK."""
+    if ups and dns:
+        a, b = _q(abs(ups[0][1]), 2), _q(abs(dns[0][1]), 2)
+        if a == b: raise ValueError(f'F6 tie: biggest up {ups[0]} and biggest down {dns[0]} move the same; TREE silent')
+        return ((ups, "U"), (dns, "D")) if a > b else ((dns, "D"), (ups, "U"))
+    return ((ups, "U"), (dns, "D"))
+
 def figures(items):
     """Figure line from the study of all past finals (dmw/audit/2026-12-10/global-bullet-study.md).
     One direction, 3 indices: "The A rose x%, followed by the B and C, which increased y% and z%, respectively"
     (equal pair: "which increased y%, each"). One direction, 2: "The A rose x%, followed by the B, which increased y%".
-    Mixed: up first, then down, then flat (F6), joined by ", while": a direction with 2 indices is
+    Mixed: the direction holding the biggest move first, then the other, then flat (F6, Saad 10 Dec 2026), joined by ", while": a direction with 2 indices is
     "the A and B rose x% and y%, respectively"; with 1: "the A rose x%" (0.05% or less alone: "marginally by x.xx%").
     Flat: "the C ended flat"."""
     ups = sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])
@@ -111,7 +136,7 @@ def figures(items):
             s = f"{head}, followed by the {_names([n for n, _ in rest])}, {tail}"
     else:
         parts = []
-        for g, d in ((ups, "U"), (dns, "D")):
+        for g, d in mixed_order(ups, dns):
             if not g: continue
             verb = V1[d] if not parts else ("fell" if d == "D" else "rose")
             if len(g) == 1: parts.append(one(g[0][0], g[0][1], verb))
@@ -151,10 +176,10 @@ def figures_ar(items):
     return _figures_ar_mixed(items)
 
 def _figures_ar_mixed(items):
-    """History AR (3 Dec): "وارتفع مؤشر داو جونز بنسبة 0.6%، بينما تراجع مؤشرا ناسداك و S&P 500 بنسبة 0.4% و0.04% على التوالي". Same order as EN."""
+    """History AR (3 Dec): "وارتفع مؤشر داو جونز بنسبة 0.6%، بينما تراجع مؤشرا ناسداك و S&P 500 بنسبة 0.4% و0.04% على التوالي". Same order as EN (F6)."""
     ups = sorted([i for i in items if i[1] > 0], key=lambda x: -x[1]); dns = sorted([i for i in items if i[1] < 0], key=lambda x: x[1])
     parts = []
-    for g, v in ((ups, "ارتفع"), (dns, "تراجع")):
+    for g, v in ((g, "ارتفع" if d == "U" else "تراجع") for g, d in mixed_order(ups, dns)):
         if not g: continue
         if len(g) == 1:
             val, small = _fig(g[0][1])

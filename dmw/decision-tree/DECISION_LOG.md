@@ -794,3 +794,9 @@ the figures + Reuters reason clause (check_us_sentence()); bullet built by globa
 10:23 PKT: Saad: flag the past Asia-repeats-US bullets: item_flags asia_repeats_us.
 10:25 PKT: Saad: figure line must be a sequence the history supports. F5 refined: small move alone in its direction = "marginally by"; shared direction = in the respectively list, no marginally (23 Jul, 3 Dec).
 11:03 PKT: Saad: flag 21 Jul and 6 Aug (index order off, same direction): item_flags order_off.
+
+## 10 Dec 2026 6:40 PM PKT: mixed-day index order (F6)
+Saad (decision card, 13 Dec edition thread): on a mixed line the direction holding the biggest move goes first
+(was: up first). History: largest move first 32 of 42 mixed lines, up first 27 of 42
+(dmw/audit/2026-12-10/global-bullet-study.md). Built in global_bullet.mixed_order() (EN and AR). A tie between the
+biggest up and down move has no rule: the bullet is TK.

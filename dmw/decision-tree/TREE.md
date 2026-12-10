@@ -863,11 +863,15 @@ Asia:
 - Check: dmw/lib/global_bullet.py check_small_moves() runs before every publish.
 
 ### F6. Order of indices
-1. Fixed order by direction: up first, then down, then flat (exactly 0.00%).
+1. IF the indices move in different directions: the direction holding the biggest single move goes
+   first, then the other direction, then flat (exactly 0.00%) (Saad, 10 Dec 2026; history: largest
+   move first fits 32 of 42 mixed lines, up first 27 of 42).
 2. Within a direction: largest move first.
 3. IF the indices move in different directions: the line says "mixed".
-- Example: "Asian stocks were mixed. The Nikkei 225 rose 1.7%, while the Hang Seng and CSI 300
-  fell 0.8% and 0.2%, respectively."
+- Examples: "Asian stocks were mixed. The Nikkei 225 rose 1.7%, while the Hang Seng and CSI 300
+  fell 0.8% and 0.2%, respectively." / "... The Hang Seng fell 1.2%, while the Nikkei 225 and CSI 300
+  rose 0.3% and 0.1%, respectively."
+- Check: dmw/lib/global_bullet.py mixed_order(), used by en() and ar().
 
 ---
 
