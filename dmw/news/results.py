@@ -4,7 +4,8 @@ dmw/audit/data/<market date>/results-*.json, rows copied from each filing's own 
    "filing_pct": 12.2, "filed": "YYYY-MM-DD HH:MM" (PKT), "url": "..."}
 Consensus (I3) from the Bloomberg Excel's consensus rows when bloomberg-extract.json carries them
 (rows "Consensus|<code>": {"close": <SAR>}); none yet: "-".
-Writes dmw/news/<edition date>/results.csv. Order (I4) and the bullet wording stay with the builder.
+Writes dmw/news/<edition date>/results.csv, rows 'in' in I4 order (covered first, then the rest, each by net profit
+high to low, so profits largest first then smallest loss first; another period at the end, starred).
 Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYYY-MM-DD HH:MM>" """
 import csv, glob, json, os, sys
 sys.path.insert(0, 'dmw/lib'); from fmt import num
@@ -38,8 +39,19 @@ for r in rows:
                 + ('' if r['period'] == mp else ' another period'),
                 'current_mn': num(cur, 1), 'prior_mn': num(pri, 1), 'change_mn': chg, 'pct': pct,
                 'consensus_mn': cons, 'variance': varp, 'verdict': verdict})
+# I4 order. Coverage list = dmw/coverage/anb_coverage.csv (symbols), matched to codes through companies.csv.
+cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
+COV = {c['Code'] for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))
+       if any(str(v).lower() in cov for v in c.values())}
+def i4(r):
+    return (r['period'] != mp, r['code'] not in COV, -r['current_sar'])
+ins = sorted([r for r in out if r['status'] == 'in'], key=i4)
+for n, r in enumerate(ins, 1):
+    r['order'] = n; r['covered'] = 'yes' if r['code'] in COV else ''
+    if r['period'] != mp: r['note'] = (r['note'] + ' *starred, footnote (I4.3)').strip()
+out = ins + [r for r in out if r['status'] != 'in']
 d = f'dmw/news/{ED}'; os.makedirs(d, exist_ok=True)
-cols = ['status', 'note', 'code', 'period', 'current_mn', 'prior_mn', 'change_mn', 'pct', 'consensus_mn', 'variance', 'verdict', 'filed', 'url']
+cols = ['order', 'status', 'covered', 'note', 'code', 'period', 'current_mn', 'prior_mn', 'change_mn', 'pct', 'consensus_mn', 'variance', 'verdict', 'filed', 'url']
 with open(f'{d}/results.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, cols, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(out)
 print(f"main period {mp or '-'}: {sum(r['status'] == 'in' for r in out)} rows in, {len(out)} filings -> {d}/results.csv")

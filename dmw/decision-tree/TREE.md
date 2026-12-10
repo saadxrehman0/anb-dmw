@@ -1030,6 +1030,8 @@ Cut: the run does not do this.
    first.
 2. Then the rest the same way: profits largest first, then losses.
 3. Rows for another period go at the end, starred, with a footnote.
+- Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
+  results-day finals follow it exactly.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
   coverage changes. ANB itself sits with "the rest".
 - Period labels follow a fixed format, for example 3Q26, 1H26, FY26 (off-calendar years by the
