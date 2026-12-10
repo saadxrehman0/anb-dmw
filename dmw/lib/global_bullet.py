@@ -44,7 +44,8 @@ def check_small_moves(text):
         v = float(m.group(1)); pre = text[max(0, m.start()-15):m.start()]
         if v > 0.05: errs.append(f"{m.group(0)} has 2 decimals but is above 0.05%")
         elif v == 0: errs.append("0.00% must read 'was flat'")
-        elif not pre.endswith("marginally by "): errs.append(f"{m.group(0)} lacks 'marginally by'")
+        elif not pre.endswith("marginally by ") and "respectively" not in text[m.end():m.end()+40]:
+            errs.append(f"{m.group(0)} lacks 'marginally by' (only a shared 'respectively' list may omit it)")
     for m in re.finditer(r'(?<![\d.])(\d+\.\d)%', text):
         if float(m.group(1)) < 0.1: errs.append(f"{m.group(0)} should be 2 decimals")
     return errs
@@ -83,33 +84,27 @@ def _names(ns):
     return ns[0] if len(ns) == 1 else ", ".join(ns[:-1]) + " and " + ns[-1]
 
 def figures(items):
-    """F5/F6 figure sentence. items = [(name, full pct)]. Up first, then down, then flat; largest first.
-    Moves of 0.05% or less: own clause, 'marginally by x.xx%'."""
+    """F5/F6 figure sentence (history frames, 23 Jul / 3 Dec / 20 Sep). Up first, then down, then flat;
+    largest first. Several indices in one direction share one list ("A and B rose x% and y%,
+    respectively"), 2-decimal moves included without "marginally". An index alone in its direction
+    with a move of 0.05% or less: "<verb> marginally by x.xx%"."""
     groups = [("rose", sorted([i for i in items if i[1] > 0], key=lambda x: -x[1])),
               ("fell", sorted([i for i in items if i[1] < 0], key=lambda x: x[1])),
               ("was flat", [i for i in items if i[1] == 0])]
     dirs = []
     for verb, g in groups:
         if not g: continue
-        cl = []
+        names = [n for n, _ in g]
         if verb == "was flat":
-            cl.append(f"the {_names([n for n, _ in g])} {'was' if len(g) == 1 else 'were'} flat")
+            dirs.append(f"the {_names(names)} {'was' if len(g) == 1 else 'were'} flat"); continue
+        vals = [_fig(p) for _, p in g]
+        if len(g) == 1:
+            v, small = vals[0]
+            dirs.append(f"the {names[0]} {verb} marginally by {v}" if small else f"the {names[0]} {verb} {v}")
+        elif len({v for v, _ in vals}) == 1:
+            dirs.append(f"the {_names(names)} {verb} {vals[0][0]} each")
         else:
-            big = [(n, _fig(p)[0]) for n, p in g if not _fig(p)[1]]
-            small = [(n, _fig(p)[0]) for n, p in g if _fig(p)[1]]
-            if big:
-                vals = [v for _, v in big]
-                if len(big) == 1: cl.append(f"the {big[0][0]} {verb} {vals[0]}")
-                elif len(set(vals)) == 1: cl.append(f"the {_names([n for n, _ in big])} {verb} {vals[0]} each")
-                else: cl.append(f"the {_names([n for n, _ in big])} {verb} {_names(vals)}, respectively")
-            for n, v in small:
-                cl.append(f"the {n} {verb} marginally by {v}")
-        # same direction, later clauses: "followed by the X, which <verb> ..." (history frame, 45 of 100 finals)
-        out = cl[0]
-        for c2 in cl[1:]:
-            m = re.match(r"the (.+?) ((?:rose|fell) .*)", c2)
-            out += f", followed by the {m.group(1)}, which {m.group(2)}" if m else f", and {c2}"
-        dirs.append(out)
+            dirs.append(f"the {_names(names)} {verb} {_names([v for v, _ in vals])}, respectively")
     s = ", while ".join(dirs) + "."
     return s[0].upper() + s[1:]
 

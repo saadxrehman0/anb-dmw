@@ -853,9 +853,10 @@ Asia:
 
 ### F5. An index that moved 0.05% or less
 1. IF an index's move, rounded once to 2 decimals, is 0.05% or less and not 0.00%: show it with 2
-   decimals and the word "marginally", in its own clause: "<verb> marginally by 0.02%" (for example
-   "the Dow Jones fell marginally by 0.01%"). It is not merged into an "x% and y%, respectively"
-   list. Keep all indices.
+   decimals. IF it is the only index in its direction: "<verb> marginally by 0.01%" (history 23 Jul:
+   "while the Dow Jones dropped marginally by 0.01%"). IF it shares its direction with others: it
+   stays in the shared list, no "marginally" (history 3 Dec: "fell 0.4% and 0.04%, respectively").
+   Keep all indices.
 2. IF it moved exactly 0.00%: it "was flat".
 - Never print 0.0%. No dropping, no "mostly".
 - History: 12 finals print a 2-decimal move (3 of them 0.05%); 5 use "marginally".
