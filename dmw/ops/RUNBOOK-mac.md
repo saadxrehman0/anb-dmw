@@ -37,3 +37,16 @@ python3 dmw/ops/preflight.py mac --build  # after setup changes: full 10 Dec reb
 - No PowerPoint step here: slides 4-5 and PDFs are the PC's.
 - Segoe UI is a Windows font: Mac renders the decks with a fallback; the PC's PDFs are the ones that count.
 - yfinance needs the Mac's network; Yahoo rate limits (HTTP 429) a run that calls it too often.
+
+## Finish step on the Mac (finish_decks_mac.py, tested 10 Dec 2026 on PowerPoint for Mac 16.115.3)
+Mac version of the PC's `finish_decks.py`: same arguments, same result (Technicals after slide 3, .pptx and PDF).
+```
+python3 dmw/output/finish_decks_mac.py <out>/en.pptx dmw/audit/data/<market>/dmw-technicals-en.pptx <out>/final
+python3 dmw/output/finish_decks_mac.py <out>/ar.pptx dmw/audit/data/<market>/dmw-technicals-ar.pptx <out>/final
+```
+- Use `-` for the Technicals file if there is none: slides 4-5 are left out and the script says so.
+- PowerPoint for Mac's AppleScript has no InsertFromFile, so each Technicals slide is copied and pasted.
+  The script saves the clipboard and puts it back afterwards. Don't use PowerPoint while it runs, about 5 s a deck.
+- It works in `~/Library/Group Containers/UBF8T346G9.Office/claude-work/finish-stage`, so PowerPoint asks for no file
+  access. Presentations you already have open are left alone.
+- Needs Automation permission for the terminal to control PowerPoint, which macOS asks for once.
