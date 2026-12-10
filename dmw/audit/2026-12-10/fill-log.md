@@ -2,10 +2,7 @@
 
 Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
 
-Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
- Tadawul Dividends Calendar (Main, Nomu), General Assembly Calendar (Main, Nomu), Corporate Actions (Main, Nomu);
- Argaam calendar (marketid 3); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar;
- investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time).
+Reads 9 Dec 2026 evening PKT (EN) and 10 Dec 2026 00:12-00:15 PKT (AR), built-in browser, one page each: Tadawul issuer calendars (Main and Nomu, site in English and in Arabic), Argaam calendar marketid 3 (EN and AR), GASTAT release calendar, IMF DSBB SAU advance release calendar, investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time). Typed from the pages as read; nothing computed.
 
 Sector ties on the printed 1D %: none.
 
@@ -187,7 +184,7 @@ Sector ties on the printed 1D %: none.
 | Slide 3 companies | s3.tasi.r32c8.0 | -2.9% | B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp |
 | Slide 3 companies | s3.tasi.r32c9.0 | 4.9 | E1.1 volume (Companies List); B4.4 scaling to mn is house format |
 | Slide 3 companies | s3.tasi.r32c10.0 | 49.6 | E1.1 value traded (Companies List); scaling to SAR mn is house format |
-| TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. The Food & Beverages sector was the top laggard, falling 2.1%. Among the top decliners, Saudi Cable Co. (SCACO AB) fell 3.8%, followed by Methanol Chemicals Co. (CHEMANOL AB) and Flynas Co. (FLYNAS AB), which decreased 3.2% and 3.0%, respectively. (Tadawul) | E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); B4.4 points and value change from TASI CSV. History DB (100 editions): sector frame "The X sector was the top gainer/laggard, <E3 sector verb> Y%." (Tadawul sector name), names Long Name + (Bloomberg ticker) 100/100, credit "(Tadawul)" 99/100 |
+| TASI bullet | s1.news.r2c0.p1.0 | TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. The Food & Beverages sector was the top laggard, falling 2.1%. Among the top decliners, Saudi Cable Co. (SCACO AB) fell 3.8%, followed by Methanol Chemicals Co. (CHEMANOL AB) and Flynas Co. (FLYNAS AB), which decreased 3.2% and 3.0%, respectively. (Tadawul) | E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)" |
 | Charts | s1.chart1 | (SVG chart) | A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026 |
 | Charts | s1.chart2 | (empty) | TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source) |
 | Charts | s3.chart1 | (SVG chart) | A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector |
@@ -221,6 +218,34 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Rates | s3.global.r20c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
 | Slide 3 Rates | s3.global.r20c3.0 | 2 bps | vs 30 Nov (last of previous month), bps |
 | Slide 3 Rates | s3.global.r20c4.0 | (41) bps | vs 31 Dec 2025, bps |
+| Slide 3 International | s3.markets.r2c1.0 | 4,682.5 | yfinance ^990100-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r2c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r2c4.0 | 5.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r3c1.0 | 1,489.8 | yfinance ^891800-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r3c2.0 | 0.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r3c4.0 | 6.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r4c1.0 | 7,258.1 | yfinance ^GSPC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r4c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r4c4.0 | 6.0% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r5c1.0 | 24,063.4 | yfinance ^IXIC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r5c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r5c4.0 | 3.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r2c1.0 | 81.8 | yfinance CL=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r2c2.0 | -0.6% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r2c3.0 | -0.7% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r2c4.0 | 42.4% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r3c1.0 | 87.6 | yfinance BZ=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r3c2.0 | -3.5% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r3c3.0 | -8.4% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r3c4.0 | 43.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r4c1.0 | 3.7 | yfinance NG=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r4c2.0 | 2.4% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r4c3.0 | 9.2% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r4c4.0 | 0.2% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r10c1.0 | 17.7 | yfinance SB=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r10c2.0 | 0.6% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r10c3.0 | -5.3% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r10c4.0 | 17.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
@@ -246,7 +271,7 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Regional | s3.markets.r24c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r24c4.0 | -11.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
-| Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary) |
+| Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 Eligibility for Cash Dividend, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); Tadawul issuer calendar (Nomu); Argaam agrees (ALRASHEED) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |
 | Event calendar | s2.flow.r9c0.0 | Tadawul | B4.8 source line names the sources used |
 | Economic calendar | (left out) |  | L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2) |

@@ -103,37 +103,22 @@ for key, rr, what in blocks:
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
 
-# ---------- slide 1: TASI bullet (E2, E3, B4.4) ----------
-def band(x):
-    a = abs(float(pct(x)[:-1]))
-    return 0 if a < 1 else 1 if a < 5 else 2 if a < 9.5 else 3
-FIRST = [('edged up', 'edged down'), ('rose', 'fell'), ('jumped', 'slumped'), ('surged', 'plunged')]
-WHICH = [('inched up', 'inched down'), ('increased', 'decreased'), ('climbed', 'dropped'), ('soared', 'tumbled')]
-d = pt[0]; dn = 1 if float(pct(d)[:-1]) < 0 else 0
+# ---------- slide 1: TASI bullet (E2, E3, B4.4): dmw/lib/tasi_bullet.py, shared with the Arabic build ----------
+import tasi_bullet as tb
 pts = TS[M][0] - g['last_before'](TS, M)
-open_s = f"TASI {FIRST[band(d)][dn]} {pct(abs(d))} ({num(pts, 1)} points) to close at {num(TS[M][0], 2)}."
-vchg = pt[3]
-val_s = f"Trading value {'increased' if vchg >= 0 else 'decreased'} by {pct(abs(vchg))} compared with the previous session."
+dn = tb.direction(dict(pct=pt[0], pts=pts))
 lag = dd['losers' if dn else 'gainers'][:3]
 CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
-cp = [full_chg(x) for x in lag]; nm = [f"{CO[x[0]]['Long Name - English']} ({CO[x[0]]['Bloomberg Ticker']})" for x in lag]  # history: Long Name + (ticker), 100 of 100
-b0, b1, b2 = (band(x) for x in cp)
-if b1 == b2:
-    comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} {FIRST[b0][dn]} {pct(abs(cp[0]))}, followed by {nm[1]} and {nm[2]}, which {WHICH[b1][dn]} {pct(abs(cp[1]))[:-1]}% and {pct(abs(cp[2]))}, respectively."
-else:
-    comp = f"Among the top {'decliners' if dn else 'gainers'}, {nm[0]} and {nm[1]} {FIRST[b0][dn]} {pct(abs(cp[0]))} and {pct(abs(cp[1]))}, respectively, followed by {nm[2]}, which {WHICH[b2][dn]} {pct(abs(cp[2]))}."
-SECF = [('edging up', 'edging down'), ('rising', 'falling'), ('jumping', 'slumping'), ('surging', 'plunging')]
-lead = (bot if dn else top); tied = [z for z in lead if pct(z[2]) == pct(lead[0][2])]
-role = 'top laggard' if dn else 'top gainer'
-if len(tied) == 1:
-    sec_s = f"The {tied[0][0]} sector was the {role}, {SECF[band(tied[0][2])][dn]} {pct(abs(tied[0][2]))}."
-else:
-    sec_s = f"The {' and '.join(z[0] for z in tied)} sectors were the {role}s, {SECF[band(tied[0][2])][dn]} {pct(abs(tied[0][2]))}."
-bullet = f"{open_s} {val_s} {sec_s} {comp} (Tadawul)"
+SCODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", v).group(1): k for k, v in SEC.items()}
+lead = bot if dn else top
+TB = dict(pct=pt[0], pts=pts, close=TS[M][0], vchg=pt[3],
+          sectors=[(z[0], SCODE[z[0]], z[2]) for z in lead],
+          comps=[(CO[x[0]]['Long Name - English'], x[0], CO[x[0]]['Bloomberg Ticker'], full_chg(x)) for x in lag])
+json.dump(TB, open(f'{OUT}/tasi-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)   # the Arabic build reads this (K2: same figures)
+bullet = tb.en(TB)
 fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
-     'E3 opening + trading value sentence + company sentence; E2 3 decliners from Top Laggards - Companies (slide 3); '
-     'B4.4 points and value change from TASI CSV. History DB (100 editions): sector frame "The X sector was the top '
-     'gainer/laggard, <E3 sector verb> Y%." (Tadawul sector name), names Long Name + (Bloomberg ticker) 100/100, credit "(Tadawul)" 99/100')
+     'E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from '
+     'Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)"')
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
@@ -142,7 +127,7 @@ LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN ite
 fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector')
 
 # ---------- slide 3 global tables: A2.4 Saad's Excel ----------
-gl = sorted(k for k in json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1)) if k.startswith(('s3.markets.', 's3.global.')))
+gl = sorted(s['id'] for s in D['slots'] if s['id'].startswith(('s3.markets.', 's3.global.')) and not s.get('kind', '').startswith('Static'))   # all value slots, from the template
 for k in gl: E[k] = 'TK'
 LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.global', 'TK',
             "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
@@ -172,6 +157,25 @@ for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
     fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), 'vs 8 Dec, bps, rounded once')
     fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), 'vs 30 Nov (last of previous month), bps')
     fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), 'vs 31 Dec 2025, bps')
+# US, MSCI and 4 commodity rows from yfinance on Saad's Mac (Saad 10 Dec 2026 07:07 PKT: "all that are on yfinance and
+# match the history"). Check: every Yahoo close 25 Nov-8 Dec is within 0.05 of the CSV (Yahoo prints MSCI World at 1 dp; MSCI EM: Yahoo gave 9 Dec only;
+# its 8 Dec close matched the CSV in the 9 Dec 11:20 PM coverage check). Bases from the CSV: 8 Dec, 30 Nov (MTD), 31 Dec 2025.
+# Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
+YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows']
+def csvser(f, col):
+    return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
+def lastb(S, d): return S[max(x for x in S if x < d)]
+for tkr, f_, col, slot, mtd in (('^990100-USD-STRD', 'Global indices', 'MSCI World', 's3.markets.r2', 0), ('^891800-USD-STRD', 'Global indices', 'MSCI EM', 's3.markets.r3', 0),
+                                ('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0),
+                                ('CL=F', 'Commodities', 'WTI', 's3.global.r2', 1), ('BZ=F', 'Commodities', 'Brent', 's3.global.r3', 1),
+                                ('NG=F', 'Commodities', 'Nat Gas', 's3.global.r4', 1), ('SB=F', 'Commodities', 'Sugar', 's3.global.r10', 1)):
+    S = csvser(f_, col); y = YU[tkr]
+    assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
+    v = y['2026-12-09']; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
+    fill(area, f'{slot}c1.0', num(v, 1), f'yfinance {tkr} Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec')
+    fill(area, f'{slot}c2.0', pct((v / lastb(S, '2026-12-09') - 1) * 100), 'close / CSV 8 Dec close - 1, rounded once')
+    if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, '2026-12-01') - 1) * 100), 'close / CSV 30 Nov close - 1 (history MTD base), rounded once')
+    fill(area, f'{slot}c4.0', pct((v / lastb(S, '2026-01-01') - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
 YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}
@@ -182,47 +186,43 @@ for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20),
     fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once')
     fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
 
-# ---------- calendars (L1, L2, L3) ----------
-CAL = """Reads, 9 Dec 2026 evening PKT, built-in browser, one page each:
- Tadawul Dividends Calendar (Main, Nomu), General Assembly Calendar (Main, Nomu), Corporate Actions (Main, Nomu);
- Argaam calendar (marketid 3); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar;
- investing.com economic calendar (US + Saudi Arabia, 10 Dec 2026, US Eastern time)."""
-# Event calendar: one row on 10 Dec (Nomu 9601 eligibility SAR 2.00; Argaam agrees: ALRASHEED)
-fill('Event calendar', 's2.flow.r6c0.0', '10-Dec-26', 'History DB: dd-Mmm-yy on 652 of 654 calendar rows')
-fill('Event calendar', 's2.flow.r6c1.0', 'Mohammed Hadi Al Rasheed and Partners Co.', 'L2.1 cash dividend eligibility, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary)')
-fill('Event calendar', 's2.flow.r6c2.0', 'Eligibility for Cash Dividend (SAR 2.00/sh)', 'History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286)')
-fill('Event calendar', 's2.flow.r9c0.0', 'Tadawul', 'B4.8 source line names the sources used')
-# Economic calendar: 5 rows in release-time order (L3.5)
-ECON = [  # (slot row, source name, release time, prior, estimate, rule)
-    ('r13', 'KSA Industrial Production YoY', '9:00 Riyadh (01:00 US Eastern)', '-10.9%', '-', 'L3.2 GASTAT + IMF ARC both 10 Dec; series in history; L3.6 Prior = Sep first print, Estimate "-"'),
-    ('r14', 'US Core CPI (MoM)', '08:30 ET, 3 stars', '0.3%', '0.2%', 'L3.1 3-star, series in history (US Core CPI (MoM))'),
-    ('r15', 'US CPI (YoY)', '08:30 ET, 3 stars', '3.7%', '3.7%', 'L3.1 3-star, series in history (US CPI (YoY))'),
-    ('r15b', 'US Initial Jobless Claims', '08:30 ET, 3 stars', '181.0K', '192.0K', 'L3.1 3-star, series in history (US Initial Jobless Claims); B4.2 1 dp on source 181K / 192K'),
-    ('r15c', 'US 30-Year Bond Auction', '13:00 ET, 3 stars', '5.4%', '-', 'L3.1 3-star, series in history (US 30-Year Bond Auction); B4.2 1 dp on source 5.441%; Estimate "-": history shows "-" on all 42 auction rows'),
-]
-LOG.append(('Economic calendar', '(left out)', '', 'L3.1: CPI (MoM) (Nov) is 3-star but its series is not in the history; '
-            'Saudi Thomson Reuters IPSOS PCSI (1 star) not in the history series list (L3.2)'))
-for rid, name, when, prior, est, rule in ECON:
-    fill('Economic calendar', f's2.flow.{rid}c0.0', '10-Dec-26', 'History DB: dd-Mmm-yy (652 of 654)')
-    fill('Economic calendar', f's2.flow.{rid}c1.0', name, f'History DB: "US"/"KSA" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); {when}')
-    fill('Economic calendar', f's2.flow.{rid}c3.0', prior, rule)
-    if est is None: tk('Economic calendar', f's2.flow.{rid}c4.0', 'B4.3 no source number: investing.com shows no forecast (L3.6 "-" is for Saudi rows only)')
-    else: fill('Economic calendar', f's2.flow.{rid}c4.0', est, rule)
+# ---------- calendars (L1, L2, L3): rows as read, saved in calendar-extract.json ----------
+CX = json.load(open(A + 'calendar-extract.json'))
+CAL = CX['source']
+EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+cal_date = lambda iso: f"{iso[8:10]}-{EN_MON[int(iso[5:7]) - 1]}-{iso[2:4]}"          # History DB: dd-Mmm-yy (652 of 654)
+ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['event']) - 3))]
+for rid, r in zip(ev_ids, CX['event']):
+    fill('Event calendar', f's2.flow.{rid}c0.0', cal_date(r['date']), 'History DB: dd-Mmm-yy on 652 of 654 calendar rows')
+    fill('Event calendar', f's2.flow.{rid}c1.0', r['company_en'], f"L2.1 {r['type']}, {r['market']} included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); {r['source']}")
+    fill('Event calendar', f's2.flow.{rid}c2.0', f"{r['type']} (SAR {r['sar_per_share']}/sh)", 'History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286)')
+fill('Event calendar', 's2.flow.r9c0.0', CX['sources_used']['event'], 'B4.8 source line names the sources used')
+ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
+LOG.append(('Economic calendar', '(left out)', '', CX['left_out']))
+for rid, r in zip(ec_ids, CX['economic']):       # L3.5 release-time order, as read
+    fill('Economic calendar', f's2.flow.{rid}c0.0', cal_date(r['date']), 'History DB: dd-Mmm-yy (652 of 654)')
+    fill('Economic calendar', f's2.flow.{rid}c1.0', r['name_en'], f"History DB: \"US\"/\"KSA\" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); {r['time']}")
+    fill('Economic calendar', f's2.flow.{rid}c3.0', r['prior'], r['rule'])
+    fill('Economic calendar', f's2.flow.{rid}c4.0', r['estimate'], r['rule'])
 fill('Slide 1 date', 's1.title.r1c3.0', 'Thursday, December 10, 2026', 'History DB printed_date: Weekday, Month D, YYYY (edition date)')
 fill('Economic calendar', 's2.flow.r16c0.0', 'GASTAT, Investing.com', 'B4.8 sources actually used')
 
-# rows: Event table carries 1 row (delete r7, r8); Economic table 5 rows (add r15b, r15c) (B4.7, L table rule)
-s2 = D['slides'][1]
-s2 = s2.replace(tr('r8') if 's2.flow.r8c0.0' in s2 else '', '', 1)
-s2 = s2.replace(tr('r7'), '', 1)
-r15 = tr('r15')
-s2 = s2.replace(r15, r15 + r15.replace('s2.flow.r15', 's2.flow.r15b') + r15.replace('s2.flow.r15', 's2.flow.r15c'))
+# rows: tables carry exactly the day's rows (B4.7): unused template rows deleted, extra rows cloned from the last one
+s2 = D['slides'][1]; specs = {x['id']: x for x in D['slots']}
+def resize(ids_used, base_ids, cols):
+    global s2
+    for rid in base_ids[len(ids_used):]:
+        if f's2.flow.{rid}c0.0' in s2: s2 = s2.replace(tr(rid), '', 1); D['slots'][:] = [x for x in D['slots'] if not x['id'].startswith(f's2.flow.{rid}c')]
+    last = base_ids[-1]; extra = ids_used[len(base_ids):]
+    if extra:
+        row = tr(last); s2 = s2.replace(row, row + ''.join(row.replace(f's2.flow.{last}', f's2.flow.{x}') for x in extra))
+        for x in extra:
+            for c in cols:
+                sp = dict(specs[f's2.flow.{last}{c}.0']); sp['id'] = f's2.flow.{x}{c}.0'; D['slots'].append(sp)
+tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
+resize(ev_ids[:len(CX['event'])], ['r6', 'r7', 'r8'], ('c0', 'c1', 'c2'))
+resize(ec_ids[:len(CX['economic'])], ['r13', 'r14', 'r15'], ('c0', 'c1', 'c3', 'c4'))
 D['slides'][1] = s2
-specs = {s['id']: s for s in D['slots']}
-for rid in ('r15b', 'r15c'):
-    for c in ('c0', 'c1', 'c3', 'c4'):
-        sp = dict(specs[f's2.flow.r15{c}.0']); sp['id'] = f's2.flow.{rid}{c}.0'; D['slots'].append(sp)
-D['slots'] = [s for s in D['slots'] if not re.match(r's2\.flow\.r[78]c', s['id'])]
 
 out = put(h, D, E)
 # glossary: a TK is shown in yellow on the slide (the template had no TK style)
