@@ -14,7 +14,8 @@ ED=${1:?edition date}; M=${2:?market date}; OUT=${3:?out dir}; LIVE=${4:-}; mkdi
 G=$(python3 -c "import sys; sys.path.insert(0, 'dmw/lib'); import edition; print(edition.dates('$ED', '$M')['glob'])")
 D=dmw/audit/data/$M
 echo "1/6 append market date rows (never overwrites)"; python3 dmw/audit/append.py $M
-if [ "$LIVE" = "--live" ]; then echo "1a yfinance pull, global date $G"; python3 dmw/readers/yahoo_pull.py $G --out $D/yahoo-extract.json
+if [ "$LIVE" = "--live" ]; then echo "1a yfinance pull, global date $G"; python3 dmw/readers/yahoo_pull.py $G --out $D/yahoo-extract.json \
+  || echo "ALERT yfinance pull failed, Yahoo rows skipped (TREE R3.3): rows stay as the CSV has them"
 elif [ -n "$LIVE" ]; then echo "unknown option $LIVE (only --live)"; exit 2; fi
 if [ -f $D/dmw-data-bloomberg.xlsx ]; then echo "1b Bloomberg Excel, global date $G"; python3 dmw/readers/bloomberg_excel.py $D/dmw-data-bloomberg.xlsx $G --market $M --out $D/bloomberg-extract.json; fi
 echo "1c append global rows (fills blanks only)"; python3 dmw/audit/append_global.py $M $G

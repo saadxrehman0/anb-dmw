@@ -533,7 +533,8 @@ Left out, each with its type as the reason on the Left out list:
 14. Sharia compliance reports.
 15. Court cases: a plain hearing or filing update with no ruling and no SAR amount.
 16. Paid press releases (marked as paid or sponsored content on the source), whatever they announce
-    (Saad, 11 Dec 2026 12:03 AM PKT). Reason on the Left out list: "paid press release".
+    (Saad, 11 Dec 2026 12:03 AM PKT). Reason on the Left out list: "paid press release". Tested
+    first, before the exceptions below: a paid name change, rating, sukuk or capital item is still out.
 
 These run in Corporate, as exceptions to the list above:
 1. MSCI and FTSE Russell additions, removals and size moves of Saudi stocks. Example: MSCI

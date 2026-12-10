@@ -44,7 +44,8 @@ for r in rows:
     chg = num(cur - pri, 1)                                                                     # I2.3 from rounded figures
     flip = (cur < 0) != (pri < 0)
     pct = '' if flip else r.get('filing_pct', '')                                              # I2.5
-    fits = flip or not r['prior_sar'] or abs((r['current_sar'] / r['prior_sar'] - 1) * 100 - float(r['filing_pct'])) <= 0.1   # filing's own rounding
+    # filing's own rounding; Tadawul's % divides by the prior's size, so a smaller loss shows as a rise (-40 vs -90: +55.6%)
+    fits = flip or not r['prior_sar'] or abs((r['current_sar'] - r['prior_sar']) / abs(r['prior_sar']) * 100 - float(r['filing_pct'])) <= 0.1
     c = bx.get(f"Consensus|{r['code']}", {}).get('close')
     if c:
         var = (r['current_sar'] / c - 1) * 100 if c > 0 else (r['current_sar'] - c) / c * 100   # I3, signed divisor
