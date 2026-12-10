@@ -1,16 +1,22 @@
-"""10 Dec 2026 audit edition (market date 9 Dec 2026): build the empty DMW EN template copy and fill it.
+"""Build one DMW EN edition: the empty template copy, then the fill (one set of scripts for every edition,
+dates as arguments: Saad 10 Dec 2026 6:44 PM PKT; first written for the 10 Dec 2026 audit edition).
 Rulebook: dmw/decision-tree/TREE.md only. Every fill below names its TREE rule; a slot with no rule
 shows TK and its reason goes to the fill log. Numbers are formatted once by dmw/lib/fmt.py (B4.6).
-Usage: python dmw/audit/2026-12-10-build.py <9 Dec artifact html> <out dir> <charts dir>
-Writes <out>/empty.html (the template: 9 Dec artifact with EDITION cleared and the deleted Event row
-put back), <out>/index.html (10 Dec fill) and dmw/audit/2026-12-10/fill-log.md.
-Inputs: market CSVs (9 Dec rows appended by 2026-12-10-append-0909.py), the 9 Dec Tadawul extracts in
-dmw/audit/data/2026-12-09/, calendar reads listed in CAL below (read 9 Dec evening, built-in browser)."""
+Usage: python dmw/audit/build.py <template html> <out dir> <charts dir> <edition date> <market date>
+Writes <out>/empty.html (the template with EDITION cleared and the deleted Event row put back),
+<out>/index.html (the fill) and dmw/audit/<edition date>/fill-log.md.
+Inputs: market CSVs (market date rows appended by append.py), the edition's saved reads in
+dmw/audit/data/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
+Bloomberg Excel), the previous session's Detailed Daily closes in dmw/audit/data/<previous session>/.
+Dates: dmw/lib/edition.py (global date = last weekday before the edition; F1 US and Asia sessions)."""
 import sys, re, json, csv, base64, datetime as dt
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 BASE, OUT, CH = sys.argv[1:4]
-M = dt.date(2026, 12, 9)
-A = 'dmw/audit/data/2026-12-09/'
+import edition as edn, subprocess
+DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M, G = DT['edition'], DT['market'], DT['glob']
+A = f'dmw/audit/data/{M}/'
+ylast = lambda d: dt.date(d.year - 1, 12, 31)
+LOGDIR = f'dmw/audit/{ED}'; __import__('os').makedirs(LOGDIR, exist_ok=True)
 f = lambda s: float(s.replace(',', '').replace('%', '').strip())
 E, LOG = {}, []          # EDITION map; log rows (area, slot(s), value, rule or TK reason)
 def fill(area, slot, val, rule):
@@ -42,8 +48,9 @@ T, N = series('TASI'), series('Nomu')
 assert M in T and M in N
 dd = json.load(open(A + 'detailed-daily-extract.json'))
 # Company % change, rounded once (B4.6, Saad 9 Dec 2026 11:08 PM): close / previous session close - 1 at full precision,
-# previous close from the 8 Dec Detailed Daily report. Must tie to Tadawul's printed 2 dp, else stop.
-PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open('dmw/audit/data/2026-12-08/detailed-daily-close-extract.csv'))}
+# previous close from the previous session's Detailed Daily report. Must tie to Tadawul's printed 2 dp, else stop.
+P = max(d for d in T if d < M)
+PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(f'dmw/audit/data/{P}/detailed-daily-close-extract.csv'))}
 def full_chg(row):
     v = (f(row[2]) / PREV[row[0]] - 1) * 100
     assert abs(round(v, 2) - f(row[3])) < 0.0051, f'{row[1]}: computed {v:.4f}% does not tie to printed {row[3]}'
@@ -99,7 +106,7 @@ for key, rr, what in blocks:
         area = 'Slide 3 companies'
         fill(area, f's3.tasi.r{r}c6.0', name, f'A2.1/E1.1 {what}; H5.1 trading name as printed')
         fill(area, f's3.tasi.r{r}c7.0', num(f(close), 1), 'B4.2 slide 3 Last Close 1 dp')
-        fill(area, f's3.tasi.r{r}c8.0', pct(full_chg(row)), 'B4.6 close / 8 Dec close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
+        fill(area, f's3.tasi.r{r}c8.0', pct(full_chg(row)), f'B4.6 close / {edn.short(P)} close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
 
@@ -124,21 +131,20 @@ fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
 import global_bullet as gbl
 GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
 GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
-GB = dict(us_day='Wednesday', us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')],
-          asia=[('CSI 300', GV['CSI 300']), ('Nikkei 225', GV['Nikkei 225']), ('MSCI Asia Pacific', GV['MSCI AC Asia Pacific'])],
-          asia_day=gbl.asia_day('2026-12-10'), ledes=GL)   # F4.3: Hang Seng -0.02% odd one out, MSCI AP up with the two -> swapped
+GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
+          asia=gbl.asia_pick(GV), asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
 gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
 gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
-        + gbl.check_asia_sentence(gtxt, '2026-12-10') + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
+        + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
 assert not gerr, gerr
 json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
 fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
-     'F1.3 prior US close + Asia morning; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
+     f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
      'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), 'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to 9 Dec 2026')
+fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), f'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to {M}')
 LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source)'))
 fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector')
 
@@ -152,14 +158,15 @@ LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.glob
 fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
 fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
 fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
-# International rows whose 9 Dec session had closed at the read (Saad 9 Dec 2026 11:40 PM); US and MSCI rows stay TK until their close.
+# International rows from Yahoo whose session had closed at the read (Saad 9 Dec 2026 11:40 PM); rows not in the extract stay TK for the Excel.
 YI = json.load(open(A + 'yahoo-international-extract.json'))['rows']
 GI = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Global indices.csv', encoding='utf-8'))}
 GB = lambda col, d: float(next(GI[x][col] for x in sorted(GI, reverse=True) if x <= d and GI[x][col]))
 for col, row in (('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11)):
-    y = YI[col]; c8 = GB(col, dt.date(2026, 12, 8)); c31 = GB(col, dt.date(2025, 12, 31))
-    fill('Slide 3 International', f's3.markets.r{row}c1.0', num(y['close'], 1), f'Yahoo {y["symbol"]} close 9 Dec (session closed); B4.2 1 dp')
-    fill('Slide 3 International', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1, rounded once')
+    if col not in YI: continue
+    y = YI[col]; c8 = GB(col, G - dt.timedelta(days=1)); c31 = GB(col, ylast(G))
+    fill('Slide 3 International', f's3.markets.r{row}c1.0', num(y['close'], 1), f'Yahoo {y["symbol"]} close {edn.short(G)} (session closed); B4.2 1 dp')
+    fill('Slide 3 International', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill('Slide 3 International', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last 2025 close - 1, rounded once')
 # Interest Rates, SOFR 3M/6M = FRED SOFR90DAYAVG/SOFR180DAYAVG (equal to the CSV on all 1,731 shared days; Saad 9 Dec 2026).
 # History format: Last Close 2 dp; changes in bps, whole numbers, negatives in brackets, e.g. "(12) bps".
@@ -168,11 +175,12 @@ def bps(x):
     v = num(x, 0)
     return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
 for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
-    v = float(FR['2026-12-09'][col]); p = float(FR['2026-12-08'][col]); m = float(FR['2026-11-30'][col]); y = float(FR['2025-12-31'][col])
-    fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} 9 Dec; history: 2 dp')
-    fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), 'vs 8 Dec, bps, rounded once')
-    fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), 'vs 30 Nov (last of previous month), bps')
-    fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), 'vs 31 Dec 2025, bps')
+    fb = lambda d: max(k for k in FR if k < str(d) and FR[k].get(col))       # last FRED day before d
+    v = float(FR[str(G)][col]); p = float(FR[fb(G)][col]); m = float(FR[fb(G.replace(day=1))][col]); y = float(FR[fb(dt.date(G.year, 1, 1))][col])
+    fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} {edn.short(G)}; history: 2 dp')
+    fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), f'vs {fb(G)}, bps, rounded once')
+    fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), f'vs {fb(G.replace(day=1))} (last of previous month), bps')
+    fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), f'vs {fb(dt.date(G.year, 1, 1))}, bps')
 # US, MSCI and 4 commodity rows from yfinance on Saad's Mac (Saad 10 Dec 2026 07:07 PKT: "all that are on yfinance and
 # match the history"). Check: every Yahoo close 25 Nov-8 Dec is within 0.05 of the CSV (Yahoo prints MSCI World at 1 dp; MSCI EM: Yahoo gave 9 Dec only;
 # its 8 Dec close matched the CSV in the 9 Dec 11:20 PM coverage check). Bases from the CSV: 8 Dec, 30 Nov (MTD), 31 Dec 2025.
@@ -187,24 +195,27 @@ def csvser(f, col):
     return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
 def lastb(S, d): return S[max(x for x in S if x < d)]
 for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0)):
+    if tkr not in YU: continue
     S = csvser(f_, col); y = YU[tkr]
     assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
-    v = y['2026-12-09']; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
-    fill(area, f'{slot}c1.0', num(v, 1), f'yfinance {tkr} Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec')
-    fill(area, f'{slot}c2.0', pct((v / lastb(S, '2026-12-09') - 1) * 100), 'close / CSV 8 Dec close - 1, rounded once')
-    if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, '2026-12-01') - 1) * 100), 'close / CSV 30 Nov close - 1 (history MTD base), rounded once')
-    fill(area, f'{slot}c4.0', pct((v / lastb(S, '2026-01-01') - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
+    v = y[str(G)]; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
+    fill(area, f'{slot}c1.0', num(v, 1), f'yfinance {tkr} Close {edn.short(G)}; B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day')
+    fill(area, f'{slot}c2.0', pct((v / lastb(S, str(G)) - 1) * 100), 'close / CSV previous close - 1, rounded once')
+    if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, str(G.replace(day=1))) - 1) * 100), 'close / CSV last close of previous month - 1 (history MTD base), rounded once')
+    fill(area, f'{slot}c4.0', pct((v / lastb(S, f'{G.year}-01-01') - 1) * 100), 'close / CSV last close of previous year - 1, rounded once')
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
 YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}
 for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24)):
-    y = YR[col]; c8 = float(RG[dt.date(2026, 12, 8)][col]); c31 = float(RG[dt.date(2025, 12, 31)][col])
+    if col not in YR: continue
+    rb = lambda d: float(RG[max(k for k in RG if k <= d and RG[k][col])][col])
+    y = YR[col]; c8 = rb(G - dt.timedelta(days=1)); c31 = rb(ylast(G))
     assert abs(y['prev'] - c8) < 0.06, (col, y['prev'], c8)
-    fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close 9 Dec; B4.2 1 dp')
-    fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once')
-    fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
+    fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close {edn.short(G)}; B4.2 1 dp')
+    fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV previous close - 1 (= source prev close), rounded once')
+    fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
-# ---------- slide 3: Saad's Bloomberg Excel (A2.4), given 10 Dec 2026 09:06 PKT ("dmw data.xlsx") ----------
+# ---------- slide 3: Saad's Bloomberg Excel (A2.4), saved as dmw-data-bloomberg.xlsx in the edition's data folder ----------
 # Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
 # Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
 import openpyxl
@@ -251,7 +262,7 @@ for rid, r in zip(ec_ids, CX['economic']):       # L3.5 release-time order, as r
     fill('Economic calendar', f's2.flow.{rid}c1.0', r['name_en'], f"History DB: \"US\"/\"KSA\" prefix, period dropped (259 of 265); KSA rows before US rows (28 of 28); {r['time']}")
     fill('Economic calendar', f's2.flow.{rid}c3.0', r['prior'], r['rule'])
     fill('Economic calendar', f's2.flow.{rid}c4.0', r['estimate'], r['rule'])
-fill('Slide 1 date', 's1.title.r1c3.0', 'Thursday, December 10, 2026', 'History DB printed_date: Weekday, Month D, YYYY (edition date)')
+fill('Slide 1 date', 's1.title.r1c3.0', edn.long_date(ED), 'History DB printed_date: Weekday, Month D, YYYY (edition date)')
 fill('Economic calendar', 's2.flow.r16c0.0', 'GASTAT, Investing.com', 'B4.8 sources actually used')
 
 # rows: tables carry exactly the day's rows (B4.7): unused template rows deleted, extra rows cloned from the last one
@@ -276,18 +287,20 @@ out = put(h, D, E)
 out = out.replace("el.textContent=v==null?'':String(v);", "el.textContent=v==null?'':String(v);el.style.background=String(v)==='TK'?'#FFFF00':'';")
 out = out.replace("function signColor(v){const t=String(v).trim();", "function signColor(v){const t=String(v).trim();if(t==='TK')return SIGN.zero;")
 assert out.count("'#FFFF00'") == 1 and out.count("if(t==='TK')") == 1
-out = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', '/* 10 Dec 2026 edition (market date 9 Dec 2026), audit fill from TREE.md only. Log: dmw/audit/2026-12-10/fill-log.md */', out, flags=re.S)
-out = out.replace('<title>DMW EN template, slides 1 to 3</title>', '<title>DMW EN, 10 Dec 2026 audit edition</title>')
+TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
+out = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', f'/* {TITLE} edition (market date {M}), fill from TREE.md only. Log: {LOGDIR}/fill-log.md */', out, flags=re.S)
+out = out.replace('<title>DMW EN template, slides 1 to 3</title>', f'<title>DMW EN, {TITLE} edition</title>')
 out = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="A page-accurate web version of the first three pages of a daily equity market report in English, filled for one edition. Cards, index performance, sector and company tables, charts and calendars carry values; slots the rulebook does not cover show TK in yellow. Hover a cell to read its slot spec.">', out)
 open(f'{OUT}/index.html', 'w').write(out)
 
 # ---------- log ----------
-L = ['# 10 Dec 2026 audit edition: fill log', '', 'Market date 9 Dec 2026. Rulebook: TREE.md (main, c5eb0f3), plus the history DB where Saad asked (9 Dec 11 PM PKT). '
+REV = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'dmw/decision-tree/TREE.md'], capture_output=True, text=True).stdout.strip()
+L = [f'# {TITLE} edition: fill log', '', f'Market date {M}; global date {G}. Rulebook: TREE.md ({REV}), plus the history DB where Saad asked (9 Dec 11 PM PKT). '
      'Each slot: value and the TREE rule or history count it follows, or TK and why.', '', CAL, '',
      f'Sector ties on the printed 1D %: {ties or "none"}.', '', '| Area | Slot | Value | Rule |', '|---|---|---|---|']
 for a, s, v, r in LOG:
     v = v if not v.startswith('data:') else '(SVG chart)'
     L.append(f'| {a} | {s} | {v.replace("|", "/")} | {r.replace("|", "/")} |')
-open('dmw/audit/2026-12-10/fill-log.md', 'w').write('\n'.join(L) + '\n')
+open(f'{LOGDIR}/fill-log.md', 'w').write('\n'.join(L) + '\n')
 print(f'{len(E)} slots set ({sum(1 for v in E.values() if v == "TK")} TK); log rows {len(LOG)}')
 print(bullet)
