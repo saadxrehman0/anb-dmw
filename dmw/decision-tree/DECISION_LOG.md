@@ -825,3 +825,8 @@ biggest up and down move has no rule: the bullet is TK.
 - K7: companies.csv updated daily from Indices Performance Key Constituents (dmw/data/update_companies.py).
 - K5: live templates in dmw/templates/; sector short names copied to dmw/data/sector_short_names.csv.
 - Consensus (I3): from Saad's Bloomberg Excel; its layout waits for the first Excel that carries it.
+
+## 10 Dec 2026 9:29 PM PKT: reads, Reuters, PDFs
+- F6: Claude reads each page itself (option a); every read is saved with dmw/readers/save_extract.py (R3.5).
+- F2: Reuters lede from Gmail: tradingday@thomsonreuters.com and morningbid@thomsonreuters.com (Saad allowed the Gmail search).
+- U2: PowerPoint is on the office PC; dmw/output/finish_decks.py inserts the Technicals slides and saves PPTX + PDF (not yet run there).

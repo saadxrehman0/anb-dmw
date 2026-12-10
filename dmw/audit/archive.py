@@ -43,8 +43,10 @@ for f in sorted(os.listdir(D)):
         d = json.load(open(p, encoding='utf-8'))
         note = ' '.join(str(d.get(k, '')) for k in NOTE_KEYS if isinstance(d, dict) and k in d) if isinstance(d, dict) else ''
         src, page, t = meta(note or f)
+        if isinstance(d, dict) and d.get('page'):       # saved by dmw/readers/save_extract.py: explicit fields
+            page, t = d['page'], d.get('time_read', t)
         for item, v in leaves(d):
-            if item.split('.')[0].split('[')[0] in NOTE_KEYS:
+            if item.split('.')[0].split('[')[0] in NOTE_KEYS + ('page', 'time_read', 'machine'):
                 continue
             rows.append((f, src, page, t, item, '' if v is None else v))
     elif f.endswith('.csv'):

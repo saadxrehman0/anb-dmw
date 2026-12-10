@@ -159,6 +159,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 3. A script that drives Chrome is the fallback when the built-in browser cannot open a page.
 4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
    refuses that step and messages Saad.
+5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
+   saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
+   read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
 
 ---
 
@@ -799,8 +802,10 @@ Sector:
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
-1. Reuters newsletters in Gmail (Trading Day and Morning Bid only; exact sender addresses read
-   from Saad's Gmail at the first office-PC test).
+1. Reuters newsletters in Saad's Gmail, read with the Gmail connector: Trading Day
+   (tradingday@thomsonreuters.com, US close) and Morning Bid (morningbid@thomsonreuters.com, Asia),
+   the newest of each after the US close (senders seen in Saad's Gmail, 10 Dec 2026). The lede is
+   copied word for word and saved with dmw/readers/save_extract.py.
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
    first), with the lede copied word for word and compared with the Reuters text (the Asia
    sentence then takes the house form below). It is still Reuters text,
