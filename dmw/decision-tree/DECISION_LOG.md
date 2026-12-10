@@ -848,3 +848,4 @@ biggest up and down move has no rule: the bullet is TK.
 
 - 10 Dec 2026 11:25 PM PKT (Saad, card): a source figure that differs from a filled CSV cell no longer stops the run. The cell is kept, the rest is written, and the difference is posted in the chat. Why: at 7:15 nobody can fix a stop (9 Dec Nasdaq 0.002 and FTSE 0.03 gaps stopped the Mac test).
 - 10 Dec 2026 11:19 PM PKT (Saad): results day = any result found by any news check up to 10:15; a result filed after 10:15 goes to the next edition. Files and changes come through the project chat.
+- 11 Dec 2026 12:03 AM PKT (Saad): paid press releases are not news (C1 out list item 16). Found in the first live news test (Alistithmar Capital rename, Argaam paid release).
