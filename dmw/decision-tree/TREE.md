@@ -140,13 +140,14 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
    messages Saad. The other stages carry on; that stage's section is TK and listed.
 
-### R3. Browser: Chrome only
-1. The run uses Google Chrome only: Claude in Chrome, and scripts that drive Chrome. No other
-   browser (Microsoft Edge included) is ever used.
-2. IF a step would open any other browser: the run refuses that step and messages Saad.
-3. Reuters (newsletter copies and quote pages) goes through Claude in Chrome. Every other
-   source (Tadawul, Argaam, Yahoo, Investing.com, official sites) goes through a script that
-   drives Chrome.
+### R3. Browser: the built-in browser first
+1. Primary: the Claude app's built-in browser on the office PC, one page at a time (Saad,
+   10 Dec 2026: it has worked fine through the 9 and 10 Dec audits). Tadawul, Argaam, Yahoo,
+   Investing.com and the official sites are read there.
+2. Reuters (newsletter copies and quote pages) goes through Claude in Chrome.
+3. A script that drives Chrome is the fallback when the built-in browser cannot open a page.
+4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
+   refuses that step and messages Saad.
 
 ---
 
@@ -390,6 +391,8 @@ Cut: the run does not do this.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
    Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
+   Vol (mn) and Val (SAR mn) on slide 3 are one decimal too, so a volume under 50,000 shares
+   shows 0.0 (history DB: 13 company rows printed 0.0, none printed more decimals; Saad, 10 Dec 2026).
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
    consensus variance (I3), company % change (below), and the TASI, Nomu and sector figures below.

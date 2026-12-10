@@ -760,3 +760,8 @@ in Arabic, as printed, matched by index code. 9 Dec: 10 of 10 rows.
 Saad: mimic the EN steps on Tadawul and Argaam in Arabic; slide 1 date changes daily like EN; calendar
 dates are Claude's call; event/company wording from Argaam AR, else translate as history usually does and
 test against it; charts translated; K figures yes. Written into TREE "Not branches" as the Arabic deck rule.
+
+## 10 Dec 2026 09:08 PKT: built-in browser primary; tiny volumes
+Saad: the built-in browser has been working fine, make it primary (R3 rewritten; Reuters stays on
+Claude in Chrome; Chrome scripts become the fallback; Edge still never). Gap 22: confirmed from the
+history DB that tiny volumes print 0.0 (13 rows, 25 Aug to 1 Dec 2026); written under B4.
