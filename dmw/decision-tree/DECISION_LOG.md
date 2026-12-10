@@ -791,3 +791,4 @@ US equities): item_flags 'us_form_off'; F2 now says the US sentence opens "U.S. 
 10:18 PKT: Saad: add the US rule. F2 US sentence = "U.S. stocks closed higher/lower/mixed on <US weekday>," from
 the figures + Reuters reason clause (check_us_sentence()); bullet built by global_bullet.en()/ar() in the run.
 10:21 PKT: Saad: Asia part must not repeat info from the US part; repeated part removed (F2, check_asia_repeat()).
+10:23 PKT: Saad: flag the past Asia-repeats-US bullets: item_flags asia_repeats_us.

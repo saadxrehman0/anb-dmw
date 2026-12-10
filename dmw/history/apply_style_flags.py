@@ -2,7 +2,8 @@
 Saad 10 Dec 2026 10:09 PKT: flag them, keep text. Re-runnable."""
 import sqlite3, sys
 sys.path.insert(0, 'dmw/lib')
-from global_bullet import check_asia_sentence, check_us_opening
+from global_bullet import check_asia_sentence, check_us_opening, check_asia_repeat, asia_sentence
+import re
 c = sqlite3.connect('dmw/history/dmw_history.sqlite')
 c.execute("delete from item_flags where flag='asia_form_off'")
 n = 0
@@ -20,4 +21,15 @@ for iid, t in c.execute("select item_id,text_en from items where section='Global
         c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'us_form_off', '; '.join(e),
                   'wording only; never teaches the US sentence form', '2026-12-10T10:09+05:00'))
         m += 1
-c.commit(); print('asia_form_off flags:', n, '| us_form_off flags:', m)
+c.execute("delete from item_flags where flag='asia_repeats_us'")
+k = 0
+for iid, t in c.execute("select item_id,text_en from items where section='Global' and text_en is not null").fetchall():
+    a = asia_sentence(t)
+    if not a or t.startswith(('Asia', 'However, Asia')): continue
+    us = re.split(r'(?<=[a-z])\. (?=The |Nasdaq|S&P|Dow)', t)[0]
+    e = check_asia_repeat(us, a)
+    if e:
+        c.execute("insert into item_flags values (?,?,?,?,?)", (iid, 'asia_repeats_us', e[0],
+                  'wording only; never teaches the Asia reason clause', '2026-12-10T10:23+05:00'))
+        k += 1
+c.commit(); print('asia_form_off flags:', n, '| us_form_off flags:', m, '| asia_repeats_us flags:', k)
