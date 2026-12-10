@@ -19,6 +19,7 @@ import openpyxl
 
 # label cell -> exact text the 9 Dec 2026 layout carries there
 LABELS = {
+    'J34': 'Forward P/E (x)', 'G35': 'Saudi (TASI)',
     'A33': 'International Markets', 'G33': 'Regional Markets', 'B34': 'Last Close', 'C34': '%∆', 'H34': 'Last Close', 'I34': '%∆',
     'A46': 'Commodity Price', 'G46': 'Interest Rates', 'B47': 'Last Close', 'C47': '%∆', 'H47': 'Last Close', 'I47': 'DoD ∆',
     'G53': 'Currency (Per USD)', 'H54': 'Last Close', 'I54': '%∆',
@@ -27,6 +28,17 @@ LABELS = {
 ROWS = [
     ('A35', 'MSCI (World)', 'Global indices', 'MSCI World', 'pct'),
     ('A36', 'MSCI (EM)', 'Global indices', 'MSCI EM', 'pct'),
+    # A37-A44: read as a cross-check only. SOURCES.csv gives these rows to Yahoo; append_global.py writes Yahoo's
+    # close when the Excel's close for the same day matches it (Saad, 10 Dec 2026 09:10 PKT: where Yahoo and the
+    # Excel match or are super close, use Yahoo).
+    ('A37', 'US (S&P500)', 'Global indices', 'S&P 500', 'pct'),
+    ('A38', 'Nasdaq (CCMP Index)', 'Global indices', 'Nasdaq', 'pct'),
+    ('A39', 'UK (FTSE 100)', 'Global indices', 'FTSE 100', 'pct'),
+    ('A40', 'EURO (STOXX 600)', 'Global indices', 'STOXX 600', 'pct'),
+    ('A41', 'GER (DAX)', 'Global indices', 'DAX', 'pct'),
+    ('A42', 'JAP (NIKKEI 225)', 'Global indices', 'Nikkei 225', 'pct'),
+    ('A43', 'CHN (SHCOMP)', 'Global indices', 'Shanghai Comp', 'pct'),
+    ('A44', 'Hong Kong (HSI)', 'Global indices', 'Hang Seng', 'pct'),
     ('G43', 'Lebanon (BSX)', 'Regional indices', 'BSX', 'pct'),
     ('A48', 'WTI (USD/bbl)', 'Commodities', 'WTI', 'pct'),
     ('A49', 'Brent (USD/bbl)', 'Commodities', 'Brent', 'pct'),
@@ -66,7 +78,7 @@ def check_layout(ws):
     return bad
 
 
-def read(path, date):
+def read(path, date, market=None):
     ws = openpyxl.load_workbook(path, data_only=True).active
     bad = check_layout(ws)
     if bad:
@@ -83,19 +95,27 @@ def read(path, date):
             prev = close / (1 + chg) if kind == 'pct' else close - chg / 100
             rec.update(close=close, change=chg, change_kind=kind, prev=prev, status='OK')
         out['rows'][f'{f}|{col}'] = rec
+    # TASI forward P/E (J35, Saudi (TASI) row) = the CSV's "TASI Fwd P/E 2Y": every final since mid-Nov 2026 printed
+    # the 2Y column (Saad, 10 Dec 2026 9:27 PM PKT). It is a level with no change column, so no previous-close test;
+    # its date is the Tadawul market date (the Excel's TASI row is the last Tadawul session).
+    pe = ws['J35'].value
+    rec = {'csv': 'TASI valuation', 'column': 'TASI Fwd P/E 2Y', 'excel_row': 'Saudi (TASI) Forward P/E', 'cell': 'J35',
+           'date': market or date, 'change_kind': 'level'}
+    rec.update(close=pe, prev=None, status='OK') if isinstance(pe, (int, float)) else rec.update(status=f'TK: not a number ({pe!r})')
+    out['rows']['TASI valuation|TASI Fwd P/E 2Y'] = rec
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('xlsx'); ap.add_argument('date'); ap.add_argument('--out')
+    ap.add_argument('xlsx'); ap.add_argument('date'); ap.add_argument('--out'); ap.add_argument('--market')
     a = ap.parse_args()
-    out = read(a.xlsx, a.date)
+    out = read(a.xlsx, a.date, a.market)
     path = a.out or f'dmw/audit/data/{a.date}/bloomberg-extract.json'
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())
-    print(f'layout OK; {ok} of {len(ROWS)} rows read -> {path}')
+    print(f'layout OK; {ok} of {len(out["rows"])} rows read -> {path}')
 
 
 if __name__ == '__main__':

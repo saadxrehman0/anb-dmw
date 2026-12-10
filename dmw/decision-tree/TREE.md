@@ -66,7 +66,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   market P/E and P/B.
 - Market summary page: Tadawul's page
   saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en.
-  It shows all 29 index tiles and the Key Constituents table (E1).
+  It shows all 29 index tiles (E1).
+- Indices Performance page: Tadawul's page
+  saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance.
+  It shows each sector's level, 1D and YTD, and the Key Constituents table (E1).
 - Code: Tadawul's number for a listed company.
 - Trading name: the company name Tadawul publishes in its tables, copied exactly. Slide 3 tables
   use trading names (H5); the TASI bullet uses Long Name + Bloomberg ticker (E3).
@@ -96,15 +99,21 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 - The run's own files: its archive, its database, the history database
   (dmw/history/dmw_history.sqlite), its holiday list, the saved Argaam
-  calendar, its saved Tadawul pages and quote pages, and the quote link table in F4.
+  calendar, and the quote link table in F4. Pages are never saved, only their values as CSV
+  in the archive (glossary "Archive", Saad, 10 Dec 2026).
 - Saad's own files: the Technicals PPT, the Bloomberg Excel and the
   coverage list (dmw/coverage/anb_coverage.csv).
-- Mapping.xlsx: the run's own file (source of tickers). It comes into this repo with the
-  scripts that use it.
+- dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
+  Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
+- dmw/data/sector_short_names.csv: the sector short names for the YTD chart (A2c.3), copied from
+  Mapping.xlsx sheet appendix (10 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
+- dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
+  (Saad, 10 Dec 2026).
 - Never: any team file, the team drive (G:), the work drive.
 - Where the run writes: the Desktop root, Desktop\Archive, and its own archive (K3).
-- OPEN: the drop folder for Saad's files, the file names, and the Bloomberg sheet and columns
-  (A2b).
+- Saad's files arrive in the Claude app chat (Saad, 10 Dec 2026). The run saves them in
+  dmw/audit/data/<market date>/: dmw-data-bloomberg.xlsx (read by dmw/readers/bloomberg_excel.py,
+  layout of 9 Dec 2026), dmw-technicals-en.pptx and dmw-technicals-ar.pptx (slides 4 and 5).
 
 ## Times
 
@@ -123,9 +132,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 ### R1. The run does its own work
 - Identifiers: "Code" and "Trading name" (glossary) are used everywhere. The coverage list is
-  keyed by Code. Tickers come from Mapping.xlsx, the run's own file.
-  Bloomberg tickers: the user gives a list from Bloomberg once a month; it updates the tickers
-  (Saad, 9 Dec 2026).
+  keyed by Code. Tickers come from dmw/data/companies.csv, the run's company master, and from
+  nowhere else (Saad, 9 Dec 2026). Bloomberg tickers: the user gives a list from Bloomberg once
+  a month; it updates the Bloomberg Ticker column of companies.csv and logs each change in
+  companies_history.csv (Saad, 9 Dec 2026).
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
@@ -149,6 +159,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 3. A script that drives Chrome is the fallback when the built-in browser cannot open a page.
 4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
    refuses that step and messages Saad.
+5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
+   saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
+   read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
 
 ---
 
@@ -249,7 +262,8 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-chart
    - YTD % = latest close / last close of the previous year - 1, from each sector's history.
    - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
    - % axis along the bottom with light vertical gridlines; no value labels at the bar ends.
-   - Sector names = short names from Mapping.xlsx, sheet appendix, column "Preferred sector".
+   - Sector names = short names from dmw/data/sector_short_names.csv, column "Preferred sector"
+     (copied from Mapping.xlsx sheet appendix).
    - Labels 6 pt. No legend. Names column sized each day to that day's longest name; axis from
      the nearest 10% below the lowest bar to the nearest 10% above the highest (Saad, 9 Dec 2026).
 - Arabic deck: the same three charts with Arabic labels.
@@ -259,7 +273,10 @@ Evening before:
 - The calendar stage saves Argaam's calendar for the coming days.
 
 Morning:
-1. 9:10: the scheduler starts the run on its own (PC left on). Nothing needs Saad before 9:35.
+1. 9:10: the scheduler starts the run on its own on Saad's Mac (on from 7:00; reaches Tadawul
+   through the home VPN). Nothing needs Saad before 9:35. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
+   the Mac reads, builds and pushes the decks to the repo; the office PC (on from 9:10) pulls them
+   and runs PowerPoint (dmw/output/finish_decks.py): slides 4 and 5, PDFs, Desktop copies.
 2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
    the run reaches itself). Asia is read once at 9:10, never re-read. News and results are
    swept every 10 minutes from 9:10.
@@ -269,7 +286,8 @@ Morning:
 5. 9:30 to 9:35: copy 1 to the Desktop, with the TK list.
 6. 9:35 to 10:00: Saad reviews and makes or asks for changes. He gives the run the Technicals
    and the Bloomberg figures (data part 2); the run saves both to the database. The Technicals
-   come as a PPT file (slides 4 and 5). The Bloomberg figures come as an Excel file exported
+   come as PPT files (slides 4 and 5), EN and AR, sent in the Claude app chat and saved as
+   dmw-technicals-en.pptx and dmw-technicals-ar.pptx in the day's data folder (Saad, 10 Dec 2026). The Bloomberg figures come as an Excel file exported
    from the Bloomberg terminal. Both are Saad's own files (R1).
 7. 10:00 to 10:05: the run adds to the PPT the Technicals (slides 4 and 5, inserted unchanged
    from Saad's Technicals PPT), the Bloomberg figures, Saad's changes, and its own news since
@@ -334,9 +352,9 @@ Fixed actions:
 
 Files:
 - Files always go to the Desktop root, never only to a Drive folder.
-- OPEN: the drop folder, the file names of Saad's two input files, the Bloomberg sheet and
-  columns, and the output file names. Set at the first office-PC test as a table for Saad's
-  approval.
+- Saad's input files come in the Claude app chat; names and the Bloomberg layout are in "Files the
+  run may open" (Saad, 10 Dec 2026). OPEN: the output file names, set at the first office-PC test
+  as a table for Saad's approval.
 
 First live week:
 - The run logs every stage's time.
@@ -681,9 +699,11 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
      Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
    - No tile check against the Detailed Daily report: each day's figures are appended to the
      dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
-4. Company names: the "Key Constituents" table on the same market summary page lists every
+4. Company names: the "Key Constituents" table on the Indices Performance page lists every
    company's symbol, full name and sector. The run saves it each day, so new listings and
-   renames come in by themselves. Never a team file. Arabic names: the same page with
+   renames come in by themselves (saved as key-constituents-extract.json; dmw/data/update_companies.py
+   adds new codes, updates and logs renames and sector changes in companies_history.csv, logs a missing
+   Main Market code, never deletes; more than 20 changes in a day stops; Saad, 10 Dec 2026). Never a team file. Arabic names: the same page with
    locale=ar, saved the same day and matched by symbol.
    - Arabic company names in the slide 3 company tables (Top Performers, Top Laggards, Value
      and Volume Leaders): Tadawul's Arabic Detailed Daily report (DetailedDaily_ar.html, from
@@ -709,7 +729,8 @@ Value traded change (one of the three calculations B4 allows):
   of 100 editions (Saad, 9 Dec 2026).
 
 Other rules:
-- Every saved page is kept for good, by market date.
+- Every value read is kept for good in the archive as CSV (source, page, time read, value), by
+  market date. Pages are not kept (glossary "Archive", Saad, 10 Dec 2026).
 - The TASI bullet and slide 1 use the same fetched figures.
 1. IF Saudi Exchange cannot be reached: message Saad at once. There is no secondary source: the
    TASI figures stay TK until Tadawul is reachable again.
@@ -784,8 +805,10 @@ Sector:
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
-1. Reuters newsletters in Gmail (Trading Day and Morning Bid only; exact sender addresses read
-   from Saad's Gmail at the first office-PC test).
+1. Reuters newsletters in Saad's Gmail, read with the Gmail connector: Trading Day
+   (tradingday@thomsonreuters.com, US close) and Morning Bid (morningbid@thomsonreuters.com, Asia),
+   the newest of each after the US close (senders seen in Saad's Gmail, 10 Dec 2026). The lede is
+   copied word for word and saved with dmw/readers/save_extract.py.
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
    first), with the lede copied word for word and compared with the Reuters text (the Asia
    sentence then takes the house form below). It is still Reuters text,
@@ -976,7 +999,8 @@ Cut: the run does not do this.
 - Actual above consensus = Beat, below = Miss, whatever the sign; equal = "in line". Bands:
   under 2%, 2% up to under 5%, 5% and over.
 - Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
-  company that may report that day. Its sheet and columns: OPEN (A2b).
+  company that may report that day (Saad, 10 Dec 2026). Its sheet and columns: OPEN until Saad's
+  first Excel that carries them (the 9 Dec 2026 Excel has none).
 - Variance % = current / consensus - 1 (negative consensus: divide by the signed figure). This
   is one of the three calculations B4 allows.
 1. IF current is above consensus: Beat. IF below: Miss.
@@ -1124,5 +1148,5 @@ history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same wi
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by
-scripts. The style files come into this repo with the scripts, one at a time. Mapping.xlsx (the
-source of tickers) is the run's own file and comes in with them.
+scripts. The style files come into this repo with the scripts, one at a time. Tickers come only from
+dmw/data/companies.csv (R1).

@@ -809,3 +809,24 @@ biggest up and down move has no rule: the bullet is TK.
 ## 10 Dec 2026 8:50 PM PKT: sector tie in the TASI bullet (E3)
 - Two sectors tie when they show the same figure at 1 dp, even if Tadawul's 2 dp figures differ. Both are named.
 - History had no consistent rule (9 cases: 3 fit 2 dp, 2 fit 1 dp, 1 true tie, 3 named the smaller mover, now flagged sector_wrong). Saad took Claude's recommendation.
+
+## 10 Dec 2026 9:20 PM PKT: health check fixes from Saad's earlier calls (architecture Doc, "work on each one until all have grey outline")
+- C1: E1 and "Files the run may open" now follow the glossary: values kept as CSV in the archive, pages never kept (Saad's 10 Dec call).
+- B1: Key Constituents is on the Indices Performance page, not the market summary page (10 Dec audit, gap 17). New glossary entry for the page.
+- C7: companies.csv is the only ticker source; the monthly Bloomberg list updates it and logs to companies_history.csv (Saad, 9 Dec). Mapping.xlsx stays only for sector short names (A2c.3).
+- K4: dmw/audit/archive.py writes data/<market date>/archive.csv (file, source, page, time_read, item, value) from the day's extracts; run.sh step 1d.
+- F5: dmw/archive/seed_from_history.py seeds dmw/archive/editions/<edition>.csv from the history DB's last edition (B5); past_items.py lists them for the repeat test.
+- K3: check_slots.py takes the edition date and recomputes every slide 3 global table figure from the market CSVs, plus each named Global bullet index figure.
+- The Bloomberg Excel's S&P, Nasdaq, FTSE, STOXX, DAX, Nikkei, Shanghai and HSI rows are read as a cross-check: Yahoo's close is written when the Excel's same-day close matches it (Saad, 10 Dec 09:10 PKT).
+
+## 10 Dec 2026 9:26 PM PKT: Saad's answers on the health check questions
+- TASI P/E: the Excel's single TASI forward P/E (J35) goes to "TASI Fwd P/E 2Y"; 1Y is left blank. Finals matched 1Y until October and 2Y from mid-November (Nov 13 of 22, Dec 3 of 4), when Bloomberg rolled the forward year. Claude first recommended 1Y on the whole-history count (75 of 101), then corrected it; Saad picked 2Y on the card (9:27 PM). The 3 Dec 2026 CSV row looks swapped (1Y 13.0611, 2Y 13.6548): flagged, not changed.
+- Technicals PPT: sent in the Claude app chat like the Excel, saved as dmw-technicals-en/-ar.pptx in the day's data folder.
+- K7: companies.csv updated daily from Indices Performance Key Constituents (dmw/data/update_companies.py).
+- K5: live templates in dmw/templates/; sector short names copied to dmw/data/sector_short_names.csv.
+- Consensus (I3): from Saad's Bloomberg Excel; its layout waits for the first Excel that carries it.
+
+## 10 Dec 2026 9:29 PM PKT: reads, Reuters, PDFs
+- F6: Claude reads each page itself (option a); every read is saved with dmw/readers/save_extract.py (R3.5).
+- F2: Reuters lede from Gmail: tradingday@thomsonreuters.com and morningbid@thomsonreuters.com (Saad allowed the Gmail search).
+- U2: PowerPoint is on the office PC; dmw/output/finish_decks.py inserts the Technicals slides and saves PPTX + PDF (not yet run there).

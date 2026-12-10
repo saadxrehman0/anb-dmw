@@ -15,7 +15,7 @@ Reads the saved extracts in dmw/audit/data/<market date>/ (whichever exist):
 Rules:
 - Each CSV column takes only the source SOURCES.csv names for it (SOURCE below). A value from any other source
   is ignored and listed. Columns with no named source (Arab Light, Nymex, UST 10Y, SOFR, Fed Funds, Term SOFR,
-  KSA 10Y) are never written. TASI valuation is not touched (its two forward P/E columns have no row in the Excel).
+  KSA 10Y) are never written. TASI valuation: only 'TASI Fwd P/E 2Y', from the Excel's TASI forward P/E (J35); 1Y is not written.
 - A value goes in only if the source's previous close equals the CSV's last value before the row's date
   (TREE A2.1). Yahoo and sites: within 0.06. Bloomberg Excel and FRED: within 1 part in 100,000.
   A value with no previous close to test is not written; it is listed.
@@ -38,7 +38,9 @@ SOURCE = {
     'FX': {c: 'bloomberg' for c in ('USDSAR', 'USDGBP', 'USDEUR', 'USDJPY', 'USDCHF', 'USDCNY')},
     'US rates': {'SOFR 90D Avg': 'fred', 'SOFR 180D Avg': 'fred'},
     'KSA rates': {'SAIBOR 3M': 'bloomberg', 'SAIBOR 6M': 'bloomberg'},
+    'TASI valuation': {'TASI Fwd P/E 2Y': 'bloomberg'},   # Excel J35, a level: no previous-close test (Saad, 10 Dec 2026)
 }
+LEVELS = {('TASI valuation', 'TASI Fwd P/E 2Y')}
 REGIONAL = set(SOURCE['Regional indices'])
 YAHOO_SERIES = {'^GSPC': ('Global indices', 'S&P 500'), '^IXIC': ('Global indices', 'Nasdaq')}
 
@@ -106,9 +108,12 @@ def main():
         rows = list(csv.reader(open(M + fn + '.csv', encoding='utf-8')))
         tables[fn] = rows
     writes, skipped, stops, same = {}, [], [], 0
-    for src, fn, col, date, close, prev, note in candidates(A, gd):
+    cands = list(candidates(A, gd))
+    xl = {(fn, col, date): (close, prev) for src, fn, col, date, close, prev, note in cands if src == 'bloomberg'}
+    for src, fn, col, date, close, prev, note in cands:
         want = SOURCE.get(fn, {}).get(col)
         if want != src:
+            if src == 'bloomberg' and want == 'yahoo': continue      # Excel row read as a cross-check only
             skipped.append(f'{fn}/{col} {date}: from {src}, but SOURCES.csv names {want or "no source"} ({note})'); continue
         hdr, body = tables[fn][0], tables[fn][1:]
         ci = hdr.index(col)
@@ -118,6 +123,11 @@ def main():
         last = float(before[-1][ci])
         if isinstance(prev, dict):                       # yfinance series: Yahoo's close on the CSV's last date
             prev = prev.get(before[-1][0])
+        if prev is None and (fn, col) in LEVELS:
+            prev = last                                   # a level with no change column: nothing to test
+        if prev is None and (fn, col, date) in xl and abs(xl[fn, col, date][0] - float(close)) <= 0.06:
+            prev = xl[fn, col, date][1]                  # Saad 10 Dec 09:10 PKT: Yahoo = Excel, use Yahoo; Excel's
+            note += f' (= Excel close {xl[fn, col, date][0]})'   # previous close then tests the session date
         if prev is None:
             skipped.append(f'{fn}/{col} {date}: no previous close in the extract, not tested so not written ({note})'); continue
         if not ok_prev(src, float(prev), last):

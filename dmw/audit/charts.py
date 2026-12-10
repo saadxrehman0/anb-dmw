@@ -1,6 +1,6 @@
 """DMW charts for one market date, TREE A2c designs (first written for the 10 Dec 2026 audit edition).
 Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from the repo market
-CSVs (dmw/data/market) up to the market date, and sector short names from Mapping.xlsx appendix.
+CSVs (dmw/data/market) up to the market date, and sector short names from dmw/data/sector_short_names.csv (Mapping.xlsx appendix copy).
 Usage: python dmw/audit/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
@@ -60,8 +60,8 @@ FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital 
         'Pharma, Biotech & Life Science': 'Pharma Biotech and Life Sci', 'Banks': 'Banks', 'Financial Services': 'Financial Services',
         'Insurance': 'Insurance', 'Software & Services': 'Software and Services', 'Telecommunication Services': 'Telecom Services',
         'Utilities': 'Utilities', 'REITs': 'REITs', "Real Estate Mgmt & Dev't": 'Real Estate Mgmt and Dev'}
-ws = openpyxl.load_workbook('dmw/lessons/old-files/data/Mapping.xlsx', read_only=True)['appendix']
-SHORT = {str(a).lower(): b for a, b, *_ in list(ws.iter_rows(values_only=True))[1:] if a and b}
+SHORT = {r['Saudi Exchange sector'].lower(): r['Preferred sector']          # copied from Mapping.xlsx appendix (K5, 10 Dec 2026)
+         for r in csv.DictReader(open('dmw/data/sector_short_names.csv', encoding='utf-8'))}
 if AR:
     D_ = f'dmw/audit/data/{M}/'
     SA = json.load(open(D_ + 'indices-performance-ar-names.json'))

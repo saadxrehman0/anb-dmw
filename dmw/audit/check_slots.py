@@ -1,11 +1,14 @@
 """Tie-out: recompute every computed slot of an audit edition from full-precision inputs (the repo
 market CSVs, dmw/data/market), format with dmw/lib/fmt.py (round once), and compare to what the
 artifact shows. Exit 1 on any mismatch. Run before every publish (TREE B4.6).
-Usage: python dmw/audit/check_slots.py <artifact index.html> [market date YYYY-MM-DD, default 2026-12-08]
+Usage: python dmw/audit/check_slots.py <artifact index.html> [market date YYYY-MM-DD, default 2026-12-08] [edition date]
 Covers: slide 1 TASI + Nomu cards, Index Performance (18), slide 3 sector tables (close, %Δ, YTD),
 and the TASI bullet's opening figures (%, points, close, value change) when the bullet is filled.
+With the edition date: every slide 3 global table close and change (International, Regional, Commodities,
+Rates) from the market CSVs, and each Global bullet index named in the text: its % from price / previous close,
+the previous close = the CSV for closed US sessions, and the figure present in the text (K3, 10 Dec 2026).
 Also fails on an empty row left inside a filled table (B4.7).
-Does NOT cover: values pasted from Saad's Excel (shown as given), company tables, bullet wording,
+Does NOT cover: P/E figures (shown as given from Saad's Excel), company tables, bullet wording,
 calendars, chart drawings. Slots showing "TK" are skipped and listed.
 (10 Dec 2026: generalised from the 9 Dec version, which hard-coded 8 Dec inputs; same results on the
 9 Dec artifact.)"""
@@ -75,6 +78,63 @@ if b and not b.startswith('TK'):
     got = re.match(r'TASI \w+ \w+ ([\d.]+)% \((-?[\d.,]+) points\) to close at ([\d,.]+)\. Trading value \w+ by ([\d.]+)%', b)
     exp['bullet: %, points, close, value %'] = ' | '.join(want)
     E['bullet: %, points, close, value %'] = ' | '.join(got.groups()) if got else '(opening not in E3 form)'
+
+# --- Slide 3 global tables (K3, B4.6): every shown close and change recomputed from the market CSVs (the master
+# store, filled by append_global.py) on the row's own close date = the CSV's last date on or before the global date.
+# P/E columns are shown as given (Excel) and not checked. Needs the edition date (3rd argument) for the global date.
+ED = D.fromisoformat(sys.argv[3]) if len(sys.argv) > 3 else None
+GCHK = []
+if ED:
+    import edition
+    G = D.fromisoformat(str(edition.dates(str(ED), str(M))['glob']))
+    from fmt import bps
+    def bp(x):
+        v = num(x, 0)
+        return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
+    def col(f, c):
+        return {D.fromisoformat(r['Date']): float(r[c]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(c)}
+    TAB = [('markets', 2, 'Global indices', ['MSCI World', 'MSCI EM', 'S&P 500', 'Nasdaq', 'FTSE 100', 'STOXX 600', 'DAX',
+                                              'Nikkei 225', 'Shanghai Comp', 'Hang Seng'], 'idx'),
+           ('markets', 16, 'Regional indices', ['DFM', 'ADX', 'KSE', 'QE', 'MSM', 'BHBX', 'EGX', 'BSX', 'MASI'], 'idx'),
+           ('global', 2, 'Commodities', ['WTI', 'Brent', 'Nat Gas', 'Gold', 'Silver', 'Naphtha', 'Ethylene', 'Urea', 'Sugar',
+                                         'Wheat', 'Cotton', 'Aluminium'], 'com'),
+           ('global', 17, 'KSA rates', ['SAIBOR 3M', 'SAIBOR 6M'], 'rate'), ('global', 19, 'US rates', ['SOFR 90D Avg', 'SOFR 180D Avg'], 'rate')]
+    for tab, r0, f, cols, kind in TAB:
+        for i, c in enumerate(cols):
+            slot = f's3.{tab}.r{r0 + i}'
+            if all(E.get(f'{slot}c{k}.0') in (None, 'TK') for k in (1, 2, 4)): continue
+            S = col(f, c); d = max(k for k in S if k <= G); v = S[d]
+            prev = S[max(k for k in S if k < d)]
+            mb = S[max(k for k in S if k < d.replace(day=1))]; yb = S[max(k for k in S if k < D(d.year, 1, 1))]
+            if kind == 'rate':
+                want = {1: num(v, 2), 2: bp((v - prev) * 100), 3: bp((v - mb) * 100), 4: bp((v - yb) * 100)}
+            else:
+                want = {1: num(v, 1), 2: pct((v / prev - 1) * 100), 4: pct((v / yb - 1) * 100)}
+                if kind == 'com': want[3] = pct((v / mb - 1) * 100)
+            for k, w in want.items():
+                exp[f'{slot}c{k}.0'] = w; GCHK.append(f'{slot}c{k}.0')
+    # TASI row of Regional Markets: same figures as the TASI card
+    exp['s3.markets.r15c1.0'] = num(T[M][0], 1); exp['s3.markets.r15c2.0'] = pct(pt[0]); exp['s3.markets.r15c4.0'] = pct(pt[2])
+    # Global bullet (F4, F5): each index % recomputed from price / previous close; US closes must be the CSV's.
+    gv = f'dmw/audit/data/{M}/global-bullet-values.csv'; gb = E.get('s1.news.r2c0.p0.0', '')
+    if gb and not gb.startswith('TK') and __import__('os').path.exists(gv):
+        GI = {c: col('Global indices', c) for c in ('S&P 500', 'Nasdaq', 'Dow Jones')}
+        for r in csv.DictReader(open(gv, encoding='utf-8')):
+            p_ = (float(r['price']) / float(r['prev_close']) - 1) * 100
+            ok = abs(p_ - float(r['pct_full'])) < 1e-5
+            if r['index'] in GI and not r['session'].endswith('live'):   # closed US session: prev = CSV, close = CSV when held
+                S = GI[r['index']]; sd = D.fromisoformat(r['session'])
+                ok = ok and abs(S[max(k for k in S if k < sd)] - float(r['prev_close'])) < 0.06 and (sd not in S or abs(S[sd] - float(r['price'])) < 0.06)
+            name = r['index'].replace('MSCI AC ', 'MSCI ')
+            if name not in gb: continue                                  # F6 names only some indices
+            shown = {pct(abs(p_))[:-1], num(abs(p_), 2)}                 # 1 dp, or 2 dp under F5 (marginal moves)
+            ok = ok and any(f'{x}%' in gb for x in shown)
+            key = f"Global bullet: {r['index']}"
+            exp[key] = 'ok'; E[key] = 'ok' if ok else f"figure not shown or source mismatch ({p_:.4f}%)"
+            GCHK.append(key)
+    print(f"global date {G}: {len(GCHK)} global table and Global bullet checks added (K3)")
+else:
+    print('no edition date given: global tables and Global bullet not checked (pass it as the 3rd argument)')
 
 tk = [k for k, v in exp.items() if E.get(k) == 'TK']
 bad = [(k, E.get(k), v) for k, v in exp.items() if E.get(k) != v and k not in tk]

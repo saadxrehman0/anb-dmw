@@ -2,7 +2,7 @@
 # One sweep for a DMW edition, EN and AR, slides 1-3, from the repo only. One set of scripts for every
 # edition, dates as arguments (Saad, 10 Dec 2026 6:44 PM PKT). Dates: dmw/lib/edition.py.
 # Inputs: dmw/audit/data/<market date>/ (saved source reads), dmw/data/ (CSVs, companies), dmw/templates/,
-# dmw/lessons/old-files/templates/ (AR pptx). Output: <out>/index.html (EN + AR); logs in dmw/audit/<edition date>/.
+# dmw/templates/ (EN and AR pptx). Output: <out>/index.html (EN + AR); logs in dmw/audit/<edition date>/.
 # Global rows (Saad, 10 Dec 2026 9:13 PM PKT): the Bloomberg Excel, if saved as data/<market date>/dmw-data-bloomberg.xlsx, is
 # read by dmw/readers/bloomberg_excel.py (stops if its layout changed), then dmw/audit/append_global.py adds the global
 # CSV rows from the saved extracts (fills blanks only, never overwrites). --live (Mac or office PC only; the cloud can't
@@ -16,10 +16,11 @@ D=dmw/audit/data/$M
 echo "1/6 append market date rows (never overwrites)"; python3 dmw/audit/append.py $M
 if [ "$LIVE" = "--live" ]; then echo "1a yfinance pull, global date $G"; python3 dmw/readers/yahoo_pull.py $G --out $D/yahoo-extract.json
 elif [ -n "$LIVE" ]; then echo "unknown option $LIVE (only --live)"; exit 2; fi
-if [ -f $D/dmw-data-bloomberg.xlsx ]; then echo "1b Bloomberg Excel, global date $G"; python3 dmw/readers/bloomberg_excel.py $D/dmw-data-bloomberg.xlsx $G --out $D/bloomberg-extract.json; fi
+if [ -f $D/dmw-data-bloomberg.xlsx ]; then echo "1b Bloomberg Excel, global date $G"; python3 dmw/readers/bloomberg_excel.py $D/dmw-data-bloomberg.xlsx $G --market $M --out $D/bloomberg-extract.json; fi
 echo "1c append global rows (fills blanks only)"; python3 dmw/audit/append_global.py $M $G
+echo "1d archive CSV of the day's reads";  python3 dmw/audit/archive.py $M
 echo "2/6 EN charts";  python3 dmw/audit/charts.py $M "$OUT/charts"
 echo "3/6 AR charts";  python3 dmw/audit/charts.py $M "$OUT/charts" ar
 echo "4/6 EN build";   python3 dmw/audit/build.py dmw/templates/dmw-en-template.html "$OUT" "$OUT/charts" $ED $M
 echo "5/6 AR build";   python3 dmw/audit/build_ar.py "$OUT/index.html" "$OUT/index.html" "$OUT/charts" $ED $M
-echo "6/6 tie-out";    python3 dmw/audit/check_slots.py "$OUT/index.html" $M
+echo "6/6 tie-out";    python3 dmw/audit/check_slots.py "$OUT/index.html" $M $ED

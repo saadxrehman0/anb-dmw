@@ -1,6 +1,6 @@
 """Write a filled DMW deck (.pptx, slides 1-3) from a built edition page.
 Usage: python dmw/audit/pptx_fill.py <index.html> <charts dir> <out.pptx> [ar]
-Template: dmw/lessons/old-files/templates/DMW Template v2 - EN.pptx (or - AR.pptx).
+Template: dmw/templates/DMW Template v2 - EN.pptx (or - AR.pptx).
 Slot ids are found exactly as pptx_to_sheet.convert() makes them (table name + r/c + p + run index), so each
 value goes into the run that holds the template sample and keeps that run's font, size and weight.
   - sign slots (%, bps): up green #00B050, down red #FF0000, zero ink #241F20, as on the page;
@@ -19,7 +19,7 @@ SAMPLE = re.compile(_S.pattern + r'|^SAR [\d.,]+ (bn|mn)$')
 HTML, CH, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 AR = len(sys.argv) > 4 and sys.argv[4] == 'ar'
 PFX = 'ar.' if AR else ''
-TPL = f"dmw/lessons/old-files/templates/DMW Template v2 - {'AR' if AR else 'EN'}.pptx"
+TPL = f"dmw/templates/DMW Template v2 - {'AR' if AR else 'EN'}.pptx"
 h = open(HTML, encoding='utf-8').read()
 i = h.index('const EDITION='); E = json.loads(h[i + len('const EDITION='):h.index('\n', i)].rstrip().rstrip(';'))
 D = json.loads(re.search(r'<script[^>]*id="data"[^>]*>(.*?)</script>', h, re.S).group(1))

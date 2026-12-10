@@ -1,6 +1,6 @@
 """Arabic pages of one DMW edition (one set of scripts for every edition, dates as arguments: Saad 10 Dec 2026
 6:44 PM PKT; first written for the 10 Dec 2026 audit edition). Adds the AR template pages (built from
-dmw/lessons/old-files/templates/DMW Template v2 - AR.pptx by pptx_to_sheet.py) beside the EN pages
+dmw/templates/DMW Template v2 - AR.pptx by pptx_to_sheet.py) beside the EN pages
 of the filled EN artifact, with an EN | AR | Both switch, and fills the AR slots.
 Rule: an AR slot takes the value of its EN twin slot (same figure, same TREE rule; K2: every
 Arabic figure equals the English), with the AR template's own unit words where the template
@@ -19,8 +19,8 @@ svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').re
 h = open(SRC).read()
 D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1))
-AR, slots, pics = P.convert('dmw/lessons/old-files/templates/DMW Template v2 - AR.pptx', 'ar.',
-                            mirror=P.en_geometry('dmw/lessons/old-files/templates/DMW Template v2 - EN.pptx'))   # EN widths mirrored (Saad 10 Dec 00:17)
+AR, slots, pics = P.convert('dmw/templates/DMW Template v2 - AR.pptx', 'ar.',
+                            mirror=P.en_geometry('dmw/templates/DMW Template v2 - EN.pptx'))   # EN widths mirrored (Saad 10 Dec 00:17)
 spec = {s['id']: s for s in slots}
 LOG = []
 
