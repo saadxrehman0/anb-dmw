@@ -266,26 +266,26 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r17c2.0 | TK | EN twin is TK |
 | ar.s3.markets.r17c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r17c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r18c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r18c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r18c3.0 | 9,106.4 | = EN s3.markets.r18c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r18c2.0 | -0.5% | = EN s3.markets.r18c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r18c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r18c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r19c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r19c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r18c0.0 | -4.1% | = EN s3.markets.r18c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r19c3.0 | 10,508.8 | = EN s3.markets.r19c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r19c2.0 | -0.2% | = EN s3.markets.r19c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r19c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r19c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r20c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r20c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r19c0.0 | -2.4% | = EN s3.markets.r19c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r20c3.0 | 7,287.1 | = EN s3.markets.r20c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r20c2.0 | 0.6% | = EN s3.markets.r20c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r20c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r20c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r21c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r21c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r20c0.0 | 24.2% | = EN s3.markets.r20c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r21c3.0 | 1,790.6 | = EN s3.markets.r21c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r21c2.0 | 0.0% | = EN s3.markets.r21c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r21c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r21c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r22c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r22c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r21c0.0 | -13.4% | = EN s3.markets.r21c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r22c3.0 | 22,789.2 | = EN s3.markets.r22c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r22c2.0 | 0.1% | = EN s3.markets.r22c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r22c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r22c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r22c0.0 | 30.8% | = EN s3.markets.r22c4.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r23c3.0 | TK | EN twin is TK |
 | ar.s3.markets.r23c2.0 | TK | EN twin is TK |
 | ar.s3.markets.r23c1.0 | TK | EN twin is TK |

@@ -1,6 +1,6 @@
 # 13 Dec 2026 edition: fill log
 
-Market date 2026-12-10; global date 2026-12-11. Rulebook: TREE.md (bb7b316), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
+Market date 2026-12-10; global date 2026-12-11. Rulebook: TREE.md (3586fa6), plus the history DB where Saad asked (9 Dec 11 PM PKT). Each slot: value and the TREE rule or history count it follows, or TK and why.
 
 Reads 10 Dec 2026 7:00-7:40 PM PKT, built-in browser, office PC, one page each: Tadawul issuer calendars (dividends, general assemblies, corporate actions; Main and Nomu; EN and AR), GASTAT release calendar, IMF DSBB SAU advance release calendar, investing.com economic calendar data service (US 5 + Saudi 52, 13-14 Dec 2026, timeZone 8 = US Eastern), Argaam calendar marketid 3 (EN) with event details. L1.2: no 13 Dec items on any source (Argaam: 'No events available'), so both calendars show Mon 14 Dec. Typed from the pages as read; nothing computed.
 
@@ -193,6 +193,21 @@ Sector ties on the printed 1D %: [('Consumer Durables & Apparel', 2874.81, 0.84,
 | Slide 3 Regional TASI | s3.markets.r15c1.0 | 10,145.9 | A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8) |
 | Slide 3 Regional TASI | s3.markets.r15c2.0 | 0.2% | B4.4 TASI DoD %, same as the TASI card |
 | Slide 3 Regional TASI | s3.markets.r15c4.0 | -3.3% | B4.4 TASI YTD %, same as the TASI card |
+| Slide 3 Regional | s3.markets.r18c1.0 | 9,106.4 | ^BKP.KW close 10 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r18c2.0 | -0.5% | close / CSV previous close - 1 (= source prev close), rounded once |
+| Slide 3 Regional | s3.markets.r18c4.0 | -4.1% | close / CSV last year-end close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r19c1.0 | 10,508.8 | ^GNRI.QA close 10 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r19c2.0 | -0.2% | close / CSV previous close - 1 (= source prev close), rounded once |
+| Slide 3 Regional | s3.markets.r19c4.0 | -2.4% | close / CSV last year-end close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r20c1.0 | 7,287.1 | msx.om home page (MSX 30, CLOSED, Dec 10 2026, +40.700) close 10 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r20c2.0 | 0.6% | close / CSV previous close - 1 (= source prev close), rounded once |
+| Slide 3 Regional | s3.markets.r20c4.0 | 24.2% | close / CSV last year-end close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r21c1.0 | 1,790.6 | bahrainbourse.com home page (BHB Indices panel, Close: Thursday, 10 December, 2026) close 10 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r21c2.0 | 0.0% | close / CSV previous close - 1 (= source prev close), rounded once |
+| Slide 3 Regional | s3.markets.r21c4.0 | -13.4% | close / CSV last year-end close - 1, rounded once |
+| Slide 3 Regional | s3.markets.r22c1.0 | 22,789.2 | ^EGX100EWI.CA close 10 Dec; B4.2 1 dp |
+| Slide 3 Regional | s3.markets.r22c2.0 | 0.1% | close / CSV previous close - 1 (= source prev close), rounded once |
+| Slide 3 Regional | s3.markets.r22c4.0 | 30.8% | close / CSV last year-end close - 1, rounded once |
 | Slide 3 Bloomberg Excel | differences | 0 | kept value / Excel shown / Excel raw:  |
 | Event calendar | s2.flow.r6c0.0 | 14-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Academy of Learning Co. | L2.1 Extraordinary General Meeting, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); Tadawul GA calendar (Nomu): Extraordinary - Corporate Actions, 2026-12-14 18:30; capital hike from Argaam detail 67082 ('from SAR 135 million to SAR 157 million through a 1-for-6 bonus share issue', copied as published, B4); L2.2 corporate action on the agenda |
