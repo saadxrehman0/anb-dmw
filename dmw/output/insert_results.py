@@ -6,6 +6,7 @@ Table look (band, header rows, columns, fonts) is copied from Saad's results tem
 Names: Tadawul trading name (companies.csv Short Name - English / Arabic; Saad 25 Nov 2026), Bloomberg ticker.
 Usage: python3 dmw/output/insert_results.py <deck.pptx> <edition date> en|ar"""
 import copy, csv, os, sys
+from lxml import etree
 from pptx import Presentation
 from pptx.util import Emu
 
@@ -20,7 +21,7 @@ T = Presentation(f"dmw/templates/results/DMW Template - {'AR' if AR else 'EN'} -
 prs = Presentation(DECK)
 A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 IN = 914400
-BOTTOM = 10.6 * IN                                   # page number sits at 10.7 in
+BOTTOM = 10.5 * IN                                   # page number sits at 10.7 in; keep clear of it
 ARQ = {'1Q': 'الربع الأول', '2Q': 'الربع الثاني', '3Q': 'الربع الثالث', '4Q': 'الربع الرابع', '1H': 'النصف الأول', '2H': 'النصف الثاني',
        '9M': 'التسعة أشهر الأولى', 'FY': 'العام'}
 
@@ -54,6 +55,35 @@ def set_text(cell, text):
         cell.text = text
 
 
+def one_line(tc):
+    return ' '.join(' '.join(''.join(t.text or '' for t in p.findall('.//' + A + 't')) for p in tc.findall('.//' + A + 'p')).split())
+
+
+def restyle(tr, model_tc, h=None):
+    """Give every cell of a row the deck's own cell look (fill, lines, margins) and font (size, weight, colour),
+    keeping the cell's text, alignment and merges."""
+    mp, mr = model_tc.find(A + 'tcPr'), model_tc.find('.//' + A + 'rPr')
+    for tc in tr.findall(A + 'tc'):
+        old = tc.find(A + 'tcPr')
+        new = copy.deepcopy(mp)
+        if old is not None:
+            tc.replace(old, new)
+        else:
+            tc.append(new)
+        for r in (tc.findall('.//' + A + 'r') if mr is not None else []):
+            o = r.find(A + 'rPr'); n = copy.deepcopy(mr)
+            if o is not None:
+                r.replace(o, n)
+            else:
+                r.insert(0, n)
+        for br in tc.findall('.//' + A + 'br'):           # one-line headers, as in the slide 3 tables
+            br.getparent().remove(br)
+        for e in tc.findall('.//' + A + 'endParaRPr'):
+            e.set('sz', mr.get('sz', '700') if mr is not None else '100')
+    if h:
+        tr.set('h', str(h))
+
+
 def band(el, model_tr, text):
     """Row 0 becomes a navy section band like the deck's own (Major Corporate News), per Saad's 25 Nov design."""
     tr0 = el.findall('.//' + A + 'tr')[0]
@@ -71,11 +101,33 @@ def band(el, model_tr, text):
 def table(src, data, title_suffix=''):
     """A copy of the template table with one data row per result (template row 3 is the model)."""
     el = copy.deepcopy(src._element)
+    for c in el.iter(A + 'srgbClr'):                  # the 17 Nov template draws row lines in blue 0070C0; the deck's own
+        ln = c.getparent().getparent()                # tables use light grey D9D9D9 at 0.75 pt (Saad 11 Dec 2026)
+        if c.get('val') == '0070C0' and ln.tag.startswith(A + 'ln'):
+            c.set('val', 'D9D9D9'); ln.set('w', '9525')
     from pptx.shapes.graphfrm import GraphicFrame
     tbl = el.find('.//' + A + 'tbl')
     trs = tbl.findall(A + 'tr')
     model, src_row = trs[3], trs[4]
     tbl.remove(model)
+    fake = lambda tc: type('C', (), {'_tc': tc, 'text': ''})()
+    for tc in trs[2].findall(A + 'tc'):                # "TASI\nCode" -> "TASI Code": one-line headers
+        if one_line(tc):
+            set_text(fake(tc), one_line(tc))
+    for tc in trs[1].findall(A + 'tc'):
+        if one_line(tc):
+            set_text(fake(tc), one_line(tc))
+    restyle(trs[1], COLHDR, COLHDR_H); restyle(trs[2], COLHDR, COLHDR_H)   # two-row light-blue header, as slide 3
+    for tc in trs[2].findall(A + 'tc'):                # one navy rule on top of the header only
+        lt = tc.find(A + 'tcPr').find(A + 'lnT')
+        for ch in list(lt):
+            lt.remove(ch)
+        lt.set('w', '0'); lt.append(etree.SubElement(lt, A + 'noFill'))
+    restyle(model, DATA, DATA_H); restyle(src_row, SOURCE, SOURCE_H)
+    spacer = copy.deepcopy(trs[1]); restyle(spacer, SPACER, SPACER_H)
+    for r in spacer.findall('.//' + A + 'r'):          # an empty 0.05 in gap, as under the slide 3 band
+        r.getparent().remove(r)
+    trs[0].addnext(spacer)
     cur = data[0]['period'] if data else ''
     hdr = trs[2].findall(A + 'tc')
     order = list(range(9))[::-1] if AR else list(range(9))
@@ -108,6 +160,11 @@ def height(el):
 s1, s2 = prs.slides[0], prs.slides[1]
 news = shape(s1, 's1.news')
 ntrs = news._element.findall('.//' + A + 'tr')
+S3 = shape(prs.slides[2], 's3.tasi')._element.findall('.//' + A + 'tr')
+FLOW = shape(prs.slides[1], 's2.flow')._element.findall('.//' + A + 'tr')
+GROUP, COLHDR, DATA = S3[2].findall(A + 'tc')[0], S3[3].findall(A + 'tc')[1], S3[4].findall(A + 'tc')[1]
+SPACER, SOURCE = S3[1].findall(A + 'tc')[0], FLOW[9].findall(A + 'tc')[0]
+GROUP_H, COLHDR_H, DATA_H, SPACER_H, SOURCE_H = S3[2].get('h'), S3[3].get('h'), S3[4].get('h'), S3[1].get('h'), FLOW[9].get('h')
 BAND1 = copy.deepcopy(ntrs[8])                        # "Major Corporate News" band row, the model for the Results band
 BAND2 = copy.deepcopy(shape(s2, 's2.flow')._element.findall('.//' + A + 'tr')[0])
 TITLE = 'إعلانات النتائج' if AR else 'Results Announcements'
@@ -118,9 +175,8 @@ news.height = Emu(nh)
 top1 = news.top + nh
 t1src = shape(T.slides[0], 's1.results.table')
 t2src = shape(T.slides[1], 's2.results.table')
-fixed = sum(int(tr.get('h')) for i, tr in enumerate(t1src._element.findall('.//' + A + 'tr')) if i != 3)
-fixed += int(BAND1.get('h')) - int(t1src._element.findall('.//' + A + 'tr')[0].get('h'))
-rowh = int(t1src._element.findall('.//' + A + 'tr')[3].get('h'))
+fixed = sum(int(h) for h in (BAND1.get('h'), SPACER_H, COLHDR_H, COLHDR_H, SOURCE_H))
+rowh = int(DATA_H)
 n1 = max(0, int((BOTTOM - top1 - fixed) // rowh))
 first, rest = rows[:n1], rows[n1:]
 el1 = table(t1src, first); band(el1, BAND1, TITLE)
