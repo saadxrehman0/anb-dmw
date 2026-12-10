@@ -1055,7 +1055,9 @@ Cut: the run does not do this.
 2. IF it is still off: the bullet goes on the final check list with both texts. No question.
 
 ### K3. Where the files go
-1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (OPEN, A2b).
+1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (Saad, 10 Dec 2026),
+   YYYYMMDD = edition date: "ANB Daily Market Watch - EN YYYYMMDD.pptx" and ".pdf", the same
+   with AR, and "EMAIL MB YYYYMMDD.docx". Script: dmw/output/desktop_copies.py.
 2. Before the run edits or replaces a Desktop copy, it saves the current one to
    Desktop\Archive\<edition date>\<time>, then edits in place (A2b). Nothing is ever deleted.
 3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
