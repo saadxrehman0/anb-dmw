@@ -1070,7 +1070,13 @@ Cut: the run does not do this.
    Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
    (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
    10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
-   Major Corporate News.
+   Major Corporate News, in the Results table order.
+   Results sentence forms (most used in the 234 past emails, 1,244 sentences, Jan-Dec 2026):
+   "reflecting an increase of SAR x mn (y%)" / "a decline of SAR x mn (-y%)" / "a decrease in
+   loss" or "an increase in loss of SAR x mn" (no %) / "a swing to profit of SAR x mn" / profit
+   to loss "a decrease of SAR x mn from the net profit"; tag "(Tadawul, Bloomberg)".
+   Consensus clause (Saad, 10 Dec 2026): "The result came in line with / was broadly in line
+   with / exceeded / fell short of the consensus net profit of SAR x mn, up by x% / down by x%."
 2. Calendar: every event row except extraordinary general meetings.
 3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
    loss narrowed / widened).
