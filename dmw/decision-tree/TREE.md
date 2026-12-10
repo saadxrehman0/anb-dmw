@@ -356,8 +356,7 @@ Fixed actions:
 Files:
 - Files always go to the Desktop root, never only to a Drive folder.
 - Saad's input files come in the Claude app chat; names and the Bloomberg layout are in "Files the
-  run may open" (Saad, 10 Dec 2026). OPEN: the output file names, set at the first office-PC test
-  as a table for Saad's approval.
+  run may open" (Saad, 10 Dec 2026). Output file names: K3.1 (Saad, 10 Dec 2026).
 
 First live week:
 - The run logs every stage's time.
