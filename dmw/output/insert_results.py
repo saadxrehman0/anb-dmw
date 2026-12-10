@@ -117,12 +117,17 @@ def table(src, data, title_suffix=''):
     for tc in trs[1].findall(A + 'tc'):
         if one_line(tc):
             set_text(fake(tc), one_line(tc))
-    restyle(trs[1], COLHDR, COLHDR_H); restyle(trs[2], COLHDR, COLHDR_H)   # two-row light-blue header, as slide 3
-    for tc in trs[2].findall(A + 'tc'):                # one navy rule on top of the header only
-        lt = tc.find(A + 'tcPr').find(A + 'lnT')
+    restyle(trs[1], COLHDR, COLHDR_H); restyle(trs[2], COLHDR, COLHDR_H)
+    for tc in trs[1].findall(A + 'tc'):                # group row: white with navy text; only the column header row is
+        pr = tc.find(A + 'tcPr')                       # light blue, under a navy rule (Saad 11 Dec: no back-to-back blue rows)
+        for tag in ('solidFill', 'noFill'):
+            for e in pr.findall(A + tag):
+                pr.remove(e)
+        etree.SubElement(pr, A + 'noFill')
+        lt = pr.find(A + 'lnT')
         for ch in list(lt):
             lt.remove(ch)
-        lt.set('w', '0'); lt.append(etree.SubElement(lt, A + 'noFill'))
+        lt.set('w', '0'); etree.SubElement(lt, A + 'noFill')
     restyle(model, DATA, DATA_H); restyle(src_row, SOURCE, SOURCE_H)
     spacer = copy.deepcopy(trs[1]); restyle(spacer, SPACER, SPACER_H)
     for r in spacer.findall('.//' + A + 'r'):          # an empty 0.05 in gap, as under the slide 3 band
