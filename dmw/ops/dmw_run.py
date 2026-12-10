@@ -49,6 +49,9 @@ def sh(*cmd, ok=(0,), timeout=1800):
         return 0
     r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
     LOG.write(r.stdout[-4000:] + r.stderr[-4000:]); LOG.flush()
+    for line in r.stdout.splitlines():
+        if 'ALERT' in line:                                                # a script's own alert line (append_global)
+            alert(line.split('ALERT', 1)[1].strip())
     if r.returncode not in ok:
         alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {r.stderr.strip()[-300:]}")
     return r.returncode
