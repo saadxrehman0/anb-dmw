@@ -775,10 +775,21 @@ Sector:
 1. Reuters newsletters in Gmail (Trading Day and Morning Bid only; exact sender addresses read
    from Saad's Gmail at the first office-PC test).
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
-   first), with the lede copied word for word and compared with the Reuters text. It is still Reuters text,
+   first), with the lede copied word for word and compared with the Reuters text (the Asia
+   sentence then takes the house form below). It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
 - A TK lede gets one retry when the builder fills the deck (9:27 to 9:30).
+
+- The Asia sentence keeps the house form (history: 99 of 100 finals open "Asian ..."): it opens
+  "Asian stocks", then the direction, then "on <edition weekday> morning" (Sunday edition: "on
+  Friday", no "morning"), then the reason clause from the Reuters lede. Only the reason clause is
+  Reuters wording. Check: dmw/lib/global_bullet.py check_asia_sentence() runs before every publish.
+- The direction word comes from the index figures in the line (after F4 swaps), never from the
+  Reuters wording: all up = "rose", all down = "fell", different directions = "were mixed" (F6).
+  History: 0 of 45 MSCI Asia Pacific bullets put a "mixed" lede over one-way figures.
+  Example: Reuters "Stocks were mixed in Asian trading on Thursday after ...", figures CSI 300,
+  Nikkei 225, MSCI Asia Pacific all up -> "Asian stocks rose on Thursday morning after ...".
 
 ### F3. Which Reuters version
 1. Asia: the latest Asia-session update.

@@ -770,3 +770,10 @@ history DB that tiny volumes print 0.0 (13 rows, 25 Aug to 1 Dec 2026); written 
 Saad: "we don't need the page, just the values we care about in csv". Glossary Archive, E1 and F4
 quote-page lines changed: the archive holds the values the deck uses as CSV (source, page, time
 read, value); pages are not kept.
+
+## 10 Dec 2026 10:04-10:05 PKT: Global bullet Asia sentence (F2)
+Backtest of 100 EN finals: the Asia sentence opens "Asian ..." in 99, "on <day> morning" in 74;
+0 of 45 MSCI Asia Pacific bullets show a "mixed" lede over one-way figures. Saad: TREE wrong, apply a
+permanent fix. F2 now: house form "Asian stocks <direction> on <weekday> morning" (Sunday "on Friday") +
+the Reuters reason clause; direction from the figures (F6), never from Reuters. Checks:
+dmw/lib/global_bullet.py check_asia_sentence() and check_asia_direction(), before every publish.
