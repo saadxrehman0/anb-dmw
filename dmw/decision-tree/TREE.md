@@ -750,7 +750,9 @@ Sector:
 - Sector sentence (after the trading value sentence): "The [sector] sector was the top gainer,
   [sector verb] X%." on an up day, "... was the top laggard, [sector verb] X%." on a down day.
   The sector is Tadawul's full sector name. Two tied sectors: "The A and B sectors were the top
-  laggards, falling X%." Example, 9 Dec 2026: "The Food & Beverages sector was the top laggard,
+  laggards, falling X%." A tie means the same figure as shown (1 dp), not as Tadawul prints it
+  (2 dp): 13 Dec 2026 edition, Consumer Services 1.54% and Household & Personal Products 1.47% both
+  show 1.5%, so both are named (Saad, 10 Dec 2026 8:50 PM PKT). Example, 9 Dec 2026: "The Food & Beverages sector was the top laggard,
   falling 2.1%." History DB: last 30 editions all use this frame.
 - Company names in the bullet: Long Name - English + Bloomberg ticker from dmw/data/companies.csv,
   e.g. "Saudi Cable Co. (SCACO AB)". History DB: 100 of 100 (Saad, 9 Dec 2026).
