@@ -94,7 +94,9 @@ def main():
             if meta.get('regularMarketTime'):
                 from zoneinfo import ZoneInfo
                 tz = ZoneInfo(meta.get('exchangeTimezoneName') or 'UTC')
-                rec['close_date'] = str(dt.datetime.fromtimestamp(meta['regularMarketTime'], tz).date())
+                ts = meta['regularMarketTime']          # yfinance 1.8 gives a pandas Timestamp, older ones epoch seconds
+                ts = ts.timestamp() if hasattr(ts, 'timestamp') else ts
+                rec['close_date'] = str(dt.datetime.fromtimestamp(ts, tz).date())
             rec['note'] = 'chart meta (one-day range): daily bar did not tie'
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
