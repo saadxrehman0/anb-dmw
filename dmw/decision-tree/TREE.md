@@ -273,7 +273,8 @@ Evening before:
 - The calendar stage saves Argaam's calendar for the coming days.
 
 Morning:
-1. 9:10: the scheduler starts the run on its own on Saad's Mac (on from 7:00; reaches Tadawul
+1. 7:15 AM PKT: the scheduler starts the run on its own on Saad's Mac (Saad, 10 Dec 2026 10:34 PM
+   PKT; on from 7:00; reaches Tadawul
    through the home VPN). Nothing needs Saad before 9:35. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
    the Mac does everything (Saad, 10 Dec 2026 10:04 PM PKT): reads, builds, runs PowerPoint for Mac
    (dmw/output/finish_decks_mac.py: slides 4 and 5, PDFs), writes the Desktop copies and pushes
@@ -281,7 +282,8 @@ Morning:
    to its Desktop, where Saad saves them to G:. Backup only: IF the Mac fails, the office PC
    finishes with dmw/output/finish_decks.py (Windows needs the .ttf fonts in dmw/fonts/).
 2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
-   the run reaches itself). Asia is read once at 9:10, never re-read. News and results are
+   the run reaches itself). Asia is read once at 9:30 AM PKT, a fixed time, when the Reuters Asia markets story on
+   reuters.com has been updated for Asia (Saad, 10 Dec 2026 10:34 PM and 10:37 PM PKT); never re-read. News and results are
    swept every 10 minutes from 9:10.
 3. 9:27: hard stop. Missing parts go in as yellow TK.
 4. 9:27 to 9:30: one builder fills EN and AR. Each stage writes its own section file; only the
@@ -811,7 +813,10 @@ Sector:
   "(Reuters)".
 1. Reuters newsletters in Saad's Gmail, read with the Gmail connector: Trading Day
    (tradingday@thomsonreuters.com, US close) and Morning Bid (morningbid@thomsonreuters.com, Asia),
-   the newest of each after the US close (senders seen in Saad's Gmail, 10 Dec 2026). The lede is
+   the newest of each after the US close (senders seen in Saad's Gmail, 10 Dec 2026).
+   Asia sentence: the Reuters Asia markets story on reuters.com, read in the browser at 9:30 AM
+   PKT (A2b); Morning Bid reaches Gmail at about 11:00 AM and 4:30 PM PKT, after the read
+   (Saad, 10 Dec 2026 10:37 PM PKT). The lede is
    copied word for word and saved with dmw/readers/save_extract.py.
 2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
    first), with the lede copied word for word and compared with the Reuters text (the Asia
