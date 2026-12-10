@@ -328,10 +328,10 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r9c0.0 | TK | EN twin is TK |
 | ar.s2.flow.r6c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r6c3.0 | شركة أكاديمية التعلم | Tadawul issuer calendar (Arabic site), 9541, Extraordinary General Meeting 2026-12-14 |
-| ar.s2.flow.r6c0.0 | الجمعية العامة غير العادية (زيادة رأس المال إلى 157 مليون ريال سعودي) | history form 5 of 10 |
+| ar.s2.flow.r6c0.0 | اجتماع الجمعية العامة غير العادية (زيادة رأس المال إلى 157 مليون ريال) | history form 1 of 2 |
 | ar.s2.flow.r7c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r7c3.0 | شركة أكاديمية التعلم | Tadawul issuer calendar (Arabic site), 9541, Eligibility for Bonus Shares 2026-12-14 |
-| ar.s2.flow.r7c0.0 | أحقية أسهم المنحة (1:6 صباحًا) | history form 6 of 12 |
+| ar.s2.flow.r7c0.0 | أحقية أسهم المنحة (1:6) | history form 4 of 6 |
 | ar.s2.flow.r8c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r8c3.0 | شركة ساحة المجد للتجارة | Tadawul issuer calendar (Arabic site), 9650, Cash Dividend Distribution 2026-12-14 |
 | ar.s2.flow.r8c0.0 | صرف أرباح نقدية (ريال سعودي 0.15/للسهم) | TREE Arabic deck rule form |
