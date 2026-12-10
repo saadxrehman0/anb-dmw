@@ -56,7 +56,8 @@ def names():
 
 
 def result_sentence(r, nm):
-    """K5.3-4 wording (old run's email-mb rule, dmw/lessons/old-dmw-run.md). Figures as results.csv prints them."""
+    """K5.3-4 wording: the most-used forms in the 234 past emails (1,244 results sentences, Jan-Dec 2026); consensus clause
+    per Saad 10 Dec 2026. Figures as results.csv prints them."""
     name, tk = nm.get(r['code'], (r['code'], r['code']))
     cur, pri, chg = float(r['current_mn'].replace(',', '')), float(r['prior_mn'].replace(',', '')), r['change_mn'].lstrip('-')
     pct = r.get('pct', '')
@@ -65,7 +66,9 @@ def result_sentence(r, nm):
     P = r['prior_mn'].lstrip('-')
     if cur >= 0 and pri >= 0:
         if cur == pri: s += f"reflecting no change from the net profit of SAR {P} mn in the same period last year."
-        else: s += f"reflecting {'an increase' if cur > pri else 'a decline'} of SAR {chg} mn ({pct}%) from the net profit of SAR {P} mn in the same period last year."
+        else:
+            pc = pct.lstrip('+-'); pc = pc if cur > pri else '-' + pc                                 # house form: (7.7%), (-6.7%)
+            s += f"reflecting {'an increase' if cur > pri else 'a decline'} of SAR {chg} mn ({pc}%) from the net profit of SAR {P} mn in the same period last year."
     elif cur < 0 and pri < 0:
         s += f"reflecting {'an increase in loss' if cur < pri else 'a decrease in loss'} of SAR {chg} mn from the net loss of SAR {P} mn in the same period last year."
     elif cur >= 0:
@@ -75,9 +78,9 @@ def result_sentence(r, nm):
     if r.get('consensus_mn', '-') not in ('-', ''):
         var = abs(float(r['variance'].rstrip('%')))
         c = r['consensus_mn'].lstrip('-'); ck = 'loss' if r['consensus_mn'].startswith('-') else 'profit'
-        word = ('was in line with' if var < 2 else 'was broadly in line with' if var < 5
+        word = ('came in line with' if var < 2 else 'was broadly in line with' if var < 5          # Saad 10 Dec 2026: year's most used
                 else 'exceeded' if r['verdict'] == 'Beat' else 'fell short of')
-        s += f"  The result {word} the consensus net {ck} of SAR {c} mn, {'up' if r['verdict'] == 'Beat' else 'down'} {var:.1f}%."
+        s += f" The result {word} the consensus net {ck} of SAR {c} mn, {'up' if r['verdict'] == 'Beat' else 'down'} by {var:.1f}%."
     return s + ' (Tadawul, Bloomberg)'
 
 

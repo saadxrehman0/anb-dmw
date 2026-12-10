@@ -356,8 +356,7 @@ Fixed actions:
 Files:
 - Files always go to the Desktop root, never only to a Drive folder.
 - Saad's input files come in the Claude app chat; names and the Bloomberg layout are in "Files the
-  run may open" (Saad, 10 Dec 2026). OPEN: the output file names, set at the first office-PC test
-  as a table for Saad's approval.
+  run may open" (Saad, 10 Dec 2026). Output file names: K3.1 (Saad, 10 Dec 2026).
 
 First live week:
 - The run logs every stage's time.
@@ -1055,7 +1054,9 @@ Cut: the run does not do this.
 2. IF it is still off: the bullet goes on the final check list with both texts. No question.
 
 ### K3. Where the files go
-1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (OPEN, A2b).
+1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (Saad, 10 Dec 2026),
+   YYYYMMDD = edition date: "ANB Daily Market Watch - EN YYYYMMDD.pptx" and ".pdf", the same
+   with AR, and "EMAIL MB YYYYMMDD.docx". Script: dmw/output/desktop_copies.py.
 2. Before the run edits or replaces a Desktop copy, it saves the current one to
    Desktop\Archive\<edition date>\<time>, then edits in place (A2b). Nothing is ever deleted.
 3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
@@ -1070,7 +1071,13 @@ Cut: the run does not do this.
    Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
    (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
    10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
-   Major Corporate News.
+   Major Corporate News, in the Results table order.
+   Results sentence forms (most used in the 234 past emails, 1,244 sentences, Jan-Dec 2026):
+   "reflecting an increase of SAR x mn (y%)" / "a decline of SAR x mn (-y%)" / "a decrease in
+   loss" or "an increase in loss of SAR x mn" (no %) / "a swing to profit of SAR x mn" / profit
+   to loss "a decrease of SAR x mn from the net profit"; tag "(Tadawul, Bloomberg)".
+   Consensus clause (Saad, 10 Dec 2026): "The result came in line with / was broadly in line
+   with / exceeded / fell short of the consensus net profit of SAR x mn, up by x% / down by x%."
 2. Calendar: every event row except extraordinary general meetings.
 3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
    loss narrowed / widened).
