@@ -20,6 +20,16 @@ if os.path.exists(p):
             MC[r['Code']] = float(r['Market Cap'].replace(',', ''))
 f = lambda x: float(x) if x not in (None, '') else None
 
+
+def ts(r):
+    """Publish time as minutes for 'newest first'; a date with no time counts as that day's 00:00 (B1 date-only rule)."""
+    import datetime as dt
+    p = (r.get('published_pkt') or '').strip()
+    try:
+        return dt.datetime.strptime(p if len(p) > 10 else p + ' 00:00', '%Y-%m-%d %H:%M').timestamp() / 60
+    except ValueError:
+        return 0
+
 # ROOM, from the history DB (100 finals, 15 Jul-6 Dec 2026): slide 2 Corporate held up to 5,334 characters with
 # 4 calendar rows and 4,652 with 10, about 115 characters per calendar row; slide 1 Corporate up to 1,304.
 CAL = 0
@@ -33,9 +43,7 @@ if os.path.exists(f'{D}/results.csv'):
 ROOM1, ROOM2 = 1300, 5400 - 115 * CAL - 160 * RES
 
 run = [r for r in items if r['triage'] == 'in']
-eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), r['published_pkt']), reverse=False)
-# D1: topic order, then newer first within a topic
-eco.sort(key=lambda r: (int(r['topic'] or 9), [-ord(ch) for ch in r['published_pkt']]))
+eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r)))   # D1
 picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
 corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
 
@@ -47,7 +55,7 @@ def key(r):
         return (g, 0, -v / mc, '')                         # D2 within group: value / market cap, largest first
     if v is not None:
         return (g, 1, -v, '')                              # value but no Saudi market cap: after the valued ones
-    return (g, 2, 0, ''.join(chr(255 - ord(ch)) for ch in r['published_pkt']))   # no value: newest first
+    return (g, 2, -ts(r), '')                              # no value: newest first
 
 
 corp.sort(key=key)
