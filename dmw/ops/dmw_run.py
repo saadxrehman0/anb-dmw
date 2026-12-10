@@ -37,12 +37,10 @@ def log(s):
 
 
 def alert(s):
-    """Failure alert (A2b): log, Mac notification, and a GitHub issue that tags Saad (pushes to his phone)."""
+    """Failure alert (A2b): an ALERT line in the log; the run companion posts it in the project chat (Saad, 10 Dec)."""
     log('ALERT ' + s)
-    subprocess.run(['osascript', '-e', f'display notification "{s[:180]}" with title "DMW run"'], check=False)
-    if shutil.which('gh'):
-        subprocess.run(['gh', 'issue', 'create', '-R', 'saadxrehman0/anb-capital', '-t', f'DMW run {ED}: {s[:80]}',
-                        '-b', f'{s}\n\nLog: ~/dmw-work/{ED}/log.txt on the Mac.\n\n@saadxrehman0'], check=False)
+    if not a.dry:
+        subprocess.run(['osascript', '-e', f'display notification "{s[:180]}" with title "DMW run"'], check=False)
 
 
 def sh(*cmd, ok=(0,), timeout=1800):
@@ -145,11 +143,20 @@ def finals(results):
 
 def push():
     """Finals and the day's reads to branch dmw-runs, runs/<edition>/ (never main)."""
+    if a.dry:
+        log('(dry) push finals to dmw-runs'); return 0
     tmp = f'{WORK}/dmw-runs'
     if not os.path.isdir(tmp):
-        sh('git', 'worktree', 'add', '-B', 'dmw-runs', tmp, 'origin/dmw-runs', ok=(0, 128))
-        if not os.path.isdir(tmp):
-            sh('git', 'worktree', 'add', '--orphan', '-b', 'dmw-runs', tmp)
+        has = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True).returncode == 0
+        if has:
+            sh('git', 'worktree', 'add', '-B', 'dmw-runs', tmp, 'origin/dmw-runs')
+        else:                                                              # first run: start the branch empty
+            sh('git', 'worktree', 'add', '--detach', tmp, 'HEAD')
+            subprocess.run(['git', '-C', tmp, 'checkout', '-q', '--orphan', 'dmw-runs'], check=False)
+            subprocess.run(['git', '-C', tmp, 'rm', '-rq', '--cached', '.'], check=False)
+            for x in os.listdir(tmp):
+                if x != '.git':
+                    p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
     for p in glob.glob(os.path.expanduser('~/Desktop/ANB Daily Market Watch - *')) + glob.glob(os.path.expanduser('~/Desktop/EMAIL MB *')):
         if ED.replace('-', '') in p:
@@ -169,7 +176,7 @@ def push():
 # ---------------------------------------------------------------- the day
 def main():
     log(f'run {ED} market {M} ({msg})')
-    if not a.dry:
+    if not a.dry and not a.only:
         sh('git', 'pull', '--ff-only', 'origin', 'main')
     if a.only in ('decks_now', 'inbox', 'push'):                       # helpers the stage prompts call
         return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
