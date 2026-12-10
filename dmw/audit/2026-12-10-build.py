@@ -186,6 +186,35 @@ for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20),
     fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once')
     fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
 
+# ---------- slide 3: Saad's Bloomberg Excel (A2.4), given 10 Dec 2026 09:06 PKT ("dmw data.xlsx") ----------
+# Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
+# Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
+import openpyxl
+XW = openpyxl.load_workbook(A + 'dmw-data-bloomberg.xlsx', data_only=True).active
+xv = lambda c: XW[c].value
+def xshow(x, kind):
+    if not isinstance(x, (int, float)): return str(x).strip()          # "N/A" as printed (history: N/A on 309 P/E cells)
+    return {'n1': num(x, 1), 'n2': num(x, 2), 'p': pct(x * 100), 'b': bps(x)}[kind]
+from fmt import bps
+XMAP = []   # (excel label cell, [(excel cell, slot, kind)])
+def xblk(r0, n, lc, cols, tab, row0, kinds, cs=(1, 2, 3, 4)):
+    for i in range(n):
+        XMAP.append((f'{lc}{r0 + i}', [(f'{col}{r0 + i}', f's3.{tab}.r{row0 + i}c{c}.0', k) for col, c, k in zip(cols, cs, kinds)]))
+xblk(3, 5, 'A', 'BCDE', 'tasi', 4, ('n1', 'p', 'n1', 'p')); xblk(3, 5, 'H', 'IJKL', 'tasi', 12, ('n1', 'p', 'n1', 'p'))
+for r0, lc, cols, row in ((11, 'A', 'BCDE', 4), (11, 'H', 'IJKL', 12), (19, 'A', 'BCDE', 20), (19, 'H', 'IJKL', 28)):
+    xblk(r0, 5, lc, cols, 'tasi', row, ('n1', 'p', 'n1', 'n1'), cs=(7, 8, 9, 10))
+xblk(35, 10, 'A', 'BCDE', 'markets', 2, ('n1', 'p', 'n1', 'p')); xblk(35, 10, 'G', 'HIJK', 'markets', 15, ('n1', 'p', 'n1', 'p'))
+xblk(48, 12, 'A', 'BCDE', 'global', 2, ('n1', 'p', 'p', 'p')); xblk(48, 4, 'G', 'HIJK', 'global', 17, ('n2', 'b', 'b', 'b'))
+XDIFF = []
+for lab, cells in XMAP:
+    for cell, slot, kind in cells:
+        x = xshow(xv(cell), kind)
+        if E.get(slot) == 'TK':
+            fill('Slide 3 Bloomberg Excel', slot, x, f'A2.4 Saad\'s Bloomberg Excel, {cell} ({xv(lab)}) = {xv(cell)}; shown once by fmt.py')
+        elif E.get(slot) is not None and E[slot] != x:
+            XDIFF.append((xv(lab), slot, E[slot], x, xv(cell)))
+LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept value | Excel shown | Excel raw: ' + '; '.join(f'{a} {b}: {c} | {d} | {e}' for a, b, c, d, e in XDIFF)))
+
 # ---------- calendars (L1, L2, L3): rows as read, saved in calendar-extract.json ----------
 CX = json.load(open(A + 'calendar-extract.json'))
 CAL = CX['source']
