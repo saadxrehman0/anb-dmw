@@ -777,3 +777,8 @@ Backtest of 100 EN finals: the Asia sentence opens "Asian ..." in 99, "on <day> 
 permanent fix. F2 now: house form "Asian stocks <direction> on <weekday> morning" (Sunday "on Friday") +
 the Reuters reason clause; direction from the figures (F6), never from Reuters. Checks:
 dmw/lib/global_bullet.py check_asia_sentence() and check_asia_direction(), before every publish.
+
+## 10 Dec 2026 10:06 PKT: small index moves (F5)
+Saad: add "marginally" and the 2-decimal rule. F5 now: a move of 0.05% or less (rounded once to 2 dp, not
+0.00%) prints "<verb> marginally by x.xx%" in its own clause; 0.00% "was flat"; never 0.0%. History: 90 of
+100 finals pass the new check (the 10 misses are older wordings). Check: check_small_moves().

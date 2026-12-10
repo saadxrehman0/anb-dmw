@@ -34,3 +34,17 @@ def check_asia_direction(text, pcts):
     s = asia_sentence(text) or ""
     want = asia_direction(pcts)
     return [] if s.startswith(f"Asian stocks {want} ") else [f'direction must be "Asian stocks {want}" for {pcts}']
+
+def check_small_moves(text):
+    """F5: 2-decimal moves must be <= 0.05% and read 'marginally by x.xx%'; never 0.0%."""
+    errs = []
+    if re.search(r'(?<![\d.])0\.0%', text):
+        errs.append("prints 0.0%")
+    for m in re.finditer(r'(\d+\.\d\d)%', text):
+        v = float(m.group(1)); pre = text[max(0, m.start()-15):m.start()]
+        if v > 0.05: errs.append(f"{m.group(0)} has 2 decimals but is above 0.05%")
+        elif v == 0: errs.append("0.00% must read 'was flat'")
+        elif not pre.endswith("marginally by "): errs.append(f"{m.group(0)} lacks 'marginally by'")
+    for m in re.finditer(r'(?<![\d.])(\d+\.\d)%', text):
+        if float(m.group(1)) < 0.1: errs.append(f"{m.group(0)} should be 2 decimals")
+    return errs

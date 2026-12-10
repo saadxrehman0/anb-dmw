@@ -841,11 +841,15 @@ Asia:
    when MSCI Asia Pacific is already in the line.
 4. ELSE: the default three ("mixed" if they differ, F6).
 
-### F5. An index that moved less than 0.05%
-1. IF an index moved less than 0.05% and not exactly 0.00%: show it with 2 decimals (for example
-   "Dow Jones rose 0.02%") and keep all 3 indices.
+### F5. An index that moved 0.05% or less
+1. IF an index's move, rounded once to 2 decimals, is 0.05% or less and not 0.00%: show it with 2
+   decimals and the word "marginally", in its own clause: "<verb> marginally by 0.02%" (for example
+   "the Dow Jones fell marginally by 0.01%"). It is not merged into an "x% and y%, respectively"
+   list. Keep all indices.
 2. IF it moved exactly 0.00%: it "was flat".
 - Never print 0.0%. No dropping, no "mostly".
+- History: 12 finals print a 2-decimal move (3 of them 0.05%); 5 use "marginally".
+- Check: dmw/lib/global_bullet.py check_small_moves() runs before every publish.
 
 ### F6. Order of indices
 1. Fixed order by direction: up first, then down, then flat (exactly 0.00%).
