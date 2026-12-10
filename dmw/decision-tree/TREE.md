@@ -273,7 +273,10 @@ Evening before:
 - The calendar stage saves Argaam's calendar for the coming days.
 
 Morning:
-1. 9:10: the scheduler starts the run on its own (PC left on). Nothing needs Saad before 9:35.
+1. 9:10: the scheduler starts the run on its own on Saad's Mac (on from 7:00; reaches Tadawul
+   through the home VPN). Nothing needs Saad before 9:35. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
+   the Mac reads, builds and pushes the decks to the repo; the office PC (on from 9:10) pulls them
+   and runs PowerPoint (dmw/output/finish_decks.py): slides 4 and 5, PDFs, Desktop copies.
 2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
    the run reaches itself). Asia is read once at 9:10, never re-read. News and results are
    swept every 10 minutes from 9:10.
