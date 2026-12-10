@@ -830,3 +830,6 @@ biggest up and down move has no rule: the bullet is TK.
 - F6: Claude reads each page itself (option a); every read is saved with dmw/readers/save_extract.py (R3.5).
 - F2: Reuters lede from Gmail: tradingday@thomsonreuters.com and morningbid@thomsonreuters.com (Saad allowed the Gmail search).
 - U2: PowerPoint is on the office PC; dmw/output/finish_decks.py inserts the Technicals slides and saves PPTX + PDF (not yet run there).
+
+## 10 Dec 2026 10:04 PM PKT: Mac does the whole run
+- A2b: the Mac reads, builds, runs PowerPoint for Mac (slides 4 and 5, PDFs), writes the Desktop copies and pushes the finals; the office PC pulls them at 10:20 and copies them to its Desktop. PC finish script stays as backup. Replaces the 9:30 PM split.

@@ -275,8 +275,11 @@ Evening before:
 Morning:
 1. 9:10: the scheduler starts the run on its own on Saad's Mac (on from 7:00; reaches Tadawul
    through the home VPN). Nothing needs Saad before 9:35. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
-   the Mac reads, builds and pushes the decks to the repo; the office PC (on from 9:10) pulls them
-   and runs PowerPoint (dmw/output/finish_decks.py): slides 4 and 5, PDFs, Desktop copies.
+   the Mac does everything (Saad, 10 Dec 2026 10:04 PM PKT): reads, builds, runs PowerPoint for Mac
+   (dmw/output/finish_decks_mac.py: slides 4 and 5, PDFs), writes the Desktop copies and pushes
+   the finals to the repo. The office PC (on from 9:10) pulls the finals at 10:20 and copies them
+   to its Desktop, where Saad saves them to G:. Backup only: IF the Mac fails, the office PC
+   finishes with dmw/output/finish_decks.py (Windows needs the .ttf fonts in dmw/fonts/).
 2. 9:10 to 9:27, stages in parallel: TASI, US and Asia, news, both calendars, data part 1 (what
    the run reaches itself). Asia is read once at 9:10, never re-read. News and results are
    swept every 10 minutes from 9:10.
@@ -1063,8 +1066,11 @@ Cut: the run does not do this.
 2. Saad saves by 10:30 (10:45 on a results day).
 
 ### K5. Sales email (EMAIL MB)
-1. Built only from the final decks, after K2. A doc on the Desktop; Saad sends it himself
-   (A2b).
+1. Built only from the final decks, after K2. A Word file, "EMAIL MB YYYYMMDD.docx", on the
+   Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
+   (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
+   10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
+   Major Corporate News.
 2. Calendar: every event row except extraordinary general meetings.
 3. Results: one sentence per row, worded by case (profit up / down, turned to profit / loss,
    loss narrowed / widened).
