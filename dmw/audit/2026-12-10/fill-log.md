@@ -218,34 +218,12 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Rates | s3.global.r20c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
 | Slide 3 Rates | s3.global.r20c3.0 | 2 bps | vs 30 Nov (last of previous month), bps |
 | Slide 3 Rates | s3.global.r20c4.0 | (41) bps | vs 31 Dec 2025, bps |
-| Slide 3 International | s3.markets.r2c1.0 | 4,682.5 | yfinance ^990100-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 International | s3.markets.r2c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 International | s3.markets.r2c4.0 | 5.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 International | s3.markets.r3c1.0 | 1,489.8 | yfinance ^891800-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 International | s3.markets.r3c2.0 | 0.1% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 International | s3.markets.r3c4.0 | 6.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 International | s3.markets.r4c1.0 | 7,258.1 | yfinance ^GSPC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
 | Slide 3 International | s3.markets.r4c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
 | Slide 3 International | s3.markets.r4c4.0 | 6.0% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 International | s3.markets.r5c1.0 | 24,063.4 | yfinance ^IXIC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
 | Slide 3 International | s3.markets.r5c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
 | Slide 3 International | s3.markets.r5c4.0 | 3.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r2c1.0 | 81.8 | yfinance CL=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 Commodities | s3.global.r2c2.0 | -0.6% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r2c3.0 | -0.7% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
-| Slide 3 Commodities | s3.global.r2c4.0 | 42.4% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r3c1.0 | 87.6 | yfinance BZ=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 Commodities | s3.global.r3c2.0 | -3.5% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r3c3.0 | -8.4% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
-| Slide 3 Commodities | s3.global.r3c4.0 | 43.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r4c1.0 | 3.7 | yfinance NG=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 Commodities | s3.global.r4c2.0 | 2.4% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r4c3.0 | 9.2% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
-| Slide 3 Commodities | s3.global.r4c4.0 | 0.2% | close / CSV 31 Dec 2025 close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r10c1.0 | 17.7 | yfinance SB=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
-| Slide 3 Commodities | s3.global.r10c2.0 | 0.6% | close / CSV 8 Dec close - 1, rounded once |
-| Slide 3 Commodities | s3.global.r10c3.0 | -5.3% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
-| Slide 3 Commodities | s3.global.r10c4.0 | 17.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
@@ -270,6 +248,102 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Regional | s3.markets.r24c1.0 | 16,684.0 | investing.com/indices/masi (World Indices page) close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r24c2.0 | 0.5% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r24c4.0 | -11.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Bloomberg Excel | s3.tasi.r4c3.0 | N/A | A2.4 Saad's Bloomberg Excel, D3 (REITs) = N/A; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r5c3.0 | 12.8 | A2.4 Saad's Bloomberg Excel, D4 (Telecom) = 12.7839; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r6c3.0 | 12.4 | A2.4 Saad's Bloomberg Excel, D5 (Energy) = 12.3603; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r7c3.0 | 10.2 | A2.4 Saad's Bloomberg Excel, D6 (Banks) = 10.1912; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r8c3.0 | N/A | A2.4 Saad's Bloomberg Excel, D7 (Consumer Dura & App.) = N/A; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r12c3.0 | 14.3 | A2.4 Saad's Bloomberg Excel, K3 (Food & Beverages) = 14.3134; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r13c3.0 | 10.8 | A2.4 Saad's Bloomberg Excel, K4 (Capital Goods) = 10.8138; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r14c3.0 | 13.8 | A2.4 Saad's Bloomberg Excel, K5 (Pharma, Bio & LS) = 13.7723; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r15c3.0 | 14.0 | A2.4 Saad's Bloomberg Excel, K6 (Transportation) = 13.975; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.tasi.r16c3.0 | 19.4 | A2.4 Saad's Bloomberg Excel, K7 (Healthcare) = 19.4224; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r2c1.0 | 4,681.8 | A2.4 Saad's Bloomberg Excel, B35 (MSCI (World)) = 4681.802734; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r2c2.0 | 0.0% | A2.4 Saad's Bloomberg Excel, C35 (MSCI (World)) = 0.0002997248161209498; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r2c3.0 | 16.6 | A2.4 Saad's Bloomberg Excel, D35 (MSCI (World)) = 16.5786; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r2c4.0 | 5.7% | A2.4 Saad's Bloomberg Excel, E35 (MSCI (World)) = 0.05674969957430287; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r3c1.0 | 1,480.8 | A2.4 Saad's Bloomberg Excel, B36 (MSCI (EM)) = 1480.76416; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r3c2.0 | -0.5% | A2.4 Saad's Bloomberg Excel, C36 (MSCI (EM)) = -0.00512592585097571; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r3c3.0 | 7.7 | A2.4 Saad's Bloomberg Excel, D36 (MSCI (EM)) = 7.6943; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r3c4.0 | 5.4% | A2.4 Saad's Bloomberg Excel, E36 (MSCI (EM)) = 0.054397459359000866; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r4c3.0 | 17.1 | A2.4 Saad's Bloomberg Excel, D37 (US (S&P500)) = 17.108; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r5c3.0 | 20.4 | A2.4 Saad's Bloomberg Excel, D38 (Nasdaq (CCMP Index)) = 20.3787; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r6c3.0 | 12.3 | A2.4 Saad's Bloomberg Excel, D39 (UK (FTSE 100)) = 12.2935; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r7c3.0 | 14.0 | A2.4 Saad's Bloomberg Excel, D40 (EURO (STOXX 600)) = 14.0266; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r8c3.0 | 15.1 | A2.4 Saad's Bloomberg Excel, D41 (GER (DAX)) = 15.0882; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r9c3.0 | 17.7 | A2.4 Saad's Bloomberg Excel, D42 (JAP (NIKKEI 225)) = 17.7246; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r10c3.0 | 11.7 | A2.4 Saad's Bloomberg Excel, D43 (CHN (SHCOMP)) = 11.7228; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r11c3.0 | 9.3 | A2.4 Saad's Bloomberg Excel, D44 (Hong Kong (HSI)) = 9.3263; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r15c3.0 | 12.8 | A2.4 Saad's Bloomberg Excel, J35 (Saudi (TASI)) = 12.849; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r16c3.0 | 10.0 | A2.4 Saad's Bloomberg Excel, J36 (Dubai (DFM)) = 9.9876; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r17c3.0 | 10.6 | A2.4 Saad's Bloomberg Excel, J37 (Abu Dhabi (ADX)) = 10.5533; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r18c3.0 | 15.1 | A2.4 Saad's Bloomberg Excel, J38 (Kuwait (KSE)) = 15.1166; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r19c3.0 | 11.6 | A2.4 Saad's Bloomberg Excel, J39 (Qatar (QE)) = 11.6081; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r20c3.0 | 11.2 | A2.4 Saad's Bloomberg Excel, J40 (Oman (MSM)) = 11.2187; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r21c3.0 | 7.3 | A2.4 Saad's Bloomberg Excel, J41 (Bahrain (BHBX)) = 7.3033; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r22c3.0 | 33.8 | A2.4 Saad's Bloomberg Excel, J42 (Egypt (EGX)) = 33.7881; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r23c1.0 | 1,568.7 | A2.4 Saad's Bloomberg Excel, H43 (Lebanon (BSX)) = 1568.72; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r23c2.0 | 0.0% | A2.4 Saad's Bloomberg Excel, I43 (Lebanon (BSX)) = 0; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r23c3.0 | N/A | A2.4 Saad's Bloomberg Excel, J43 (Lebanon (BSX)) = N/A; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r23c4.0 | -20.2% | A2.4 Saad's Bloomberg Excel, K43 (Lebanon (BSX)) = -0.20204686840324937; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.markets.r24c3.0 | 14.4 | A2.4 Saad's Bloomberg Excel, J44 (Morocco (MASI)) = 14.4421; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r2c1.0 | 82.0 | A2.4 Saad's Bloomberg Excel, B48 (WTI (USD/bbl)) = 82.01; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r2c2.0 | -0.3% | A2.4 Saad's Bloomberg Excel, C48 (WTI (USD/bbl)) = -0.0034026005589986585; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r2c3.0 | -0.5% | A2.4 Saad's Bloomberg Excel, D48 (WTI (USD/bbl)) = -0.004733009708737912; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r2c4.0 | 42.8% | A2.4 Saad's Bloomberg Excel, E48 (WTI (USD/bbl)) = 0.4282479972135145; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r3c1.0 | 89.7 | A2.4 Saad's Bloomberg Excel, B49 (Brent (USD/bbl)) = 89.7; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r3c2.0 | -1.2% | A2.4 Saad's Bloomberg Excel, C49 (Brent (USD/bbl)) = -0.011570247933884281; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r3c3.0 | -6.2% | A2.4 Saad's Bloomberg Excel, D49 (Brent (USD/bbl)) = -0.062303993309638206; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r3c4.0 | 47.4% | A2.4 Saad's Bloomberg Excel, E49 (Brent (USD/bbl)) = 0.47411668036154486; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r4c1.0 | 3.6 | A2.4 Saad's Bloomberg Excel, B50 (US Natural Gas (USD/mmbtu)) = 3.648; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r4c2.0 | 1.1% | A2.4 Saad's Bloomberg Excel, C50 (US Natural Gas (USD/mmbtu)) = 0.011366786803437723; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r4c3.0 | 7.8% | A2.4 Saad's Bloomberg Excel, D50 (US Natural Gas (USD/mmbtu)) = 0.07833284067395807; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r4c4.0 | -1.0% | A2.4 Saad's Bloomberg Excel, E50 (US Natural Gas (USD/mmbtu)) = -0.010309278350515427; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r5c1.0 | 3,832.9 | A2.4 Saad's Bloomberg Excel, B51 (Gold (USD/oz)) = 3832.8501; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r5c2.0 | 2.0% | A2.4 Saad's Bloomberg Excel, C51 (Gold (USD/oz)) = 0.0196299069546666; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r5c3.0 | 5.7% | A2.4 Saad's Bloomberg Excel, D51 (Gold (USD/oz)) = 0.056891877359348975; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r5c4.0 | -11.3% | A2.4 Saad's Bloomberg Excel, E51 (Gold (USD/oz)) = -0.11263677341834566; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r6c1.0 | 47.0 | A2.4 Saad's Bloomberg Excel, B52 (Silver (USD/oz)) = 47.0075; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r6c2.0 | 4.3% | A2.4 Saad's Bloomberg Excel, C52 (Silver (USD/oz)) = 0.0426254887913462; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r6c3.0 | 9.3% | A2.4 Saad's Bloomberg Excel, D52 (Silver (USD/oz)) = 0.09314937246958865; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r6c4.0 | -34.4% | A2.4 Saad's Bloomberg Excel, E52 (Silver (USD/oz)) = -0.344050580980781; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r7c1.0 | 737.3 | A2.4 Saad's Bloomberg Excel, B53 (Naphtha (USD/ton)) = 737.325; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r7c2.0 | -0.7% | A2.4 Saad's Bloomberg Excel, C53 (Naphtha (USD/ton)) = -0.007465629968056331; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r7c3.0 | -7.3% | A2.4 Saad's Bloomberg Excel, D53 (Naphtha (USD/ton)) = -0.07332464460634913; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r7c4.0 | 46.0% | A2.4 Saad's Bloomberg Excel, E53 (Naphtha (USD/ton)) = 0.4602519161071832; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r8c1.0 | 1,155.0 | A2.4 Saad's Bloomberg Excel, B54 (Ethylene (USD/ton)) = 1155; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r8c2.0 | 0.0% | A2.4 Saad's Bloomberg Excel, C54 (Ethylene (USD/ton)) = 0; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r8c3.0 | 0.0% | A2.4 Saad's Bloomberg Excel, D54 (Ethylene (USD/ton)) = 0; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r8c4.0 | 58.2% | A2.4 Saad's Bloomberg Excel, E54 (Ethylene (USD/ton)) = 0.5821917808219179; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r9c1.0 | 400.0 | A2.4 Saad's Bloomberg Excel, B55 (Urea (USD/ton)) = 400; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r9c2.0 | 0.0% | A2.4 Saad's Bloomberg Excel, C55 (Urea (USD/ton)) = 0; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r9c3.0 | -3.6% | A2.4 Saad's Bloomberg Excel, D55 (Urea (USD/ton)) = -0.03614457831325302; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r9c4.0 | 1.9% | A2.4 Saad's Bloomberg Excel, E55 (Urea (USD/ton)) = 0.019108280254777066; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c1.0 | 17.7 | A2.4 Saad's Bloomberg Excel, B56 (Sugar (USD/ton)) = 17.7; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c2.0 | 0.7% | A2.4 Saad's Bloomberg Excel, C56 (Sugar (USD/ton)) = 0.006825938566553003; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c3.0 | -5.2% | A2.4 Saad's Bloomberg Excel, D56 (Sugar (USD/ton)) = -0.05246252676659535; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r10c4.0 | 17.9% | A2.4 Saad's Bloomberg Excel, E56 (Sugar (USD/ton)) = 0.17921385742838103; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r11c1.0 | 565.5 | A2.4 Saad's Bloomberg Excel, B57 (Wheat (USD/ton)) = 565.5; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r11c2.0 | -2.5% | A2.4 Saad's Bloomberg Excel, C57 (Wheat (USD/ton)) = -0.02457956015523932; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r11c3.0 | -4.0% | A2.4 Saad's Bloomberg Excel, D57 (Wheat (USD/ton)) = -0.03989813242784379; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r11c4.0 | 3.6% | A2.4 Saad's Bloomberg Excel, E57 (Wheat (USD/ton)) = 0.03618873110398524; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r12c1.0 | 91.2 | A2.4 Saad's Bloomberg Excel, B58 (Cotton (USD/lb)) = 91.18; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r12c2.0 | 1.8% | A2.4 Saad's Bloomberg Excel, C58 (Cotton (USD/lb)) = 0.01831583649765478; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r12c3.0 | 7.4% | A2.4 Saad's Bloomberg Excel, D58 (Cotton (USD/lb)) = 0.07422243166823761; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r12c4.0 | 36.4% | A2.4 Saad's Bloomberg Excel, E58 (Cotton (USD/lb)) = 0.3643573245548408; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r13c1.0 | 2,813.0 | A2.4 Saad's Bloomberg Excel, B59 (Aluminum (USD/ton)) = 2813; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r13c2.0 | -0.3% | A2.4 Saad's Bloomberg Excel, C59 (Aluminum (USD/ton)) = -0.0026591029959227575; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r13c3.0 | 0.8% | A2.4 Saad's Bloomberg Excel, D59 (Aluminum (USD/ton)) = 0.008243727598566286; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r13c4.0 | -6.1% | A2.4 Saad's Bloomberg Excel, E59 (Aluminum (USD/ton)) = -0.06092472041395425; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r17c1.0 | 5.67 | A2.4 Saad's Bloomberg Excel, H48 (KSA SAIBOR 3M) = 5.67223; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r17c2.0 | 8 bps | A2.4 Saad's Bloomberg Excel, I48 (KSA SAIBOR 3M) = 7.564999999999955; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r17c3.0 | 7 bps | A2.4 Saad's Bloomberg Excel, J48 (KSA SAIBOR 3M) = 7.376999999999967; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r17c4.0 | 81 bps | A2.4 Saad's Bloomberg Excel, K48 (KSA SAIBOR 3M) = 81.29799999999996; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r18c1.0 | 7.20 | A2.4 Saad's Bloomberg Excel, H49 (KSA SAIBOR 6M) = 7.2021; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r18c2.0 | 14 bps | A2.4 Saad's Bloomberg Excel, I49 (KSA SAIBOR 6M) = 13.863999999999965; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r18c3.0 | 79 bps | A2.4 Saad's Bloomberg Excel, J49 (KSA SAIBOR 6M) = 79.298; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | s3.global.r18c4.0 | 198 bps | A2.4 Saad's Bloomberg Excel, K49 (KSA SAIBOR 6M) = 197.621; shown once by fmt.py |
+| Slide 3 Bloomberg Excel | differences | 5 | kept value / Excel shown / Excel raw: LIVA Insurance s3.tasi.r7c8.0: 5.8% / 5.9% / 0.0585; Al Rajhi Bank s3.tasi.r20c8.0: -0.2% / -0.3% / -0.0025; Aramco s3.tasi.r22c8.0: -0.1% / -0.2% / -0.0015; Bahrain (BHBX) s3.markets.r21c1.0: 1,791.2 / 1,790.5 / 1790.48; Bahrain (BHBX) s3.markets.r21c4.0: -13.3% / -13.4% / -0.13358560685977527 |
 | Event calendar | s2.flow.r6c0.0 | 10-Dec-26 | History DB: dd-Mmm-yy on 652 of 654 calendar rows |
 | Event calendar | s2.flow.r6c1.0 | Mohammed Hadi Al Rasheed and Partners Co. | L2.1 Eligibility for Cash Dividend, Nomu included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); Tadawul issuer calendar (Nomu); Argaam agrees (ALRASHEED) |
 | Event calendar | s2.flow.r6c2.0 | Eligibility for Cash Dividend (SAR 2.00/sh) | History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286) |

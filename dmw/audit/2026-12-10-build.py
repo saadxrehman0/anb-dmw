@@ -160,15 +160,17 @@ for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
 # US, MSCI and 4 commodity rows from yfinance on Saad's Mac (Saad 10 Dec 2026 07:07 PKT: "all that are on yfinance and
 # match the history"). Check: every Yahoo close 25 Nov-8 Dec is within 0.05 of the CSV (Yahoo prints MSCI World at 1 dp; MSCI EM: Yahoo gave 9 Dec only;
 # its 8 Dec close matched the CSV in the 9 Dec 11:20 PM coverage check). Bases from the CSV: 8 Dec, 30 Nov (MTD), 31 Dec 2025.
+# Saad 10 Dec 09:10 PKT: where Yahoo and his Bloomberg Excel match or are super close, use Yahoo. Re-read at 09:10
+# (yahoo-recheck-1010.json): the 9 Dec bars of MSCI World/EM, WTI, Brent and Nat Gas still move (live session, not a
+# close), so those rows come from the Bloomberg Excel; S&P 500, Nasdaq and Sugar are final and match the Excel.
+# FT cross-check 09:25 PKT (Saad): FT's previous close (price - today's change) = the Excel for WTI 82.01, Brent 89.70,
+# Nat Gas 3.649 and Sugar 17.70 (ICE settle; Yahoo's 17.69 is the last trade), so Sugar comes from the Excel too.
 # Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
 YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows']
 def csvser(f, col):
     return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
 def lastb(S, d): return S[max(x for x in S if x < d)]
-for tkr, f_, col, slot, mtd in (('^990100-USD-STRD', 'Global indices', 'MSCI World', 's3.markets.r2', 0), ('^891800-USD-STRD', 'Global indices', 'MSCI EM', 's3.markets.r3', 0),
-                                ('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0),
-                                ('CL=F', 'Commodities', 'WTI', 's3.global.r2', 1), ('BZ=F', 'Commodities', 'Brent', 's3.global.r3', 1),
-                                ('NG=F', 'Commodities', 'Nat Gas', 's3.global.r4', 1), ('SB=F', 'Commodities', 'Sugar', 's3.global.r10', 1)):
+for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0)):
     S = csvser(f_, col); y = YU[tkr]
     assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
     v = y['2026-12-09']; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
@@ -185,6 +187,35 @@ for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20),
     fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close 9 Dec; B4.2 1 dp')
     fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once')
     fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
+
+# ---------- slide 3: Saad's Bloomberg Excel (A2.4), given 10 Dec 2026 09:06 PKT ("dmw data.xlsx") ----------
+# Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
+# Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
+import openpyxl
+XW = openpyxl.load_workbook(A + 'dmw-data-bloomberg.xlsx', data_only=True).active
+xv = lambda c: XW[c].value
+def xshow(x, kind):
+    if not isinstance(x, (int, float)): return str(x).strip()          # "N/A" as printed (history: N/A on 309 P/E cells)
+    return {'n1': num(x, 1), 'n2': num(x, 2), 'p': pct(x * 100), 'b': bps(x)}[kind]
+from fmt import bps
+XMAP = []   # (excel label cell, [(excel cell, slot, kind)])
+def xblk(r0, n, lc, cols, tab, row0, kinds, cs=(1, 2, 3, 4)):
+    for i in range(n):
+        XMAP.append((f'{lc}{r0 + i}', [(f'{col}{r0 + i}', f's3.{tab}.r{row0 + i}c{c}.0', k) for col, c, k in zip(cols, cs, kinds)]))
+xblk(3, 5, 'A', 'BCDE', 'tasi', 4, ('n1', 'p', 'n1', 'p')); xblk(3, 5, 'H', 'IJKL', 'tasi', 12, ('n1', 'p', 'n1', 'p'))
+for r0, lc, cols, row in ((11, 'A', 'BCDE', 4), (11, 'H', 'IJKL', 12), (19, 'A', 'BCDE', 20), (19, 'H', 'IJKL', 28)):
+    xblk(r0, 5, lc, cols, 'tasi', row, ('n1', 'p', 'n1', 'n1'), cs=(7, 8, 9, 10))
+xblk(35, 10, 'A', 'BCDE', 'markets', 2, ('n1', 'p', 'n1', 'p')); xblk(35, 10, 'G', 'HIJK', 'markets', 15, ('n1', 'p', 'n1', 'p'))
+xblk(48, 12, 'A', 'BCDE', 'global', 2, ('n1', 'p', 'p', 'p')); xblk(48, 4, 'G', 'HIJK', 'global', 17, ('n2', 'b', 'b', 'b'))
+XDIFF = []
+for lab, cells in XMAP:
+    for cell, slot, kind in cells:
+        x = xshow(xv(cell), kind)
+        if E.get(slot) == 'TK':
+            fill('Slide 3 Bloomberg Excel', slot, x, f'A2.4 Saad\'s Bloomberg Excel, {cell} ({xv(lab)}) = {xv(cell)}; shown once by fmt.py')
+        elif E.get(slot) is not None and E[slot] != x:
+            XDIFF.append((xv(lab), slot, E[slot], x, xv(cell)))
+LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept value | Excel shown | Excel raw: ' + '; '.join(f'{a} {b}: {c} | {d} | {e}' for a, b, c, d, e in XDIFF)))
 
 # ---------- calendars (L1, L2, L3): rows as read, saved in calendar-extract.json ----------
 CX = json.load(open(A + 'calendar-extract.json'))

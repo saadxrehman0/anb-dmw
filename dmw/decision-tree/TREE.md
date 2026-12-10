@@ -81,8 +81,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   forward P/E, daily change, MTD, YTD, consensus net profit).
 - Coverage list: Saad's own list of ANB-covered companies, dmw/coverage/anb_coverage.csv.
 - Holiday list: the run's own list of Tadawul holidays (A1).
-- Archive: the run's own store of every page and file it saved, kept by market date or
-  edition date.
+- Archive: the run's own store of the values it read, kept by market date or edition date.
+  It keeps only the values the deck uses, as CSV files (source, page, time read, value), never
+  the pages themselves (Saad, 10 Dec 2026).
 - Database: where the run saves the inputs Saad gives it (A2b).
 - Reuters lede: the opening sentence of the Global bullet, taken from Reuters (F2).
 - Mixed: the word the Global line uses when its indices move in different directions (F6).
@@ -140,13 +141,14 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
    messages Saad. The other stages carry on; that stage's section is TK and listed.
 
-### R3. Browser: Chrome only
-1. The run uses Google Chrome only: Claude in Chrome, and scripts that drive Chrome. No other
-   browser (Microsoft Edge included) is ever used.
-2. IF a step would open any other browser: the run refuses that step and messages Saad.
-3. Reuters (newsletter copies and quote pages) goes through Claude in Chrome. Every other
-   source (Tadawul, Argaam, Yahoo, Investing.com, official sites) goes through a script that
-   drives Chrome.
+### R3. Browser: the built-in browser first
+1. Primary: the Claude app's built-in browser on the office PC, one page at a time (Saad,
+   10 Dec 2026: it has worked fine through the 9 and 10 Dec audits). Tadawul, Argaam, Yahoo,
+   Investing.com and the official sites are read there.
+2. Reuters (newsletter copies and quote pages) goes through Claude in Chrome.
+3. A script that drives Chrome is the fallback when the built-in browser cannot open a page.
+4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
+   refuses that step and messages Saad.
 
 ---
 
@@ -160,6 +162,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   it once.
 
 ### A2. Where slide 1 and slide 3 data come from
+- The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
+  change together (Saad, 10 Dec 2026). International: S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei,
+  Shanghai, Hang Seng from Yahoo; MSCI World and EM from Saad's Bloomberg Excel (Saad, 10 Dec 2026).
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
@@ -183,10 +188,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
    | Row | Source |
    |---|---|
-   | WTI, Brent, US Natural Gas, Sugar | Yahoo CL=F, BZ=F, NG=F, SB=F |
+   | WTI, Brent, US Natural Gas, Sugar | Saad's Bloomberg Excel (settlement; FT previous close agrees; Yahoo's last bar is not the settle, Saad 10 Dec 2026) |
    | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
    | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
-   | Cotton | OPEN: Investing.com US Cotton #2 matched 8 Dec only; not yet checked over 30 days |
+   | Cotton | Saad's Bloomberg Excel (Saad, 10 Dec 2026) |
    Interest Rates: SOFR 3M = FRED SOFR90DAYAVG, SOFR 6M = FRED SOFR180DAYAVG (the NY Fed SOFR
    averages; equal to the CSV on all 1,731 shared days). SAIBOR 3M/6M: Saad's Bloomberg Excel.
    Format as history: Last Close 2 decimals; DoD, MTD, YTD in whole bps, negatives in brackets,
@@ -390,6 +395,8 @@ Cut: the run does not do this.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
    Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
+   Vol (mn) and Val (SAR mn) on slide 3 are one decimal too, so a volume under 50,000 shares
+   shows 0.0 (history DB: 13 company rows printed 0.0, none printed more decimals; Saad, 10 Dec 2026).
 3. IF there is no source for a number: TK.
 4. The only calculations allowed are: value traded change (E1), results change column (I2),
    consensus variance (I3), company % change (below), and the TASI, Nomu and sector figures below.
@@ -645,7 +652,7 @@ Within a group:
 ## E. TASI bullet
 
 ### E1. TASI figures: sources
-Sources, all on saudiexchange.sa, saved by the run each day:
+Sources, all on saudiexchange.sa; the values used are saved each day as CSV in the archive:
 1. Detailed Daily report (Reports-v2/DetailedDaily_en.html): TASI close, points, %, value
    traded, top gainers and losers, every company's % change and market cap.
 2. Daily Financial Indicators (Reports-v2/DailyFinancialIndicators_en.html): each company's
@@ -794,7 +801,7 @@ Sector:
   (hkex.com.hk trading calendar and holiday schedule) for Hang Seng, Shanghai Stock Exchange
   (english.sse.com.cn/start/trading/schedule/) for CSI 300, NYSE for the US indices. Exchange
   closures are used, not national holidays.
-- The run saves each quote page it used, with the time read, to the day's archive.
+- The run saves each quote value it used, with the source and time read, to the day's archive as CSV.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
 |---|---|---|---|

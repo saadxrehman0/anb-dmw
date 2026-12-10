@@ -51,7 +51,7 @@ def ar_id(en):
     elif t == 'title': return 'ar.s1.title.r0c0.0'
     return f'ar.s{s}.{t}.{r}c{c}.{k}'
 
-NUM = re.compile(r'^[-(]?\d[\d,]*(\.\d+)?\)?[%KMB]?( bps)?$|^-$')   # K/M/B figures as in EN (Saad 10 Dec: yes)
+NUM = re.compile(r'^[-(]?\d[\d,]*(\.\d+)?\)?[%KMB]?( bps)?$|^-$|^N/A$')   # K/M/B figures as in EN (Saad 10 Dec: yes)
 A = {}
 for en, v in E.items():
     a = ar_id(en)
