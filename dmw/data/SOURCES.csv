@@ -27,3 +27,4 @@ slide,table,row,source,how read,check before use,decided
 2,Economic calendar,Saudi rows,Argaam + investing.com (KSA); dates from GASTAT / IMF ARC; Prior = official first print,built-in browser,,Saad 9 Dec
 all,Arabic deck,names and wording,same pages with the site in Arabic (Tadawul / Argaam); else history-learned wording,built-in browser,,Saad 10 Dec
 all,Archive,values used,this repo as CSV (source / page / time / value); no pages kept,,,Saad 10 Dec
+3,Currency,USD vs SAR GBP EUR JPY CHF CNY,Saad's Bloomberg Excel,file from Saad,prev close = CSV,Saad 10 Dec

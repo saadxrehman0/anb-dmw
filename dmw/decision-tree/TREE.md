@@ -207,6 +207,16 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    forward P/E and every item Yahoo does not cover.
    On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
    International Markets, Regional Markets, Commodity Prices, Interest Rates, and sector forward P/E.
+   Saad sends it in the Claude app chat; the run saves it as dmw/audit/data/<market date>/dmw-data-bloomberg.xlsx
+   (Saad, 10 Dec 2026 9:13 PM PKT). dmw/readers/bloomberg_excel.py reads it. IF any label differs from the
+   9 Dec 2026 layout: the reader stops and names the cell; nothing from that file is used.
+6. Global history CSVs (Global indices, Regional indices, Commodities, FX, US rates, KSA rates): each column takes
+   only the source dmw/data/SOURCES.csv names for it, after the source's previous close equals the CSV's last
+   value. dmw/audit/append_global.py writes them (Saad, 10 Dec 2026 9:13 PM PKT):
+   - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
+   - IF a filled cell differs from its source: nothing is written and the run messages Saad.
+   - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.sh --live); the cloud
+     cannot reach Yahoo.
 5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
    day, year). History DB printed dates, 100 of 100.
 - OPEN: each slide 1 and slide 3 element gets its source, page, field and TK-if-missing action
