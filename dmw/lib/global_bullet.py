@@ -104,7 +104,12 @@ def figures(items):
                 else: cl.append(f"the {_names([n for n, _ in big])} {verb} {_names(vals)}, respectively")
             for n, v in small:
                 cl.append(f"the {n} {verb} marginally by {v}")
-        dirs.append(", and ".join(cl))
+        # same direction, later clauses: "followed by the X, which <verb> ..." (history frame, 45 of 100 finals)
+        out = cl[0]
+        for c2 in cl[1:]:
+            m = re.match(r"the (.+?) ((?:rose|fell) .*)", c2)
+            out += f", followed by the {m.group(1)}, which {m.group(2)}" if m else f", and {c2}"
+        dirs.append(out)
     s = ", while ".join(dirs) + "."
     return s[0].upper() + s[1:]
 
