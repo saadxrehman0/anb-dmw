@@ -9,6 +9,7 @@ The office PC finishes them (RUNBOOK-windows.md).
 | --- | --- |
 | Python 3.10+ | python.org installer; use `python3` |
 | Packages | `python3 -m pip install --user openpyxl python-pptx lxml matplotlib yfinance` |
+| Certificates | python.org Python: run `/Applications/Python 3.15/Install Certificates.command` once (else HTTPS fails) |
 | git + push rights | `xcode-select --install`; sign git in to GitHub (gh auth login or a token) |
 | Clone | `git clone https://github.com/saadxrehman0/anb-capital ~/anb-capital` |
 | Claude app | signed in, built-in browser on, this project linked to the Mac |

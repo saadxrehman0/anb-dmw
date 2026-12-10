@@ -43,6 +43,8 @@ if rc == 0:
     check('running inside the anb-capital clone', rc == 0 and os.path.basename(top) == 'anb-capital', 'cd into the anb-capital clone first')
     rc, out = run(['git', 'fetch', '-q', 'origin', 'main'])
     check('git fetch origin main (GitHub reachable, signed in)', rc == 0, f'git says: {out[:200]}')
+    rc, br = run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])
+    check(f'on branch main ({br})', br.strip() == 'main', 'git checkout main && git pull origin main')
     rc, behind = run(['git', 'rev-list', '--count', 'HEAD..origin/main'])
     check('clone up to date with main', rc == 0 and behind.strip() == '0', 'git pull origin main')
     rc, dirty = run(['git', 'status', '--porcelain'])
@@ -58,12 +60,18 @@ if role == 'mac':
     check('bash available (run.sh)', shutil.which('bash') is not None, 'bash ships with macOS')
     rc, out = run(['claude', '--version'])
     check(f'Claude Code CLI installed ({out[:40]})', rc == 0, 'install Claude Code; then run claude and /login')
+    if rc == 0:
+        rc, out = run(['claude', '-p', 'Reply with the single word ok', '--model', 'claude-haiku-5-5'])
+        check('Claude Code signed in (answers a prompt)', rc == 0 and 'ok' in out.lower(),
+              f'run claude, then /login (the 9 Dec run stopped on an expired login): {out[-200:]}')
     try:
         import urllib.request
         u = urllib.request.urlopen('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d', timeout=20)
         check('Yahoo chart API reachable (run.sh --live)', u.status == 200, 'check the network / VPN')
     except Exception as e:
-        check('Yahoo chart API reachable (run.sh --live)', False, f'{e}')
+        fix = ('python.org Python has no root certificates: run "/Applications/Python '
+               f'{sys.version_info.major}.{sys.version_info.minor}/Install Certificates.command"') if 'CERTIFICATE_VERIFY_FAILED' in str(e) else str(e)
+        check('Yahoo chart API reachable (run.sh --live)', False, fix)
 else:
     try:
         import win32com.client
@@ -85,9 +93,9 @@ else:
 if '--build' in sys.argv and role == 'mac':
     out_dir = tempfile.mkdtemp(prefix='dmw-preflight-')
     rc, out = run(['bash', 'dmw/audit/run.sh', '2026-12-10', '2026-12-09', out_dir])
-    check('10 Dec audit edition rebuilds, tie-out 0 mismatch', rc == 0 and '0 mismatch' in out, out[-400:])
+    check('10 Dec audit edition rebuilds, tie-out 0 mismatch', rc == 0 and '0 mismatch' in out, '\n      '.join(out.splitlines()[-6:]))
     run(['git', 'checkout', '--', 'dmw/audit/2026-12-10', 'dmw/audit/data'])
     rc, out = run([sys.executable, 'dmw/audit/pptx_fill.py', f'{out_dir}/index.html', f'{out_dir}/charts', f'{out_dir}/en.pptx'])
-    check('EN deck written from the page', rc == 0 and '0 TK' in out, out[-300:])
+    check('EN deck written from the page', rc == 0 and '0 TK' in out, '\n      '.join(out.splitlines()[-4:]))
 print(f"\n{sum(R)} of {len(R)} checks pass" + ('' if all(R) else ' -- fix the FAIL lines before the run'))
 sys.exit(0 if all(R) else 1)
