@@ -1,7 +1,7 @@
-"""Charts for the 10 Dec 2026 audit edition (market date 9 Dec), TREE A2c designs.
+"""DMW charts for one market date, TREE A2c designs (first written for the 10 Dec 2026 audit edition).
 Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from the repo market
 CSVs (dmw/data/market) up to the market date, and sector short names from Mapping.xlsx appendix.
-Usage: python dmw/audit/2026-12-10-charts.py <market date> <out dir> [ar]
+Usage: python dmw/audit/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
 Indices Performance page in Arabic (dmw/audit/data/<date>/indices-performance-ar-names.json).

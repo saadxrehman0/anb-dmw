@@ -1,4 +1,5 @@
-"""10 Dec 2026 audit edition, Arabic pages. Adds the AR template pages (built from
+"""Arabic pages of one DMW edition (one set of scripts for every edition, dates as arguments: Saad 10 Dec 2026
+6:44 PM PKT; first written for the 10 Dec 2026 audit edition). Adds the AR template pages (built from
 dmw/lessons/old-files/templates/DMW Template v2 - AR.pptx by pptx_to_sheet.py) beside the EN pages
 of the filled EN artifact, with an EN | AR | Both switch, and fills the AR slots.
 Rule: an AR slot takes the value of its EN twin slot (same figure, same TREE rule; K2: every
@@ -6,10 +7,13 @@ Arabic figure equals the English), with the AR template's own unit words where t
 shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Any slot holding words (names, bullets,
 dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording rule yet
 (TREE "Not branches": Arabic rules live in style files not yet in the repo).
-Usage: python dmw/audit/2026-12-10-build-ar.py <EN filled index.html> <out index.html> <charts dir>"""
+Usage: python dmw/audit/build_ar.py <EN filled index.html> <out index.html> <charts dir> <edition date> <market date>"""
 import sys, re, json, csv
 sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
 SRC, OUT, CH = sys.argv[1:4]
+import edition as edn
+DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M = DT['edition'], DT['market']
+A_ = f'dmw/audit/data/{M}/'; TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
 import base64
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 h = open(SRC).read()
@@ -70,22 +74,22 @@ for en, v in E.items():
     A[a] = 'TK'; LOG.append((a, 'TK', f'words (EN: {v[:60]}): no Arabic wording rule in TREE'))
 # AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
 # position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
-DA = json.load(open('dmw/audit/data/2026-12-09/detailed-daily-ar-extract.json'))
-assert DA['date'] == '2026/12/09'
-DE = json.load(open('dmw/audit/data/2026-12-09/detailed-daily-extract.json'))
+DA = json.load(open(A_ + 'detailed-daily-ar-extract.json'))
+assert DA['date'] == M.strftime('%Y/%m/%d'), DA['date']
+DE = json.load(open(A_ + 'detailed-daily-extract.json'))
 for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
     for i, (name, close, ch) in enumerate(DA[key]):
         r = r0 + i
         ok = DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
         a = f'ar.s3.tasi.r{r}c4.0'
         if ok:
-            A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily 9 Dec, {key} #{i+1}; close and % tie to EN row'))
+            A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily {edn.short(M)}, {key} #{i+1}; close and % tie to EN row'))
         else:
             A[a] = 'TK'; LOG.append((a, 'TK', f'Arabic Detailed Daily {key} #{i+1} ({name}) does not tie to EN row'))
 # AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
 # names as printed, matched to the EN row by index code.
-SA = json.load(open('dmw/audit/data/2026-12-09/indices-performance-ar-names.json'))
-SE = json.load(open('dmw/audit/data/2026-12-09/indices-performance-extract.json'))
+SA = json.load(open(A_ + 'indices-performance-ar-names.json'))
+SE = json.load(open(A_ + 'indices-performance-extract.json'))
 code = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1): k for k, t in SE.items()}
 code.update({'Consumer Discretionary': 'TRLI', 'Consumer Staples': 'TFSI'})   # EN short names (build.py SHORT)
 for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
@@ -95,7 +99,7 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
 # Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
 # Arabic, saved in calendar-extract.json (company_ar), same row order as the EN build.
 import os; sys.path.insert(0, 'dmw/lib'); import tasi_bullet as tb, ar_calendar as ac
-CX = json.load(open('dmw/audit/data/2026-12-09/calendar-extract.json'))
+CX = json.load(open(A_ + 'calendar-extract.json'))
 ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['event']) - 3))]
 ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
 for rid, r in zip(ev_ids, CX['event']):
@@ -147,7 +151,7 @@ for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.
     r_ = ar.split('.')[3]
     AR[1] = re.sub(r'<span[^>]*>، </span><span class="slot" data-id="ar\.s2\.flow\.' + r_ + r'\.1"[^>]*></span>', '', AR[1])
     slots = [x for x in slots if x['id'] != f'ar.s2.flow.{r_}.1']
-# charts: same charts, Arabic labels (2026-12-10-charts.py ... ar)
+# charts: same charts, Arabic labels (charts.py ... ar)
 A['ar.s1.chart1'] = svg(f'{CH}/tasi_perf_ar.svg'); A['ar.s3.chart1'] = svg(f'{CH}/sector_ytd_ar.svg')
 LOG += [('ar.s1.chart1', '(SVG)', 'A2c.1 with Arabic labels'), ('ar.s3.chart1', '(SVG)', 'A2c.3, Tadawul Arabic sector names')]
 for s in slots:                                   # AR slots with no filled EN twin
@@ -167,14 +171,14 @@ h = h.replace('</style>', '.pair{display:flex;gap:18px;justify-content:center;wi
 h = h.replace('<button class="btn" id="copy">', '<div class="seg" role="group" aria-label="Language"><button aria-pressed="false" data-lang="en">EN</button><button aria-pressed="false" data-lang="ar">AR</button><button aria-pressed="true" data-lang="both">Both</button></div>\n <button class="btn" id="copy">', 1)
 h = h.replace('<body data-m="empty">', '<body data-m="empty" data-lang="both">', 1)
 h = h.replace('const fit=new ResizeObserver', "for(const b of document.querySelectorAll('[data-lang] button,button[data-lang]'))b.addEventListener('click',()=>{document.body.dataset.lang=b.dataset.lang;for(const o of document.querySelectorAll('button[data-lang]'))o.setAttribute('aria-pressed',o===b)});\nconst fit=new ResizeObserver", 1)
-h = h.replace('<title>DMW EN, 10 Dec 2026 audit edition</title>', '<title>DMW EN + AR, 10 Dec 2026 audit edition</title>')
+h = h.replace(f'<title>DMW EN, {TITLE} edition</title>', f'<title>DMW EN + AR, {TITLE} edition</title>')
 open(OUT, 'w').write(h)
 last = {}
 for x in LOG: last[x[0]] = x
 LOG = list(last.values())
-L = ['# 10 Dec 2026 audit edition: AR fill log', '', 'AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.', '', '| AR slot | Value | Rule |', '|---|---|---|']
+L = [f'# {TITLE} edition: AR fill log', '', 'AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.', '', '| AR slot | Value | Rule |', '|---|---|---|']
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
-open('dmw/audit/2026-12-10/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
+open(f'dmw/audit/{ED}/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
 tk = sum(1 for k, v in A.items() if v == 'TK')
 print(f'AR slots {sum(1 for x in slots if not x.get("kind", "").startswith("Static"))} (+{sum(1 for x in slots if x.get("kind", "").startswith("Static"))} fixed-text specs); filled {len(A) - tk}; TK {tk}; unmapped {sum(1 for x in LOG if x[0] == "no AR slot")}')
 for x in LOG:
