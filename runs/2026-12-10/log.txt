@@ -1,0 +1,148 @@
+23:24:25 run 2026-12-10 market 2026-12-09 (run 2026-12-10 2026-12-09 (holiday list has no 2026 rows: Saad to check dmw/data/holidays.csv))
+23:24:25 $ git pull --ff-only origin main
+Already up to date.
+From https://github.com/saadxrehman0/anb-capital
+ * branch            main       -> FETCH_HEAD
+23:24:26 $ bash dmw/audit/run.sh 2026-12-10 2026-12-09 /Users/saadxrehman/dmw-work/2026-12-10/out --live
+23:24:29 run 2026-12-10 market 2026-12-09 (run 2026-12-10 2026-12-09 (holiday list has no 2026 rows: Saad to check dmw/data/holidays.csv))
+23:24:29 $ git pull --ff-only origin main
+Already up to date.
+From https://github.com/saadxrehman0/anb-capital
+ * branch            main       -> FETCH_HEAD
+23:24:31 $ bash dmw/audit/run.sh 2026-12-10 2026-12-09 /Users/saadxrehman/dmw-work/2026-12-10/out --live
+1/6 append market date rows (never overwrites)
+46 checks, 0 fail
+appended 2026-12-09 to 0 CSVs; 24 already had the identical row
+1a yfinance pull, global date 2026-12-09
+MSCI World     ^990100-USD-STRD   close=4681.7998046875 prev=4680.39990234375 csv=4680.399902  OK
+MSCI EM        ^891800-USD-STRD   close=1479.27 prev=1480.76 csv=1488.393555  TK: Yahoo prev 1480.76 != CSV 1488.393555 (2026-12-08)
+S&P 500        ^GSPC              close=7258.06982421875 prev=7257.080078125 csv=7257.08  OK
+Nasdaq         ^IXIC              close=24063.380859375 prev=24026.109375 csv=24026.1  OK
+Dow Jones      ^DJI               close=50735.171875 prev=50738.80078125 csv=50738.8  OK
+FTSE 100       ^FTSE              close=10978.2001953125 prev=10951.7001953125 csv=10951.74  OK
+STOXX 600      ^STOXX             close=656.02001953125 prev=653.22998046875 csv=653.23  OK
+DAX            ^GDAXI             close=25975.259765625 prev=25758.990234375 csv=25758.99  OK
+Nikkei 225     ^N225              close=59354.98828125 prev=60012.328125 csv=60012.33  OK
+Shanghai Comp  000001.SS          close=3635.071044921875 prev=3639.594970703125 csv=3639.595  OK
+Hang Seng      ^HSI               close=22443.2890625 prev=22552.779296875 csv=22552.78  OK
+DFM            DFMGI.AE           close=6839.95 prev=6778.06 csv=6749.81  TK: Yahoo prev 6778.06 != CSV 6749.81 (2026-12-08)
+ADX            FADGI.FGI          close=10171.21 prev=10147.87 csv=10155.44  TK: Yahoo prev 10147.87 != CSV 10155.44 (2026-12-08)
+KSE            ^BKP.KW            close=9106.4 prev=9147.98 csv=9140.83  TK: Yahoo prev 9147.98 != CSV 9140.83 (2026-12-08)
+QE             ^GNRI.QA           close=10508.83 prev=10531.94 csv=10484.57  TK: Yahoo prev 10531.94 != CSV 10484.57 (2026-12-08)
+EGX            ^EGX100EWI.CA      close=22789.2 prev=22770.6 csv=23017.83  TK: Yahoo prev 22770.6 != CSV 23017.83 (2026-12-08)
+WTI            CL=F               close=82.01000213623047 prev=82.29000091552734 csv=82.29  OK
+Brent          BZ=F               close=89.69999694824219 prev=90.75 csv=90.75  OK
+Nat Gas        NG=F               close=3.6480000019073486 prev=3.6070001125335693 csv=3.607  OK
+Sugar          SB=F               close=17.700000762939453 prev=17.579999923706055 csv=17.58  OK
+14 of 20 OK -> dmw/audit/data/2026-12-09/yahoo-extract.json
+1b Bloomberg Excel, global date 2026-12-09
+layout OK; 32 of 32 rows read -> dmw/audit/data/2026-12-09/bloomberg-extract.json
+1c append global rows (fills blanks only)
+  not written: Global indices/MSCI World 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance ^990100-USD-STRD)
+  not written: Commodities/WTI 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance CL=F)
+  not written: Commodities/Brent 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance BZ=F)
+  not written: Commodities/Nat Gas 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance NG=F)
+  not written: Commodities/Sugar 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance SB=F)
+  STOP: Global indices/Nasdaq 2026-12-09: CSV has 24063.383, yahoo gives 24063.380859375 (yfinance ^IXIC)
+  STOP: Global indices/FTSE 100 2026-12-09: CSV has 10978.17, yahoo gives 10978.2001953125 (yfinance ^FTSE)
+STOP: a filled cell differs from its source. Nothing written (never overwrite; message Saad).
+23:24:35 ALERT bash dmw/audit/run.sh failed (1): STOP: a filled cell differs from its source. Nothing written (never overwrite; message Saad).
+1/6 append market date rows (never overwrites)
+46 checks, 0 fail
+appended 2026-12-09 to 0 CSVs; 24 already had the identical row
+1a yfinance pull, global date 2026-12-09
+MSCI World     ^990100-USD-STRD   close=4681.7998046875 prev=4680.39990234375 csv=4680.399902  OK
+MSCI EM        ^891800-USD-STRD   close=1479.27 prev=1480.76 csv=1488.393555  TK: Yahoo prev 1480.76 != CSV 1488.393555 (2026-12-08)
+S&P 500        ^GSPC              close=7258.06982421875 prev=7257.080078125 csv=7257.08  OK
+Nasdaq         ^IXIC              close=24063.380859375 prev=24026.109375 csv=24026.1  OK
+Dow Jones      ^DJI               close=50735.171875 prev=50738.80078125 csv=50738.8  OK
+FTSE 100       ^FTSE              close=10978.2001953125 prev=10951.7001953125 csv=10951.74  OK
+STOXX 600      ^STOXX             close=656.02001953125 prev=653.22998046875 csv=653.23  OK
+DAX            ^GDAXI             close=25975.259765625 prev=25758.990234375 csv=25758.99  OK
+Nikkei 225     ^N225              close=59354.98828125 prev=60012.328125 csv=60012.33  OK
+Shanghai Comp  000001.SS          close=3635.071044921875 prev=3639.594970703125 csv=3639.595  OK
+Hang Seng      ^HSI               close=22443.2890625 prev=22552.779296875 csv=22552.78  OK
+DFM            DFMGI.AE           close=6839.95 prev=6778.06 csv=6749.81  TK: Yahoo prev 6778.06 != CSV 6749.81 (2026-12-08)
+ADX            FADGI.FGI          close=10171.21 prev=10147.87 csv=10155.44  TK: Yahoo prev 10147.87 != CSV 10155.44 (2026-12-08)
+KSE            ^BKP.KW            close=9106.4 prev=9147.98 csv=9140.83  TK: Yahoo prev 9147.98 != CSV 9140.83 (2026-12-08)
+QE             ^GNRI.QA           close=10508.83 prev=10531.94 csv=10484.57  TK: Yahoo prev 10531.94 != CSV 10484.57 (2026-12-08)
+EGX            ^EGX100EWI.CA      close=22789.2 prev=22770.6 csv=23017.83  TK: Yahoo prev 22770.6 != CSV 23017.83 (2026-12-08)
+WTI            CL=F               close=82.01000213623047 prev=82.29000091552734 csv=82.29  OK
+Brent          BZ=F               close=89.69999694824219 prev=90.75 csv=90.75  OK
+Nat Gas        NG=F               close=3.6480000019073486 prev=3.6070001125335693 csv=3.607  OK
+Sugar          SB=F               close=17.700000762939453 prev=17.579999923706055 csv=17.58  OK
+14 of 20 OK -> dmw/audit/data/2026-12-09/yahoo-extract.json
+1b Bloomberg Excel, global date 2026-12-09
+layout OK; 32 of 32 rows read -> dmw/audit/data/2026-12-09/bloomberg-extract.json
+1c append global rows (fills blanks only)
+  not written: Global indices/MSCI World 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance ^990100-USD-STRD)
+  not written: Commodities/WTI 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance CL=F)
+  not written: Commodities/Brent 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance BZ=F)
+  not written: Commodities/Nat Gas 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance NG=F)
+  not written: Commodities/Sugar 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance SB=F)
+  STOP: Global indices/Nasdaq 2026-12-09: CSV has 24063.383, yahoo gives 24063.380859375 (yfinance ^IXIC)
+  STOP: Global indices/FTSE 100 2026-12-09: CSV has 10978.17, yahoo gives 10978.2001953125 (yfinance ^FTSE)
+STOP: a filled cell differs from its source. Nothing written (never overwrite; message Saad).
+23:24:37 ALERT bash dmw/audit/run.sh failed (1): STOP: a filled cell differs from its source. Nothing written (never overwrite; message Saad).
+23:28:29 run 2026-12-10 market 2026-12-09 (run 2026-12-10 2026-12-09)
+23:28:29 $ bash dmw/audit/run.sh 2026-12-10 2026-12-09 /Users/saadxrehman/dmw-work/2026-12-10/out --live
+         close=59354.98828125 prev=60012.328125 csv=60012.33  OK
+Shanghai Comp  000001.SS          close=3635.071044921875 prev=3639.594970703125 csv=3639.595  OK
+Hang Seng      ^HSI               close=22443.2890625 prev=22552.779296875 csv=22552.78  OK
+DFM            DFMGI.AE           close=6839.95 prev=6778.06 csv=6749.81  TK: Yahoo prev 6778.06 != CSV 6749.81 (2026-12-08)
+ADX            FADGI.FGI          close=10171.21 prev=10147.87 csv=10155.44  TK: Yahoo prev 10147.87 != CSV 10155.44 (2026-12-08)
+KSE            ^BKP.KW            close=9106.4 prev=9147.98 csv=9140.83  TK: Yahoo prev 9147.98 != CSV 9140.83 (2026-12-08)
+QE             ^GNRI.QA           close=10508.83 prev=10531.94 csv=10484.57  TK: Yahoo prev 10531.94 != CSV 10484.57 (2026-12-08)
+EGX            ^EGX100EWI.CA      close=22789.2 prev=22770.6 csv=23017.83  TK: Yahoo prev 22770.6 != CSV 23017.83 (2026-12-08)
+WTI            CL=F               close=82.01000213623047 prev=82.29000091552734 csv=82.29  OK
+Brent          BZ=F               close=89.69999694824219 prev=90.75 csv=90.75  OK
+Nat Gas        NG=F               close=3.6480000019073486 prev=3.6070001125335693 csv=3.607  OK
+Sugar          SB=F               close=17.700000762939453 prev=17.579999923706055 csv=17.58  OK
+14 of 20 OK -> dmw/audit/data/2026-12-09/yahoo-extract.json
+1b Bloomberg Excel, global date 2026-12-09
+layout OK; 32 of 32 rows read -> dmw/audit/data/2026-12-09/bloomberg-extract.json
+1c append global rows (fills blanks only)
+  not written: Global indices/MSCI World 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance ^990100-USD-STRD)
+  not written: Commodities/WTI 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance CL=F)
+  not written: Commodities/Brent 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance BZ=F)
+  not written: Commodities/Nat Gas 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance NG=F)
+  not written: Commodities/Sugar 2026-12-09: from yahoo, but SOURCES.csv names bloomberg (yfinance SB=F)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-09: CSV has 24063.383, yahoo gives 24063.380859375 (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-09: CSV has 10978.17, yahoo gives 10978.2001953125 (yfinance ^FTSE)
+  Global indices/Dow Jones 2026-12-09 = 50735.17  (yfinance ^DJI)
+wrote 1 cells; 48 already held the same value; 5 not written
+1d archive CSV of the day's reads
+archive dmw/audit/data/2026-12-09/archive.csv: 1610 values from 17 extracts
+2/6 EN charts
+TASI chart: 484 sessions to 2026-12-09, 52W high 11,589.05 low 9,438.50
+Sector YTD chart: Insurance 13.66%, Energy 12.72%, Banks -3.12%, Real Estate Mgmt -3.60%, Utilities -4.24%, Financial Services -19.96%, Healthcare -20.62%, Transportation -27.18%, Commercial Services -31.15%, Media -61.95%
+3/6 AR charts
+TASI chart: 484 sessions to 2026-12-09, 52W high 11,589.05 low 9,438.50
+Sector YTD chart: التأمين 13.66%, الطاقة 12.72%, البنوك -3.12%, إدارة وتطوير العقارات -3.60%, المرافق العامة -4.24%, الخدمات المالية -19.96%, الرعاية الصحية -20.62%, النقل -27.18%, الخدمات التجارية والمهنية -31.15%, الإعلام والترفيه -61.95%
+4/6 EN build
+350 slots set (0 TK); log rows 364
+TASI edged down 0.5% (-54.7 points) to close at 10,127.69. Trading value increased by 0.4% compared with the previous session. The Food & Beverages sector was the top laggard, falling 2.1%. Among the top decliners, Saudi Cable Co. (SCACO AB) fell 3.8%, followed by Methanol Chemicals Co. (CHEMANOL AB) and Flynas Co. (FLYNAS AB), which decreased 3.2% and 3.0%, respectively. (Tadawul)
+5/6 AR build
+AR slots 361 (+159 fixed-text specs); filled 350; TK 0; unmapped 0
+6/6 tie-out
+global date 2026-12-09: 127 global table and Global bullet checks added (K3)
+market date 2026-12-09: checked 187 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+23:28:38 ALERT kept filled cell: Global indices/Nasdaq 2026-12-09: CSV has 24063.383, yahoo gives 24063.380859375 (yfinance ^IXIC)
+23:28:38 ALERT kept filled cell: Global indices/FTSE 100 2026-12-09: CSV has 10978.17, yahoo gives 10978.2001953125 (yfinance ^FTSE)
+23:28:38 $ python3 dmw/audit/pptx_fill.py /Users/saadxrehman/dmw-work/2026-12-10/out/index.html /Users/saadxrehman/dmw-work/2026-12-10/out/charts /Users/saadxrehman/dmw-work/2026-12-10/decks/en.pptx
+/Users/saadxrehman/dmw-work/2026-12-10/decks/en.pptx: 360 slots written, 0 TK; not placed: []
+23:28:40 $ python3 dmw/audit/pptx_fill.py /Users/saadxrehman/dmw-work/2026-12-10/out/index.html /Users/saadxrehman/dmw-work/2026-12-10/out/charts /Users/saadxrehman/dmw-work/2026-12-10/decks/ar.pptx ar
+/Users/saadxrehman/dmw-work/2026-12-10/decks/ar.pptx: 360 slots written, 0 TK; not placed: []
+23:28:42 decks made (refresh)
+23:28:42 $ python3 dmw/output/desktop_copies.py 2026-12-10 /Users/saadxrehman/dmw-work/2026-12-10/decks/en.pptx /Users/saadxrehman/dmw-work/2026-12-10/decks/ar.pptx
+Desktop /Users/saadxrehman/Desktop: 2 copied, 0 unchanged, 0 archived to -
+  missing: ANB Daily Market Watch - EN 20261210.pdf (source not found)
+  missing: ANB Daily Market Watch - AR 20261210.pdf (source not found)
+23:33:19 run 2026-12-10 market 2026-12-09 (run 2026-12-10 2026-12-09)
+23:33:20 $ git worktree add --detach /Users/saadxrehman/dmw-work/2026-12-10/dmw-runs HEAD
+HEAD is now at f75be5d Mac wake days UMTWR (pmset U = Sunday); launchd log kept in ~/dmw-work
+Preparing worktree (detached HEAD f75be5d)
