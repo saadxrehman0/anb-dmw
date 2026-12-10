@@ -157,6 +157,25 @@ for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
     fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), 'vs 8 Dec, bps, rounded once')
     fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), 'vs 30 Nov (last of previous month), bps')
     fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), 'vs 31 Dec 2025, bps')
+# US, MSCI and 4 commodity rows from yfinance on Saad's Mac (Saad 10 Dec 2026 07:07 PKT: "all that are on yfinance and
+# match the history"). Check: every Yahoo close 25 Nov-8 Dec is within 0.05 of the CSV (Yahoo prints MSCI World at 1 dp; MSCI EM: Yahoo gave 9 Dec only;
+# its 8 Dec close matched the CSV in the 9 Dec 11:20 PM coverage check). Bases from the CSV: 8 Dec, 30 Nov (MTD), 31 Dec 2025.
+# Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
+YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows']
+def csvser(f, col):
+    return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
+def lastb(S, d): return S[max(x for x in S if x < d)]
+for tkr, f_, col, slot, mtd in (('^990100-USD-STRD', 'Global indices', 'MSCI World', 's3.markets.r2', 0), ('^891800-USD-STRD', 'Global indices', 'MSCI EM', 's3.markets.r3', 0),
+                                ('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0),
+                                ('CL=F', 'Commodities', 'WTI', 's3.global.r2', 1), ('BZ=F', 'Commodities', 'Brent', 's3.global.r3', 1),
+                                ('NG=F', 'Commodities', 'Nat Gas', 's3.global.r4', 1), ('SB=F', 'Commodities', 'Sugar', 's3.global.r10', 1)):
+    S = csvser(f_, col); y = YU[tkr]
+    assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
+    v = y['2026-12-09']; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
+    fill(area, f'{slot}c1.0', num(v, 1), f'yfinance {tkr} Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec')
+    fill(area, f'{slot}c2.0', pct((v / lastb(S, '2026-12-09') - 1) * 100), 'close / CSV 8 Dec close - 1, rounded once')
+    if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, '2026-12-01') - 1) * 100), 'close / CSV 30 Nov close - 1 (history MTD base), rounded once')
+    fill(area, f'{slot}c4.0', pct((v / lastb(S, '2026-01-01') - 1) * 100), 'close / CSV 31 Dec 2025 close - 1, rounded once')
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
 YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}

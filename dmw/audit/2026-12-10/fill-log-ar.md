@@ -181,10 +181,10 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.tasi.r32c1.0 | 4.9 | = EN s3.tasi.r32c9.0 (K2: Arabic figure equals English) |
 | ar.s3.tasi.r32c0.0 | 49.6 | = EN s3.tasi.r32c10.0 (K2: Arabic figure equals English) |
 | ar.s1.news.r2c0.p1.0 | تراجع المؤشر العام بنسبة 0.5% (-54.7 نقطة) ليغلق عند 10,127.69 نقطة. وارتفعت قيمة التداول بنسبة 0.4% مقارنة بالجلسة السابقة. وكان قطاع إنتاج الأغذية الأكثر تراجعًا، منخفضًا بنسبة 2.1%. ومن بين الأسهم الأكثر تراجعًا، تراجع سهم شركة الكابلات السعودية (SCACO AB) بنسبة 3.8%، تلاه سهما شركة كيمائيات الميثانول (CHEMANOL AB) وشركة طيران ناس (FLYNAS AB)، اللذان تراجعا بنسبة 3.2% و3.0% على التوالي. (تداول) | K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول) |
-| ar.s3.global.r10c3.0 | TK | EN twin is TK |
-| ar.s3.global.r10c2.0 | TK | EN twin is TK |
-| ar.s3.global.r10c1.0 | TK | EN twin is TK |
-| ar.s3.global.r10c0.0 | TK | EN twin is TK |
+| ar.s3.global.r10c3.0 | 17.7 | = EN s3.global.r10c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r10c2.0 | 0.6% | = EN s3.global.r10c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r10c1.0 | -5.3% | = EN s3.global.r10c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r10c0.0 | 17.9% | = EN s3.global.r10c4.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r11c3.0 | TK | EN twin is TK |
 | ar.s3.global.r11c2.0 | TK | EN twin is TK |
 | ar.s3.global.r11c1.0 | TK | EN twin is TK |
@@ -213,18 +213,18 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.global.r20c2.0 | 0 bps | = EN s3.global.r20c2.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r20c1.0 | 2 bps | = EN s3.global.r20c3.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r20c0.0 | (41) bps | = EN s3.global.r20c4.0 (K2: Arabic figure equals English) |
-| ar.s3.global.r2c3.0 | TK | EN twin is TK |
-| ar.s3.global.r2c2.0 | TK | EN twin is TK |
-| ar.s3.global.r2c1.0 | TK | EN twin is TK |
-| ar.s3.global.r2c0.0 | TK | EN twin is TK |
-| ar.s3.global.r3c3.0 | TK | EN twin is TK |
-| ar.s3.global.r3c2.0 | TK | EN twin is TK |
-| ar.s3.global.r3c1.0 | TK | EN twin is TK |
-| ar.s3.global.r3c0.0 | TK | EN twin is TK |
-| ar.s3.global.r4c3.0 | TK | EN twin is TK |
-| ar.s3.global.r4c2.0 | TK | EN twin is TK |
-| ar.s3.global.r4c1.0 | TK | EN twin is TK |
-| ar.s3.global.r4c0.0 | TK | EN twin is TK |
+| ar.s3.global.r2c3.0 | 81.8 | = EN s3.global.r2c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r2c2.0 | -0.6% | = EN s3.global.r2c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r2c1.0 | -0.7% | = EN s3.global.r2c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r2c0.0 | 42.4% | = EN s3.global.r2c4.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r3c3.0 | 87.6 | = EN s3.global.r3c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r3c2.0 | -3.5% | = EN s3.global.r3c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r3c1.0 | -8.4% | = EN s3.global.r3c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r3c0.0 | 43.9% | = EN s3.global.r3c4.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r4c3.0 | 3.7 | = EN s3.global.r4c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r4c2.0 | 2.4% | = EN s3.global.r4c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r4c1.0 | 9.2% | = EN s3.global.r4c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r4c0.0 | 0.2% | = EN s3.global.r4c4.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r5c3.0 | TK | EN twin is TK |
 | ar.s3.global.r5c2.0 | TK | EN twin is TK |
 | ar.s3.global.r5c1.0 | TK | EN twin is TK |
@@ -293,22 +293,22 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r24c2.0 | 0.5% | = EN s3.markets.r24c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r24c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r24c0.0 | -11.5% | = EN s3.markets.r24c4.0 (K2: Arabic figure equals English) |
-| ar.s3.markets.r2c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r2c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r2c3.0 | 4,682.5 | = EN s3.markets.r2c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r2c2.0 | 0.0% | = EN s3.markets.r2c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r2c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r2c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r3c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r3c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r2c0.0 | 5.7% | = EN s3.markets.r2c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r3c3.0 | 1,489.8 | = EN s3.markets.r3c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r3c2.0 | 0.1% | = EN s3.markets.r3c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r3c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r3c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r3c0.0 | 6.1% | = EN s3.markets.r3c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r4c3.0 | 7,258.1 | = EN s3.markets.r4c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r4c2.0 | 0.0% | = EN s3.markets.r4c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r4c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r4c0.0 | 6.0% | = EN s3.markets.r4c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r5c3.0 | 24,063.4 | = EN s3.markets.r5c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r5c2.0 | 0.2% | = EN s3.markets.r5c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r5c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r5c0.0 | 3.5% | = EN s3.markets.r5c4.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r6c3.0 | 10,978.2 | = EN s3.markets.r6c1.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r6c2.0 | 0.2% | = EN s3.markets.r6c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r6c1.0 | TK | EN twin is TK |

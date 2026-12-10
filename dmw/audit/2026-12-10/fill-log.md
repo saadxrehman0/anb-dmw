@@ -218,6 +218,34 @@ Sector ties on the printed 1D %: none.
 | Slide 3 Rates | s3.global.r20c2.0 | 0 bps | vs 8 Dec, bps, rounded once |
 | Slide 3 Rates | s3.global.r20c3.0 | 2 bps | vs 30 Nov (last of previous month), bps |
 | Slide 3 Rates | s3.global.r20c4.0 | (41) bps | vs 31 Dec 2025, bps |
+| Slide 3 International | s3.markets.r2c1.0 | 4,682.5 | yfinance ^990100-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r2c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r2c4.0 | 5.7% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r3c1.0 | 1,489.8 | yfinance ^891800-USD-STRD Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r3c2.0 | 0.1% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r3c4.0 | 6.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r4c1.0 | 7,258.1 | yfinance ^GSPC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r4c2.0 | 0.0% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r4c4.0 | 6.0% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 International | s3.markets.r5c1.0 | 24,063.4 | yfinance ^IXIC Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 International | s3.markets.r5c2.0 | 0.2% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 International | s3.markets.r5c4.0 | 3.5% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r2c1.0 | 81.8 | yfinance CL=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r2c2.0 | -0.6% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r2c3.0 | -0.7% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r2c4.0 | 42.4% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r3c1.0 | 87.6 | yfinance BZ=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r3c2.0 | -3.5% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r3c3.0 | -8.4% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r3c4.0 | 43.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r4c1.0 | 3.7 | yfinance NG=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r4c2.0 | 2.4% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r4c3.0 | 9.2% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r4c4.0 | 0.2% | close / CSV 31 Dec 2025 close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r10c1.0 | 17.7 | yfinance SB=F Close 9 Dec (Mac); B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day 25 Nov-8 Dec |
+| Slide 3 Commodities | s3.global.r10c2.0 | 0.6% | close / CSV 8 Dec close - 1, rounded once |
+| Slide 3 Commodities | s3.global.r10c3.0 | -5.3% | close / CSV 30 Nov close - 1 (history MTD base), rounded once |
+| Slide 3 Commodities | s3.global.r10c4.0 | 17.9% | close / CSV 31 Dec 2025 close - 1, rounded once |
 | Slide 3 Regional | s3.markets.r16c1.0 | 6,778.1 | DFMGI.AE close 9 Dec; B4.2 1 dp |
 | Slide 3 Regional | s3.markets.r16c2.0 | 0.4% | close / CSV 8 Dec close - 1 (= Yahoo prev close), rounded once |
 | Slide 3 Regional | s3.markets.r16c4.0 | 12.1% | close / CSV 31 Dec 2025 close - 1, rounded once |
