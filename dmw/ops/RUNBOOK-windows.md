@@ -29,4 +29,3 @@ python dmw\ops\preflight.py pc     :: all PASS, else fix and re-run
 - Shell is cmd/PowerShell: no bash, so run.sh is never run here (the Mac builds).
 - Paths use backslashes; PowerShell 5 writes UTF-8 with a BOM, so read JSON as utf-8-sig.
 - Only Chrome and the built-in browser; never Edge (TREE R3.4).
-- The office network has no Saudi route: Tadawul reads stay on the Mac.
