@@ -1,6 +1,6 @@
 """Results table rows (TREE I1-I3) from the results filings Claude read on Tadawul and saved with save_extract.py as
 dmw/audit/data/<market date>/results-*.json, rows copied from each filing's own table cells:
-  {"code": "2222", "market": "Main", "period": "Q3 2026", "current_sar": 1234567000, "prior_sar": 1100000000,
+  {"code": "2222", "market": "Main", "period": "Q3 2026" (any form; written as 3Q26), "current_sar": 1234567000, "prior_sar": 1100000000,
    "filing_pct": 12.2, "filed": "YYYY-MM-DD HH:MM" (PKT), "url": "..."}
 Consensus (I3) from the Bloomberg Excel's consensus rows when bloomberg-extract.json carries them
 (rows "Consensus|<code>": {"close": <SAR>}); none yet: "-".
@@ -14,6 +14,23 @@ ED, M, CUT = sys.argv[1], sys.argv[2], sys.argv[3]
 A = f'dmw/audit/data/{M}/'
 bx = json.load(open(A + 'bloomberg-extract.json', encoding='utf-8'))['rows'] if os.path.exists(A + 'bloomberg-extract.json') else {}
 rows = [r for f in sorted(glob.glob(A + 'results-*.json')) for r in json.load(open(f, encoding='utf-8'))['rows']]
+
+
+def norm(p):
+    """One period form for the deck: "Q3 2026", "3Q 2026", "3Q26" -> 3Q26; "9M 2026" -> 9M26; "FY 2026" -> FY26;
+    "H1 2026" -> 1H26 (the forms the finals print)."""
+    import re
+    s = re.sub(r'\s+', '', str(p)).upper()
+    m = re.fullmatch(r'(?:([1-4])Q|Q([1-4])|([12])H|H([12])|(9)M|(FY))(?:20)?(\d{2})', s)
+    if not m:
+        return str(p).strip()
+    g = m.groups()
+    kind = (g[0] or g[1]) and f"{g[0] or g[1]}Q" or (g[2] or g[3]) and f"{g[2] or g[3]}H" or g[4] and '9M' or 'FY'
+    return kind + g[6]
+
+
+for r in rows:
+    r['period'] = norm(r['period'])
 main = [r for r in rows if r.get('market') == 'Main']                                          # I1: Main only
 periods = [r['period'] for r in main]
 mp = max(set(periods), key=lambda p: (periods.count(p), p)) if periods else ''                   # I1 main period

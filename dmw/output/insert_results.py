@@ -9,6 +9,7 @@ import copy, csv, os, sys
 from lxml import etree
 from pptx import Presentation
 from pptx.util import Emu
+sys.path.insert(0, 'dmw/lib'); import text_fit  # noqa: E402
 
 DECK, ED, LANG = sys.argv[1], sys.argv[2], sys.argv[3]
 AR = LANG == 'ar'
@@ -98,7 +99,7 @@ def band(el, model_tr, text):
         r.getparent().remove(r)
 
 
-def table(src, data, title_suffix=''):
+def table(src, data, main):
     """A copy of the template table with one data row per result (template row 3 is the model)."""
     el = copy.deepcopy(src._element)
     for c in el.iter(A + 'srgbClr'):                  # the 17 Nov template draws row lines in blue 0070C0; the deck's own
@@ -137,7 +138,6 @@ def table(src, data, title_suffix=''):
     hdr = trs[2].findall(A + 'tc')
     order = list(range(9))[::-1] if AR else list(range(9))
     fake = lambda tc: type('C', (), {'_tc': tc, 'text': ''})()
-    main = max(set(r['period'] for r in data), key=[r['period'] for r in data].count)
     set_text(fake(hdr[order[3]]), label(main)); set_text(fake(hdr[order[4]]), label(prior(main)))
     stars = []
     for r in data:
@@ -175,28 +175,35 @@ BAND2 = copy.deepcopy(shape(s2, 's2.flow')._element.findall('.//' + A + 'tr')[0]
 TITLE = 'إعلانات النتائج' if AR else 'Results Announcements'
 for tr in ntrs[8:]:                                   # Major Corporate News leaves slide 1 on a results day
     tr.getparent().remove(tr)
-nh = sum(int(tr.get('h')) for tr in ntrs[:8])
+nh = text_fit.table_height(news._element, 8)           # drawn height once the news text wraps, not the XML minimum
 news.height = Emu(nh)
-top1 = news.top + nh
+top1 = news.top + nh + int(0.05 * IN)
 t1src = shape(T.slides[0], 's1.results.table')
 t2src = shape(T.slides[1], 's2.results.table')
-fixed = sum(int(h) for h in (BAND1.get('h'), SPACER_H, COLHDR_H, COLHDR_H, SOURCE_H))
-rowh = int(DATA_H)
-n1 = max(0, int((BOTTOM - top1 - fixed) // rowh))
+ps = [r['period'] for r in rows]
+MAIN = max(set(ps), key=lambda p: (ps.count(p), p))   # one main period for both slides (I1, I4.3)
+n1 = len(rows)
+while n1 > 0:                                         # as many rows as fit above the page number, headers drawn as wrapped
+    el1 = table(t1src, rows[:n1], MAIN); band(el1, BAND1, TITLE)
+    if top1 + text_fit.table_height(el1) <= BOTTOM:
+        break
+    n1 -= 1
 first, rest = rows[:n1], rows[n1:]
-el1 = table(t1src, first); band(el1, BAND1, TITLE)
-el1.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr').set('name', 's1.results')
-s1.shapes._spTree.append(el1)
-f1 = s1.shapes[-1]; f1.left, f1.top = news.left, top1
+if n1 == 0:
+    el1 = None
+else:
+    el1.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr').set('name', 's1.results')
+    s1.shapes._spTree.append(el1)
+    f1 = s1.shapes[-1]; f1.left, f1.top = news.left, top1
 msg = f'{LANG}: results {len(rows)} rows, slide 1 {len(first)}'
 if rest:
-    el2 = table(t2src, rest); band(el2, BAND2, TITLE + (' (تابع)' if AR else ' (cont.)'))
+    el2 = table(t2src, rest, MAIN); band(el2, BAND2, TITLE + ((' (تابع)' if AR else ' (cont.)') if first else ''))
     el2.find('.//{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr').set('name', 's2.results')
     s2.shapes._spTree.append(el2)
     f2 = s2.shapes[-1]
     flow = shape(s2, 's2.flow')
     f2.left, f2.top = flow.left, flow.top
-    flow.top = flow.top + height(el2) + int(0.1 * IN)
+    flow.top = flow.top + text_fit.table_height(el2) + int(0.1 * IN)
     msg += f', slide 2 {len(rest)}'
 prs.save(DECK)
 print(msg + f' -> {DECK}')
