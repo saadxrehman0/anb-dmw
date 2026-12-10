@@ -9,7 +9,7 @@ Inputs: market CSVs (market date rows appended by append.py), the edition's save
 dmw/audit/data/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
 Bloomberg Excel), the previous session's Detailed Daily closes in dmw/audit/data/<previous session>/.
 Dates: dmw/lib/edition.py (global date = last weekday before the edition; F1 US and Asia sessions)."""
-import sys, re, json, csv, base64, datetime as dt
+import os, sys, re, json, csv, base64, datetime as dt
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 BASE, OUT, CH = sys.argv[1:4]
 import edition as edn, subprocess
@@ -129,18 +129,22 @@ fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
 
 # ---------- slide 1: Global bullet (F1-F6): dmw/lib/global_bullet.py, shared with the Arabic build ----------
 import global_bullet as gbl
-GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
-GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
-GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
-          asia=gbl.asia_pick(GV), asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
-gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
-gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
-        + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
-assert not gerr, gerr
-json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
-fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
-     f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
-     'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
+if os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
+    GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
+    GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
+    GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
+              asia=gbl.asia_pick(GV), asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
+    gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
+    gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
+            + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
+    assert not gerr, gerr
+    json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
+    fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
+         f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
+         'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
+else:
+    E['s1.news.r2c0.p0.0'] = 'TK'
+    LOG.append(('Global bullet', 's1.news.r2c0.p0.0', 'TK', 'TK: global-bullet-values.csv / -ledes.csv not in the data folder yet (Global read pending)'))
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
@@ -159,7 +163,7 @@ fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4
 fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
 fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
 # International rows from Yahoo whose session had closed at the read (Saad 9 Dec 2026 11:40 PM); rows not in the extract stay TK for the Excel.
-YI = json.load(open(A + 'yahoo-international-extract.json'))['rows']
+YI = json.load(open(A + 'yahoo-international-extract.json'))['rows'] if os.path.exists(A + 'yahoo-international-extract.json') else {}
 GI = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Global indices.csv', encoding='utf-8'))}
 GB = lambda col, d: float(next(GI[x][col] for x in sorted(GI, reverse=True) if x <= d and GI[x][col]))
 for col, row in (('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11)):
@@ -170,11 +174,11 @@ for col, row in (('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9
     fill('Slide 3 International', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last 2025 close - 1, rounded once')
 # Interest Rates, SOFR 3M/6M = FRED SOFR90DAYAVG/SOFR180DAYAVG (equal to the CSV on all 1,731 shared days; Saad 9 Dec 2026).
 # History format: Last Close 2 dp; changes in bps, whole numbers, negatives in brackets, e.g. "(12) bps".
-FR = json.load(open(A + 'fred-sofr-extract.json'))['rows']
+FR = json.load(open(A + 'fred-sofr-extract.json'))['rows'] if os.path.exists(A + 'fred-sofr-extract.json') else {}
 def bps(x):
     v = num(x, 0)
     return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
-for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
+for col, row in ((('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)) if FR else ()):
     fb = lambda d: max(k for k in FR if k < str(d) and FR[k].get(col))       # last FRED day before d
     v = float(FR[str(G)][col]); p = float(FR[fb(G)][col]); m = float(FR[fb(G.replace(day=1))][col]); y = float(FR[fb(dt.date(G.year, 1, 1))][col])
     fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} {edn.short(G)}; history: 2 dp')
@@ -190,7 +194,7 @@ for col, row in (('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)):
 # FT cross-check 09:25 PKT (Saad): FT's previous close (price - today's change) = the Excel for WTI 82.01, Brent 89.70,
 # Nat Gas 3.649 and Sugar 17.70 (ICE settle; Yahoo's 17.69 is the last trade), so Sugar comes from the Excel too.
 # Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
-YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows']
+YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows'] if os.path.exists(A + 'yahoo-us-msci-commod-extract.json') else {}
 def csvser(f, col):
     return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
 def lastb(S, d): return S[max(x for x in S if x < d)]
@@ -204,7 +208,7 @@ for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.marke
     if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, str(G.replace(day=1))) - 1) * 100), 'close / CSV last close of previous month - 1 (history MTD base), rounded once')
     fill(area, f'{slot}c4.0', pct((v / lastb(S, f'{G.year}-01-01') - 1) * 100), 'close / CSV last close of previous year - 1, rounded once')
 # Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
-YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows']
+YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows'] if os.path.exists(A + 'yahoo-regional-extract.json') else {}
 RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}
 for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24)):
     if col not in YR: continue
@@ -219,7 +223,7 @@ for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20),
 # Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
 # Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
 import openpyxl
-XW = openpyxl.load_workbook(A + 'dmw-data-bloomberg.xlsx', data_only=True).active
+XW = openpyxl.load_workbook(A + 'dmw-data-bloomberg.xlsx', data_only=True).active if os.path.exists(A + 'dmw-data-bloomberg.xlsx') else None
 xv = lambda c: XW[c].value
 def xshow(x, kind):
     if not isinstance(x, (int, float)): return str(x).strip()          # "N/A" as printed (history: N/A on 309 P/E cells)
@@ -235,7 +239,7 @@ for r0, lc, cols, row in ((11, 'A', 'BCDE', 4), (11, 'H', 'IJKL', 12), (19, 'A',
 xblk(35, 10, 'A', 'BCDE', 'markets', 2, ('n1', 'p', 'n1', 'p')); xblk(35, 10, 'G', 'HIJK', 'markets', 15, ('n1', 'p', 'n1', 'p'))
 xblk(48, 12, 'A', 'BCDE', 'global', 2, ('n1', 'p', 'p', 'p')); xblk(48, 4, 'G', 'HIJK', 'global', 17, ('n2', 'b', 'b', 'b'))
 XDIFF = []
-for lab, cells in XMAP:
+for lab, cells in (XMAP if XW else []):
     for cell, slot, kind in cells:
         x = xshow(xv(cell), kind)
         if E.get(slot) == 'TK':
@@ -253,7 +257,8 @@ ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['
 for rid, r in zip(ev_ids, CX['event']):
     fill('Event calendar', f's2.flow.{rid}c0.0', cal_date(r['date']), 'History DB: dd-Mmm-yy on 652 of 654 calendar rows')
     fill('Event calendar', f's2.flow.{rid}c1.0', r['company_en'], f"L2.1 {r['type']}, {r['market']} included; L1.3 Tadawul for company events; name as Tadawul prints it (glossary); {r['source']}")
-    fill('Event calendar', f's2.flow.{rid}c2.0', f"{r['type']} (SAR {r['sar_per_share']}/sh)", 'History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286)')
+    if r.get('event_en'): fill('Event calendar', f's2.flow.{rid}c2.0', r['event_en'], 'History DB event form (L4.2), see calendar-extract.json source')
+    else: fill('Event calendar', f's2.flow.{rid}c2.0', f"{r['type']} (SAR {r['sar_per_share']}/sh)", 'History DB: "Eligibility for Cash Dividend (SAR x/sh)", SAR at 2 dp (285 of 286)')
 fill('Event calendar', 's2.flow.r9c0.0', CX['sources_used']['event'], 'B4.8 source line names the sources used')
 ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
 LOG.append(('Economic calendar', '(left out)', '', CX['left_out']))
@@ -263,7 +268,7 @@ for rid, r in zip(ec_ids, CX['economic']):       # L3.5 release-time order, as r
     fill('Economic calendar', f's2.flow.{rid}c3.0', r['prior'], r['rule'])
     fill('Economic calendar', f's2.flow.{rid}c4.0', r['estimate'], r['rule'])
 fill('Slide 1 date', 's1.title.r1c3.0', edn.long_date(ED), 'History DB printed_date: Weekday, Month D, YYYY (edition date)')
-fill('Economic calendar', 's2.flow.r16c0.0', 'GASTAT, Investing.com', 'B4.8 sources actually used')
+fill('Economic calendar', 's2.flow.r16c0.0', CX['sources_used']['economic'], 'B4.8 sources actually used')
 
 # rows: tables carry exactly the day's rows (B4.7): unused template rows deleted, extra rows cloned from the last one
 s2 = D['slides'][1]; specs = {x['id']: x for x in D['slots']}

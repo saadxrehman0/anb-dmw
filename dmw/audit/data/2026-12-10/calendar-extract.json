@@ -1,0 +1,53 @@
+{
+ "source": "Reads 10 Dec 2026 7:00-7:40 PM PKT, built-in browser, office PC, one page each: Tadawul issuer calendars (dividends, general assemblies, corporate actions; Main and Nomu; EN and AR), GASTAT release calendar, IMF DSBB SAU advance release calendar, investing.com economic calendar data service (US 5 + Saudi 52, 13-14 Dec 2026, timeZone 8 = US Eastern), Argaam calendar marketid 3 (EN) with event details. L1.2: no 13 Dec items on any source (Argaam: 'No events available'), so both calendars show Mon 14 Dec. Typed from the pages as read; nothing computed.",
+ "event": [
+  {
+   "date": "2026-12-14",
+   "code": "9541",
+   "market": "Nomu",
+   "type": "Extraordinary General Meeting",
+   "event_en": "Extraordinary General Meeting (Capital Hike to SAR 157 mn)",
+   "sar_per_share": "",
+   "company_en": "Academy of Learning Co.",
+   "company_ar": "شركة أكاديمية التعلم",
+   "source": "Tadawul GA calendar (Nomu): Extraordinary - Corporate Actions, 2026-12-14 18:30; capital hike from Argaam detail 67082 ('from SAR 135 million to SAR 157 million through a 1-for-6 bonus share issue', copied as published, B4); L2.2 corporate action on the agenda"
+  },
+  {
+   "date": "2026-12-14",
+   "code": "9541",
+   "market": "Nomu",
+   "type": "Eligibility for Bonus Shares",
+   "event_en": "Eligibility for Bonus Shares (1:6)",
+   "sar_per_share": "",
+   "company_en": "Academy of Learning Co.",
+   "company_ar": "شركة أكاديمية التعلم",
+   "source": "Argaam detail 67084 ('one share for every six shares held'); Tadawul corporate actions does not list it yet; L2.1 bonus-share eligibility; history pairs EGM + bonus eligibility on the same day (7 of 7)"
+  },
+  {
+   "date": "2026-12-14",
+   "code": "9650",
+   "market": "Nomu",
+   "type": "Cash Dividend Distribution",
+   "event_en": "Cash Dividend Distribution (SAR 0.15/sh)",
+   "sar_per_share": "0.15",
+   "company_en": "Sahat Almajd Trading Co.",
+   "company_ar": "شركة ساحة المجد للتجارة",
+   "source": "Tadawul dividends calendar (Nomu): distribution 2026-12-14, 0.15; Argaam detail 67194 agrees"
+  }
+ ],
+ "economic": [
+  {
+   "date": "2026-12-14",
+   "name_en": "US OPEC Monthly Report",
+   "time": "05:00 ET, 2 stars",
+   "prior": "-",
+   "estimate": "-",
+   "rule": "L3.1 no 3-star on 14 Dec, 2-star OPEC Monthly Report, series in history (US OPEC Monthly Report, Prior '-' Estimate '-', 11 Nov)"
+  }
+ ],
+ "left_out": "13 Dec: nothing on Tadawul, Argaam, GASTAT, IMF ARC or investing.com. 14 Dec: GASTAT Food Security Statistics 2025 and IMF Central Bank Survey (series not in history, L3.2); US 3- and 6-Month Bill Auctions (1-star; a 2-star exists, L3.1); Argaam lists GASTAT CPI and Average Prices on 14 Dec but GASTAT and the IMF ARC say 15 Dec (L1.3 official publisher wins).",
+ "sources_used": {
+  "event": "Tadawul, Argaam",
+  "economic": "Investing.com"
+ }
+}

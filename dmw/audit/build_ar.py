@@ -104,7 +104,7 @@ ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['
 ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
 for rid, r in zip(ev_ids, CX['event']):
     a_ = ar_id(f's2.flow.{rid}c1.0'); A[a_] = r['company_ar']
-    LOG.append((a_, A[a_], f"Tadawul issuer calendar (Arabic site), {r['code']}, {r['type']} {r['date']}, SAR {r['sar_per_share']}"))
+    LOG.append((a_, A[a_], f"Tadawul issuer calendar (Arabic site), {r['code']}, {r['type']} {r['date']}"))
 # TASI bullet (K2): dmw/lib/tasi_bullet.ar on the EN build's own inputs (same figures, same companies and
 # sector); names companies.csv Long Name - Arabic + ticker, sector Tadawul Arabic name; wording = the
 # history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py).
@@ -114,9 +114,13 @@ TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
 TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
 A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
 import global_bullet as gbl
-GB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json'), encoding='utf-8'))
-A['ar.s1.news.r2c0.p0.0'] = gbl.ar(GB['ledes']['US']['reason_clause_ar'], GB['us_day'], [tuple(x) for x in GB['us']],
-                                   GB['ledes']['Asia']['reason_clause_ar'], GB['asia_day'], [tuple(x) for x in GB['asia']])
+_gbp = os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json')
+if os.path.exists(_gbp):
+    GB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json'), encoding='utf-8'))
+    A['ar.s1.news.r2c0.p0.0'] = gbl.ar(GB['ledes']['US']['reason_clause_ar'], GB['us_day'], [tuple(x) for x in GB['us']],
+                                       GB['ledes']['Asia']['reason_clause_ar'], GB['asia_day'], [tuple(x) for x in GB['asia']])
+else:
+    A['ar.s1.news.r2c0.p0.0'] = 'TK'
 LOG.append(('ar.s1.news.r2c0.p0.0', A['ar.s1.news.r2c0.p0.0'], 'K2 Arabic twin of the EN Global bullet (global_bullet.ar): EN figures; reason clauses translated by Claude (no Arabic Reuters); history-mode frames, credit (رويترز)'))
 LOG.append(('ar.s1.news.r2c0.p1.0', A['ar.s1.news.r2c0.p1.0'], 'K2 Arabic twin of the EN TASI bullet (tasi_bullet.ar): EN figures; companies.csv Long Name - Arabic + ticker; Tadawul Arabic sector; history-mode frames, credit (تداول)'))
 # ---- Saad's answers, 10 Dec 2026 00:13 PKT ----
@@ -145,7 +149,7 @@ for rid, r in zip(ec_ids, CX['economic']):
     if A[a_] is None: A[a_] = 'TK'; why = 'TK: ' + why
     LOG.append((a_, A[a_], why))
 # source lines: translated (Argaam AR names GASTAT "الهيئة العامة للإحصاء"; Tadawul "تداول" as in AR bullets)
-SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، Investing.com'}
+SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، Investing.com', 'Tadawul, Argaam': 'تداول، أرقام', 'Investing.com': 'Investing.com'}
 for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.s2.flow.r16c0.0')):
     A[ar] = SRC_AR[E[en]]; LOG.append((ar, A[ar], f'EN "{E[en]}" translated'))
     r_ = ar.split('.')[3]
