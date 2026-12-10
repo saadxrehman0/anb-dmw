@@ -809,3 +809,12 @@ biggest up and down move has no rule: the bullet is TK.
 ## 10 Dec 2026 8:50 PM PKT: sector tie in the TASI bullet (E3)
 - Two sectors tie when they show the same figure at 1 dp, even if Tadawul's 2 dp figures differ. Both are named.
 - History had no consistent rule (9 cases: 3 fit 2 dp, 2 fit 1 dp, 1 true tie, 3 named the smaller mover, now flagged sector_wrong). Saad took Claude's recommendation.
+
+## 10 Dec 2026 9:20 PM PKT: health check fixes from Saad's earlier calls (architecture Doc, "work on each one until all have grey outline")
+- C1: E1 and "Files the run may open" now follow the glossary: values kept as CSV in the archive, pages never kept (Saad's 10 Dec call).
+- B1: Key Constituents is on the Indices Performance page, not the market summary page (10 Dec audit, gap 17). New glossary entry for the page.
+- C7: companies.csv is the only ticker source; the monthly Bloomberg list updates it and logs to companies_history.csv (Saad, 9 Dec). Mapping.xlsx stays only for sector short names (A2c.3).
+- K4: dmw/audit/archive.py writes data/<market date>/archive.csv (file, source, page, time_read, item, value) from the day's extracts; run.sh step 1d.
+- F5: dmw/archive/seed_from_history.py seeds dmw/archive/editions/<edition>.csv from the history DB's last edition (B5); past_items.py lists them for the repeat test.
+- K3: check_slots.py takes the edition date and recomputes every slide 3 global table figure from the market CSVs, plus each named Global bullet index figure.
+- The Bloomberg Excel's S&P, Nasdaq, FTSE, STOXX, DAX, Nikkei, Shanghai and HSI rows are read as a cross-check: Yahoo's close is written when the Excel's same-day close matches it (Saad, 10 Dec 09:10 PKT).

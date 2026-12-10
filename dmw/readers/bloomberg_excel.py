@@ -27,6 +27,17 @@ LABELS = {
 ROWS = [
     ('A35', 'MSCI (World)', 'Global indices', 'MSCI World', 'pct'),
     ('A36', 'MSCI (EM)', 'Global indices', 'MSCI EM', 'pct'),
+    # A37-A44: read as a cross-check only. SOURCES.csv gives these rows to Yahoo; append_global.py writes Yahoo's
+    # close when the Excel's close for the same day matches it (Saad, 10 Dec 2026 09:10 PKT: where Yahoo and the
+    # Excel match or are super close, use Yahoo).
+    ('A37', 'US (S&P500)', 'Global indices', 'S&P 500', 'pct'),
+    ('A38', 'Nasdaq (CCMP Index)', 'Global indices', 'Nasdaq', 'pct'),
+    ('A39', 'UK (FTSE 100)', 'Global indices', 'FTSE 100', 'pct'),
+    ('A40', 'EURO (STOXX 600)', 'Global indices', 'STOXX 600', 'pct'),
+    ('A41', 'GER (DAX)', 'Global indices', 'DAX', 'pct'),
+    ('A42', 'JAP (NIKKEI 225)', 'Global indices', 'Nikkei 225', 'pct'),
+    ('A43', 'CHN (SHCOMP)', 'Global indices', 'Shanghai Comp', 'pct'),
+    ('A44', 'Hong Kong (HSI)', 'Global indices', 'Hang Seng', 'pct'),
     ('G43', 'Lebanon (BSX)', 'Regional indices', 'BSX', 'pct'),
     ('A48', 'WTI (USD/bbl)', 'Commodities', 'WTI', 'pct'),
     ('A49', 'Brent (USD/bbl)', 'Commodities', 'Brent', 'pct'),

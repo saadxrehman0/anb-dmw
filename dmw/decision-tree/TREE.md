@@ -66,7 +66,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   market P/E and P/B.
 - Market summary page: Tadawul's page
   saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en.
-  It shows all 29 index tiles and the Key Constituents table (E1).
+  It shows all 29 index tiles (E1).
+- Indices Performance page: Tadawul's page
+  saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance.
+  It shows each sector's level, 1D and YTD, and the Key Constituents table (E1).
 - Code: Tadawul's number for a listed company.
 - Trading name: the company name Tadawul publishes in its tables, copied exactly. Slide 3 tables
   use trading names (H5); the TASI bullet uses Long Name + Bloomberg ticker (E3).
@@ -96,10 +99,13 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 - The run's own files: its archive, its database, the history database
   (dmw/history/dmw_history.sqlite), its holiday list, the saved Argaam
-  calendar, its saved Tadawul pages and quote pages, and the quote link table in F4.
+  calendar, and the quote link table in F4. Pages are never saved, only their values as CSV
+  in the archive (glossary "Archive", Saad, 10 Dec 2026).
 - Saad's own files: the Technicals PPT, the Bloomberg Excel and the
   coverage list (dmw/coverage/anb_coverage.csv).
-- Mapping.xlsx: the run's own file (source of tickers). It comes into this repo with the
+- dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
+  Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
+- Mapping.xlsx: the run's own file, used only for the sector short names (A2c.3). It comes into this repo with the
   scripts that use it.
 - Never: any team file, the team drive (G:), the work drive.
 - Where the run writes: the Desktop root, Desktop\Archive, and its own archive (K3).
@@ -123,9 +129,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 
 ### R1. The run does its own work
 - Identifiers: "Code" and "Trading name" (glossary) are used everywhere. The coverage list is
-  keyed by Code. Tickers come from Mapping.xlsx, the run's own file.
-  Bloomberg tickers: the user gives a list from Bloomberg once a month; it updates the tickers
-  (Saad, 9 Dec 2026).
+  keyed by Code. Tickers come from dmw/data/companies.csv, the run's company master, and from
+  nowhere else (Saad, 9 Dec 2026). Bloomberg tickers: the user gives a list from Bloomberg once
+  a month; it updates the Bloomberg Ticker column of companies.csv and logs each change in
+  companies_history.csv (Saad, 9 Dec 2026).
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
@@ -681,7 +688,7 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
      Value" / "% Change". Copied as printed, no calculation (Saad, 9 Dec 2026).
    - No tile check against the Detailed Daily report: each day's figures are appended to the
      dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026).
-4. Company names: the "Key Constituents" table on the same market summary page lists every
+4. Company names: the "Key Constituents" table on the Indices Performance page lists every
    company's symbol, full name and sector. The run saves it each day, so new listings and
    renames come in by themselves. Never a team file. Arabic names: the same page with
    locale=ar, saved the same day and matched by symbol.
@@ -709,7 +716,8 @@ Value traded change (one of the three calculations B4 allows):
   of 100 editions (Saad, 9 Dec 2026).
 
 Other rules:
-- Every saved page is kept for good, by market date.
+- Every value read is kept for good in the archive as CSV (source, page, time read, value), by
+  market date. Pages are not kept (glossary "Archive", Saad, 10 Dec 2026).
 - The TASI bullet and slide 1 use the same fetched figures.
 1. IF Saudi Exchange cannot be reached: message Saad at once. There is no secondary source: the
    TASI figures stay TK until Tadawul is reachable again.

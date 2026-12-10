@@ -106,9 +106,12 @@ def main():
         rows = list(csv.reader(open(M + fn + '.csv', encoding='utf-8')))
         tables[fn] = rows
     writes, skipped, stops, same = {}, [], [], 0
-    for src, fn, col, date, close, prev, note in candidates(A, gd):
+    cands = list(candidates(A, gd))
+    xl = {(fn, col, date): (close, prev) for src, fn, col, date, close, prev, note in cands if src == 'bloomberg'}
+    for src, fn, col, date, close, prev, note in cands:
         want = SOURCE.get(fn, {}).get(col)
         if want != src:
+            if src == 'bloomberg' and want == 'yahoo': continue      # Excel row read as a cross-check only
             skipped.append(f'{fn}/{col} {date}: from {src}, but SOURCES.csv names {want or "no source"} ({note})'); continue
         hdr, body = tables[fn][0], tables[fn][1:]
         ci = hdr.index(col)
@@ -118,6 +121,9 @@ def main():
         last = float(before[-1][ci])
         if isinstance(prev, dict):                       # yfinance series: Yahoo's close on the CSV's last date
             prev = prev.get(before[-1][0])
+        if prev is None and (fn, col, date) in xl and abs(xl[fn, col, date][0] - float(close)) <= 0.06:
+            prev = xl[fn, col, date][1]                  # Saad 10 Dec 09:10 PKT: Yahoo = Excel, use Yahoo; Excel's
+            note += f' (= Excel close {xl[fn, col, date][0]})'   # previous close then tests the session date
         if prev is None:
             skipped.append(f'{fn}/{col} {date}: no previous close in the extract, not tested so not written ({note})'); continue
         if not ok_prev(src, float(prev), last):
