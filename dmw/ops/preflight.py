@@ -64,6 +64,12 @@ if role == 'mac':
         rc, out = run(['claude', '-p', 'Reply with the single word ok', '--model', 'claude-haiku-5-5'])
         check('Claude Code signed in (answers a prompt)', rc == 0 and 'ok' in out.lower(),
               f'run claude, then /login (the 9 Dec run stopped on an expired login): {out[-200:]}')
+    import glob as _g
+    fl = ' '.join(os.path.basename(f).lower() for d in ('/Library/Fonts', os.path.expanduser('~/Library/Fonts'),
+                  '/Applications/Microsoft PowerPoint.app/Contents/Resources/DFonts') for f in _g.glob(d + '/*'))
+    for font, key in (('Segoe UI', 'segoeui'), ('Arial Nova Cond', 'arialnovacond'), ('anb Apercu', 'anbapercu')):
+        check(f'font {font} installed (deck text, PDFs)', key in fl, 'install it from the fonts folder on Saad\'s personal Google Drive into ~/Library/Fonts')
+    check('PowerPoint for Mac installed (slides 4-5, PDFs)', os.path.isdir('/Applications/Microsoft PowerPoint.app'), 'install Microsoft PowerPoint for Mac')
     try:
         import urllib.request
         u = urllib.request.urlopen('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d', timeout=20)

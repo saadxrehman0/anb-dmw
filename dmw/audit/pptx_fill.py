@@ -110,7 +110,16 @@ missing = sorted(k for k in E if k.startswith(PFX) and (AR or not k.startswith('
 
 # charts
 import subprocess, tempfile
-CHROME = os.environ.get('CHROME', '/opt/pw-browsers/chromium')
+def _chrome():                                              # CHROME env wins; else first browser found on this machine
+    import shutil
+    for c in (os.environ.get('CHROME'), '/opt/pw-browsers/chromium',
+              '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+              r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+              r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+              shutil.which('google-chrome'), shutil.which('chromium'), shutil.which('chrome')):
+        if c and os.path.exists(c): return c
+    sys.exit('pptx_fill: no Chrome found; set CHROME to the Chrome binary')
+CHROME = _chrome()
 from pptx.parts.image import ImagePart, Image
 for sid, sh in png.items():
     f = {'s1.chart1': 'tasi_perf', 's3.chart1': 'sector_ytd'}.get(sid[len(PFX):])
