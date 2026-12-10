@@ -15,7 +15,7 @@ NOMU = sorted(k for k, c in C.items() if c['Market Type'] != 'Main')
 
 
 def f(code, period, cur, pri, filed='2099-01-02 09:40', market='Main'):
-    pct = '' if (cur < 0) != (pri < 0) or pri == 0 else round((cur / pri - 1) * 100, 1)
+    pct = '' if (cur < 0) != (pri < 0) or pri == 0 else round((cur - pri) / abs(pri) * 100, 1)   # as Tadawul files it
     return {'code': code, 'market': market, 'period': period, 'current_sar': cur * 1e6, 'prior_sar': pri * 1e6,
             'filing_pct': pct, 'filed': filed, 'url': 'fictional'}
 
@@ -101,7 +101,7 @@ def run(tag, filings, cons):
         assert (r['pct'] == '') == (flip or pri == 0), r
         if r['consensus_mn'] not in ('', '-'):
             c = float(r['consensus_mn'].replace(',', ''))
-            want = (cur / c - 1) * 100 if c > 0 else (cur - c) / c * 100
+            want = (cur - c) / abs(c) * 100
             assert abs(want - float(r['variance'].rstrip('%').replace(',', ''))) < 0.051, r
     key = [(r['period'] != max(set(x['period'] for x in ins), key=[x['period'] for x in ins].count), r['code'] not in COV,
             -float(r['current_mn'].replace(',', ''))) for r in ins]

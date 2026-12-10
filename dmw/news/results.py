@@ -48,7 +48,7 @@ for r in rows:
     fits = flip or not r['prior_sar'] or abs((r['current_sar'] - r['prior_sar']) / abs(r['prior_sar']) * 100 - float(r['filing_pct'])) <= 0.1
     c = bx.get(f"Consensus|{r['code']}", {}).get('close')
     if c:
-        var = (r['current_sar'] / c - 1) * 100 if c > 0 else (r['current_sar'] - c) / c * 100   # I3, signed divisor
+        var = (r['current_sar'] - c) / abs(c) * 100                                             # I3: size of consensus (Saad, 11 Dec)
         verdict = 'in line' if r['current_sar'] == c else ('Beat' if r['current_sar'] > c else 'Miss')
         cons, varp = num(c / 1e6, 1), num(var, 1) + '%'
     else:

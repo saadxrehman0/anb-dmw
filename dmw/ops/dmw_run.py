@@ -17,7 +17,8 @@ ap.add_argument('--edition'); ap.add_argument('--from', dest='frm'); ap.add_argu
 ap.add_argument('--no-wait', action='store_true'); ap.add_argument('--dry', action='store_true')
 a = ap.parse_args()
 
-now = lambda: dt.datetime.now(PKT)
+now = lambda: (dt.datetime.fromisoformat(os.environ['DMW_NOW']).replace(tzinfo=PKT) if os.environ.get('DMW_NOW')  # tests only
+               else dt.datetime.now(PKT))
 ED = a.edition or now().strftime('%Y-%m-%d')
 hol = run_day.holidays()
 code, msg = run_day.check(dt.date.fromisoformat(ED), hol)
@@ -45,7 +46,7 @@ def alert(s):
 
 
 def sh(*cmd, ok=(0,), timeout=1800):
-    log('$ ' + ' '.join(cmd))
+    log('$ ' + (f'claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>' if cmd[0] == 'claude' else ' '.join(cmd)))
     if a.dry:
         return 0
     r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
@@ -107,7 +108,8 @@ def decks(tag):
         if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
             sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
     log(f'decks made ({tag})')
-    return sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')
+    sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')   # a failed copy alerts, never stops finals
+    return 0
 
 
 def news(last=False):

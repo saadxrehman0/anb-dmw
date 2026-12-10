@@ -4,7 +4,7 @@ Names (Saad, 10 Dec 2026), YYYYMMDD = edition date:
   ANB Daily Market Watch - AR YYYYMMDD.pptx / .pdf
   EMAIL MB YYYYMMDD.docx
 PDFs are taken from beside each deck (same file stem), as finish_decks*.py writes them.
-Before a Desktop copy is replaced, the current one is moved to Desktop/Archive/<edition date>/<HHMM>/
+Before a Desktop copy is replaced, the current one is moved to Desktop/Archive/<edition date>/<HHMMSS>/
 (K3.2). An identical file is left alone. Nothing is ever deleted.
 Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.pptx> <AR deck.pptx> [<email.docx>] [--desktop DIR]
 """
@@ -24,7 +24,7 @@ for lang, deck in (('EN', en), ('AR', ar)):
     pairs.append((os.path.splitext(deck)[0] + '.pdf', f'{name}.pdf'))
 if email: pairs.append((email, f'EMAIL MB {ymd}.docx'))
 
-arc = os.path.join(desk, 'Archive', ed, time.strftime('%H%M'))
+arc = os.path.join(desk, 'Archive', ed, time.strftime('%H%M%S'))
 done, same, missing, archived = [], [], [], []
 for src, name in pairs:
     if not os.path.exists(src): missing.append(name); continue

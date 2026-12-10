@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Stand-in for `claude -p` in the fictional run test (dmw/tests/run_fictional.sh). It does what each stage prompt
+asks, with made-up items, so dmw_run.py's own steps (clock order, rank, decks, results switch, inbox, finals, push,
+alerts) run for real. Scenario from env FAKE_SCEN: noresults | results | morning; FAKE_FAIL=sitedown adds a K6 alert.
+Never reads a web page. Runs in the test clone only (cwd)."""
+import csv, json, os, subprocess, sys
+
+p = sys.argv[sys.argv.index('-p') + 1]
+get = lambda k: p.split(k, 1)[1].split()[0].rstrip('.,)')
+ED, M = get('edition '), get('market date ')
+SCEN, FAIL = os.environ.get('FAKE_SCEN', 'noresults'), os.environ.get('FAKE_FAIL', '')
+N, D = f'dmw/news/{ED}', f'dmw/audit/data/{M}'
+os.makedirs(N, exist_ok=True)
+cnt_f = f'{N}/.fake-count'
+cnt = int(open(cnt_f).read()) + 1 if os.path.exists(cnt_f) else 1
+open(cnt_f, 'w').write(str(cnt))
+sys.path.insert(0, 'dmw/news'); from writers import COLS                                           # noqa: E402
+CO = {c['Code']: c for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+
+
+def add(rows):
+    f = f'{N}/items.csv'; new = not os.path.exists(f)
+    with open(f, 'a', newline='', encoding='utf-8') as fh:
+        w = csv.DictWriter(fh, COLS, extrasaction='ignore')
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+
+
+def corp(i, code, value, group='2', paid=False):
+    c = CO[code]; en, ar = c['Long Name - English'], c.get('Long Name - Arabic') or c['Short Name - Arabic']
+    t = c['Bloomberg Ticker']
+    return {'id': f'fake-{cnt}-{i}', 'found_pkt': f'{ED} 08:{cnt:02d}', 'source': 'Argaam' if paid else 'Tadawul',
+            'url': 'fictional', 'title': f'Fictional item {i}', 'company_code': code,
+            'triage': 'left out' if paid else 'in', 'reason': 'paid press release' if paid else '',
+            'section': 'Corporate', 'type_code': 'contract', 'group': group, 'topic': '', 'value_sar': value,
+            'published_pkt': '',
+            'text_en': '' if paid else f'{en} ({t}) signed a fictional contract worth SAR {int(value) / 1e6:,.1f} mn with a made-up '
+                       f'client for test works over 24 months; the financial impact is expected from the next quarter (Tadawul).',
+            'text_ar': '' if paid else f'وقعت {ar} ({t}) عقدا وهميا بقيمة {int(value) / 1e6:,.1f} مليون ريال مع عميل افتراضي لأعمال اختبارية '
+                       f'لمدة 24 شهرا، ويتوقع أن يظهر الأثر المالي اعتبارا من الربع القادم (تداول).'}
+
+
+def eco(i, topic):
+    return {'id': f'fake-eco-{cnt}-{i}', 'found_pkt': f'{ED} 08:{cnt:02d}', 'source': 'GASTAT', 'url': 'fictional',
+            'title': 'Fictional PMI', 'company_code': '', 'triage': 'in', 'reason': '', 'section': 'Economic',
+            'type_code': 'data', 'group': '', 'topic': topic, 'value_sar': '', 'published_pkt': f'{ED} 07:{30 + i}',
+            'text_en': f"Saudi Arabia's fictional test index rose to 5{i}.1 in a made-up month, with new orders and output "
+                       'growing at a fast pace (GASTAT).',
+            'text_ar': f'ارتفع المؤشر الاختباري الوهمي في المملكة إلى 5{i}.1 في شهر افتراضي، مع نمو الطلبات الجديدة والإنتاج بوتيرة سريعة (الهيئة العامة للإحصاء).'}
+
+
+def result(code, cur, pri, filed):
+    pct = '' if (cur < 0) != (pri < 0) else round((cur - pri) / abs(pri) * 100, 1)
+    json.dump({'rows': [{'code': code, 'market': 'Main', 'period': 'Q4 2026', 'current_sar': cur * 1e6, 'prior_sar': pri * 1e6,
+                         'filing_pct': pct, 'filed': filed, 'url': 'fictional'}]},
+              open(f'{D}/results-{code}.json', 'w'))
+
+
+codes = [k for k, c in CO.items() if c['Market Type'] == 'Main']
+stage = p.split('Stage: ', 1)[1].split(' (')[0].split('.')[0]
+if FAIL == 'sitedown' and stage.startswith('read'):
+    print('ALERT Bahrain Bourse would not open, skipped')
+if stage.startswith('news check'):
+    if cnt <= 3:
+        add([eco(cnt, '1'), corp(1, codes[10 + cnt], 250e6 * cnt), corp(2, codes[20 + cnt], 90e6, group='3'),
+             corp(3, codes[30 + cnt], 40e6, paid=True)])
+    if SCEN == 'morning' and cnt == 2:
+        result(codes[0], 1250.4, 1100.0, f'{ED} 08:40')
+    subprocess.run(['python3', 'dmw/news/rank.py', ED, M], check=False)
+    print(f'news check {cnt}: 4 items, 3 written, 1 left out')
+elif stage.startswith('news every minute'):
+    until = p.split('until ', 1)[1].split()[0]
+    add([corp(9, codes[50 + cnt], 600e6, group='1')])
+    if SCEN == 'results' and until == '10:15':
+        result(codes[1], -12.3, 40.5, f'{ED} 10:07')
+        result(codes[2], 88.8, 88.8, f'{ED} 10:12')
+    if until == '10:30' and SCEN in ('results', 'morning'):
+        result(codes[3], 30.2, -14.1, f'{ED} 10:22')
+    subprocess.run(['python3', 'dmw/ops/dmw_run.py', '--edition', ED, '--only', 'inbox'], check=False)
+    work = os.path.expanduser(f'~/dmw-work/{ED}')
+    done = f'{N}/changes-done.txt'
+    seen = open(done, encoding='utf-8').read() if os.path.exists(done) else ''
+    if os.path.exists(f'{work}/changes.txt'):
+        for line in open(f'{work}/changes.txt', encoding='utf-8').read().splitlines():
+            if line.strip() and line not in seen:
+                open(done, 'a', encoding='utf-8').write(f'{line} -- done 10:0{cnt % 10}\n')
+    subprocess.run(['python3', 'dmw/news/rank.py', ED, M], check=False)
+    if os.path.exists(f'{D}/results-{codes[1]}.json') or SCEN == 'morning':
+        subprocess.run(['python3', 'dmw/news/results.py', ED, M, f'{ED} {until}'], check=False)
+    print(f'news every minute to {until}: 1 item added, changes done')
+elif stage.startswith('late'):
+    open(f'{N}/final-check.txt', 'a', encoding='utf-8').write('nothing held (fictional)\n')
+    print('final-check.txt: nothing held')
+else:
+    print(f'{stage}: done (fictional)')

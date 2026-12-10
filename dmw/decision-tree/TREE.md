@@ -1020,8 +1020,8 @@ Cut: the run does not do this.
 - Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
   company that may report that day (Saad, 10 Dec 2026). Its sheet and columns: OPEN until Saad's
   first Excel that carries them (the 9 Dec 2026 Excel has none).
-- Variance % = current / consensus - 1 (negative consensus: divide by the signed figure). This
-  is a calculation B4.4 lists.
+- Variance % = (current - consensus) / size of consensus, so a Beat is always plus and a Miss
+  always minus, also when consensus is a loss (Saad, 11 Dec 2026). This is a calculation B4.4 lists.
 1. IF current is above consensus: Beat. IF below: Miss.
 2. IF the company is not in the Excel, or there is no Excel by 10:00: the consensus and
    variance cells are "-".
