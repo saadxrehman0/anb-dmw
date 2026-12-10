@@ -60,7 +60,9 @@ def sh(*cmd, ok=(0,), timeout=1800):
 
 def claude(stage, until=None, **kw):
     """Run one stage prompt with Claude Code on the Mac (Claude in Chrome reads the pages)."""
-    p = open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read()
+    p = ('Browser: Claude in Chrome on this Mac, "Browser 1 (macOS)". If more than one browser is connected, select that '
+         'one yourself (select_browser); never ask a question, nobody is at the keyboard.\n\n'
+         + open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read())
     prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
     while run_day.check(prev, hol)[0] == 3:
         prev -= dt.timedelta(days=1)
@@ -70,7 +72,7 @@ def claude(stage, until=None, **kw):
         p = p.replace('{' + k + '}', str(v))
     secs = 1500 if not until else max(60, int((hm(until) - now()).total_seconds()) + 120)
     return sh('claude', '-p', p, '--model', MODEL, '--chrome', '--permission-mode', 'acceptEdits',
-              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep', timeout=secs)
+              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome__*', timeout=secs)
 
 
 def hm(s):
