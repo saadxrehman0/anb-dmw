@@ -845,3 +845,6 @@ biggest up and down move has no rule: the bullet is TK.
   Bid reaches Gmail at about 11:00 AM and 4:30 PM PKT, so it is not today's Asia at 9:30.
 - B1 window needs no change: it already runs from the previous edition's last sweep to this edition's last sweep, so it
   is relative (Saad 10:32 PM PKT rejected a fixed cut-off and one tied to his "go").
+
+- 10 Dec 2026 11:25 PM PKT (Saad, card): a source figure that differs from a filled CSV cell no longer stops the run. The cell is kept, the rest is written, and the difference is posted in the chat. Why: at 7:15 nobody can fix a stop (9 Dec Nasdaq 0.002 and FTSE 0.03 gaps stopped the Mac test).
+- 10 Dec 2026 11:19 PM PKT (Saad): results day = any result found by any news check up to 10:15; a result filed after 10:15 goes to the next edition. Files and changes come through the project chat.

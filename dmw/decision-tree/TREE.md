@@ -227,7 +227,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    only the source dmw/data/SOURCES.csv names for it, after the source's previous close equals the CSV's last
    value. dmw/audit/append_global.py writes them (Saad, 10 Dec 2026 9:13 PM PKT):
    - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
-   - IF a filled cell differs from its source: nothing is written and the run messages Saad.
+   - IF a filled cell differs from its source: that cell is kept as it is, the other cells are written, the run
+     carries on and posts the difference in the project chat (Saad, 10 Dec 2026 11:25 PM PKT).
    - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.sh --live); the cloud
      cannot reach Yahoo.
 5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
