@@ -81,8 +81,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   forward P/E, daily change, MTD, YTD, consensus net profit).
 - Coverage list: Saad's own list of ANB-covered companies, dmw/coverage/anb_coverage.csv.
 - Holiday list: the run's own list of Tadawul holidays (A1).
-- Archive: the run's own store of every page and file it saved, kept by market date or
-  edition date.
+- Archive: the run's own store of the values it read, kept by market date or edition date.
+  It keeps only the values the deck uses, as CSV files (source, page, time read, value), never
+  the pages themselves (Saad, 10 Dec 2026).
 - Database: where the run saves the inputs Saad gives it (A2b).
 - Reuters lede: the opening sentence of the Global bullet, taken from Reuters (F2).
 - Mixed: the word the Global line uses when its indices move in different directions (F6).
@@ -648,7 +649,7 @@ Within a group:
 ## E. TASI bullet
 
 ### E1. TASI figures: sources
-Sources, all on saudiexchange.sa, saved by the run each day:
+Sources, all on saudiexchange.sa; the values used are saved each day as CSV in the archive:
 1. Detailed Daily report (Reports-v2/DetailedDaily_en.html): TASI close, points, %, value
    traded, top gainers and losers, every company's % change and market cap.
 2. Daily Financial Indicators (Reports-v2/DailyFinancialIndicators_en.html): each company's
@@ -797,7 +798,7 @@ Sector:
   (hkex.com.hk trading calendar and holiday schedule) for Hang Seng, Shanghai Stock Exchange
   (english.sse.com.cn/start/trading/schedule/) for CSI 300, NYSE for the US indices. Exchange
   closures are used, not national holidays.
-- The run saves each quote page it used, with the time read, to the day's archive.
+- The run saves each quote value it used, with the source and time read, to the day's archive as CSV.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
 |---|---|---|---|

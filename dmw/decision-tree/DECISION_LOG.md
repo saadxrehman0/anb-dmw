@@ -765,3 +765,8 @@ test against it; charts translated; K figures yes. Written into TREE "Not branch
 Saad: the built-in browser has been working fine, make it primary (R3 rewritten; Reuters stays on
 Claude in Chrome; Chrome scripts become the fallback; Edge still never). Gap 22: confirmed from the
 history DB that tiny volumes print 0.0 (13 rows, 25 Aug to 1 Dec 2026); written under B4.
+
+## 10 Dec 2026 09:12 PKT: archive keeps values, not pages (gap 16)
+Saad: "we don't need the page, just the values we care about in csv". Glossary Archive, E1 and F4
+quote-page lines changed: the archive holds the values the deck uses as CSV (source, page, time
+read, value); pages are not kept.
