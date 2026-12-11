@@ -997,7 +997,8 @@ Cut: the run does not do this.
 1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
    with off-calendar years.
 2. Never estimated results (C4).
-3. Cut-off: the last sweep (10:10 on a results day, A2b). IF filed later: next edition.
+3. Cut-off: the last sweep (10:15 on a no-results day, 10:30 on a results day, A2b). IF filed
+   later: next edition.
 - Code: dmw/news/results.py applies I1 to I3 to the saved results extracts and writes
   dmw/news/<edition>/results.csv (10 Dec 2026).
 
