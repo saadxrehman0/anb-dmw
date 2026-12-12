@@ -342,16 +342,15 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s2.flow.r13c0.0 | - | = EN s2.flow.r13c4.0 (K2: Arabic figure equals English) |
 | ar.s1.title.r0c0.0 | الأحد، 13 ديسمبر 2026 | edition date, as EN; Arabic weekday، D Month YYYY |
 | ar.s2.flow.r16c0.0 | إنفستينغ.كوم | EN "Investing.com" translated |
+| ar.s1.news.r6c0.p0.0 | عدلت وزارة الموارد البشرية والتنمية الاج | news Doc Arabic draft (twin of the EN item) |
+| ar.s1.news.r6c0.p1.0 | كشفت وزارة البلديات والإسكان السعودية عن | news Doc Arabic draft (twin of the EN item) |
+| ar.s1.news.r10c0.p0.0 | اشترت شركة أساس مكين للتطوير والاستثمار  | news Doc Arabic draft (twin of the EN item) |
+| ar.s1.news.r10c0.p1.0 | وقعت الشركة السعودية للصناعات المتطورة ( | news Doc Arabic draft (twin of the EN item) |
+| ar.s2.flow.r2c0.p0.0 | وقعت شركة ماجنا إيه آي (Magna AI) اتفاقي | news Doc Arabic draft (twin of the EN item) |
+| ar.s2.flow.r2c0.p1.0 | ستطلق العربية للطيران الدمام، الناقل الو | news Doc Arabic draft (twin of the EN item) |
+| ar.s2.flow.r2c0.p2.0 | أصدرت وزارة الاستثمار السعودية نحو 9,851 | news Doc Arabic draft (twin of the EN item) |
+| ar.s2.flow.r2c0.p3.0 | أعلنت شركة المراكز العربية (CENOMICE AB) | news Doc Arabic draft (twin of the EN item) |
+| ar.s2.flow.r2c0.p4.0 | حصلت الشركة السعودية لإنتاج الأنابيب الف | news Doc Arabic draft (twin of the EN item) |
 | ar.s1.chart1 | (SVG) | A2c.1 with Arabic labels |
 | ar.s3.chart1 | (SVG) | A2c.3, Tadawul Arabic sector names |
-| ar.s1.news.r6c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s1.news.r6c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s1.news.r10c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s1.news.r10c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
 | ar.s1.chart2 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p0.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p1.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p2.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p3.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p4.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |
-| ar.s2.flow.r2c0.p5.0 | (empty) | EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only) |

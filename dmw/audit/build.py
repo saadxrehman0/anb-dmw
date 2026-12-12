@@ -307,6 +307,23 @@ def resize(ids_used, base_ids, cols):
 tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
 resize(ev_ids[:len(CX['event'])], ['r6', 'r7', 'r8'], ('c0', 'c1', 'c2'))
 resize(ec_ids[:len(CX['economic'])], ['r13', 'r14', 'r15'], ('c0', 'c1', 'c3', 'c4'))
+# news (B/C/D; drafts as approved in the news Doc, saved data/<M>/news-items.csv, rank = D1/D2 order):
+# Economic 1-2 on slide 1; Corporate 1-2 on slide 1, 3+ on slide 2. Unused bullet paragraphs are deleted (B4.7).
+NS = {'Economic': ['s1.news.r6c0.p0.0', 's1.news.r6c0.p1.0'],
+      'Corporate': ['s1.news.r10c0.p0.0', 's1.news.r10c0.p1.0'] + [f's2.flow.r2c0.p{i}.0' for i in range(6)]}
+_np = f'dmw/audit/data/{M}/news-items.csv'
+NEWS = [r for r in csv.DictReader(open(_np, encoding='utf-8')) if r['status'] == 'run'] if os.path.exists(_np) else []
+para = lambda sl, sid: re.search(r'<div class="p bu[^>]*>(?:(?!<div).)*?data-id="' + re.escape(sid) + r'".*?</div>', sl, re.S).group(0)
+for sec, ids in NS.items():
+    if not NEWS: continue
+    rows = sorted([r for r in NEWS if r['section'] == sec], key=lambda r: int(r['rank']))
+    assert len(rows) <= len(ids), f'{sec}: {len(rows)} items, {len(ids)} slots'
+    for sid, r in zip(ids, rows):
+        fill(f'{sec} news', sid, r['en'], f"news Doc draft, rank {r['rank']} ({r['url']})")
+    for sid in ids[len(rows):]:
+        if sid.startswith('s2'): s2 = s2.replace(para(s2, sid), '', 1)
+        else: D['slides'][0] = D['slides'][0].replace(para(D['slides'][0], sid), '', 1)
+        D['slots'][:] = [x for x in D['slots'] if x['id'] != sid]
 D['slides'][1] = s2
 
 out = put(h, D, E)
