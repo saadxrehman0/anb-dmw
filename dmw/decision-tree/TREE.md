@@ -118,7 +118,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ## Times
 
 - Every time in this file is PKT.
-- Tadawul, Argaam, SPA, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
+- Tadawul, Argaam, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
   2 hours). Every source time is converted to PKT before any window or cut-off test.
 - OPEN: Zawya's time zone, checked at the first office-PC test.
 - US calendar rows carry the US Eastern date (L3).
@@ -381,8 +381,9 @@ Cut: the run does not do this.
 - The page time is converted to PKT before the test (Times).
 1. IF the page shows no date: Left out, reason "no date on page".
 2. ELSE IF the article's own page date and time is inside the window: in.
-   ELSE IF the page shows a date but no time: in IF the date is after the previous edition's
-   date or is today's date, AND the item is not in the archive (B5).
+   ELSE IF the page shows a date but no time: in IF the date is on or after the previous
+   edition's date, AND the item is not in the archive (B5). Most news is posted the afternoon
+   of a market day, after that day's edition went out (Saad, 12 Dec 2026).
 3. ELSE: Left out, reason "dated dd/mm, outside the window".
 - The page date decides, never the article ID or a list-page date.
 - No item is dropped without a line on the Left out list.
@@ -390,19 +391,16 @@ Cut: the run does not do this.
   dmw/news/<edition>/candidates.csv; it logs each sweep in dmw/archive/sweeps.csv (10 Dec 2026).
 
 ### B2. Which news sources, in what order
-- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya, Arab
-  News, and the official Saudi sources SPA, GASTAT and SAMA.
+- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya and Arab
+  News. SPA, GASTAT and SAMA are not news sources (Saad, 12 Dec 2026). GASTAT stays a source
+  for the economic calendar only (L3.2).
 1. Tadawul company announcements first.
 2. Argaam next. Skip any item with a lock icon or a bar-chart icon.
 3. Zawya and Arab News: use an article only IF the thing it reports (the deal, the data
    release, the announcement) happened after the previous edition's last sweep.
    Example: Zawya writes today about a contract Company X announced on Tadawul before the
    window opened. The article is new, but the contract is old news, so it is left out.
-4. Official data Argaam has not reported yet: the run checks the SPA, GASTAT and SAMA websites
-   directly for releases published inside the window.
-   Example: GASTAT posts October inflation on its own site at 8:30 and Argaam has not written
-   it up yet. The run takes it from GASTAT's page.
-5. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
+4. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
    company news until it is back.
 
 ### B3. The same news in two places

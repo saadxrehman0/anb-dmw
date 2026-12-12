@@ -1,8 +1,8 @@
 DMW run, edition {edition}, market date {market}. Stage: news check (last = {last}).
 Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md. Read WRITERS.md first.
 
-1. Sweep: with Claude in Chrome read the B2 sources in order (Tadawul announcements, Argaam, Zawya, Arab News,
-   SPA, GASTAT, SAMA). Save each list read with dmw/readers/save_extract.py as
+1. Sweep: with Claude in Chrome read the B2 sources in order (Tadawul announcements, Argaam, Zawya, Arab News;
+   never SPA, GASTAT or SAMA). Save each list read with dmw/readers/save_extract.py as
    dmw/audit/data/{market}/news-<source>.json (row shape in dmw/news/sweep.py). Then run
    python3 dmw/news/sweep.py {edition} {market} "{now}" --window-start "{window_start}" (add --last if last = yes;
    --window-start is used only when no earlier last sweep is saved, TREE B1).

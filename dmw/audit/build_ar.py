@@ -8,7 +8,7 @@ shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Any slot 
 dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording rule yet
 (TREE "Not branches": Arabic rules live in style files not yet in the repo).
 Usage: python dmw/audit/build_ar.py <EN filled index.html> <out index.html> <charts dir> <edition date> <market date>"""
-import sys, re, json, csv
+import sys, re, json, csv, os
 sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
 SRC, OUT, CH = sys.argv[1:4]
 import edition as edn
@@ -39,6 +39,24 @@ for last in ('r8', 'r15'):                         # extra rows the EN build clo
         for x in extra:
             for s in [s for s in slots if s['id'].startswith(f'ar.s2.flow.{last}c')]:
                 slots.append(dict(s, id=s['id'].replace(f'{last}c', x + 'c')))
+# news: AR twin of each EN news slot (Arabic draft from the news Doc, news-items.csv); AR bullet
+# paragraphs whose EN twin was deleted are deleted too.
+_np = A_ + 'news-items.csv'
+if os.path.exists(_np):
+    NEWS = [r for r in csv.DictReader(open(_np, encoding='utf-8')) if r['status'] == 'run']
+    para = lambda sl, sid: re.search(r'<div class="p bu[^>]*>(?:(?!<div).)*?data-id="' + re.escape(sid) + r'".*?</div>', sl, re.S).group(0)
+    NEWS_AR = {}
+    for sec, ids in {'Economic': ['s1.news.r6c0.p0.0', 's1.news.r6c0.p1.0'],
+                     'Corporate': ['s1.news.r10c0.p0.0', 's1.news.r10c0.p1.0'] + [f's2.flow.r2c0.p{i}.0' for i in range(6)]}.items():
+        rows = sorted([r for r in NEWS if r['section'] == sec], key=lambda r: int(r['rank']))
+        for i, sid in enumerate(ids):
+            a = 'ar.' + sid
+            if i < len(rows): NEWS_AR[a] = rows[i]['ar']; continue
+            k = 1 if sid.startswith('s2') else 0
+            sl = s2 if k else AR[0]
+            sl = sl.replace(para(sl, a), '', 1); slots = [x for x in slots if x['id'] != a]
+            if k: s2 = sl
+            else: AR[0] = sl
 AR[1] = s2
 spec = {s['id']: s for s in slots}
 
@@ -113,6 +131,8 @@ COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encod
 TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
 TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
 A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
+for _a, _v in (NEWS_AR if 'NEWS_AR' in dir() else {}).items():
+    A[_a] = _v; LOG.append((_a, _v[:40], 'news Doc Arabic draft (twin of the EN item)'))
 import global_bullet as gbl
 _gbp = os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json')
 if os.path.exists(_gbp):

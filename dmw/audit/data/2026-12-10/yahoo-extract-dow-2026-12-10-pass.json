@@ -1,0 +1,15 @@
+{
+ "read": "Dow pass 2026-12-10",
+ "rows": {
+  "Dow Jones": {
+   "csv": "Global indices",
+   "column": "Dow Jones",
+   "ticker": "^DJI",
+   "close": 49148.59,
+   "yahoo_prev": 50735.17,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars range=10d, Mac 12 Dec"
+  }
+ }
+}

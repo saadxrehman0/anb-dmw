@@ -1,0 +1,96 @@
+{
+ "market_date": "2026-12-10",
+ "read": "Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",
+ "rows": {
+  "S&P 500": {
+   "csv": "Global indices",
+   "column": "S&P 500",
+   "ticker": "^GSPC",
+   "close": 7046.57,
+   "yahoo_prev": 7258.07,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "Nasdaq": {
+   "csv": "Global indices",
+   "column": "Nasdaq",
+   "ticker": "^IXIC",
+   "close": 23334.34,
+   "yahoo_prev": 24063.38,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "Dow Jones": {
+   "csv": "Global indices",
+   "column": "Dow Jones",
+   "ticker": "^DJI",
+   "close": 49148.59,
+   "yahoo_prev": 50735.17,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "FTSE 100": {
+   "csv": "Global indices",
+   "column": "FTSE 100",
+   "ticker": "^FTSE",
+   "close": 10877.3,
+   "yahoo_prev": 10978.2,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "STOXX 600": {
+   "csv": "Global indices",
+   "column": "STOXX 600",
+   "ticker": "^STOXX",
+   "close": 647.81,
+   "yahoo_prev": 656.02,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "DAX": {
+   "csv": "Global indices",
+   "column": "DAX",
+   "ticker": "^GDAXI",
+   "close": 25605.05,
+   "yahoo_prev": 25975.26,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "Nikkei 225": {
+   "csv": "Global indices",
+   "column": "Nikkei 225",
+   "ticker": "^N225",
+   "close": 59814.04,
+   "yahoo_prev": 59354.99,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "Shanghai Comp": {
+   "csv": "Global indices",
+   "column": "Shanghai Comp",
+   "ticker": "000001.SS",
+   "close": 3652.71,
+   "yahoo_prev": 3635.07,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  },
+  "Hang Seng": {
+   "csv": "Global indices",
+   "column": "Hang Seng",
+   "ticker": "^HSI",
+   "close": 22424.43,
+   "yahoo_prev": 22443.29,
+   "close_date": "2026-12-10",
+   "status": "OK",
+   "note": "Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
+  }
+ }
+}

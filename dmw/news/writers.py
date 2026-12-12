@@ -14,7 +14,7 @@ import csv, os, re, sqlite3, statistics as st, sys
 DB = os.path.join(os.path.dirname(__file__), '..', 'history', 'dmw_history.sqlite')
 COMP = os.path.join(os.path.dirname(__file__), '..', 'data', 'companies.csv')
 SRC_AR = {'Tadawul': 'تداول', 'Argaam': 'أرقام', 'Zawya': 'زاوية', 'Arab News': 'عرب نيوز',
-          'SPA': 'واس', 'GASTAT': 'الهيئة العامة للإحصاء', 'SAMA': 'ساما'}
+          'GASTAT': 'الهيئة العامة للإحصاء', 'SAMA': 'ساما'}
 COLS = ['id', 'found_pkt', 'source', 'url', 'title', 'company_code', 'triage', 'reason', 'section', 'type_code', 'group',
         'topic', 'value_sar', 'published_pkt', 'text_en', 'text_ar']
 
