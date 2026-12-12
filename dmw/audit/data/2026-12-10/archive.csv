@@ -1070,12 +1070,12 @@ fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG = NY Fed
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG = NY Fed SOFR averages), downloaded by Saad 9 Dec 2026 ~23:50 PKT; 10-11 Dec rows: FRED fredgraph.csv read on Saad's Mac 2026-12-12 21:34 PKT (9 Dec values equal)",fredgraph.csv,23:50 PKT,rows.2026-12-10.SOFR 180D Avg,3.79522
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG = NY Fed SOFR averages), downloaded by Saad 9 Dec 2026 ~23:50 PKT; 10-11 Dec rows: FRED fredgraph.csv read on Saad's Mac 2026-12-12 21:34 PKT (9 Dec values equal)",fredgraph.csv,23:50 PKT,rows.2026-12-11.SOFR 90D Avg,3.91317
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG = NY Fed SOFR averages), downloaded by Saad 9 Dec 2026 ~23:50 PKT; 10-11 Dec rows: FRED fredgraph.csv read on Saad's Mac 2026-12-12 21:34 PKT (9 Dec values equal)",fredgraph.csv,23:50 PKT,rows.2026-12-11.SOFR 180D Avg,3.79806
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters (reuters.com, Mac built-in browser), ""Nasdaq, S&P 500 end higher with pause in tech selling, decline in oil"", 11 Dec 3:46 PM"
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-12 21:45
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,Full reason clause as printed (given by Saad 12 Dec 9:44 PM PKT).
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,as investors reconsidered the prior session's steep technology-led losses while a drop in oil prices also boosted their appetite for risk
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع إعادة المستثمرين تقييم الخسائر الحادة التي قادتها أسهم التكنولوجيا في الجلسة السابقة، فيما عزز تراجع أسعار النفط إقبالهم على المخاطرة
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters global markets wrap (reuters.com, Mac built-in browser), lede opens ""US stocks"" (TREE F3); Saad picked it 12 Dec 9:58 PM PKT"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-11/
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-12 21:58
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"Wrap lede opens ""US stocks""; reason clause as printed."
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,as oil prices tumbled
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع هبوط أسعار النفط
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.source,"Reuters Morning Bid column (reuters.com, Mac built-in browser), ""Morning Bid: AI, AI, AI... so who pays for it?"", 11 Dec 10:57 AM; no Reuters Asian-close story found (searches Nikkei, Asian stocks)"
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.url,https://www.reuters.com/world/china/global-markets-view-europe-2026-12-11/
