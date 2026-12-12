@@ -363,3 +363,50 @@ Checked against DECISION_LOG.md and the inline "(Saad, date)" tags. A rule whose
 - A finding read from code may be handled somewhere I did not read. B-02 and B-06 were checked by searching the whole repo. B-08 depends on the Excel's row order, which I did not compare against a real day.
 - For a finding to be wrong, another script would have to add the market cap column or write edition files. My searches found none.
 - Section 4 says only that an origin is not written down. Saad may have approved some of these in chat without a log entry.
+
+## 8. Follow-up checks (Saad, 12 Dec 11:54 PM PKT: "check" the items in section 6)
+
+What was run and passed:
+
+| Check | Result |
+|---|---|
+| Fictional whole run, scenarios results, morning, sitedown, inbox (plus noresults earlier) | All 5 reach the test Desktop and the dmw-runs branch; results day switches at the right step; Saad's inbox change is applied and logged; the site-down alert is raised. Exit 1 on morning and sitedown comes from the test script's own last line (no changes-done.txt), not the run. |
+| Results table in the decks (results, morning) | "Results Announcements" band on slide 1; rows in I4 order; EN names = Tadawul trading names (history: 603 of 610 rows). |
+| EN vs AR figures (K2) on the fictional decks | Every figure on slides 1 to 3 is the same in both decks. |
+| pptx_fill slot placement | 350 slots written per deck, 0 not placed, in every scenario. |
+| History DB labels rebuilt with apply_hand.py on a copy | item_types, item_unconfirmed, item_flags, edition_flags, items and calendar identical before and after (row hashes). |
+| History DB integrity | 106 editions, 15 Jul to 10 Dec; every edition has items; no item without a section; 2 Economic items in every edition; no duplicate text in one edition; 7 Corporate items untyped (README says 10 held back). |
+| Market CSVs (31) | Sorted, no duplicate dates, no row-width errors, no Friday or Saturday rows, no 2026 Tadawul session missing, every sector has the same 2026 dates as TASI. |
+| companies.csv and coverage | 397 codes, no duplicate codes or tickers, no blank name or ticker on a Main Market row; all 39 coverage symbols match. |
+
+New findings:
+
+**C-20. Medium. Arabic results names differ from the history**
+- Where: `dmw/output/insert_results.py:147`.
+- Code: the Arabic deck uses "Short Name - Arabic" (for example "الرياض").
+- History DB: 542 of 604 Arabic results rows use "Long Name - Arabic" (for example "بنك الرياض"); 13 use the short name.
+- TREE I4 says only "Tadawul trading name" (English).
+
+**C-21. Medium. Is the history DB signed off?**
+- dmw/history/README.md ends "Not signed off yet: waiting on Saad's 5-date spot check".
+- TREE rules (L3, L4, E3, F2, F5, K5 and others) are settled "from the history DB".
+
+**C-22. Low. P/E and DY chart box**
+- TREE A2c.2: the chart box is left empty until a source exists.
+- `dmw/audit/pptx_fill.py:120-122` draws a yellow "TK" picture in it.
+
+**D-01. Low. companies.csv has never been updated by the daily step**
+- companies_history.csv has only its header, and "Saudi Exchange Last Check" dates are from October.
+- 8270 (Buruj) is a Main Market row but is not in the 10 Dec Detailed Daily (273 codes).
+
+**D-02. Low. TASI valuation gaps**
+- No row for 8 Dec. The 3 Dec 1Y and 2Y values look swapped (flagged 10 Dec, not changed).
+
+**D-03. Low. Stale columns the deck does not use**
+- KSA 10Y is unchanged on 36 of its last 40 values; Fed Funds Upper and Lower on all 40. No source names them, and append_global never writes them.
+
+Still not checked, and why:
+
+- Saad's Mac and the office PC (launchd, PowerPoint for Mac, Claude in Chrome, pull_finals.ps1): this needs his device, which is his call.
+- The history round-trip against the original decks: the decks are on the work drive, which the run and this thread do not read.
+- Live behaviour of the stage prompts: this can only be seen in a live run.
