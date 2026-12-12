@@ -3148,5 +3148,35 @@
 "top": "BC/B",
 "topn": 5,
 "outcome": "confirmed"
+},
+"2642": {
+"mine": "CP/I",
+"votes": [
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "CP/I",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2643": {
+"mine": "RF/U",
+"votes": [
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "RF/U",
+"topn": 5,
+"outcome": "confirmed"
 }
 }

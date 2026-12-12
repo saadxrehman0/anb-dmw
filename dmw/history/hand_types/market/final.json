@@ -2938,5 +2938,33 @@
 ],
 "agree": 5,
 "reason": "TASI: read by hand"
+},
+"2640": {
+"final": "GU/M",
+"mine": "GU/M",
+"status": "confirmed",
+"votes": [
+"GU/M",
+"GU/M",
+"GU/M",
+"GU/M",
+"GU/M"
+],
+"agree": 5,
+"reason": "Global: read by hand"
+},
+"2641": {
+"final": "TA/D",
+"mine": "TA/D",
+"status": "confirmed",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"reason": "TASI: read by hand"
 }
 }

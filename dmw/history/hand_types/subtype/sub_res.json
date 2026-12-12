@@ -11916,5 +11916,117 @@
 "agree": 5,
 "outcome": "pass",
 "final": "U"
+},
+"2644": {
+"type": "contract_signed",
+"mine": "U",
+"votes": [
+"-",
+"U",
+"U",
+"-",
+"U"
+],
+"agree": 3,
+"outcome": "unconfirmed",
+"final": null
+},
+"2645": {
+"type": "contract_signed",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
+},
+"2646": {
+"type": "contract_signed",
+"mine": "U",
+"votes": [
+"-",
+"U",
+"U",
+"-",
+"U"
+],
+"agree": 3,
+"outcome": "unconfirmed",
+"final": null
+},
+"2647": {
+"type": "contract_signed",
+"mine": "X",
+"votes": [
+"X",
+"X",
+"X",
+"X",
+"X"
+],
+"agree": 5,
+"outcome": "unverified_client",
+"final": null
+},
+"2648": {
+"type": "contract_award",
+"mine": "S",
+"votes": [
+"S",
+"S",
+"S",
+"S",
+"S"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "S"
+},
+"2653": {
+"type": "contract_signed",
+"mine": "G",
+"votes": [
+"G",
+"G",
+"G",
+"G",
+"G"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "G"
+},
+"2654": {
+"type": "contract_signed",
+"mine": "X",
+"votes": [
+"X",
+"X",
+"N",
+"X",
+"X"
+],
+"agree": 4,
+"outcome": "unconfirmed",
+"final": null
+},
+"2655": {
+"type": "bank_facility",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
 }
 }

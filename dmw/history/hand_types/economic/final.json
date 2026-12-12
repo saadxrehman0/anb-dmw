@@ -2938,5 +2938,33 @@
 ],
 "agree": 5,
 "reason": "business confidence index"
+},
+"2642": {
+"final": "CP/I",
+"mine": "CP/I",
+"status": "confirmed",
+"votes": [
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I"
+],
+"agree": 5,
+"reason": "CPI June"
+},
+"2643": {
+"final": "RF/U",
+"mine": "RF/U",
+"status": "confirmed",
+"votes": [
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U"
+],
+"agree": 5,
+"reason": "US Treasury holdings May"
 }
 }

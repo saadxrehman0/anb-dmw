@@ -3148,5 +3148,35 @@
 "top": "TA/D",
 "topn": 5,
 "outcome": "confirmed"
+},
+"2640": {
+"mine": "GU/M",
+"votes": [
+"GU/M",
+"GU/M",
+"GU/M",
+"GU/M",
+"GU/M"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GU/M",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2641": {
+"mine": "TA/D",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "TA/D",
+"topn": 5,
+"outcome": "confirmed"
 }
 }

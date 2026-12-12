@@ -10,6 +10,17 @@
 "checks": [],
 "ar_only": false
 },
+"2656": {
+"edition": "2026-07-16",
+"name": "LADUN",
+"type": "Loss widened",
+"subtype": "No consensus",
+"period": "1Q26",
+"period_class": "Quarter",
+"stars": 0,
+"checks": [],
+"ar_only": false
+},
 "38": {
 "edition": "2026-07-19",
 "name": "ETIHAD ETISALAT",
