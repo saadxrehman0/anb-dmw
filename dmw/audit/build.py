@@ -220,18 +220,26 @@ for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.marke
     fill(area, f'{slot}c2.0', pct((v / lastb(S, str(G)) - 1) * 100), 'close / CSV previous close - 1, rounded once')
     if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, str(G.replace(day=1))) - 1) * 100), 'close / CSV last close of previous month - 1 (history MTD base), rounded once')
     fill(area, f'{slot}c4.0', pct((v / lastb(S, f'{G.year}-01-01') - 1) * 100), 'close / CSV last close of previous year - 1, rounded once')
-# Other regional rows from Yahoo (Saad 9 Dec 2026 11:14 PM). prev close must equal the CSV 8 Dec close; YTD base = CSV 31 Dec 2025.
-YR = json.load(open(A + 'yahoo-regional-extract.json'))['rows'] if os.path.exists(A + 'yahoo-regional-extract.json') else {}
-RG = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Regional indices.csv', encoding='utf-8'))}
-for col, row in (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24)):
-    if col not in YR: continue
-    rb = lambda d: float(RG[max(k for k in RG if k <= d and RG[k][col])][col])
-    y = YR[col]; cd = dt.date.fromisoformat(y.get('date', str(G)))           # the row's own close date (Sunday: Kuwait, Qatar,
-    c8 = rb(cd - dt.timedelta(days=1)); c31 = rb(ylast(cd))                     # Oman, Bahrain, Egypt = Thursday; History DB 21 Sundays)
-    assert abs(y['prev'] - c8) < 0.06, (col, y['prev'], c8)
-    fill('Slide 3 Regional', f's3.markets.r{row}c1.0', num(y['close'], 1), f'{y["symbol"]} close {edn.short(cd)}; B4.2 1 dp')
-    fill('Slide 3 Regional', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV previous close - 1 (= source prev close), rounded once')
-    fill('Slide 3 Regional', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
+# International and Regional rows from the market CSVs (filled by append_global.py from the Yahoo/site extracts; Saad 10 Dec
+# 2026 9:13 PM: CSVs are the store, no hand-typed rows). Each row shows its own latest close on or before G, so on a Sunday
+# Kuwait, Qatar, Oman, Bahrain and Egypt show Thursday and DFM, ADX and MASI show Friday (History DB, 21 Sundays).
+# Previous = the prior non-empty close; YTD base = last close on or before the previous year-end. Same method as check_slots.py.
+def csvrow(f, col, d):
+    S = csvser(f, col); ks = sorted(k for k in S if k <= str(d))
+    if not ks: return None
+    cd = ks[-1]; prev = S[ks[-2]]; y0 = S[max(k for k in S if k <= str(ylast(dt.date.fromisoformat(cd))))]
+    return cd, S[cd], prev, y0
+for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 International') for c, r in
+                            (('S&P 500', 4), ('Nasdaq', 5), ('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11))] + \
+                           [('Regional indices', c, f's3.markets.r{r}', 'Slide 3 Regional') for c, r in
+                            (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24))]:
+    if E.get(f'{slot}c1.0') != 'TK': continue
+    r = csvrow(f_, col, G)
+    if not r or r[0] < str(M): continue                                         # no close since the market date: stays TK
+    cd, v, p, y0 = r
+    fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {G}); B4.2 1 dp')
+    fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
+    fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
 # ---------- slide 3: Saad's Bloomberg Excel (A2.4), saved as dmw-data-bloomberg.xlsx in the edition's data folder ----------
 # Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the

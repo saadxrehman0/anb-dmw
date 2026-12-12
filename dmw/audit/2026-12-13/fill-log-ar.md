@@ -206,14 +206,14 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.global.r18c2.0 | TK | EN twin is TK |
 | ar.s3.global.r18c1.0 | TK | EN twin is TK |
 | ar.s3.global.r18c0.0 | TK | EN twin is TK |
-| ar.s3.global.r19c3.0 | TK | EN twin is TK |
-| ar.s3.global.r19c2.0 | TK | EN twin is TK |
-| ar.s3.global.r19c1.0 | TK | EN twin is TK |
-| ar.s3.global.r19c0.0 | TK | EN twin is TK |
-| ar.s3.global.r20c3.0 | TK | EN twin is TK |
-| ar.s3.global.r20c2.0 | TK | EN twin is TK |
-| ar.s3.global.r20c1.0 | TK | EN twin is TK |
-| ar.s3.global.r20c0.0 | TK | EN twin is TK |
+| ar.s3.global.r19c3.0 | 3.91 | = EN s3.global.r19c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r19c2.0 | 1 bps | = EN s3.global.r19c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r19c1.0 | 4 bps | = EN s3.global.r19c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r19c0.0 | (10) bps | = EN s3.global.r19c4.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r20c3.0 | 3.80 | = EN s3.global.r20c1.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r20c2.0 | 0 bps | = EN s3.global.r20c2.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r20c1.0 | 2 bps | = EN s3.global.r20c3.0 (K2: Arabic figure equals English) |
+| ar.s3.global.r20c0.0 | (40) bps | = EN s3.global.r20c4.0 (K2: Arabic figure equals English) |
 | ar.s3.global.r2c3.0 | TK | EN twin is TK |
 | ar.s3.global.r2c2.0 | TK | EN twin is TK |
 | ar.s3.global.r2c1.0 | TK | EN twin is TK |
@@ -246,26 +246,26 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.global.r9c2.0 | TK | EN twin is TK |
 | ar.s3.global.r9c1.0 | TK | EN twin is TK |
 | ar.s3.global.r9c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r10c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r10c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r10c3.0 | 3,629.1 | = EN s3.markets.r10c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r10c2.0 | -0.6% | = EN s3.markets.r10c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r10c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r10c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r11c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r11c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r10c0.0 | -8.6% | = EN s3.markets.r10c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r11c3.0 | 22,227.4 | = EN s3.markets.r11c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r11c2.0 | -0.9% | = EN s3.markets.r11c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r11c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r11c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r11c0.0 | -13.3% | = EN s3.markets.r11c4.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r15c3.0 | 10,145.9 | = EN s3.markets.r15c1.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r15c2.0 | 0.2% | = EN s3.markets.r15c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r15c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r15c0.0 | -3.3% | = EN s3.markets.r15c4.0 (K2: Arabic figure equals English) |
-| ar.s3.markets.r16c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r16c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r16c3.0 | 6,879.8 | = EN s3.markets.r16c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r16c2.0 | 0.6% | = EN s3.markets.r16c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r16c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r16c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r17c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r17c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r16c0.0 | 13.8% | = EN s3.markets.r16c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r17c3.0 | 10,147.4 | = EN s3.markets.r17c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r17c2.0 | -0.2% | = EN s3.markets.r17c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r17c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r17c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r17c0.0 | 1.5% | = EN s3.markets.r17c4.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r18c3.0 | 9,106.4 | = EN s3.markets.r18c1.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r18c2.0 | -0.5% | = EN s3.markets.r18c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r18c1.0 | TK | EN twin is TK |
@@ -290,10 +290,10 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r23c2.0 | TK | EN twin is TK |
 | ar.s3.markets.r23c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r23c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r24c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r24c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r24c3.0 | 16,186.0 | = EN s3.markets.r24c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r24c2.0 | -2.9% | = EN s3.markets.r24c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r24c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r24c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r24c0.0 | -14.1% | = EN s3.markets.r24c4.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r2c3.0 | TK | EN twin is TK |
 | ar.s3.markets.r2c2.0 | TK | EN twin is TK |
 | ar.s3.markets.r2c1.0 | TK | EN twin is TK |
@@ -302,30 +302,30 @@ AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.
 | ar.s3.markets.r3c2.0 | TK | EN twin is TK |
 | ar.s3.markets.r3c1.0 | TK | EN twin is TK |
 | ar.s3.markets.r3c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r4c3.0 | 7,066.2 | = EN s3.markets.r4c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r4c2.0 | 0.3% | = EN s3.markets.r4c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r4c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r4c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r4c0.0 | 3.2% | = EN s3.markets.r4c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r5c3.0 | 23,588.0 | = EN s3.markets.r5c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r5c2.0 | 1.1% | = EN s3.markets.r5c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r5c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r5c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r6c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r6c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r5c0.0 | 1.5% | = EN s3.markets.r5c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r6c3.0 | 10,790.9 | = EN s3.markets.r6c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r6c2.0 | -0.8% | = EN s3.markets.r6c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r6c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r6c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r7c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r7c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r6c0.0 | 8.7% | = EN s3.markets.r6c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r7c3.0 | 643.7 | = EN s3.markets.r7c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r7c2.0 | -0.6% | = EN s3.markets.r7c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r7c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r7c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r8c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r8c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r7c0.0 | 8.7% | = EN s3.markets.r7c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r8c3.0 | 25,315.6 | = EN s3.markets.r8c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r8c2.0 | -1.1% | = EN s3.markets.r8c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r8c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r8c0.0 | TK | EN twin is TK |
-| ar.s3.markets.r9c3.0 | TK | EN twin is TK |
-| ar.s3.markets.r9c2.0 | TK | EN twin is TK |
+| ar.s3.markets.r8c0.0 | 3.4% | = EN s3.markets.r8c4.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r9c3.0 | 57,564.6 | = EN s3.markets.r9c1.0 (K2: Arabic figure equals English) |
+| ar.s3.markets.r9c2.0 | -3.8% | = EN s3.markets.r9c2.0 (K2: Arabic figure equals English) |
 | ar.s3.markets.r9c1.0 | TK | EN twin is TK |
-| ar.s3.markets.r9c0.0 | TK | EN twin is TK |
+| ar.s3.markets.r9c0.0 | 14.4% | = EN s3.markets.r9c4.0 (K2: Arabic figure equals English) |
 | ar.s2.flow.r6c4.0 | ١٤- ديسمبر-٢٠٢٦ | EN 14-Dec-26; Arabic month |
 | ar.s2.flow.r6c3.0 | شركة أكاديمية التعلم | Tadawul issuer calendar (Arabic site), 9541, Extraordinary General Meeting 2026-12-14 |
 | ar.s2.flow.r6c0.0 | اجتماع الجمعية العامة غير العادية (زيادة رأس المال إلى 157 مليون ريال) | history form 1 of 2 |

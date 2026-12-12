@@ -1,5 +1,5 @@
 {
- "read": "2026-12-10 ~21:00 PKT, Saad's Mac (his ask \"run on the mac\"): Yahoo chart meta regularMarketPrice/chartPreviousClose via yfinance history_metadata; MSM msx.om and BHBX bahrainbourse.com home pages in Chrome (Playwright, one load each). Each prev = the 9 Dec close saved in data/2026-12-09/yahoo-regional-extract.json. DFM, ADX, MASI show Friday 11 Dec on a Sunday (History DB) and are read Saturday. Thursday DFM 6,839.95 and ADX 10,171.21 were also read (not used).",
+ "read": "2026-12-10 ~21:00 PKT, Saad's Mac (his ask \"run on the mac\"): Yahoo chart meta regularMarketPrice/chartPreviousClose via yfinance history_metadata; MSM msx.om and BHBX bahrainbourse.com home pages in Chrome (Playwright, one load each). Each prev = the 9 Dec close saved in data/2026-12-09/yahoo-regional-extract.json. DFM, ADX, MASI show Friday 11 Dec on a Sunday (History DB) and are read Saturday. Thursday DFM 6,839.95 and ADX 10,171.21 were also read (not used). DFM and ADX 10 Dec: same Mac read (chart meta), added 12 Dec for the CSV.",
  "rows": {
   "KSE": {
    "symbol": "^BKP.KW",
@@ -29,6 +29,18 @@
    "symbol": "bahrainbourse.com home page (BHB Indices panel, Close: Thursday, 10 December, 2026)",
    "close": 1790.63,
    "prev": 1791.22,
+   "date": "2026-12-10"
+  },
+  "DFM": {
+   "symbol": "DFMGI.AE",
+   "close": 6839.95,
+   "prev": 6778.06,
+   "date": "2026-12-10"
+  },
+  "ADX": {
+   "symbol": "FADGI.FGI",
+   "close": 10171.21,
+   "prev": 10147.87,
    "date": "2026-12-10"
   }
  }

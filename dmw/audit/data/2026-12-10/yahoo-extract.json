@@ -1,0 +1,116 @@
+{
+ "market_date": "2026-12-11",
+ "read": "Saad's Mac, yfinance history_metadata (regularMarketPrice / chartPreviousClose), read 2026-12-12 21:34 PKT",
+ "rows": {
+  "S&P 500": {
+   "csv": "Global indices",
+   "column": "S&P 500",
+   "ticker": "^GSPC",
+   "close": 7066.17,
+   "yahoo_prev": 7046.57,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "Nasdaq": {
+   "csv": "Global indices",
+   "column": "Nasdaq",
+   "ticker": "^IXIC",
+   "close": 23587.96,
+   "yahoo_prev": 23334.3,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "Dow Jones": {
+   "csv": "Global indices",
+   "column": "Dow Jones",
+   "ticker": "^DJI",
+   "close": 48993.88,
+   "yahoo_prev": 49148.6,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "FTSE 100": {
+   "csv": "Global indices",
+   "column": "FTSE 100",
+   "ticker": "^FTSE",
+   "close": 10790.92,
+   "yahoo_prev": 10877.3,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "STOXX 600": {
+   "csv": "Global indices",
+   "column": "STOXX 600",
+   "ticker": "^STOXX",
+   "close": 643.67,
+   "yahoo_prev": 647.81,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "DAX": {
+   "csv": "Global indices",
+   "column": "DAX",
+   "ticker": "^GDAXI",
+   "close": 25315.6,
+   "yahoo_prev": 25605.1,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "Nikkei 225": {
+   "csv": "Global indices",
+   "column": "Nikkei 225",
+   "ticker": "^N225",
+   "close": 57564.61,
+   "yahoo_prev": 59814.04,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "Shanghai Comp": {
+   "csv": "Global indices",
+   "column": "Shanghai Comp",
+   "ticker": "000001.SS",
+   "close": 3629.098,
+   "yahoo_prev": 3652.71,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "Hang Seng": {
+   "csv": "Global indices",
+   "column": "Hang Seng",
+   "ticker": "^HSI",
+   "close": 22227.41,
+   "yahoo_prev": 22424.4,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "DFM": {
+   "csv": "Regional indices",
+   "column": "DFM",
+   "ticker": "DFMGI.AE",
+   "close": 6879.78,
+   "yahoo_prev": 6839.95,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  },
+  "ADX": {
+   "csv": "Regional indices",
+   "column": "ADX",
+   "ticker": "FADGI.FGI",
+   "close": 10147.4,
+   "yahoo_prev": 10171.2,
+   "close_date": "2026-12-11",
+   "status": "OK",
+   "note": "chart meta"
+  }
+ }
+}
