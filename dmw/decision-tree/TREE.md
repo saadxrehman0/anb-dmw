@@ -390,19 +390,16 @@ Cut: the run does not do this.
   dmw/news/<edition>/candidates.csv; it logs each sweep in dmw/archive/sweeps.csv (10 Dec 2026).
 
 ### B2. Which news sources, in what order
-- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya, Arab
-  News, and the official Saudi sources GASTAT and SAMA. SPA is not a source (Saad, 12 Dec 2026).
+- Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya and Arab
+  News. SPA, GASTAT and SAMA are not news sources (Saad, 12 Dec 2026). GASTAT stays a source
+  for the economic calendar only (L3.2).
 1. Tadawul company announcements first.
 2. Argaam next. Skip any item with a lock icon or a bar-chart icon.
 3. Zawya and Arab News: use an article only IF the thing it reports (the deal, the data
    release, the announcement) happened after the previous edition's last sweep.
    Example: Zawya writes today about a contract Company X announced on Tadawul before the
    window opened. The article is new, but the contract is old news, so it is left out.
-4. Official data Argaam has not reported yet: the run checks the GASTAT and SAMA websites
-   directly for releases published inside the window.
-   Example: GASTAT posts October inflation on its own site at 8:30 and Argaam has not written
-   it up yet. The run takes it from GASTAT's page.
-5. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
+4. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
    company news until it is back.
 
 ### B3. The same news in two places

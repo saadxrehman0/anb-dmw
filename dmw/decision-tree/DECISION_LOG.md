@@ -859,3 +859,5 @@ biggest up and down move has no rule: the bullet is TK.
 - Saad: SPA (spa.gov.sa) is not an allowed source. Removed from B2 (approved list and step 4),
   the Riyadh-time line, sweep.py's approved list and the AR source tag map. The 13 Dec Rabigh
   water-filter item drafted from SPA is out unless an approved source carries it.
+
+- 12 Dec 2026, news sources (Saad, card 10:40 PM PKT): Economic and Corporate news come only from Tadawul, Argaam, Zawya and Arab News. GASTAT and SAMA websites are dropped as news sources (no past item credits them); GASTAT stays for the economic calendar. TREE B2 step 4 removed.
