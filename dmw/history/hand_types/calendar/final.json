@@ -2042,5 +2042,33 @@
 ],
 "agree": 5,
 "reason": "EIA"
+},
+"C101": {
+"final": "MS/U",
+"mine": "MS/U",
+"status": "confirmed",
+"votes": [
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U",
+"MS/U"
+],
+"agree": 5,
+"reason": "Fed meeting"
+},
+"C102": {
+"final": "EA/K",
+"mine": "EA/K",
+"status": "confirmed",
+"votes": [
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K",
+"EA/K"
+],
+"agree": 5,
+"reason": "industrial production"
 }
 }

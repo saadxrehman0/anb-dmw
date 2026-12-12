@@ -1,6 +1,7 @@
 """Write the hand-read Corporate types (hand_types/final.json) into item_types, replacing the keyword tags.
 Each row keeps a reason and the 5-judge test result. Never edits bullet text. Re-runnable."""
 import sqlite3, json, os, sys
+from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, 'type_page'))
 from tree import FAM
 from approved import final_name
@@ -26,7 +27,7 @@ c.execute("""CREATE TABLE item_types (item_id INTEGER PRIMARY KEY REFERENCES ite
 for i, (code, reason, st) in F.items():
     t, _, s = code.partition('/'); tc = CODE[t]
     c.execute('INSERT INTO item_types VALUES (?,?,?,?,?,?,?,?,?)', (int(i), FAMOF[tc], tc, final_name(tc), SUB.get((t, s)),
-              reason, TEST[st], 'read by Claude + 5 blind judges', '2026-12-06'))
+              reason, TEST[st], 'read by Claude + 5 blind judges', decided_at(i)))
 c.commit()
 print(c.execute('select count(*) from item_types').fetchone(), c.execute('select count(*) from v_corporate where type is not null').fetchone())
 import subprocess, sys; subprocess.run([sys.executable, os.path.join(H, 'apply_subtypes.py')], check=True)

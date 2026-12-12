@@ -8130,7 +8130,7 @@
 "1": "Eastern Health Cluster - Health Holding Company | Government",
 "5": "Eastern Health Cluster | Government",
 "2": "Eastern Health Cluster - Health Holding Company | Saudi state",
-"4": "Eastern Health Cluster \u2013 Health Holding Company | Saudi government (PIF)"
+"4": "Eastern Health Cluster – Health Holding Company | Saudi government (PIF)"
 },
 "mine_v1": "S",
 "votes_v1": [
@@ -11692,5 +11692,229 @@
 ],
 "client": "King Abdulaziz University",
 "round": "contract_v2"
+},
+"2577": {
+"type": "bank_facility",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
+},
+"2578": {
+"type": "bank_facility",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
+},
+"2587": {
+"type": "market_flows",
+"mine": "F",
+"votes": [
+"F",
+"F",
+"F",
+"F",
+"F"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "F"
+},
+"2588": {
+"type": "contract_award",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
+},
+"2594": {
+"type": "acquisition",
+"mine": "A",
+"votes": [
+"A",
+"A",
+"A",
+"A",
+"A"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "A"
+},
+"2605": {
+"type": "market_flows",
+"mine": "O",
+"votes": [
+"O",
+"O",
+"O",
+"O",
+"O"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "O"
+},
+"2606": {
+"type": "contract_signed",
+"mine": "X",
+"votes": [
+"X",
+"X",
+"X",
+"N",
+"N"
+],
+"agree": 3,
+"outcome": "unconfirmed",
+"final": null
+},
+"2607": {
+"type": "contract_signed",
+"mine": "N",
+"votes": [
+"N",
+"N",
+"N",
+"N",
+"N"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "N"
+},
+"2609": {
+"type": "acquisition",
+"mine": "C",
+"votes": [
+"C",
+"C",
+"C",
+"C",
+"C"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "C"
+},
+"2611": {
+"type": "real_estate_deal",
+"mine": "S",
+"votes": [
+"S",
+"S",
+"S",
+"S",
+"S"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "S"
+},
+"2612": {
+"type": "acquisition",
+"mine": "A",
+"votes": [
+"A",
+"A",
+"A",
+"A",
+"A"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "A"
+},
+"2626": {
+"type": "bank_facility",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
+},
+"2627": {
+"type": "contract_signed",
+"mine": "G",
+"votes": [
+"G",
+"G",
+"G",
+"G",
+"G"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "G"
+},
+"2628": {
+"type": "contract_signed",
+"mine": "X",
+"votes": [
+"X",
+"X",
+"X",
+"X",
+"X"
+],
+"agree": 5,
+"outcome": "unverified_client",
+"final": null
+},
+"2629": {
+"type": "acquisition",
+"mine": "A",
+"votes": [
+"A",
+"A",
+"A",
+"A",
+"A"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "A"
+},
+"2631": {
+"type": "bank_facility",
+"mine": "U",
+"votes": [
+"U",
+"U",
+"U",
+"U",
+"U"
+],
+"agree": 5,
+"outcome": "pass",
+"final": "U"
 }
 }

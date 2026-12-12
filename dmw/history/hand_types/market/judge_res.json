@@ -3028,5 +3028,125 @@
 "top": "GD/D",
 "topn": 5,
 "outcome": "confirmed"
+},
+"2567": {
+"mine": "GN/D",
+"votes": [
+"GN/D",
+"GN/D",
+"GN/D",
+"GN/D",
+"GN/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GN/D",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2583": {
+"mine": "GD/U",
+"votes": [
+"GD/U",
+"GD/U",
+"GD/U",
+"GD/U",
+"GD/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GD/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2601": {
+"mine": "GU/D",
+"votes": [
+"GU/D",
+"GU/D",
+"GU/D",
+"GU/D",
+"GU/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GU/D",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2621": {
+"mine": "GM/U",
+"votes": [
+"GM/U",
+"GM/U",
+"GM/U",
+"GM/U",
+"GM/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "GM/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2568": {
+"mine": "TA/D",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "TA/D",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2584": {
+"mine": "TA/U",
+"votes": [
+"TA/U",
+"TA/U",
+"TA/U",
+"TA/U",
+"TA/U"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "TA/U",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2602": {
+"mine": "TA/D",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "TA/D",
+"topn": 5,
+"outcome": "confirmed"
+},
+"2622": {
+"mine": "TA/D",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"type_agree": 5,
+"top": "TA/D",
+"topn": 5,
+"outcome": "confirmed"
 }
 }

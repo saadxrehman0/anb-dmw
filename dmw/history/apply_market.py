@@ -3,6 +3,7 @@ TASI: type 'TASI daily close', sub-type Up / Down / Flat. Global: type = US sess
 Same rule as Economic: only 5 of 5 on the exact label counts; anything else goes to item_unconfirmed.
 Called from apply_unconfirmed.main(). Never edits bullet text."""
 import json, os, sqlite3
+from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__))
 TYPE = {'TA': ('TASI', 'TASI daily close'), 'GU': ('Global', 'US stocks up'), 'GD': ('Global', 'US stocks down'),
         'GM': ('Global', 'US stocks mixed'), 'GN': ('Global', 'US session not covered')}
@@ -17,7 +18,7 @@ def main():
         t, s = f['final'].split('/'); fam, tn = TYPE[t]; sn = SUB.get((t, s)) or SUB[s]; txt = TEST[f['status']].format(a=f['agree'])
         c.execute('DELETE FROM item_types WHERE item_id=?', (int(i),)); c.execute('DELETE FROM item_unconfirmed WHERE item_id=?', (int(i),))
         c.execute('INSERT INTO item_types (item_id,family,type_code,type_name,subtype,reason,test,method,decided_at,subtype_test) VALUES (?,?,?,?,?,?,?,?,?,?)',
-                  (int(i), fam, t, tn, sn, f['reason'], txt, 'read by Claude + 5 blind judges (types and sub-types together)', '2026-12-06', txt))
+                  (int(i), fam, t, tn, sn, f['reason'], txt, 'read by Claude + 5 blind judges (types and sub-types together)', decided_at(i), txt))
         if f['status'].startswith('unconfirmed'):
             c.execute('INSERT INTO item_unconfirmed VALUES (?,?,?,?,?,?,?,?,?,?)', (int(i), 'type' if f['status'] == 'unconfirmed_type' else 'sub-type',
                       f['final'], f['mine'], ' '.join(f['votes']), f['agree'], 'open', None, None, 'wording only; never teaches categories'))

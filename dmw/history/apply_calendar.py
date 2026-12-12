@@ -2,6 +2,7 @@
 (hand_types/calendar). Every calendar row takes the label of its own printed event name (exact text; dividend amounts
 in brackets dropped). Same 5-of-5 rule: held-back names put their rows in item_unconfirmed. Called from apply_unconfirmed.main()."""
 import json, os, re, sqlite3
+from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__)); D = os.path.join(H, 'hand_types', 'calendar')
 TY = {'DV': 'Cash dividend', 'BO': 'Bonus shares', 'RI': 'Rights issue', 'GM': 'General meeting', 'RS': 'Results', 'LS': 'Listing', 'OT': 'Other',
       'NA': 'National Accounts', 'CP': 'Consumer Prices', 'PP': 'Producer Prices', 'LM': 'Labor Market', 'EA': 'Economic Activity',
@@ -29,7 +30,7 @@ def main():
         c.execute('DELETE FROM item_types WHERE item_id=?', (iid,)); c.execute('DELETE FROM item_unconfirmed WHERE item_id=?', (iid,))
         c.execute('INSERT INTO item_types (item_id,family,type_code,type_name,subtype,reason,test,method,decided_at,subtype_test) VALUES (?,?,?,?,?,?,?,?,?,?)',
                   (iid, 'Event calendar' if kind == 'event' else 'Economic calendar', t, tn, sn, f'event name {k}: {f["reason"]}', txt,
-                   'event name read by Claude + 5 blind judges', '2026-12-06', txt))
+                   'event name read by Claude + 5 blind judges', decided_at(iid), txt))
         if f['status'].startswith('unconfirmed'):
             c.execute('INSERT INTO item_unconfirmed VALUES (?,?,?,?,?,?,?,?,?,?)', (iid, 'sub-type', f['final'], f['mine'], ' '.join(f['votes']),
                       f['agree'], 'open', None, None, 'wording only; never teaches categories'))

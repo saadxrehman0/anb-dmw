@@ -2826,5 +2826,117 @@
 ],
 "agree": 5,
 "reason": "Global: read by hand"
+},
+"2567": {
+"final": "GN/D",
+"mine": "GN/D",
+"status": "confirmed",
+"votes": [
+"GN/D",
+"GN/D",
+"GN/D",
+"GN/D",
+"GN/D"
+],
+"agree": 5,
+"reason": "Global: read by hand"
+},
+"2583": {
+"final": "GD/U",
+"mine": "GD/U",
+"status": "confirmed",
+"votes": [
+"GD/U",
+"GD/U",
+"GD/U",
+"GD/U",
+"GD/U"
+],
+"agree": 5,
+"reason": "Global: read by hand"
+},
+"2601": {
+"final": "GU/D",
+"mine": "GU/D",
+"status": "confirmed",
+"votes": [
+"GU/D",
+"GU/D",
+"GU/D",
+"GU/D",
+"GU/D"
+],
+"agree": 5,
+"reason": "Global: read by hand"
+},
+"2621": {
+"final": "GM/U",
+"mine": "GM/U",
+"status": "confirmed",
+"votes": [
+"GM/U",
+"GM/U",
+"GM/U",
+"GM/U",
+"GM/U"
+],
+"agree": 5,
+"reason": "Global: read by hand"
+},
+"2568": {
+"final": "TA/D",
+"mine": "TA/D",
+"status": "confirmed",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"reason": "TASI: read by hand"
+},
+"2584": {
+"final": "TA/U",
+"mine": "TA/U",
+"status": "confirmed",
+"votes": [
+"TA/U",
+"TA/U",
+"TA/U",
+"TA/U",
+"TA/U"
+],
+"agree": 5,
+"reason": "TASI: read by hand"
+},
+"2602": {
+"final": "TA/D",
+"mine": "TA/D",
+"status": "confirmed",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"reason": "TASI: read by hand"
+},
+"2622": {
+"final": "TA/D",
+"mine": "TA/D",
+"status": "confirmed",
+"votes": [
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D",
+"TA/D"
+],
+"agree": 5,
+"reason": "TASI: read by hand"
 }
 }
