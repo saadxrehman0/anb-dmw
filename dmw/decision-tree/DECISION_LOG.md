@@ -861,3 +861,5 @@ biggest up and down move has no rule: the bullet is TK.
   water-filter item drafted from SPA is out unless an approved source carries it.
 
 - 12 Dec 2026, news sources (Saad, card 10:40 PM PKT): Economic and Corporate news come only from Tadawul, Argaam, Zawya and Arab News. GASTAT and SAMA websites are dropped as news sources (no past item credits them); GASTAT stays for the economic calendar. TREE B2 step 4 removed.
+
+- 12 Dec 2026, B1 date-without-time (Saad, 10:48 PM PKT): an item dated the previous edition's day with no time is IN (unless already run, B5). The old rule (only dates after the previous edition's date) wrongly dropped afternoon news.

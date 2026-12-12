@@ -44,9 +44,9 @@ for f in sorted(glob.glob(f'dmw/audit/data/{a.market}/news-*.json')):
             t = P(f"{r['page_date']} {r['page_time']}") + (dt.timedelta(hours=2) if r.get('tz', 'Riyadh') == 'Riyadh' else dt.timedelta())
             if not (w0 <= t <= start):
                 why = f"dated {r['page_date'][8:10]}/{r['page_date'][5:7]}, outside the window"      # B1.3
-        else:   # date but no time: in if after the previous edition's date or today; the B5 test is Claude's
+        else:   # date but no time: in if on or after the previous edition's date (Saad 12 Dec); the B5 test is Claude's
             d = dt.date.fromisoformat(r['page_date'])
-            if not (d > w0.date() or d == start.date()):
+            if not (w0.date() <= d <= start.date()):
                 why = f"dated {r['page_date'][8:10]}/{r['page_date'][5:7]}, outside the window"
         out.append({'status': 'left out' if why else 'in', 'reason': why, 'order': ORDER.get(r['source'], 99),
                     'file': os.path.basename(f), **{k: r.get(k, '') for k in ('source', 'company_code', 'page_date', 'page_time', 'tz', 'title', 'url', 'text')}})

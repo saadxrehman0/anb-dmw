@@ -381,8 +381,9 @@ Cut: the run does not do this.
 - The page time is converted to PKT before the test (Times).
 1. IF the page shows no date: Left out, reason "no date on page".
 2. ELSE IF the article's own page date and time is inside the window: in.
-   ELSE IF the page shows a date but no time: in IF the date is after the previous edition's
-   date or is today's date, AND the item is not in the archive (B5).
+   ELSE IF the page shows a date but no time: in IF the date is on or after the previous
+   edition's date, AND the item is not in the archive (B5). Most news is posted the afternoon
+   of a market day, after that day's edition went out (Saad, 12 Dec 2026).
 3. ELSE: Left out, reason "dated dd/mm, outside the window".
 - The page date decides, never the article ID or a list-page date.
 - No item is dropped without a line on the Left out list.
