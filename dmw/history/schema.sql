@@ -22,7 +22,7 @@ CREATE TABLE items (
   text_en       TEXT, text_ar TEXT,
   company_code  TEXT,                      -- Bloomberg code, e.g. JARIR (without " AB")
   source        TEXT,                      -- trailing (Argaam) / (Tadawul) etc.
-  pair_status   TEXT NOT NULL,             -- 'paired', 'en_only', 'ar_only'
+  pair_status   TEXT NOT NULL,             -- 'paired', 'en_only', 'ar_only', 'different_story' (EN and AR decks differ; pair_fixes.json)
   src_ref       TEXT                       -- where in the deck: e.g. s1.box2.p1 or s2.results.r4
 );
 CREATE INDEX ix_items_section_date ON items(section, edition_date);

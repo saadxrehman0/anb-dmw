@@ -5,6 +5,7 @@ Arabic-only rows follow the approved Corporate rule (flag, no type, hidden). Row
 do not match their own figures are flagged and kept as printed (rule B4: never correct a figure).
 Called from apply_unconfirmed.main() after apply_economic, so the usual chain keeps it. Never edits bullet text."""
 import json, os, sqlite3
+from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__))
 def main():
     import subprocess, sys; subprocess.run([sys.executable, os.path.join(H, 'hand_types', 'results', 'compute.py')], check=True, capture_output=True)
@@ -18,13 +19,13 @@ def main():
     t = 'Computed from the row\'s printed figures; no judges needed (arithmetic, not reading)'
     for i, r in R.items():
         if r['ar_only']:
-            c.execute('INSERT INTO item_flags VALUES (?,?,?,?,?)', (int(i), 'arabic_only', 'team error: Arabic only, no English', 'no type; hidden from agents; original kept', '2026-12-06'))
+            c.execute('INSERT INTO item_flags VALUES (?,?,?,?,?)', (int(i), 'arabic_only', 'team error: Arabic only, no English', 'no type; hidden from agents; original kept', decided_at(i)))
             continue
         c.execute('INSERT INTO item_types (item_id,family,type_code,type_name,subtype,reason,test,method,decided_at,subtype_test,period) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
                   (int(i), 'Results', r['type'].lower().replace(' ', '_'), r['type'], r['subtype'], f"period {r['period']} ({r['period_class']})", t,
-                   'computed by hand_types/results/compute.py', '2026-12-06', t, r['period']))
+                   'computed by hand_types/results/compute.py', decided_at(i), t, r['period']))
         if r['checks']:
-            c.execute('INSERT INTO item_flags VALUES (?,?,?,?,?)', (int(i), 'figure_check', '; '.join(r['checks']), 'kept as printed; flagged, not corrected (B4)', '2026-12-06'))
+            c.execute('INSERT INTO item_flags VALUES (?,?,?,?,?)', (int(i), 'figure_check', '; '.join(r['checks']), 'kept as printed; flagged, not corrected (B4)', decided_at(i)))
     c.execute('DROP VIEW IF EXISTS v_results')
     c.execute("""CREATE VIEW v_results AS SELECT i.edition_date, i.position, t.type_name AS direction, t.subtype AS vs_consensus, t.period,
       (SELECT detail FROM item_flags f WHERE f.item_id=i.item_id AND f.flag='figure_check') AS figure_flag,

@@ -582,5 +582,13 @@
 "C100": [
 "economic",
 "US Weekly EIA Report on Crude Oil Inventories"
+],
+"C101": [
+"economic",
+"US Federal Reserve Meeting"
+],
+"C102": [
+"economic",
+"KSA Industrial Production Index"
 ]
 }

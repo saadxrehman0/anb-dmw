@@ -10,6 +10,17 @@
 "checks": [],
 "ar_only": false
 },
+"2656": {
+"edition": "2026-07-16",
+"name": "LADUN",
+"type": "Loss widened",
+"subtype": "No consensus",
+"period": "1Q26",
+"period_class": "Quarter",
+"stars": 0,
+"checks": [],
+"ar_only": false
+},
 "38": {
 "edition": "2026-07-19",
 "name": "ETIHAD ETISALAT",
@@ -6992,6 +7003,39 @@
 "type": "Loss widened",
 "subtype": "No consensus",
 "period": "3Q26",
+"period_class": "Quarter",
+"stars": 0,
+"checks": [],
+"ar_only": false
+},
+"2613": {
+"edition": "2026-12-09",
+"name": "NCLE",
+"type": "Profit up",
+"subtype": "Miss",
+"period": "1Q27",
+"period_class": "Quarter",
+"stars": 0,
+"checks": [],
+"ar_only": false
+},
+"2614": {
+"edition": "2026-12-09",
+"name": "TAPRCO*",
+"type": "Loss widened",
+"subtype": "No consensus",
+"period": "2Q27",
+"period_class": "Quarter",
+"stars": 1,
+"checks": [],
+"ar_only": false
+},
+"2633": {
+"edition": "2026-12-10",
+"name": "ATAA",
+"type": "Profit down",
+"subtype": "Miss",
+"period": "1Q27",
 "period_class": "Quarter",
 "stars": 0,
 "checks": [],

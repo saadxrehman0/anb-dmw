@@ -2826,5 +2826,145 @@
 ],
 "agree": 5,
 "reason": "Riyadh public transport passengers"
+},
+"2569": {
+"final": "BK/P",
+"mine": "BK/P",
+"status": "confirmed",
+"votes": [
+"BK/P",
+"BK/P",
+"BK/P",
+"BK/P",
+"BK/P"
+],
+"agree": 5,
+"reason": "bank lending growth forecast"
+},
+"2570": {
+"final": "CM/F",
+"mine": "CM/F",
+"status": "confirmed",
+"votes": [
+"CM/F",
+"CM/F",
+"CM/F",
+"CM/F",
+"CM/F"
+],
+"agree": 5,
+"reason": "robo-advisory assets under management"
+},
+"2585": {
+"final": "BC/K",
+"mine": "BC/K",
+"status": "confirmed",
+"votes": [
+"BC/K",
+"BC/K",
+"BC/K",
+"BC/K",
+"BC/K"
+],
+"agree": 5,
+"reason": "construction PMI"
+},
+"2586": {
+"final": "EN/Q",
+"mine": "EN/Q",
+"status": "confirmed",
+"votes": [
+"EN/Q",
+"EN/Q",
+"EN/Q",
+"EN/Q",
+"EN/Q"
+],
+"agree": 5,
+"reason": "OPEC+ quotas"
+},
+"2603": {
+"final": "RF/X",
+"mine": "RF/X",
+"status": "unconfirmed_subtype",
+"votes": [
+"RF/X",
+"RF/X",
+"RF/X",
+"RF/X",
+"RF/X"
+],
+"agree": 5,
+"reason": "SAMA reserve assets; no sub-type for official reserves"
+},
+"2604": {
+"final": "EA/R",
+"mine": "EA/R",
+"status": "unconfirmed_type",
+"votes": [
+"EA/R",
+"RS/R",
+"EA/R",
+"EA/R",
+"EA/R"
+],
+"agree": 4,
+"reason": "operating revenue index"
+},
+"2623": {
+"final": "MP/R",
+"mine": "MP/R",
+"status": "confirmed",
+"votes": [
+"MP/R",
+"MP/R",
+"MP/R",
+"MP/R",
+"MP/R"
+],
+"agree": 5,
+"reason": "repo rate"
+},
+"2624": {
+"final": "BC/B",
+"mine": "BC/B",
+"status": "confirmed",
+"votes": [
+"BC/B",
+"BC/B",
+"BC/B",
+"BC/B",
+"BC/B"
+],
+"agree": 5,
+"reason": "business confidence index"
+},
+"2642": {
+"final": "CP/I",
+"mine": "CP/I",
+"status": "confirmed",
+"votes": [
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I",
+"CP/I"
+],
+"agree": 5,
+"reason": "CPI June"
+},
+"2643": {
+"final": "RF/U",
+"mine": "RF/U",
+"status": "confirmed",
+"votes": [
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U",
+"RF/U"
+],
+"agree": 5,
+"reason": "US Treasury holdings May"
 }
 }

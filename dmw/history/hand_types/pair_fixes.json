@@ -1,0 +1,11 @@
+{"_about": "English and Arabic pairs the automatic rule got wrong, read and fixed by hand on 12 Dec 2026. move: which Arabic text belongs to which English item (Arabic given by its first words). different_story: the printed decks carry different stories in that position; both texts are kept as printed and must not be read as translations.",
+ "move": [
+  ["2026-07-28", {"Corporate 6": "أعلنت شركة بروكفيلد", "Corporate 7": "أعلنت شركة أيان"}],
+  ["2026-08-25", {"Economic 1": "ارتفع عدد رخص البناء", "Economic 2": "أوضحت الهيئة العامة للمنشآت"}],
+  ["2026-09-08", {"Economic 2": "أصدرت الهيئة العامة للمنافسة", "Corporate 5": "أطلق صندوق الاستثمارات العامة"}],
+  ["2026-09-27", {"Corporate 1": "تواصل شركة الزيت", "Corporate 3": "وقّعت شركة وساطة المالية", "Corporate 4": "أعلنت شركة تقنيات الطاقة"}],
+  ["2026-12-01", {"Corporate 1": "تراجعت نسبة ملكية", "Corporate 2": "لا تتوقع شركة الصناعات الكهربائية", "Corporate 4": "قال أمين الناصر"}],
+  ["2026-09-01", {"Event calendar 7": null, "Event calendar 8": "توزيع أرباح نقدية (0.50 ريال للسهم) | شركة المتحدة الدولية للمواصلات"}]
+ ],
+ "different_story": [["2026-09-28", "Economic 1"], ["2026-11-10", "Economic 1"], ["2026-11-12", "Economic 1"]]
+}

@@ -3,6 +3,7 @@ Called at the end of apply_unconfirmed.py, so the chain apply_hand.py -> apply_s
 Type list: hand_types/economic/defs.md (families = IMF SDDS sectors as on Saudi Arabia's National Summary Data Page,
 type names = Bloomberg ECOF sectors where ECOF has one, else Trading Economics / GASTAT topic names). Never edits bullet text."""
 import json, os, re, sqlite3
+from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(H, 'hand_types', 'economic')
 def parse_defs():
     fam, T, S, FAM = None, {}, {}, {}
@@ -49,7 +50,7 @@ def main():
     for i, f in F.items():
         t, s = f['final'].split('/'); txt = TEST[f['status']].format(a=f['agree'])
         c.execute('INSERT INTO item_types (item_id,family,type_code,type_name,subtype,reason,test,method,decided_at,subtype_test) VALUES (?,?,?,?,?,?,?,?,?,?)',
-                  (int(i), FAM[t], t, T[t], S[(t, s)], f['reason'], txt, 'read by Claude + 5 blind judges (types and sub-types together)', '2026-12-06', txt))
+                  (int(i), FAM[t], t, T[t], S.get((t, s)), f['reason'], txt, 'read by Claude + 5 blind judges (types and sub-types together)', decided_at(i), txt))
         if f['status'].startswith('unconfirmed'):
             lvl = 'type' if f['status'] == 'unconfirmed_type' else 'sub-type'
             c.execute('INSERT INTO item_unconfirmed VALUES (?,?,?,?,?,?,?,?,?,?)', (int(i), lvl, f['final'], f['mine'], ' '.join(f['votes']),

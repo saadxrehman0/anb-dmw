@@ -111,7 +111,7 @@ The Repo map and TREE map below still show main at b074f3e.
 | dmw/lib | fmt.py (round once), edition.py (dates), tasi_bullet.py, global_bullet.py, ar_calendar.py | Claude | build.py, build_ar.py, checks | B4.6, A1, F1, E3, F2 to F6, AR rule |
 | dmw/readers | yahoo_pull.py (Yahoo rows with previous-close check); fix in PR 19 (pending) | Claude | Not yet wired into run.sh | A2, F4 |
 | dmw/templates | dmw-en-template.html (empty EN artifact) | Claude | build.py | H |
-| dmw/history | dmw_history.sqlite (100 finals, 15 Jul to 6 Dec), import, round-trip check, labels, flags | Claude, Saad's calls | Rules settled from history, L3, ar_calendar, backtests | L3, L4, AR rule |
+| dmw/history | dmw_history.sqlite (106 finals, 15 Jul to 10 Dec), import, round-trip check, labels, flags | Claude, Saad's calls | Rules settled from history, L3, ar_calendar, backtests | L3, L4, AR rule |
 | dmw/archive/tadawul | 6 Dec seed pages (Detailed Daily, Daily Financial Indicators) | One-off | Nothing | E1 |
 | dmw/lessons | Old dmw-run notes, v2 PPTX templates, Mapping.xlsx and old style files | Archive | pptx_fill.py, build_ar.py, charts.py still read the templates and Mapping.xlsx | R1, H |
 | dmw/reviews | Fable reviews 1 to 4 and cleanup | Review runs | Saad | None |

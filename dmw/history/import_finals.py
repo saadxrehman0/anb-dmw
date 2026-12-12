@@ -3,6 +3,7 @@
 Usage: python import_finals.py <folder_with_YYYYMMDD_subfolders> <out.sqlite>
 The folder layout is <any>/<YYYYMMDD>/ANB Daily Market Watch - EN.pptx (and - AR.pptx).
 """
+import pair_fixes
 import glob, os, re, sqlite3, sys, datetime
 from itertools import zip_longest
 from reader import read_deck, printed_date, norm
@@ -172,10 +173,18 @@ def main(src, dbpath):
     con = sqlite3.connect(dbpath)
     con.executescript(open(os.path.join(HERE, 'schema.sql'), encoding='utf-8').read())
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    days = sorted({os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(src, '**', 'ANB Daily Market Watch - EN.pptx'), recursive=True)})
+    def deck(d, lang):
+        # 16 Jul 2026 is saved as "... EN 16.pptx": the day number after the language is accepted
+        for name in (f'ANB Daily Market Watch - {lang}.pptx', f'ANB Daily Market Watch - {lang} {int(d[6:])}.pptx'):
+            hit = glob.glob(os.path.join(src, '**', d, name), recursive=True)
+            if hit:
+                return hit
+        return []
+    days = sorted({os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(src, '**', 'ANB Daily Market Watch - EN*.pptx'), recursive=True)})
+    days = [d for d in days if re.fullmatch(r'\d{8}', d) and deck(d, 'EN')]
     for d in days:
-        en_p = glob.glob(os.path.join(src, '**', d, 'ANB Daily Market Watch - EN.pptx'), recursive=True)[0]
-        ar_l = glob.glob(os.path.join(src, '**', d, 'ANB Daily Market Watch - AR.pptx'), recursive=True)
+        en_p = deck(d, 'EN')[0]
+        ar_l = deck(d, 'AR')
         ed = f'{d[:4]}-{d[4:6]}-{d[6:]}'
         en = read_deck(en_p, 'EN')
         ar = read_deck(ar_l[0], 'AR') if ar_l else None
@@ -414,6 +423,7 @@ def main(src, dbpath):
         for j, ra in enumerate(ar_rows):
             if j not in ar_used:
                 con.execute('INSERT INTO printed_labels VALUES (?,?,?,?,?)', (ed, 'AR', 3, 'slide3.ar_row_differs_from_en', ' | '.join(ra)))
+    pair_fixes.apply(con)
     con.commit()
     con.close()
 
