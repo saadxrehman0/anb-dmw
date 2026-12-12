@@ -1,6 +1,6 @@
 """One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in the built-in browser and
 saves what it read with dmw/readers/save_extract.py as dmw/audit/data/<market date>/news-<source>*.json, rows:
-  {"source": "Tadawul|Argaam|Zawya|Arab News|SPA|GASTAT|SAMA", "title": "...", "url": "...",
+  {"source": "Tadawul|Argaam|Zawya|Arab News|GASTAT|SAMA", "title": "...", "url": "...",
    "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT",
    "locked": false, "company_code": "2222" or "", "text": "<the item as published>"}
 This script applies the mechanical rules only and writes dmw/news/<edition date>/candidates.csv (status in or
@@ -28,7 +28,7 @@ elif a.window_start:
     w0 = P(a.window_start)
 else:
     sys.exit('no saved last sweep: pass --window-start "<previous run day> 10:00" (TREE B1)')
-OK = ('Tadawul', 'Argaam', 'Zawya', 'Arab News', 'SPA', 'GASTAT', 'SAMA')                      # B2
+OK = ('Tadawul', 'Argaam', 'Zawya', 'Arab News', 'GASTAT', 'SAMA')                      # B2
 ORDER = {s: i for i, s in enumerate(OK)}
 out = []
 for f in sorted(glob.glob(f'dmw/audit/data/{a.market}/news-*.json')):

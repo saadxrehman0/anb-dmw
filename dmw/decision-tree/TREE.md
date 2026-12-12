@@ -118,7 +118,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ## Times
 
 - Every time in this file is PKT.
-- Tadawul, Argaam, SPA, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
+- Tadawul, Argaam, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
   2 hours). Every source time is converted to PKT before any window or cut-off test.
 - OPEN: Zawya's time zone, checked at the first office-PC test.
 - US calendar rows carry the US Eastern date (L3).
@@ -391,14 +391,14 @@ Cut: the run does not do this.
 
 ### B2. Which news sources, in what order
 - Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya, Arab
-  News, and the official Saudi sources SPA, GASTAT and SAMA.
+  News, and the official Saudi sources GASTAT and SAMA. SPA is not a source (Saad, 12 Dec 2026).
 1. Tadawul company announcements first.
 2. Argaam next. Skip any item with a lock icon or a bar-chart icon.
 3. Zawya and Arab News: use an article only IF the thing it reports (the deal, the data
    release, the announcement) happened after the previous edition's last sweep.
    Example: Zawya writes today about a contract Company X announced on Tadawul before the
    window opened. The article is new, but the contract is old news, so it is left out.
-4. Official data Argaam has not reported yet: the run checks the SPA, GASTAT and SAMA websites
+4. Official data Argaam has not reported yet: the run checks the GASTAT and SAMA websites
    directly for releases published inside the window.
    Example: GASTAT posts October inflation on its own site at 8:30 and Argaam has not written
    it up yet. The run takes it from GASTAT's page.

@@ -854,3 +854,8 @@ biggest up and down move has no rule: the bullet is TK.
 - 11 Dec 2026 12:11 AM PKT (Saad): C3 sector 1D and YTD computed from the sector CSVs, rounded once (E1.3, B4.4; build.py); C4 no font ever shrinks, Results room comes out of Corporate (H3.4); C5 YTD chart uses the table names (A2c.3; charts.py); K6 a page that will not open gets 3 tries a minute apart, then skipped with an alert (R3.3; prompts). 13 Dec build: 0 of 75 computed slots off.
 - 11 Dec 2026 12:31 AM PKT (Saad, approved): Results table look: navy band, white group row with navy text, one light-blue column header row under a navy rule, grey row lines (dmw/output/insert_results.py).
 - 11 Dec 2026 12:38 AM PKT (Saad, card): consensus variance = (current - consensus) / size of consensus, so a Beat is always plus (TREE I3; dmw/news/results.py). Replaces the signed divisor.
+
+## 12 Dec 2026, SPA removed as a news source (10:33 PM PKT)
+- Saad: SPA (spa.gov.sa) is not an allowed source. Removed from B2 (approved list and step 4),
+  the Riyadh-time line, sweep.py's approved list and the AR source tag map. The 13 Dec Rabigh
+  water-filter item drafted from SPA is out unless an approved source carries it.
