@@ -1081,7 +1081,7 @@ global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.so
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.url,https://www.reuters.com/world/china/global-markets-view-europe-2026-12-11/
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.read_at_pkt,2026-12-12 21:50
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reuters_lede,"Intraday column; reason names Japan, Korea, Taiwan, not Shanghai/Hong Kong; figures from Yahoo closes."
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause,as worries over AI funding rattle investors
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause,as worries over AI funding rattled investors
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause_ar,وسط مخاوف بشأن تمويل الذكاء الاصطناعي أثارت قلق المستثمرين
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
 global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.yahoo_symbol,^GSPC
