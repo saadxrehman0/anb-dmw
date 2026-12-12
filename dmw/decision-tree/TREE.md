@@ -454,7 +454,9 @@ Cut: the run does not do this.
      Friday, Saturday or holiday rows.
    - Every input comes from the Close or Value column of the run's TASI history CSV in this
      repo (one UTF-8 CSV per series; TASI rows come from Tadawul read in Claude in Chrome, A2.1, R3).
-     The claude.ai Sheet "Market Database" was a temporary view only. Saad, 9 Dec 2026.
+     The claude.ai Sheet "Market Database" (https://claude.ai/artifact/WPH2hRnqNs37SUsfB7sPYB) is a
+     view of the CSVs: after every CSV update the run copies the new rows and filled cells into it,
+     with the number formats of the rows above. The CSVs stay the master (Saad, 12 Dec 2026).
    - Every % is shown at one decimal (house style), for example -0.37% is shown -0.4%.
    - The TASI close on the card is shown at 2 decimals, as Tadawul prints it (10,182.37).
    - Nomu card: the same Close, DoD %, Value Traded and YTD % rules, from the run's Nomu
