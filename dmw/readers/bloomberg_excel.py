@@ -16,6 +16,8 @@ Sector P/E and the TASI P/E stay with build.py (no CSV column holds them). Write
 """
 import sys, json, argparse, os
 import openpyxl
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import bbg_sheet
 
 # label cell -> exact text the 9 Dec 2026 layout carries there
 LABELS = {
@@ -79,16 +81,19 @@ def check_layout(ws):
 
 
 def read(path, date, market=None):
-    ws = openpyxl.load_workbook(path, data_only=True).active
-    bad = check_layout(ws)
-    if bad:
-        for cell, want, got in bad:
+    ws = bbg_sheet.locate(path, check_layout)          # one-sheet export or the team's full workbook (13 Dec 2026)
+    if isinstance(ws, list):
+        first = openpyxl.load_workbook(path, data_only=True).active
+        for cell, want, got in check_layout(first):
             print(f'LAYOUT CHANGED: {cell} expected {want!r}, found {got!r}', file=sys.stderr)
+        for t in ws:
+            print(f'LAYOUT CHANGED: sheet {t[0]} title at {t[1]}: {t[2]} labels differ', file=sys.stderr)
         sys.exit(2)
+    print(f'layout found on sheet {ws.title!r} (A33 -> {ws.where("A33")})', file=sys.stderr)
     out = {'source': f"Saad's Bloomberg Excel {os.path.basename(path)}", 'date': date, 'rows': {}}
     for cell, name, f, col, kind in ROWS:
         close, chg = ws[shift(cell, 1)].value, ws[shift(cell, 2)].value
-        rec = {'csv': f, 'column': col, 'excel_row': name, 'cell': shift(cell, 1), 'date': date}
+        rec = {'csv': f, 'column': col, 'excel_row': name, 'cell': ws.where(shift(cell, 1)), 'date': date}
         if not isinstance(close, (int, float)) or not isinstance(chg, (int, float)):
             rec['status'] = f'TK: not a number ({close!r}, {chg!r})'
         else:
@@ -99,7 +104,7 @@ def read(path, date, market=None):
     # the 2Y column (Saad, 10 Dec 2026 9:27 PM PKT). It is a level with no change column, so no previous-close test;
     # its date is the Tadawul market date (the Excel's TASI row is the last Tadawul session).
     pe = ws['J35'].value
-    rec = {'csv': 'TASI valuation', 'column': 'TASI Fwd P/E 2Y', 'excel_row': 'Saudi (TASI) Forward P/E', 'cell': 'J35',
+    rec = {'csv': 'TASI valuation', 'column': 'TASI Fwd P/E 2Y', 'excel_row': 'Saudi (TASI) Forward P/E', 'cell': ws.where('J35'),
            'date': market or date, 'change_kind': 'level'}
     rec.update(close=pe, prev=None, status='OK') if isinstance(pe, (int, float)) else rec.update(status=f'TK: not a number ({pe!r})')
     out['rows']['TASI valuation|TASI Fwd P/E 2Y'] = rec

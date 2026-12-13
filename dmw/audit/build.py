@@ -310,7 +310,13 @@ if not os.path.exists(XP) and ED.weekday() == 0:
         MON_SKIP = lambda slot: slot.startswith('s3.tasi.') or any(slot.startswith(f's3.markets.r{r}c') for r in (15, 18, 19, 20, 21, 22)) \
             or any(slot.startswith(f's3.global.r{r}c') for r in (17, 18))
         print(f'Monday edition: reusing Friday Bloomberg Excel {XP} (Sunday-open rows and SAIBOR left TK)')
-XW = openpyxl.load_workbook(XP, data_only=True).active if os.path.exists(XP) else None
+XW = None
+if os.path.exists(XP):
+    import bbg_sheet, importlib.util as _iu
+    _sp = _iu.spec_from_file_location('bloomberg_excel', 'dmw/readers/bloomberg_excel.py'); _be = _iu.module_from_spec(_sp); _sp.loader.exec_module(_be)
+    XW = bbg_sheet.locate(XP, _be.check_layout)     # one-sheet export or the team's full workbook (Saad 13 Dec 2026)
+    if isinstance(XW, list):
+        alert(f'Bloomberg Excel {XP}: slide 3 layout not found on any sheet ({XW}); Bloomberg cells stay TK'); XW = None
 xv = lambda c: XW[c].value
 def xshow(x, kind):
     if not isinstance(x, (int, float)): return str(x).strip()          # "N/A" as printed (history: N/A on 309 P/E cells)
