@@ -1,7 +1,7 @@
 """One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the Mac (TREE R3) and
 saves what it read with dmw/readers/save_extract.py as dmw/audit/data/<market date>/news-<source>*.json, rows:
   {"source": "Tadawul|Argaam|Zawya|Arab News", "title": "...", "url": "...",
-   "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT",
+   "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT|UTC",
    "locked": false, "company_code": "2222" or "", "text": "<the item as published>"}
 This script applies the mechanical rules only and writes dmw/news/<edition date>/candidates.csv (status in or
 left out, with the TREE reason). Judgment stays with Claude: same event on two sources (B3), repeat test against
@@ -41,7 +41,8 @@ for f in sorted(glob.glob(f'dmw/audit/data/{a.market}/news-*.json')):
         elif not r.get('page_date'):
             why = 'no date on page'                                                                   # B1.1
         elif r.get('page_time'):
-            t = P(f"{r['page_date']} {r['page_time']}") + (dt.timedelta(hours=2) if r.get('tz', 'Riyadh') == 'Riyadh' else dt.timedelta())
+            tz = 'UTC' if r['source'] == 'Zawya' else r.get('tz', 'Riyadh')     # Zawya: UTC from its page source (Saad, 13 Dec 2026)
+            t = P(f"{r['page_date']} {r['page_time']}") + dt.timedelta(hours={'Riyadh': 2, 'UTC': 5}.get(tz, 0))
             if not (w0 <= t <= start):
                 why = f"dated {r['page_date'][8:10]}/{r['page_date'][5:7]}, outside the window"      # B1.3
         else:   # date but no time: in if on or after the previous edition's date (Saad 12 Dec); the B5 test is Claude's

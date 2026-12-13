@@ -883,7 +883,7 @@ biggest up and down move has no rule: the bullet is TK.
   - Bullet length and forms (T-03): WRITERS.md as built from Saad's 8 Dec marks (Corporate 36-93 words, EN opens Long Name + ticker, fixed source tags).
   - Reuters copies (T-04): removed; a Reuters lede that will not open is TK (F2.2).
   - ANB in results order (T-05): with the rest (I4).
-  - Zawya time zone (T-07): compare 5 Zawya items with the same Argaam items, report the offset, then Saad decides.
+  - Zawya time zone (T-07): Zawya's page source carries each article's time in UTC (article:published_time, GMT+0000; Cenomi Centers story 11 Dec 05:25Z). Saad (card, 10:03 AM PKT) chose to use that stated UTC time, converted to PKT, instead of the Riyadh guess. sweep.py treats Zawya as UTC.
   - Tolerances (T-08): written into B4.9 as coded.
   - One sweep at a time (T-10): kept (A2b).
   - Sector 1D tie check (T-11): computed 1D at 2 dp must equal Tadawul's printed %; a miss is a message, not a stop (E1.3; build.py).

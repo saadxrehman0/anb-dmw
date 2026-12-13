@@ -120,7 +120,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Every time in this file is PKT.
 - Tadawul, Argaam, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
   2 hours). Every source time is converted to PKT before any window or cut-off test.
-- OPEN: Zawya's time zone, checked at the first live run.
+- Zawya: each article's own published time in its page source (article:published_time, UTC, e.g.
+  2026-12-11T05:25:39Z) is used, converted to PKT (UTC plus 5 hours). Its time is never read as
+  Riyadh time (Saad, 13 Dec 2026).
 - US calendar rows carry the US Eastern date (L3).
 - The full schedule is in A2b. Key times: 7:15 run starts; 9:30 to 10:00 Saad's review; 10:00
   decks with his files; final files 10:15 to 10:20 (10:30 to 10:35 on a results day).
