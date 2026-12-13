@@ -1,4 +1,4 @@
-"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in the built-in browser and
+"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the Mac (TREE R3) and
 saves what it read with dmw/readers/save_extract.py as dmw/audit/data/<market date>/news-<source>*.json, rows:
   {"source": "Tadawul|Argaam|Zawya|Arab News", "title": "...", "url": "...",
    "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT",

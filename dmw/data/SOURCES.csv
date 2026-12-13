@@ -1,18 +1,18 @@
 slide,table,row,source,how read,check before use,decided
-1,TASI card / Index Performance,TASI,Tadawul Detailed Daily + TASI CSV,built-in browser (one page at a time),close = Tadawul; %s computed from CSV and rounded once,Saad 9 Dec
-1,Nomu card / Index Performance,Nomu,Tadawul Detailed Daily SME + Nomu CSV,built-in browser,same as TASI,Saad 9 Dec
+1,TASI card / Index Performance,TASI,Tadawul Detailed Daily + TASI CSV,Claude in Chrome on the Mac (one page at a time),close = Tadawul; %s computed from CSV and rounded once,Saad 9 Dec
+1,Nomu card / Index Performance,Nomu,Tadawul Detailed Daily SME + Nomu CSV,Claude in Chrome on the Mac,same as TASI,Saad 9 Dec
 1,TASI bullet,all figures,slide 3 tables + TASI CSV,computed,TREE E2/E3,Saad 9 Dec
-3,Sectors (top/laggards),close %∆ YTD,Tadawul Indices Performance,built-in browser,1D % ties to Tadawul,Saad 9 Dec
+3,Sectors (top/laggards),close %∆ YTD,Tadawul Indices Performance,Claude in Chrome on the Mac,1D % ties to Tadawul,Saad 9 Dec
 3,Sectors (top/laggards),Forward P/E,Saad's Bloomberg Excel,file from Saad,N/A as printed,Saad 9 Dec
-3,Companies (4 tables),close %∆ vol val,Tadawul Detailed Daily,built-in browser,% = close/prev close - 1 rounded once (not Tadawul 2dp re-rounded),Saad 9 Dec
+3,Companies (4 tables),close %∆ vol val,Tadawul Detailed Daily,Claude in Chrome on the Mac,% = close/prev close - 1 rounded once (not Tadawul 2dp re-rounded),Saad 9 Dec
 3,International,S&P 500; Nasdaq,Yahoo ^GSPC ^IXIC,Yahoo chart API (yfinance data),prev close = CSV; must equal Excel/FT,Saad 10 Dec
 3,International,FTSE 100; STOXX 600; DAX; Nikkei 225; Shanghai; Hang Seng,Yahoo ^FTSE ^STOXX ^GDAXI ^N225 000001.SS ^HSI,Yahoo chart API,prev close = CSV; session closed,Saad 9 Dec
 3,International,MSCI World; MSCI EM,Saad's Bloomberg Excel,file from Saad,Yahoo bar is live after the close (10 Dec); FT has no MSCI index,Saad 10 Dec
 3,Regional,Saudi (TASI),TASI card figures; P/E from Bloomberg Excel,computed,same as TASI card,Saad 9 Dec
 3,Regional,DFM; ADX; KSE; QE; EGX,Yahoo DFMGI.AE FADGI.FGI ^BKP.KW ^GNRI.QA ^EGX100EWI.CA,Yahoo chart API (meta.chartPreviousClose for ADX/KSE),prev close = CSV,Saad 9 Dec
-3,Regional,Oman (MSM),msx.om home page (MSX 30 CLOSED stamp),built-in browser,prev close = CSV,Saad 9 Dec
-3,Regional,Bahrain (BHBX),bahrainbourse.com home page BHB Indices panel,built-in browser (wait ~6 s),prev close = CSV; wins over Bloomberg (10 Dec: BBG 1790.48 vs exchange close 1791.22),Saad 10 Dec
-3,Regional,Morocco (MASI),Investing.com World Indices page,built-in browser,prev close = CSV,Saad 9 Dec
+3,Regional,Oman (MSM),msx.om home page (MSX 30 CLOSED stamp),Claude in Chrome on the Mac,prev close = CSV,Saad 9 Dec
+3,Regional,Bahrain (BHBX),bahrainbourse.com home page BHB Indices panel,Claude in Chrome on the Mac (wait ~6 s),prev close = CSV; wins over Bloomberg (10 Dec: BBG 1790.48 vs exchange close 1791.22),Saad 10 Dec
+3,Regional,Morocco (MASI),Investing.com World Indices page,Claude in Chrome on the Mac,prev close = CSV,Saad 9 Dec
 3,Regional,Lebanon (BSX),Saad's Bloomberg Excel,file from Saad,,Saad 9 Dec
 3,Regional,all rows,Forward P/E from Saad's Bloomberg Excel,file from Saad,N/A as printed,Saad 9 Dec
 3,Commodities,WTI; Brent; US Natural Gas; Sugar,Saad's Bloomberg Excel (settlement),file from Saad,= FT previous close (price - today's change); Yahoo last bar is NOT the settle,Saad 10 Dec
@@ -22,9 +22,9 @@ slide,table,row,source,how read,check before use,decided
 3,Interest Rates,KSA SAIBOR 3M; 6M,Saad's Bloomberg Excel,file from Saad,,Saad 9 Dec
 3,Charts,TASI Performance; Sector YTD,TASI and sector CSVs,computed,,Saad 9 Dec
 3,Charts,P/E & DY,OPEN: no source,,,
-2,Event calendar,company events,Tadawul issuer calendars (Main + Nomu); Argaam to cross-check,built-in browser,,Saad 9 Dec
-2,Economic calendar,US rows,investing.com economic calendar,built-in browser,,Saad 9 Dec
-2,Economic calendar,Saudi rows,Argaam + investing.com (KSA); dates from GASTAT / IMF ARC; Prior = official first print,built-in browser,,Saad 9 Dec
-all,Arabic deck,names and wording,same pages with the site in Arabic (Tadawul / Argaam); else history-learned wording,built-in browser,,Saad 10 Dec
+2,Event calendar,company events,Tadawul issuer calendars (Main + Nomu); Argaam to cross-check,Claude in Chrome on the Mac,,Saad 9 Dec
+2,Economic calendar,US rows,investing.com economic calendar,Claude in Chrome on the Mac,,Saad 9 Dec
+2,Economic calendar,Saudi rows,Argaam + investing.com (KSA); dates from GASTAT / IMF ARC; Prior = official first print,Claude in Chrome on the Mac,,Saad 9 Dec
+all,Arabic deck,names and wording,same pages with the site in Arabic (Tadawul / Argaam); else history-learned wording,Claude in Chrome on the Mac,,Saad 10 Dec
 all,Archive,values used,this repo as CSV (source / page / time / value); no pages kept,,,Saad 10 Dec
 3,Currency,USD vs SAR GBP EUR JPY CHF CNY,Saad's Bloomberg Excel,file from Saad,prev close = CSV,Saad 10 Dec

@@ -3,7 +3,7 @@ dates as arguments: Saad 10 Dec 2026 6:44 PM PKT; first written for the 10 Dec 2
 Rulebook: dmw/decision-tree/TREE.md only. Every fill below names its TREE rule; a slot with no rule
 shows TK and its reason goes to the fill log. Numbers are formatted once by dmw/lib/fmt.py (B4.6).
 Usage: python dmw/audit/build.py <template html> <out dir> <charts dir> <edition date> <market date>
-Writes <out>/empty.html (the template with EDITION cleared and the deleted Event row put back),
+Writes <out>/empty.html (the template with EDITION cleared),
 <out>/index.html (the fill) and dmw/audit/<edition date>/fill-log.md.
 Inputs: market CSVs (market date rows appended by append.py), the edition's saved reads in
 dmw/audit/data/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
@@ -30,10 +30,7 @@ data_m = re.search(r'(<script id="data" type="application/json">)(.*?)(</script>
 D = json.loads(data_m.group(2))
 s2 = D['slides'][1]
 tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
-r7 = tr('r7')
-if 's2.flow.r8c0.0' not in s2:                       # put back the Event row deleted on 9 Dec (B4.7)
-    s2 = s2.replace(r7, r7 + r7.replace('s2.flow.r7', 's2.flow.r8'))
-D['slides'][1] = s2
+# The Event row r8 deleted on 9 Dec is back in the template itself (audit L-12, 13 Dec 2026).
 def put(html, d, edition):
     html = re.sub(r'(<script id="data" type="application/json">).*?(</script>)', lambda m: m.group(1) + json.dumps(d, ensure_ascii=False) + m.group(2), html, flags=re.S)
     return re.sub(r'const EDITION=\{.*?\};', lambda m: 'const EDITION=' + json.dumps(edition, ensure_ascii=False) + ';', html, flags=re.S)
@@ -222,29 +219,19 @@ else:
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), f'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to {M}')
 LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source)'))
-fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names Mapping.xlsx appendix Preferred sector')
+fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names = slide 3 table names (A2c.3, C5)')
 
 # ---------- slide 3 global tables: A2.4 Saad's Excel ----------
 gl = sorted(s['id'] for s in D['slots'] if s['id'].startswith(('s3.markets.', 's3.global.')) and not s.get('kind', '').startswith('Static'))   # all value slots, from the template
 for k in gl: E[k] = 'TK'
 LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.global', 'TK',
-            "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
-            'morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo'))
+            'TK until filled below: market CSVs (Yahoo and exchange sites via append_global.py, SOURCES.csv), FRED, '
+            "then Saad's Bloomberg Excel (A2.4) for what is still TK"))
 # Regional Markets, Saudi (TASI) row: same Tadawul figures as the TASI card (A2.1, B4.4; Saad 9 Dec 2026 11:13 PM). P/E* stays Bloomberg.
 if TASI_OK:
     fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
     fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
     fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
-# International rows from Yahoo whose session had closed at the read (Saad 9 Dec 2026 11:40 PM); rows not in the extract stay TK for the Excel.
-YI = json.load(open(A + 'yahoo-international-extract.json'))['rows'] if os.path.exists(A + 'yahoo-international-extract.json') else {}
-GI = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Global indices.csv', encoding='utf-8'))}
-GB = lambda col, d: float(next(GI[x][col] for x in sorted(GI, reverse=True) if x <= d and GI[x][col]))
-for col, row in (('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11)):
-    if col not in YI: continue
-    y = YI[col]; c8 = GB(col, G - dt.timedelta(days=1)); c31 = GB(col, ylast(G))
-    fill('Slide 3 International', f's3.markets.r{row}c1.0', num(y['close'], 1), f'Yahoo {y["symbol"]} close {edn.short(G)} (session closed); B4.2 1 dp')
-    fill('Slide 3 International', f's3.markets.r{row}c2.0', pct((y['close'] / c8 - 1) * 100), 'close / CSV previous close - 1, rounded once')
-    fill('Slide 3 International', f's3.markets.r{row}c4.0', pct((y['close'] / c31 - 1) * 100), 'close / CSV last 2025 close - 1, rounded once')
 # Interest Rates, SOFR 3M/6M = FRED SOFR90DAYAVG/SOFR180DAYAVG (equal to the CSV on all 1,731 shared days; Saad 9 Dec 2026).
 # History format: Last Close 2 dp; changes in bps, whole numbers, negatives in brackets, e.g. "(12) bps".
 FR = json.load(open(A + 'fred-sofr-extract.json'))['rows'] if os.path.exists(A + 'fred-sofr-extract.json') else {}
@@ -258,28 +245,10 @@ for col, row in ((('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)) if FR else ()):
     fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), f'vs {fb(G)}, bps, rounded once')
     fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), f'vs {fb(G.replace(day=1))} (last of previous month), bps')
     fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), f'vs {fb(dt.date(G.year, 1, 1))}, bps')
-# US, MSCI and 4 commodity rows from yfinance on Saad's Mac (Saad 10 Dec 2026 07:07 PKT: "all that are on yfinance and
-# match the history"). Check: every Yahoo close 25 Nov-8 Dec is within 0.05 of the CSV (Yahoo prints MSCI World at 1 dp; MSCI EM: Yahoo gave 9 Dec only;
-# its 8 Dec close matched the CSV in the 9 Dec 11:20 PM coverage check). Bases from the CSV: 8 Dec, 30 Nov (MTD), 31 Dec 2025.
-# Saad 10 Dec 09:10 PKT: where Yahoo and his Bloomberg Excel match or are super close, use Yahoo. Re-read at 09:10
-# (yahoo-recheck-1010.json): the 9 Dec bars of MSCI World/EM, WTI, Brent and Nat Gas still move (live session, not a
-# close), so those rows come from the Bloomberg Excel; S&P 500, Nasdaq and Sugar are final and match the Excel.
-# FT cross-check 09:25 PKT (Saad): FT's previous close (price - today's change) = the Excel for WTI 82.01, Brent 89.70,
-# Nat Gas 3.649 and Sugar 17.70 (ICE settle; Yahoo's 17.69 is the last trade), so Sugar comes from the Excel too.
-# Formulas backtested on the last 15 finals for these rows: 419 of 420 cells (miss: a printed "-0.0%").
-YU = json.load(open(A + 'yahoo-us-msci-commod-extract.json'))['rows'] if os.path.exists(A + 'yahoo-us-msci-commod-extract.json') else {}
+# International, Regional, Commodity rows come from the market CSVs, written by append_global.py after its previous-close
+# test (A2.6); the old hand-read Yahoo extracts are no longer read here (audit L-03, 13 Dec 2026).
 def csvser(f, col):
     return {r['Date']: float(r[col]) for r in csv.DictReader(open(f'dmw/data/market/{f}.csv', encoding='utf-8')) if r.get(col)}
-def lastb(S, d): return S[max(x for x in S if x < d)]
-for tkr, f_, col, slot, mtd in (('^GSPC', 'Global indices', 'S&P 500', 's3.markets.r4', 0), ('^IXIC', 'Global indices', 'Nasdaq', 's3.markets.r5', 0)):
-    if tkr not in YU: continue
-    S = csvser(f_, col); y = YU[tkr]
-    assert all(abs(S[d] - v) < 0.05 for d, v in y.items() if d in S), tkr
-    v = y[str(G)]; area = 'Slide 3 International' if 'markets' in slot else 'Slide 3 Commodities'
-    fill(area, f'{slot}c1.0', num(v, 1), f'yfinance {tkr} Close {edn.short(G)}; B4.2 1 dp; Yahoo within 0.05 of the CSV on every shared day')
-    fill(area, f'{slot}c2.0', pct((v / lastb(S, str(G)) - 1) * 100), 'close / CSV previous close - 1, rounded once')
-    if mtd: fill(area, f'{slot}c3.0', pct((v / lastb(S, str(G.replace(day=1))) - 1) * 100), 'close / CSV last close of previous month - 1 (history MTD base), rounded once')
-    fill(area, f'{slot}c4.0', pct((v / lastb(S, f'{G.year}-01-01') - 1) * 100), 'close / CSV last close of previous year - 1, rounded once')
 # International and Regional rows from the market CSVs (filled by append_global.py from the Yahoo/site extracts; Saad 10 Dec
 # 2026 9:13 PM: CSVs are the store, no hand-typed rows). Each row shows its own latest close on or before G, so on a Sunday
 # Kuwait, Qatar, Oman, Bahrain and Egypt show Thursday and DFM, ADX and MASI show Friday (History DB, 21 Sundays).

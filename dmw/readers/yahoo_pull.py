@@ -1,6 +1,6 @@
 """Pull every slide 3 row that Yahoo covers in one yfinance step, and check it before use.
 
-Usage (office PC, from the repo root):
+Usage (the Mac run, or the office PC as backup; from the repo root):
     python dmw/readers/yahoo_pull.py 2026-12-09            # market date
     python dmw/readers/yahoo_pull.py 2026-12-09 --out x.json
 
