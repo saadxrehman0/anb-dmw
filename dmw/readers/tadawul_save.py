@@ -1,6 +1,6 @@
 """Saves the one-call Tadawul read (dmw/readers/tadawul_js/2_pull.js, run in Claude in Chrome on the Mac, TREE R3)
 as the day's extracts, in the same file names and shapes as the 10 Dec examples (dmw/audit/data/2026-12-10/).
-Input: the JSON that pull_all.js prints in the page ({"hash", "err", "data"}), copied to a file as is.
+Input: the JSON that 2_pull.js prints in the page ({"hash", "err", "data"}), copied to a file as is.
 The hash is checked first: if the copy differs from what the page gave by one character, nothing is written.
 Date checks (TREE E1): Detailed Daily EN/AR, Nomu and Daily Financial Indicators must show the market date; each
 sector page's TASI header must equal the Detailed Daily close (the sector pages print no date). A part that fails
