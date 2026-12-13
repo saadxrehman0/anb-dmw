@@ -32,10 +32,10 @@ const LBL={empty:'Empty',filled:'Filled',review:'Needs review'};
 const secs=document.getElementById('secs');
 function card(s){
  const en=grp[s.k].filter(e=>!e.dataset.id.startsWith('ar.')).length,ar=grp[s.k].length-en;
- const cnt=s.k==='res'?'own page, no slots on slides 1 to 3':`${en} EN and ${ar} AR slots`;
+ const cnt=(s.k==='res'?'own page, no slots on slides 1 to 3':`${en} EN and ${ar} AR slots`)+(BK[s.k]?' · keeps a bookmark':'');
  return `<div class="sec${st[s.k]!=='empty'?' on':''}" data-k="${s.k}"><h3>${esc(s.name)}</h3><span class="pill ${st[s.k]}">${LBL[st[s.k]]}</span>
  <div class="meta">${esc(s.slides[0].toUpperCase()+s.slides.slice(1))} · ${cnt} · TREE ${esc(s.tree)}<br>${esc(s.src)}${note[s.k]?`<br><em>${esc(note[s.k])}</em>`:''}</div>
- <div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${st[s.k]==='empty'?'Fill':'Fill again'}</button><button data-a="show" ${s.k==='res'?'disabled':''}>Show</button><button data-a="ok" ${st[s.k]==='review'?'':'disabled'}>Mark OK</button><button data-a="clear" ${st[s.k]==='empty'?'disabled':''}>Clear</button></div></div>`;
+ ${BK[s.k]&&bm[s.k].press?`<details class="bmf"><summary>Bookmark file</summary><pre>${esc(bmFile(s.k))}</pre></details>`:''}<div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${BK[s.k]&&bm[s.k].press?'Check for new':st[s.k]==='empty'?'Fill':'Fill again'}</button><button data-a="show" ${s.k==='res'?'disabled':''}>Show</button><button data-a="ok" ${st[s.k]==='review'?'':'disabled'}>Mark OK</button><button data-a="clear" ${st[s.k]==='empty'?'disabled':''}>Clear</button></div></div>`;
 }
 function draw(){
  secs.innerHTML=SECS.map(card).join('');
@@ -54,9 +54,59 @@ function log(head,warn,kv){
 }
 function hl(k,on){for(const el of grp[k]||[]){const c=el.classList.contains('pic')?el:el.closest('td');c&&c.classList.toggle('hl',on)}}
 function flash(el){if(el.classList.contains('pic'))return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+/* Bookmarks (Saad, 13 Dec 2026): each news, calendar and Results button keeps, per edition and per source,
+   every item already read and the last one. First press reads from the start of the window; a later press
+   reads only items not seen yet, then moves the bookmark. New edition wipes them; Clear wipes that button's.
+   Real run: dmw/runs/<edition>/state/<button>.json in the repo. Prototype: kept in the page, and the 13 Dec
+   items "arrive" in two batches so the second press has something new to find. */
+const EDN='2026-12-13';
+const BK={enews:{file:'economic-news',batches:[1,1]},cnews:{file:'corporate-news',batches:[4,3]},
+ ecal:{file:'event-calendar',batches:[2,1],src:'Tadawul issuer calendar'},xcal:{file:'economic-calendar',batches:[1,0],src:'investing.com'},
+ res:{file:'results',batches:[0,0],src:'Tadawul results filings'}};
+const isAr=el=>el.dataset.id.startsWith('ar.');
+function items(k){
+ const g=grp[k],out=[];
+ if(k==='enews'||k==='cnews'){
+  for(const el of g.filter(e=>!isAr(e))){const id=el.dataset.id,t=VAL[id];if(!t)continue;
+   const ar=g.find(e=>e.dataset.id==='ar.'+id);const m=/\(([^()]+)\)\s*$/.exec(t);
+   out.push({id:id.replace(/\.0$/,''),els:[el,ar].filter(Boolean),src:m?m[1]:'source not named',title:t.replace(/\s*\([^()]+\)\s*$/,'').slice(0,70)})}
+ }else if(k==='ecal'||k==='xcal'){
+  const srow=k==='ecal'?'r9':'r16',rows={};
+  for(const el of g){const r=/\.(r\d+)c/.exec(el.dataset.id)[1];if(r===srow)continue;(rows[r]=rows[r]||[]).push(el)}
+  for(const [r,els] of Object.entries(rows).sort((a,b)=>+a[0].slice(1)-b[0].slice(1))){
+   const en=els.filter(e=>!isAr(e)&&VAL[e.dataset.id]);if(!en.length)continue;
+   out.push({id:`${k}.${r}`,els,src:BK[k].src,title:en.map(e=>VAL[e.dataset.id]).join(' · ').slice(0,90)})}
+ }
+ return out;
+}
+const bm={};const bmReset=k=>{bm[k]={press:0,seen:[],last:{},checked:null}};for(const k in BK)bmReset(k);
+const hm=d=>d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+function bmFile(k){const b=bm[k];return JSON.stringify({edition:EDN,button:BK[k].file,presses:b.press,last_checked:b.checked,
+ last_by_source:b.last,seen:b.seen},null,1)}
+function fillInc(k){
+ const s=byK[k],b=bm[k],all=items(k),now=new Date();
+ const upto=BK[k].batches.slice(0,b.press+1).reduce((a,x)=>a+x,0);
+ const fresh=all.slice(0,upto).filter(it=>!b.seen.includes(it.id));
+ const kv=[],tk=[];
+ if(b.press===0&&(k==='ecal'||k==='xcal')){const srow=k==='ecal'?'r9':'r16';
+  for(const el of grp[k].filter(e=>new RegExp(`\\.${srow}c`).test(e.dataset.id))){const v=VAL[el.dataset.id];if(v){put(el,v);flash(el);kv.push([el.dataset.id,v])}}}
+ for(const it of fresh){for(const el of it.els){const v=VAL[el.dataset.id];if(v==null)continue;put(el,v);flash(el);if(v==='TK')tk.push(el.dataset.id);
+   kv.push([el.dataset.id,String(v).length>90?String(v).slice(0,90)+'…':v])}
+  b.seen.push(it.id);b.last[it.src]={item:it.id,title:it.title,read_at:hm(now)}}
+ const since=b.checked;b.press++;b.checked=hm(now);
+ const first=b.press===1,n=fresh.length;
+ const what=first?`first press, read from the start of the window: ${n} item${n===1?'':'s'}`:`press ${b.press}: ${n} new since ${since}`;
+ const bmTxt=Object.entries(b.last).map(([src,l])=>`${src}: ${l.title}`).join(' | ')||'nothing read yet';
+ const w=[];if(tk.length)w.push(`${tk.length} TK`);
+ if(k==='res')w.push('No results in the 13 Dec sample');
+ if(first)st[k]=w.length||!n?'review':'filled';else if(n)st[k]=w.length?'review':st[k]==='empty'?'filled':st[k];
+ note[k]=`${what[0].toUpperCase()+what.slice(1)}. Bookmark: ${bmTxt}.`+(w.length?` ${w.join('; ')}.`:'');
+ log(`${s.name}: ${what}. Bookmark file dmw/runs/${EDN}/state/${BK[k].file}.json updated.`,w.join('; '),kv.length?kv:[['bookmark',bmTxt]]);
+ draw();
+}
 function fill(k){
+ if(BK[k])return fillInc(k);
  const s=byK[k];
- if(k==='res'){st[k]='review';note[k]='No Results page in the 13 Dec sample; on a results day this adds the page after slide 3.';log('Results: nothing to fill','no results in the sample edition');draw();return}
  const kv=[],tk=[],miss=[];let set=0;
  for(const el of grp[k]){const id=el.dataset.id,v=VAL[id];
   if(v==null||v===''){put(el,null);if(el.classList.contains('pic'))miss.push(id);continue}
@@ -71,7 +121,7 @@ function fill(k){
  log(`${s.name}: filled ${en} EN and ${kv.length-en} AR slots on ${s.slides}. Source: ${s.src}.`,w.join('; '),kv);
  draw();
 }
-function clear(k){for(const el of grp[k])put(el,null);st[k]='empty';note[k]='';log(`${byK[k].name}: cleared`);draw()}
+function clear(k){for(const el of grp[k])put(el,null);st[k]='empty';note[k]='';if(BK[k])bmReset(k);log(`${byK[k].name}: cleared`+(BK[k]?', bookmark wiped (next press starts from scratch)':''));draw()}
 function show(k){const lang=document.body.dataset.lang;const el=grp[k].find(e=>lang==='ar'?e.dataset.id.startsWith('ar.'):!e.dataset.id.startsWith('ar.'))||grp[k][0];if(!el)return;hl(k,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});setTimeout(()=>hl(k,false),1600)}
 secs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.closest('.sec').dataset.k,a=b.dataset.a;
  if(a==='fill')fill(k);else if(a==='clear')clear(k);else if(a==='show')show(k);else if(a==='ok'){st[k]='filled';log(`${byK[k].name}: marked OK by you`,note[k]||'');note[k]='';draw()}});
@@ -84,6 +134,7 @@ nb.addEventListener('click',()=>{
  clearTimeout(armT);arm=0;nb.textContent='New edition';
  for(const el of all)put(el,null);
  for(const s of SECS){st[s.k]='empty';note[s.k]=''}
+ for(const k in BK)bmReset(k);
  for(const el of grp.title){put(el,VAL[el.dataset.id]);flash(el)}
  open=true;
  document.getElementById('ed-date').textContent=ED.date;document.getElementById('ed-mkt').textContent=ED.mkt;document.getElementById('ed-glob').textContent=ED.glob;
