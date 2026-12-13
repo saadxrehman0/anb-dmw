@@ -331,7 +331,9 @@ Working on Saad's file:
      it. One exception: IF Saad changed only the English, K2 rewrites its Arabic twin.
    - A change Saad asks for in the chat always applies, even to his own edits.
    - The run finds Saad's edits and deletions by comparing the Desktop file with the last copy
-     the run wrote.
+     the run wrote (kept as the run built it, in Desktop\Archive\<edition date>\last-run-copy).
+     Code: dmw/output/desktop_copies.py with keep_edits.py. IF Saad added or removed slides,
+     the run cannot merge: it saves its copy as "-run" and messages Saad.
    - An item Saad deleted is not put back in this edition. Later editions: B5 blocks repeats.
 2. Before each edit, the run saves a copy of the fixed-name Desktop file to
    Desktop\Archive\<edition date>\<time> (K3), then edits the file in place.
