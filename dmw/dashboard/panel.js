@@ -3,7 +3,7 @@ const VAL={...window.SAMPLE}, put=window.DMWset;
 const NEWS=JSON.parse(document.getElementById('news').textContent);
 for(const [cell,list] of Object.entries(NEWS))list.forEach((t,i)=>{const id=`${cell}.p${i}.0`;if(!(id in VAL))VAL[id]=t});
 const ED={date:'Sunday 13 Dec 2026',mkt:'Thu 10 Dec',glob:'Fri 11 Dec'};
-/* display order = Saad's order; "added" = not in his list, shown for him to keep or drop */
+/* display order = Saad's order; Global bullet and Economic news added, kept by Saad 13 Dec */
 const SECS=[
  {k:'tasi',name:'TASI data',slides:'slides 1 and 3',tree:'A2, E1, E2',src:'Tadawul Detailed Daily and Indices Performance, TASI and Nomu CSVs; sector P/E from the Bloomberg Excel',re:/^s1\.(cards|index)\.|^s1\.chart[12]$|^s3\.tasi\.|^s3\.chart1$|^s3\.markets\.r15c/},
  {k:'tbul',name:'TASI bullet',slides:'slide 1',tree:'E3',src:'Slide 3 tables and the TASI CSV; wording from E3',re:/^s1\.news\.r2c0\.p1\./,needs:'tasi'},
@@ -29,7 +29,7 @@ const secs=document.getElementById('secs');
 function card(s){
  const en=grp[s.k].filter(e=>!e.dataset.id.startsWith('ar.')).length,ar=grp[s.k].length-en;
  const cnt=s.k==='res'?'own page, no slots on slides 1 to 3':`${en} EN and ${ar} AR slots`;
- return `<div class="sec${st[s.k]!=='empty'?' on':''}" data-k="${s.k}"><h3>${esc(s.name)}${s.added?'<span class="added">added, keep?</span>':''}</h3><span class="pill ${st[s.k]}">${LBL[st[s.k]]}</span>
+ return `<div class="sec${st[s.k]!=='empty'?' on':''}" data-k="${s.k}"><h3>${esc(s.name)}</h3><span class="pill ${st[s.k]}">${LBL[st[s.k]]}</span>
  <div class="meta">${esc(s.slides[0].toUpperCase()+s.slides.slice(1))} · ${cnt} · TREE ${esc(s.tree)}<br>${esc(s.src)}${note[s.k]?`<br><em>${esc(note[s.k])}</em>`:''}</div>
  <div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${st[s.k]==='empty'?'Fill':'Fill again'}</button><button data-a="show" ${s.k==='res'?'disabled':''}>Show</button><button data-a="ok" ${st[s.k]==='review'?'':'disabled'}>Mark OK</button><button data-a="clear" ${st[s.k]==='empty'?'disabled':''}>Clear</button></div></div>`;
 }
