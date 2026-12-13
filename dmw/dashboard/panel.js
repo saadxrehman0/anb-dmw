@@ -35,12 +35,18 @@ const LBL={empty:'Empty',filled:'Filled',review:'Needs review',running:'Running'
 const secs=document.getElementById('secs');
 const GROUPS=[['Slide data',['tasi','intl','regl','comm','rate']],['Commentary',['tbul','gbul']],['News',['enews','cnews']],['Calendars',['xcal','ecal']],['Results',['res']]];
 const tkn={};
-function cnt(k){let f=0,t=0,tk=0;for(const el of grp[k]){t++;const v=el.classList.contains('pic')?el.style.backgroundImage:el.textContent;if(v){if(v==='TK')tk++;else f++}}return {f,t,tk}}
+// Rows, not cells (Saad 13 Dec 2026: cell counts were useless). EN cells only (AR mirrors them); fixed headers left out.
+// A row is complete when it has a value and no TK (spare parts, e.g. a 2nd source name, may stay empty), "TK" when any cell is TK, blank when no cell has a value.
+const UNIT={xcal:'events',ecal:'events',enews:'items',cnews:'items',tbul:'paragraphs',gbul:'paragraphs'};
+function cnt(k){const R={};for(const el of grp[k]){const id=el.dataset.id;if(id.startsWith('ar.')||/\.h\d+$/.test(id))continue;
+ const m=id.match(/^(.*?\.r\d+c*)\d*/),r=m?m[1]:id,v=el.classList.contains('pic')?el.style.backgroundImage:el.textContent;
+ const o=R[r]||(R[r]={n:0,f:0,tk:0});o.n++;if(v){if(v==='TK')o.tk++;else o.f++}}
+ let f=0,t=0,tk=0,bl=0;for(const o of Object.values(R)){t++;if(o.tk)tk++;else if(o.f)f++;else bl++}return {f,t,tk,bl}}
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 function card(s){
  const k=s.k,c=cnt(k),b=BK[k]&&bm[k];
  const pct=c.t?Math.round(100*c.f/c.t):(st[k]==='empty'?0:100);
- const num=c.t?`<b>${c.f}</b><span>of ${c.t} slots${c.tk?` · <i>${c.tk} TK</i>`:''}</span>`:`<b>${b&&b.press?b.seen.length:'–'}</b><span>filings read</span>`;
+ const num=c.t?`<b>${c.f}</b><span>of ${c.t} ${UNIT[k]||'rows'} complete${c.tk?` · <i>${c.tk} with TK</i>`:''}${c.bl?` · ${c.bl} blank`:''}</span>`:`<b>${b&&b.press?b.seen.length:'–'}</b><span>filings read</span>`;
  const sv=SV[k]||{},wired=!LIVE||sv.wired,busy=LIVE&&Object.values(SV).some(x=>x.status==='running');
  const btn=LIVE?(!wired?'Not wired yet':st[k]==='running'?'Running…':st[k]==='empty'?'Run':'Run again'):b&&b.press?'Check for new':st[k]==='empty'?'Fill':'Refill';
  return `<article class="sec ${st[k]}" data-k="${k}"><header><h3>${esc(s.name)}</h3><span class="pill ${st[k]}">${LBL[st[k]]}</span></header>
@@ -58,8 +64,8 @@ function draw(){
  document.getElementById('kpis').innerHTML=
   `<div class="kpi"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/n)}"/></svg><div><b>${done}/${n}</b><span>${LIVE?'sections with data':'sections run'}</span></div></div>`+
   `<div class="kpi${rev?' w':''}"><div><b>${rev}</b><span>to review</span></div></div>`+
-  `<div class="kpi"><div><b>${f.toLocaleString()}</b><span>slots filled</span></div></div>`+
-  `<div class="kpi${tk?' w':''}"><div><b>${tk}</b><span>TK left</span></div></div>`+
+  `<div class="kpi"><div><b>${f.toLocaleString()}</b><span>rows complete</span></div></div>`+
+  `<div class="kpi${tk?' w':''}"><div><b>${tk}</b><span>rows with TK</span></div></div>`+
   `<div class="kpi"><div><b>${read}</b><span>items read</span></div></div>`;
  if(open)document.getElementById('ed-sum').textContent=`${n-done} of ${n} sections still empty.`;
  document.getElementById('all').disabled=!open||!!LIVE;
