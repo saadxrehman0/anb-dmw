@@ -23,8 +23,9 @@ D = dt.date
 _opt = lambda k: [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == k]
 PPTX, RESULTS = _opt('--pptx'), (_opt('--results') or [None])[0]
 sys.argv = [a for i, a in enumerate(sys.argv) if a not in ('--pptx', '--results') and (i == 0 or sys.argv[i - 1] not in ('--pptx', '--results'))]
-art = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/dmw-artifact/index.html'
-M = D.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else D(2026, 12, 8)
+if len(sys.argv) < 3: sys.exit('usage: check_slots.py <index.html> <market date> [<edition date>] [--pptx deck.pptx ...] [--results results.csv]')
+art = sys.argv[1]
+M = D.fromisoformat(sys.argv[2])
 html = open(art).read()
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', html, re.S).group(1))
 exp = {}

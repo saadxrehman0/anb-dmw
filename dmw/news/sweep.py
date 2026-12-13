@@ -1,4 +1,4 @@
-"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in the built-in browser and
+"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the Mac (TREE R3) and
 saves what it read with dmw/readers/save_extract.py as dmw/audit/data/<market date>/news-<source>*.json, rows:
   {"source": "Tadawul|Argaam|Zawya|Arab News", "title": "...", "url": "...",
    "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT",
@@ -50,6 +50,14 @@ for f in sorted(glob.glob(f'dmw/audit/data/{a.market}/news-*.json')):
                 why = f"dated {r['page_date'][8:10]}/{r['page_date'][5:7]}, outside the window"
         out.append({'status': 'left out' if why else 'in', 'reason': why, 'order': ORDER.get(r['source'], 99),
                     'file': os.path.basename(f), **{k: r.get(k, '') for k in ('source', 'company_code', 'page_date', 'page_time', 'tz', 'title', 'url', 'text')}})
+# The same item read again in a later sweep (a refreshed extract, -2, -3 ...) is listed once, from its first read
+# (audit B-17). Same item = same source and URL, or same source and title when there is no URL.
+_seen, _out = set(), []
+for r in out:
+    k = (r['source'], r['url'] or r['title'])
+    if k not in _seen:
+        _seen.add(k); _out.append(r)
+out = _out
 out.sort(key=lambda r: (r['status'] != 'in', r['order'], r['page_date'], r['page_time']))
 d = f'dmw/news/{a.edition}'; os.makedirs(d, exist_ok=True)
 cols = ['status', 'reason', 'source', 'company_code', 'page_date', 'page_time', 'tz', 'title', 'url', 'text', 'file']

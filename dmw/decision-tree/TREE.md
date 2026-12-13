@@ -90,8 +90,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Database: where the run saves the inputs Saad gives it (A2b).
 - Reuters lede: the opening sentence of the Global bullet, taken from Reuters (F2).
 - Mixed: the word the Global line uses when its indices move in different directions (F6).
-- Office-PC test: the first test of the run on the office PC it runs on. Items marked "set at
-  the first office-PC test" are fixed then.
+- First live run: the first scheduled run on the Mac (the run machine since 10 Dec 2026, A2b). Items
+  marked "set at the first live run" are fixed then.
 - PKT: Pakistan time (UTC+5). Every time in this file is PKT.
 - Riyadh time: Saudi time, PKT minus 2 hours.
 
@@ -120,7 +120,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Every time in this file is PKT.
 - Tadawul, Argaam, GASTAT, SAMA and Arab News stamp their times in Riyadh time (PKT minus
   2 hours). Every source time is converted to PKT before any window or cut-off test.
-- OPEN: Zawya's time zone, checked at the first office-PC test.
+- OPEN: Zawya's time zone, checked at the first live run.
 - US calendar rows carry the US Eastern date (L3).
 - The full schedule is in A2b. Key times: 7:15 run starts; 9:30 to 10:00 Saad's review; 10:00
   decks with his files; final files 10:15 to 10:20 (10:30 to 10:35 on a results day).
@@ -219,8 +219,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices and Interest Rates. Which rows: dmw/data/SOURCES.csv (10 Dec 2026).
 4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
    forward P/E and every item Yahoo does not cover.
-   On normal days Saad sends ONE Excel file with all of it in one go (Saad, 9 Dec 2026):
-   International Markets, Regional Markets, Commodity Prices, Interest Rates, and sector forward P/E.
+   On normal days Saad sends ONE Excel file (Saad, 9 Dec 2026) with International Markets, Regional
+   Markets, Commodity Prices, Interest Rates and sector forward P/E. Rows SOURCES.csv gives to Yahoo or
+   an exchange site take that source; the Excel is their cross-check (Saad, 10 Dec 2026 09:10 PKT).
    Saad sends it in the Claude app chat; the run saves it as dmw/audit/data/<market date>/dmw-data-bloomberg.xlsx
    (Saad, 10 Dec 2026 9:13 PM PKT). dmw/readers/bloomberg_excel.py reads it. IF any label differs from the
    9 Dec 2026 layout: the reader stops and names the cell; nothing from that file is used.
@@ -242,7 +243,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ### A2c. Chart designs (9 Dec 2026, redesigned to the deck theme with Saad)
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
 Deck colors: navy #002060, text #241F20, rules #D9D9D9, light blue #BDD6EE, grey labels #7F7F7F,
-green #00B050, red #FF0000. No chart borders. Script: dmw/audit/2026-12-09-charts-v2.py.
+green #00B050, red #FF0000. No chart borders. Script: dmw/audit/charts.py.
 1. TASI Performance (slide 1, left):
    - TASI close: navy line, left axis "#,##0", from the nearest 1,000 below the low to the nearest
      1,000 above the high, a label every 1,000. Navy tag with the last close at the line's end.
@@ -345,9 +346,10 @@ Fixed actions:
    window starts at the exact time of this edition's last sweep (no gap, no double).
 2. A stronger Economic item found before the last sweep: D1 re-picks the 2, and the Arabic is
    rewritten.
-3. Tadawul down: retry every 5 minutes until the last sweep. Still down: the TK stays, the
-   final checks list it, and the files go out on time.
-4. A stage crashes or the PC sleeps: heartbeat every 5 minutes, one automatic restart. Still
+3. A page will not open (Tadawul included): R3.3 applies (3 tries a minute apart, then skip that
+   source and alert Saad in the chat). The TK stays, the final checks list it, and the files go
+   out on time (Saad, 11 Dec 2026 12:11 AM PKT).
+4. A stage crashes or the Mac sleeps: heartbeat every 5 minutes, one automatic restart. Still
    down: message Saad at once; other sections carry on.
 5. Any change after the final checks: the run redoes the PDFs and the sales email from the
    final PPT.
@@ -400,7 +402,7 @@ Cut: the run does not do this.
    release, the announcement) happened after the previous edition's last sweep.
    Example: Zawya writes today about a contract Company X announced on Tadawul before the
    window opened. The article is new, but the contract is old news, so it is left out.
-4. IF Saudi Exchange cannot be reached: message Saad at once (he fixes it), and use Argaam for
+4. IF Saudi Exchange cannot be reached after the R3.3 tries: message Saad at once (he fixes it), and use Argaam for
    company news until it is back.
 
 ### B3. The same news in two places
@@ -423,7 +425,8 @@ Cut: the run does not do this.
    notes, even where the source's own math is off.
 2. Only the house format is applied, to the source's own number: SAR first, mn or bn, one
    decimal. Example: Argaam's 190.05 mn is written SAR 190.1 mn.
-   Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026).
+   Every Last Close on slide 3 is shown at one decimal (Saad, 9 Dec 2026), except Interest Rates
+   (SAIBOR, SOFR), shown at 2 decimals as in every past edition (history DB: 424 of 424 rows).
    Vol (mn) and Val (SAR mn) on slide 3 are one decimal too, so a volume under 50,000 shares
    shows 0.0 (history DB: 13 company rows printed 0.0, none printed more decimals; Saad, 10 Dec 2026).
 3. IF there is no source for a number: TK.
@@ -463,8 +466,8 @@ Cut: the run does not do this.
      history CSV. Value Traded shown in SAR mn, one decimal (for example SAR 11.0 mn).
    - Nomu Index Performance: the same DoD, MTD, YTD, Value Traded DoD, 3M, 6M, 1Y, 3Y and 5Y
      rules as TASI, from the run's Nomu history CSV. Every % at one decimal.
-   - Sector % and YTD %, only when Tadawul's Indices Performance page no longer shows that
-     session (E1.3): the same DoD and YTD rules as TASI, from the sector's history CSV. Each
+   - Sector % and YTD %, every day (E1.3; Saad, 11 Dec 2026 12:11 AM PKT): the same DoD and YTD
+     rules as TASI, from the sector's history CSV. Each
      close is checked against Tadawul's "Prev. Close" first. Every % at one decimal.
 6. Rounding (Saad, 9 Dec 2026, after a double-rounding error on slide 3: Health Care YTD
    -19.4465% was shown -19.5% instead of -19.4%):
@@ -497,12 +500,13 @@ Cut: the run does not do this.
   1. C6 (red line).
   2. C7 (war).
   3. C4 (estimated results).
-  4. C1 exceptions (the list that runs).
-  5. C1 out list.
-  6. C3 (MoUs and penalties).
-  7. C2 (included types).
-  8. C5 (Economic or Corporate placement).
-  9. Type not listed (C5 end).
+  4. C1.16 paid press release (tested first among the C1 items, as WRITERS.md runs it).
+  5. C1 exceptions (the list that runs).
+  6. C1 out list.
+  7. C3 (MoUs and penalties).
+  8. C2 (included types).
+  9. C5 (Economic or Corporate placement).
+  10. Type not listed (C5 end).
 - C6 and C7 override any include rule.
 - Outcomes of this order Saad confirmed (9 Dec 2026): an exchange suspension filed as a routine
   exchange notice is left out; a major shareholder's stake change is left out; a capital cut
@@ -564,7 +568,8 @@ Order inside each section is set in D, not here.
 2. Official macro data (PMI, GDP, CPI, budget, SAMA monthly money supply, credit and deposits,
    GASTAT), ministry or authority sector statistics, regulator or ministry action, OPEC+
    decisions and Saudi holdings of US Treasuries: Economic candidates, ranked by C5's topic
-   order. Extras go to Corporate. Not included: the types C5 lists as never Economic and the
+   order. Extras go to Corporate. SAMA and GASTAT data reach the run only as Argaam, Zawya or Arab
+   News items (B2; Saad, 12 Dec 2026). Not included: the types C5 lists as never Economic and the
    SAMA series C5 does not count; those are Left out.
    - A regulator or ministry action about one named company (a license, an approval, a
      contract award to it) is Corporate under items 3 and 6. Item 2 covers market-wide action
@@ -697,8 +702,8 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
    sector, market P/E and P/B.
 3. Market summary page:
    saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en
-   - One page shows all 29 index tiles with Tadawul's own % change, so the run copies the
-     figures and calculates nothing (B4).
+   - One page shows all 29 index tiles with Tadawul's own % change. Sector 1D and YTD are not
+     copied from it: they are worked out from the sector CSVs (below; Saad, 11 Dec 2026 12:11 AM PKT).
    - The run uses the 22 sector tiles and skips 7: TASI, TASI50, Large, Medium and Small Cap,
      IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
    - Read from 7:15 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
@@ -744,7 +749,7 @@ Other rules:
 - Every value read is kept for good in the archive as CSV (source, page, time read, value), by
   market date. Pages are not kept (glossary "Archive", Saad, 10 Dec 2026).
 - The TASI bullet and slide 1 use the same fetched figures.
-1. IF Saudi Exchange cannot be reached: message Saad at once. There is no secondary source: the
+1. IF Saudi Exchange cannot be reached after the R3.3 tries: message Saad at once. There is no secondary source: the
    TASI figures stay TK until Tadawul is reachable again.
 
 ### E2. Which companies and sector
@@ -829,7 +834,8 @@ Sector:
    sentence then takes the house form below). It is still Reuters text,
    credited "(Reuters)".
 3. IF none: TK.
-- A TK lede gets one retry at the next set of decks.
+- A TK US lede gets one retry at the next set of decks. The Asia lede is read once at 9:30 and
+  never re-read (A2b; Saad, 10 Dec 2026 10:34 PM PKT).
 
 - The Asia sentence keeps the house form (history: 99 of 100 finals open "Asian ..."): it opens
   "Asian stocks", then the direction, then "on <edition weekday> morning" (Sunday edition: "on
@@ -871,7 +877,8 @@ Sector:
   Tadawul list (A1): JPX (jpx.co.jp/english/corporate/about-jpx/calendar/) for Nikkei 225, HKEX
   (hkex.com.hk trading calendar and holiday schedule) for Hang Seng, Shanghai Stock Exchange
   (english.sse.com.cn/start/trading/schedule/) for CSI 300, NYSE for the US indices. Exchange
-  closures are used, not national holidays.
+  closures are used, not national holidays. Saved in dmw/data/exchange_holidays.csv (exchange, date, name,
+  source); an exchange with no rows for the year closes nothing, so a missing figure is TK (13 Dec 2026, audit B-13).
 - The run saves each quote value it used, with the source and time read, to the day's archive as CSV.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
@@ -888,7 +895,7 @@ Sector:
   Reuters page is end of day only (no morning figure).
 - Saved list: this table. The run uses only these links and reports any that break.
 - OPEN: whether the run's own browser window can read the price and % on the Reuters quote
-  pages. Confirmed at the first office-PC test.
+  pages. Confirmed at the first live run.
 
 Asia:
 - Always exactly 3 indices, except when two markets had no session (rule 1).
@@ -930,7 +937,7 @@ Asia:
 ### G1. No pick card
 1. No pick card goes out. The run decides which news runs, the order and every other choice on
    its own, by sections C and D. Saad is not asked.
-- Saad's say comes in the 9:35 to 10:00 review and the final review (A2b).
+- Saad's say comes in the 9:30 to 10:00 review and the final review (A2b).
 
 ### G2. The run's list
 1. Economic: the items chosen by D1.
@@ -983,7 +990,7 @@ Cut: the run does not do this.
 3. Sector names are Tadawul's names (E1.3), except two short names (Saad, 9 Dec 2026):
    "Consumer Discretionary Distribution & Retail" is written "Consumer Discretionary";
    "Consumer Staples Distribution & Retail" is written "Consumer Staples".
-- The first office-PC test checks the longest names seen so far (29 characters, "A.Saad Moh
+- The first live run checks the longest names seen so far (29 characters, "A.Saad Moh
   A.Moati Bookstores") against the columns.
 
 ---
@@ -991,7 +998,8 @@ Cut: the run does not do this.
 ## I. Results (found up to 10:15, written until 10:30)
 
 ### I1. Which filings are results
-- Main Market companies only: Nomu, REIT and fund results are out. The main period is the most
+- Main Market companies only: Nomu, REIT and fund results are out (code: dmw/lib/results_rules.py, used by
+  results.py and by the results-day test, so a Nomu, REIT, fund or late filing never makes a results day). The main period is the most
   common period label that day (tie: the later period); a row with any other label is
   "another period".
 1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
@@ -1009,7 +1017,7 @@ Cut: the run does not do this.
 2. Current and prior net profit and the % change are copied from the Tadawul filing's own
    table cells (B4). Units turned to SAR mn, 1 decimal (house format).
 3. Change column (SAR mn) = current - prior, worked out from the rounded figures. This is one
-   of the three calculations B4 allows.
+   of the calculations B4.4 allows.
 4. Check: the filing's % must fit its own figures once rounding is allowed for. IF it does not
    fit: the row runs as the filing publishes it, and the news Doc notes it. No question, no
    hold.
@@ -1035,7 +1043,8 @@ Cut: the run does not do this.
 - Deck: dmw/output/insert_results.py (Saad's design, 25 Nov 2026): a "Results Announcements" band takes the place
   of Major Corporate News on slide 1; rows that do not fit carry to the top of slide 2 under "(cont.)", then Major
   Corporate News and the calendars. Table look from Saad's results templates (dmw/templates/results/). Names: Tadawul
-  trading name and Bloomberg ticker.
+  trading name and Bloomberg ticker. Arabic deck: companies.csv Long Name - Arabic (history DB: 542 of 604 Arabic
+  results rows; audit C-20, 13 Dec 2026).
 - Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
   results-day finals follow it exactly.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
@@ -1048,20 +1057,21 @@ Cut: the run does not do this.
 ## J. Late news
 
 ### J1. Filed during the run
-1. News or results found by any sweep up to the last one (10:00, or 10:10 on a results day) go
+1. News or results found by any sweep up to the last one (10:15, or 10:30 on a results day) go
    through C and join at their D2 rank. No question to Saad (G1).
 
 ### J2. Filed after the last sweep
 1. It goes to the next edition (A2b). No message to Saad, nothing added to today's files.
 2. The final check list names it ("filed 10:14, held for the next edition") so Saad sees it.
-   These items are found by the headline-only check at 10:14 (10:29 on a results day, A2b).
+   These items are found by the late check at finals, after the last sweep (10:15, or 10:30 on a
+   results day; A2b).
 
 ---
 
-## K. Finals (checks from 10:09, results day 10:20)
+## K. Finals (checks 10:15 to 10:20, results day 10:30 to 10:35)
 
 ### K1. A final check fails
-1. Checks run at 10:09 (10:20 on a results day).
+1. Checks run after the last sweep: 10:15 to 10:20 (10:30 to 10:35 on a results day; A2b).
 2. What they fix goes in. What they cannot fix goes on the final check list sent with the
    final files.
 3. Files go out on time. No message to Saad before the PDFs.
@@ -1185,5 +1195,5 @@ history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same wi
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by
-scripts. The style files come into this repo with the scripts, one at a time. Tickers come only from
+scripts (dmw/lib/fmt.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, dmw/news/WRITERS.md). Tickers come only from
 dmw/data/companies.csv (R1).

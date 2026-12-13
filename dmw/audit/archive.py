@@ -68,6 +68,17 @@ for f in sorted(os.listdir(D)):
             if line.strip():
                 rows.append((f, src, page, t, f'line {i}', line.strip()))
 
+# A refreshed read of the same page is saved as <name>-2, -3 ... (save_extract.py). Keep a value once, at its first
+# read: the same item with the same value in a later read of that page is not written again (audit B-17).
+import re as _re
+_seen, _rows = set(), []
+_files = {r[0] for r in rows}
+for r in rows:
+    b = _re.sub(r'-\d+(\.\w+)$', r'\1', r[0])
+    k = (b if b in _files else r[0], r[4], str(r[5]))             # only a true refresh: the first read's file exists
+    if k not in _seen:
+        _seen.add(k); _rows.append(r)
+rows = _rows
 with open(OUT, 'w', newline='', encoding='utf-8') as fh:
     w = csv.writer(fh, lineterminator='\r\n')
     w.writerow(('file', 'source', 'page', 'time_read', 'item', 'value'))
