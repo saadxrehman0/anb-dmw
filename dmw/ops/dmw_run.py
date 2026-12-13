@@ -93,8 +93,65 @@ def claude(stage, until=None, **kw):
         alert(f'stage {stage} refused: {MODEL} at {EFFORT} effort is not the approved model and effort (TREE R2); its section stays TK')
         return 1
     log(f'stage {stage}: model {MODEL}, effort {EFFORT}')                  # R2.4
-    return sh('claude', '-p', p, '--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
-              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', timeout=secs)
+    cmd = ['claude', '-p', p, '--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
+           '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', '--output-format', 'stream-json', '--verbose']
+    return sh(*cmd, timeout=secs) if a.dry else stream_claude(cmd, secs)
+
+
+def step_line(ev):
+    """One short log line per page opened or file saved, so the log shows the stage moving (Saad, 13 Dec 2026)."""
+    if ev.get('type') != 'assistant':
+        return None
+    out = []
+    for c in ev.get('message', {}).get('content', []):
+        if c.get('type') != 'tool_use':
+            continue
+        n, i = c.get('name', ''), c.get('input', {})
+        if n.endswith('__navigate') and i.get('url'):
+            out.append('opens ' + str(i['url'])[:120])
+        elif n in ('Write', 'Edit') and i.get('file_path'):
+            out.append('saves ' + os.path.basename(i['file_path']))
+        elif n == 'Bash' and i.get('command'):
+            cm = str(i['command']).split('\n')[0]
+            if 'save_extract' in cm or 'update_companies' in cm or 'dmw_run.py' in cm:
+                out.append('runs ' + cm[:120])
+    return '; '.join(out) or None
+
+
+def stream_claude(cmd, timeout):
+    """Run claude -p and log its steps as they happen (pages opened, files saved), then its final text."""
+    log(f'$ claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>')
+    import threading
+    pr = subprocess.Popen(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    timer = threading.Timer(timeout, pr.kill); timer.start()
+    text = []
+    try:
+        for raw in pr.stdout:
+            raw = raw.strip()
+            if not raw:
+                continue
+            try:
+                ev = json.loads(raw)
+            except ValueError:
+                text.append(raw); continue                                 # plain text (older claude, or tests)
+            if not isinstance(ev, dict):
+                continue
+            ln = step_line(ev)
+            if ln:
+                log('  claude ' + ln)
+            if ev.get('type') == 'result' and ev.get('result'):
+                text += str(ev['result']).splitlines()
+        pr.wait()
+    finally:
+        timer.cancel()
+    err = pr.stderr.read()
+    LOG.write('\n'.join(text)[-4000:] + '\n' + err[-4000:]); LOG.flush()
+    for line in text:
+        if 'ALERT' in line:
+            alert(line.split('ALERT', 1)[1].strip())
+    if pr.returncode:
+        alert(f"claude {'timed out' if pr.returncode < 0 else 'failed'} ({pr.returncode}): {err.strip()[-300:]}")
+    return pr.returncode
 
 
 def hm(s):
