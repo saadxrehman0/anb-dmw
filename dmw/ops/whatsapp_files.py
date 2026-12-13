@@ -141,6 +141,29 @@ def set_cell_text(cell, text):
         p._p.getparent().remove(p._p)
 
 
+def set_link(d, p_el, url):
+    """The template's link line is a w:hyperlink (its runs are not in p.runs):
+    point it at the new URL and show the URL as its text."""
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    hls = p_el.findall(qn("w:hyperlink"))
+    if not hls:
+        set_par_text(docx.text.paragraph.Paragraph(p_el, d), url)
+        return
+    for r in p_el.findall(qn("w:r")):  # stray runs outside the link
+        p_el.remove(r)
+    for hl in hls[1:]:
+        p_el.remove(hl)
+    hl = hls[0]
+    hl.set(qn("r:id"), d.part.relate_to(url, RT.HYPERLINK, is_external=True))
+    runs = hl.findall(qn("w:r"))
+    for r in runs[1:]:
+        hl.remove(r)
+    ts = runs[0].findall(qn("w:t"))
+    for t in ts[1:]:
+        runs[0].remove(t)
+    ts[0].text = url
+
+
 def autofit(tbl):
     tblPr = tbl._tbl.tblPr
     w = tblPr.find(qn("w:tblW"))
@@ -224,9 +247,15 @@ def build_docx(tpl, out, slots, ev, eco, nws):
             body.remove(el)
         anchor = els[0]
         for it in items:
-            for src, text in zip(proto, (it["en"], it["ar"], it["url"], "")):
+            for k, (src, text) in enumerate(zip(proto, (it["en"], it["ar"], it["url"], ""))):
                 el = copy.deepcopy(src)
-                set_par_text(P(el), text) if text else [r._r.getparent().remove(r._r) for r in P(el).runs]
+                if k == 2:
+                    set_link(d, el, text)
+                elif text:
+                    set_par_text(P(el), text)
+                else:
+                    for r in P(el).runs:
+                        r._r.getparent().remove(r._r)
                 anchor.addnext(el)
                 anchor = el
 
