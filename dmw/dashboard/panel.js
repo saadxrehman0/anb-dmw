@@ -56,7 +56,7 @@ function draw(){
  let f=0,tk=0;for(const s of SECS){const c=cnt(s.k);f+=c.f;tk+=c.tk}
  const read=Object.values(bm).reduce((a,b)=>a+b.seen.length,0),C=2*Math.PI*24;
  document.getElementById('kpis').innerHTML=
-  `<div class="kpi"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/n)}"/></svg><div><b>${done}/${n}</b><span>sections run</span></div></div>`+
+  `<div class="kpi"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/n)}"/></svg><div><b>${done}/${n}</b><span>${LIVE?'sections with data':'sections run'}</span></div></div>`+
   `<div class="kpi${rev?' w':''}"><div><b>${rev}</b><span>to review</span></div></div>`+
   `<div class="kpi"><div><b>${f.toLocaleString()}</b><span>slots filled</span></div></div>`+
   `<div class="kpi${tk?' w':''}"><div><b>${tk}</b><span>TK left</span></div></div>`+

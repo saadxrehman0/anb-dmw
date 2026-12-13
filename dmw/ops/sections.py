@@ -2,7 +2,7 @@
 the 7:15 run (dmw_run.py), and the local dashboard (dmw/dashboard/server.py) shows each tile's state.
 Slot ids are the page's own (dmw/templates/dmw-en-template.html); an Arabic id is the same id with "ar." in front.
 State per edition: ~/dmw-work/<edition>/state/sections.json and running.json (one job at a time)."""
-import json, os, re, time
+import datetime as dt, json, os, re
 
 # key, name, slot pattern (EN id), wired: True once the job exists in dmw_run.run_section
 SECTIONS = [
@@ -74,7 +74,7 @@ def lock(work, key, pid):
     r = running(work)
     if r and r['pid'] != pid:
         return False
-    json.dump({'section': key, 'pid': pid, 'started': time.strftime('%H:%M:%S')},
+    json.dump({'section': key, 'pid': pid, 'started': dt.datetime.now(dt.timezone(dt.timedelta(hours=5))).strftime('%H:%M:%S')},
               open(os.path.join(state_dir(work), 'running.json'), 'w')); return True
 
 
