@@ -195,8 +195,14 @@ if os.path.exists(f'{OUT}/global-bullet-inputs.json'): os.remove(f'{OUT}/global-
 if os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
     GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
     GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
+    _asia = gbl.asia_pick(GV, gbl.closed(DT['asia']))                  # F4.3/F4.4 exchange holiday lists (audit B-13)
+    _us_miss = [n for n in ('S&P 500', 'Nasdaq', 'Dow Jones') if DT['us'] and n not in GV]
+    if _asia is None or _us_miss:
+        gerr = ['index figure missing on a trading day (F4.4): ' + ', '.join(_us_miss or
+                [n for n in gbl.EXCHANGE if n not in GV] + (['MSCI AC Asia Pacific'] if 'MSCI AC Asia Pacific' not in GV else []))]
+if not gerr and os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
     GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
-              asia=gbl.asia_pick(GV), asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
+              asia=_asia, asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
     gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
     gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
             + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))

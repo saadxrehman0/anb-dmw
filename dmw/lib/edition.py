@@ -3,7 +3,8 @@
 - global date: the last weekday before the edition date; slide 3 global tables and the US session use it.
 - US session (F1): Sunday and Tuesday to Thursday editions report the global date's US close; Monday: Asia only.
 - Asia session (F1): Sunday edition = Friday (the global date, "on Friday"); otherwise the edition day's morning.
-Exchange holidays (F4) are not handled here: a missing figure in the day's values file means no session."""
+Exchange holidays (F4.3): dmw/data/exchange_holidays.csv, read by dmw/lib/global_bullet.closed(); a figure missing
+on a day the list does not close is TK (F4.4)."""
 import datetime as dt
 
 def dates(edition, market):
