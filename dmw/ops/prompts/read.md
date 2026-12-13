@@ -9,7 +9,9 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 1. Tadawul Detailed Daily EN and AR, Detailed Daily SME (Nomu), Indices Performance (one load per sector, EN names
    and AR names), full close list -> detailed-daily-extract.json, detailed-daily-ar-extract.json,
    nomu-detailed-daily-sme.txt, indices-performance-extract.json, indices-performance-ar-names.json,
-   detailed-daily-close-extract.csv.
+   detailed-daily-close-extract.csv with THREE columns Code,Close,Market Cap (every company in the Detailed Daily
+   list, Market Cap as printed; D2 ranks Corporate news by value / market cap). The 10 Dec example has only two
+   columns: add the third.
 2. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->
    sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.sh --live; skip them.
 3. Global US session: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,

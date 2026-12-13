@@ -172,6 +172,7 @@ def push():
                 if x != '.git':
                     p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
+    sh('python3', 'dmw/archive/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
     for p in glob.glob(os.path.expanduser('~/Desktop/ANB Daily Market Watch - *')) + glob.glob(os.path.expanduser('~/Desktop/EMAIL MB *')):
         if ED.replace('-', '') in p:
             shutil.copy2(p, dst)
