@@ -1,6 +1,6 @@
 # DMW architecture
 
-Updated 13 Dec 2026 (audit L-01). Describes main at 9c3422b; fixes in open draft PRs 42 to 50 are marked "pending".
+Updated 13 Dec 2026. Describes main at b351453, after PRs 41 to 52 (the 12 Dec audit fixes and Saad's calls on them).
 The live version with drawn diagrams, which people can edit and comment on, is the Claude Doc
 "DMW architecture": https://claude.ai/artifact/8wfSqLSBWwveYHSEzSTYyd
 This file is a copy kept next to the code. When they differ, update this file from the Doc.
@@ -17,10 +17,13 @@ to branch dmw-runs (runs/<edition>/). The office PC only copies the finals to it
 the project chat: dmw/ops/inbox_push.py saves them to dmw-runs runs/<edition>/inbox/, and the Mac picks them up
 every minute.
 
-Still not built on main: effort pin (B-05), heartbeat (T-13), evening calendar job (C-14), HKEX, SSE and NYSE
-holiday lists (B-13), Arabic twin rewrite when Saad edits only English (K2). Pending in PRs 42 to 50: companies.csv
-wipe (B-01), run safety (B-07, B-16), results rules, news ranking and per-edition archive (B-02, B-06), Technicals in
-the 10:00 copy (B-04), JPX holidays, deck tie-out (B-15), Saad's Desktop edits kept (B-03).
+Every stage runs Opus 5.5 at medium effort; any other model or effort is refused with an ALERT. All calendars,
+Argaam included, are read at 7:15 (no 9 PM job). Zawya article times are read as UTC from the page source. A heartbeat
+is written every 5 minutes and the run restarts itself once after a crash; dmw/ops/watchdog.py (launchd, every 5
+minutes) restarts a stalled run once, then sends one ALERT. News has one path: items.csv, rank.py, insert_news.py.
+
+Still not built: HKEX, SSE and NYSE holiday lists (B-13; JPX is in), Arabic twin rewrite when Saad edits only
+English (K2, an ALERT for now). Health check: 30 problems, 27 fixed, 3 partly (U1, U2, F4).
 
 ## Daily flow
 
@@ -35,14 +38,14 @@ flowchart TD
   S4["News and calendars<br/>Tadawul, Argaam, Zawya, Arab News; Reuters newsletters (Gmail); GASTAT calendar"]
   X["Stages: claude -p with prompts read, news, asia, news_live, late<br/>Claude in Chrome on the Mac; save_extract.py writes dmw/audit/data/(date)"]
   D1["Market CSVs<br/>append.py, append_global.py, bloomberg_excel.py, yahoo_pull.py"]
-  D2["companies.csv<br/>update_companies.py (B-01 wipe, fix pending PR 42)"]:::bad
+  D2["companies.csv<br/>update_companies.py"]
   D3["History DB<br/>finals 15 Jul to 10 Dec; settles wording"]
-  D4["Archive<br/>archive.py per day; past_items.py for repeats (B-06, fix pending PR 45)"]:::bad
+  D4["Archive<br/>archive.py per day; past_items.py for repeats, editions/"]
   N["News<br/>sweep.py, items.csv written by Claude (WRITERS.md, writers.py check), rank.py, results.py"]
   B["Build EN and AR, slides 1 to 3<br/>run.sh: build.py, build_ar.py, charts.py, lib/fmt.py"]
-  C["check_slots.py tie-out<br/>artifact slots; decks and results pending PR 49 (B-15)"]
+  C["check_slots.py tie-out<br/>artifact slots, decks and results"]
   O2["Decks<br/>pptx_fill.py, insert_news.py, insert_results.py, finish_decks_mac.py (Technicals, PDFs)"]
-  O3["Sales email and Desktop<br/>email_mb.py, desktop_copies.py (Saad's edits kept: pending PR 50)"]
+  O3["Sales email and Desktop<br/>email_mb.py, desktop_copies.py (Saad's edits kept)"]
   P["Push finals to dmw-runs<br/>office PC pull_finals.ps1 copies to its Desktop"]
   T0 --> X
   S1 & S2 & S3 & S4 --> X
@@ -80,7 +83,7 @@ flowchart LR
 | News checks | 8:00, 9:00 | same | stage news, rank.py |
 | Asia sentence | 9:30 | same | stage asia |
 | Saad reviews, sends his files and changes | 9:30 to 10:00 | same | Saad (project chat, inbox) |
-| Decks with Saad's files | 10:00 | same | decks_files (Technicals pending PR 46) |
+| Decks with Saad's files | 10:00 | same | decks_files (with Technicals) |
 | News every minute, items written as found | 10:00 to 10:15 | 10:00 to 10:30 | stage news_live |
 | Late news, finals, PDFs, email, push | 10:15 to 10:20 | 10:30 to 10:35 | finals() |
 | Office PC copies the finals | from 10:15 | same | pull_finals.ps1 |
@@ -107,7 +110,7 @@ A results day is one where any check found a result by 10:15.
 | dmw/ops | dmw_run.py, timeline.py, run_day.py, prompts/, mac/ (launchd), pc/ (pull_finals), inbox_push.py, preflight.py, runbooks | Claude | launchd, Task Scheduler | A1, A2b, R2, R3 |
 | dmw/templates | EN artifact template, v2 PPTX templates, email template and samples | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
 | dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
-| dmw/archive | archive.csv per day, past_items.py, seed_from_history.py, editions/ (pending PR 45) | archive.py, push step | Repeat test | B5 |
+| dmw/archive | archive.csv per day, past_items.py, seed_from_history.py, editions/ | archive.py, push step | Repeat test | B5 |
 | dmw/fonts | anb Apercu TTFs | One-off | Mac and PC installs | H |
 | dmw/tests | run_fictional.sh (whole-run test), fake_claude.py, results_fictional.py | Claude | Before merges | None |
 | dmw/lessons, dmw/reviews | Old dmw-run notes and files; review reports | Archive | Nothing in the run | None |
@@ -116,50 +119,49 @@ A results day is one where any check found a result by 10:15.
 
 | Section | What it decides | Code that enforces it | State |
 | --- | --- | --- | --- |
-| R. Whole run | No team files (R1), Opus 5.5 low (R2), Claude in Chrome on the Mac (R3) | prompts; effort not pinned (B-05) | Partly built |
-| A1, A2b. Run day and schedule | Days off, 7:15 start, two timelines, working on Saad's file | edition.py, timeline.py, dmw_run.py, launchd; Saad's-file merge pending PR 50 | Built, B-03 pending |
+| R. Whole run | No team files (R1), Opus 5.5 medium (R2), Claude in Chrome on the Mac (R3) | prompts; dmw_run.py pins model and effort; heartbeat, watchdog.py | Built |
+| A1, A2b. Run day and schedule | Days off, 7:15 start, two timelines, working on Saad's file | edition.py, timeline.py, dmw_run.py, launchd; keep_edits.py (Saad's-file merge) | Built |
 | A2, A2c. Data and charts | Source per row, chart designs | append*, bloomberg_excel.py, yahoo_pull.py, charts.py | Built |
-| B. Collecting news | Window, sources, duplicates, number sources, repeats | sweep.py, prompts, fmt.py, past_items.py | Built; B5 archive pending PR 45 |
+| B. Collecting news | Window, sources, duplicates, number sources, repeats | sweep.py, prompts, fmt.py, past_items.py; Zawya times as UTC | Built |
 | C. Triage | Out list, exceptions, sections | prompts news.md, writers.py check | Built (Claude judges) |
-| D. Ranking | Economic by topic, Corporate by value vs market cap | rank.py | Built; market cap pending PR 45 |
+| D. Ranking | Economic by topic, Corporate by value vs market cap | rank.py | Built |
 | E. TASI bullet | Sources, companies and sector, wording bands | build.py, tasi_bullet.py, check_slots.py | Built |
-| F. Global bullet | Coverage, Reuters lede, figures, order, holidays | global_bullet.py, prompts asia.md; holiday file pending PR 47 | Built, HKEX/SSE/NYSE lists missing |
+| F. Global bullet | Coverage, Reuters lede, figures, order, holidays | global_bullet.py, prompts asia.md; holidays.csv (JPX) | Built, HKEX/SSE/NYSE lists missing |
 | G. The pick | No pick card, Saad edits in review | None needed | Rule only |
 | H. Decks | Overlap, room, carry-over, name width | build.py, pptx_fill.py, insert_news.py, text_fit.py | Built |
-| I. Results | Filings, figures, consensus, row order | results.py, insert_results.py; rules pending PR 44 | Built |
+| I. Results | Filings, figures, consensus, row order | results.py, insert_results.py | Built |
 | J. Late news | During run vs after last sweep | prompts late.md, news_live.md | Built |
-| K. Finals | Checks, Arabic twin, files, times, sales email | check_slots.py (decks pending PR 49), finish_decks_mac.py, email_mb.py, desktop_copies.py | Built, K2 twin not |
-| L. Calendars | Dates, events, row wording | build.py, build_ar.py, ar_calendar.py; evening job not built (C-14) | Partly built |
+| K. Finals | Checks, Arabic twin, files, times, sales email | check_slots.py (artifact, decks, results), finish_decks_mac.py, email_mb.py, desktop_copies.py | Built, K2 twin not |
+| L. Calendars | Dates, events, row wording | build.py, build_ar.py, ar_calendar.py; all calendars read at 7:15 | Built |
 
 ## Rule health check
 
-The 30 problems found on 10 Dec against main b074f3e. Status from the 12 Dec audit re-check (main 9c3422b), with the
-fixes now in draft PRs:
+The 30 problems found on 10 Dec against main b074f3e. Status on main b351453, after PRs 42 to 52:
 
-| ID | Status on main 9c3422b | Pending fix |
+| ID | Status on main b351453 | Fixed by |
 | --- | --- | --- |
-| C1 | Partly: 6 Dec pages still in dmw/archive/tadawul | PR 48 deletes them |
-| C2 | Partly: I2.3 still says "three" | PR 48 |
-| C3 | Partly: E1.3, B4.4 and SOURCES.csv disagree | PR 48 |
+| C1 | Fixed | PR 48 |
+| C2 | Fixed | PR 48 |
+| C3 | Fixed; market summary page is only a TASI close cross-check | PRs 48, 52 |
 | C4 | Fixed | |
-| C5 | Fixed in code; stale texts | PR 48 |
-| C6 | Partly: A2.4 says the Excel carries everything | PR 48 |
-| C7 | Fixed, at risk from the companies.csv wipe | PR 42 |
-| C8 | Partly: SOURCES.csv and docstrings | PR 48 |
-| C9 | Rule fixed, code missing | PR 43 |
+| C5 | Fixed | PR 48 |
+| C6 | Fixed | PR 48 |
+| C7 | Fixed | PR 42 |
+| C8 | Fixed | PR 48 |
+| C9 | Fixed | PR 43 |
 | B1, B3 | Fixed | |
-| B2 | Fixed; build.py log text stale | PR 48 |
-| K1, K2, K5, K8 | Fixed | |
-| K3 | Partly: no deck, company or results tie-out | PR 49 |
-| K4 | Fixed; doubles from "-2" extracts | PR 45 |
+| B2 | Fixed | PR 48 |
+| K1, K2, K5, K8 | Fixed (K2 Arabic rewrite still an ALERT only) | |
+| K3 | Fixed | PR 49 |
+| K4 | Fixed | PR 45 |
 | K6 | Closed by rule change (no Chrome-script fallback) | |
-| K7 | Broken (B-01) | PR 42 |
-| U1 | Partly: Zawya time zone, Reuters quote pages, P/E and DY source, consensus layout, name width | Saad |
-| U2 | Partly: effort pin, heartbeat, Saad's-edit detection, holiday lists, evening calendar, per-edition archive | PRs 45, 47, 50; rest wait for Saad's calls |
+| K7 | Fixed | PR 42 |
+| U1 | Partly: P/E and DY source, consensus layout, name width. Zawya time (UTC) and Reuters copies (removed) fixed | PR 52 |
+| U2 | Partly: HKEX, SSE, NYSE holiday lists. Effort pin, heartbeat, watchdog, 7:15 calendars, Saad's-edit merge, edition archive, JPX holidays fixed | PRs 45, 47, 50, 52 |
 | U3, F1, F2, F6, F7 | Fixed | |
-| F3 | Built, two news paths (C-05) | Saad's call |
-| F4 | Partly: consensus layout, REITs, cut-off | PR 44 |
-| F5 | Broken again: nothing writes later editions | PR 45 |
+| F3 | Fixed: one news path (items.csv) | PR 52 |
+| F4 | Partly: consensus layout | PR 44 |
+| F5 | Fixed | PR 45 |
 
 The original 10 Dec findings follow, unchanged, for the record.
 
