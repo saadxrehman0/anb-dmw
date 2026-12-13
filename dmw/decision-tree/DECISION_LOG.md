@@ -865,3 +865,5 @@ biggest up and down move has no rule: the bullet is TK.
 - 12 Dec 2026, B1 date-without-time (Saad, 10:48 PM PKT): an item dated the previous edition's day with no time is IN (unless already run, B5). The old rule (only dates after the previous edition's date) wrongly dropped afternoon news.
 
 - 12 Dec 2026 11:12 PM PKT (Saad, card): the Market Database Claude Sheet is updated after every market CSV update (CSVs stay the master; replaces 'temporary view, no mirror' of 9 Dec).
+
+- 13 Dec 2026, B-03 (audit, Saad "make all the fixes" 9:08 AM PKT): A2b "Working on Saad's file" built in code. Saad's edits = Desktop deck minus the last copy the run wrote (as the run built it); they are laid onto each new run deck (cells, bullets per paragraph, deleted shapes). Locked file or changed slide count: "-run" copy + ALERT. Not built: K2 Arabic twin rewrite (ALERT only); a picture he changed is listed, not carried.
