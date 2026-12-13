@@ -108,7 +108,15 @@ def decks(tag):
         if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
             sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
     log(f'decks made ({tag})')
-    sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')   # a failed copy alerts, never stops finals
+    en, ar = f'{d}/en.pptx', f'{d}/ar.pptx'
+    tech = {lang: f'{DATA}/dmw-technicals-{lang}.pptx' for lang in ('en', 'ar')}
+    if tag != 'finals' and any(os.path.exists(t) for t in tech.values()):
+        # R1.4, A2b: once Saad's Technicals are in, every Desktop copy carries slides 4 and 5 (audit B-04)
+        t = f'{WORK}/with-technicals'; shutil.rmtree(t, ignore_errors=True)
+        for lang in ('en', 'ar'):
+            sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech[lang] if os.path.exists(tech[lang]) else '-', t)
+        en = (sorted(glob.glob(f'{t}/*en*.pptx')) or [en])[0]; ar = (sorted(glob.glob(f'{t}/*ar*.pptx')) or [ar])[0]
+    sh('python3', 'dmw/output/desktop_copies.py', ED, en, ar)   # a failed copy alerts, never stops finals
     return 0
 
 

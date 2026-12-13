@@ -255,7 +255,22 @@ XMAP = []   # (excel label cell, [(excel cell, slot, kind)])
 def xblk(r0, n, lc, cols, tab, row0, kinds, cs=(1, 2, 3, 4)):
     for i in range(n):
         XMAP.append((f'{lc}{r0 + i}', [(f'{col}{r0 + i}', f's3.{tab}.r{row0 + i}c{c}.0', k) for col, c, k in zip(cols, cs, kinds)]))
-xblk(3, 5, 'A', 'BCDE', 'tasi', 4, ('n1', 'p', 'n1', 'p')); xblk(3, 5, 'H', 'IJKL', 'tasi', 12, ('n1', 'p', 'n1', 'p'))
+# Sector rows (audit B-08): the Excel's top and bottom 5 can be in another order than the table's, and its labels are
+# Bloomberg short names. Each table row takes the Excel row in the same block whose Index Level equals the table's
+# Last Close (1 dp); no such row: the P/E stays TK and the run messages Saad.
+def xsec(lc, cols, row0):
+    for j in range(5):
+        r = row0 + j; shown = E.get(f's3.tasi.r{r}c1.0')
+        hit = [3 + i for i in range(5) if XW is not None and isinstance(xv(f'{cols[0]}{3 + i}'), (int, float))
+               and num(xv(f'{cols[0]}{3 + i}'), 1) == shown]
+        if shown in (None, 'TK') or XW is None:
+            continue
+        if len(hit) != 1:
+            alert(f"sector P/E for {E.get(f's3.tasi.r{r}c0.0')} TK: no single Excel row in {lc}3-{lc}7 with Index Level {shown}")
+            continue
+        i = hit[0]
+        XMAP.append((f'{lc}{i}', [(f'{col}{i}', f's3.tasi.r{r}c{c}.0', k) for col, c, k in zip(cols, (1, 2, 3, 4), ('n1', 'p', 'n1', 'p'))]))
+xsec('A', 'BCDE', 4); xsec('H', 'IJKL', 12)
 for r0, lc, cols, row in ((11, 'A', 'BCDE', 4), (11, 'H', 'IJKL', 12), (19, 'A', 'BCDE', 20), (19, 'H', 'IJKL', 28)):
     xblk(r0, 5, lc, cols, 'tasi', row, ('n1', 'p', 'n1', 'n1'), cs=(7, 8, 9, 10))
 xblk(35, 10, 'A', 'BCDE', 'markets', 2, ('n1', 'p', 'n1', 'p')); xblk(35, 10, 'G', 'HIJK', 'markets', 15, ('n1', 'p', 'n1', 'p'))
