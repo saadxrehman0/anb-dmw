@@ -45,15 +45,36 @@ open(f'{OUT}/empty.html', 'w').write(empty)
 def series(name):
     return {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open(f'dmw/data/market/{name}.csv', encoding='utf-8')) if r['Close']}
 T, N = series('TASI'), series('Nomu')
-assert M in T and M in N
 dd = json.load(open(A + 'detailed-daily-extract.json'))
+def alert(s): print('ALERT ' + s)                    # the run posts ALERT lines in the project chat (A2b)
+# A problem gives TK + an ALERT, never a crash, so the decks still go out on time (audit B-07, 13 Dec 2026; TREE B4.4,
+# E1, K1.3). E1 market date check (audit B-16): the English Detailed Daily must carry the market date.
+DD_OK = dd.get('date') == M.strftime('%Y/%m/%d')
+if not DD_OK: alert(f"Detailed Daily report is dated {dd.get('date')}, not {M}: TASI figures TK (E1)")
+_dfi = A + 'daily-financial-indicators-extract.json'
+if not os.path.exists(_dfi): alert('Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only')
+elif json.load(open(_dfi)).get('date') != M.strftime('%Y/%m/%d'):
+    DD_OK = False; alert(f"Daily Financial Indicators is dated {json.load(open(_dfi)).get('date')}, not {M}: TASI figures TK (E1)")
+TASI_OK, NOMU_OK = DD_OK and M in T, M in N
+if DD_OK and not TASI_OK: alert(f'TASI CSV has no row for {M}: TASI figures TK')
+if not NOMU_OK: alert(f'Nomu CSV has no row for {M}: Nomu figures TK')
 # Company % change, rounded once (B4.6, Saad 9 Dec 2026 11:08 PM): close / previous session close - 1 at full precision,
-# previous close from the previous session's Detailed Daily report. Must tie to Tadawul's printed 2 dp, else stop.
+# previous close from the previous session's Detailed Daily report. Must tie to Tadawul's printed 2 dp, else TK + message
+# Saad (B4.4).
 P = max(d for d in T if d < M)
 PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(f'dmw/audit/data/{P}/detailed-daily-close-extract.csv'))}
+_said = set()
 def full_chg(row):
+    v = _full_chg(row)
+    if v is None and row[0] not in _said: _said.add(row[0]); alert(_why[row[0]])
+    return v
+_why = {}
+def _full_chg(row):
+    if row[0] not in PREV:
+        _why[row[0]] = f'{row[1]}: no {P} close in the saved Detailed Daily closes, % TK'; return None
     v = (f(row[2]) / PREV[row[0]] - 1) * 100
-    assert abs(round(v, 2) - f(row[3])) < 0.0051, f'{row[1]}: computed {v:.4f}% does not tie to printed {row[3]}'
+    if abs(round(v, 2) - f(row[3])) >= 0.0051:
+        _why[row[0]] = f'{row[1]}: computed {v:.4f}% does not tie to Tadawul {row[3]}, % TK (B4.4)'; return None
     return v
 SEC = json.load(open(A + 'indices-performance-extract.json'))
 
@@ -63,18 +84,27 @@ calc = cs_src[cs_src.index('def series(name):'):cs_src.index("T = series('TASI')
 g = {'D': dt.date, 'M': M, 'csv': csv, 'calendar': __import__('calendar'), 'st': __import__('statistics')}
 exec(calc, g)
 TS, NS = g['series']('TASI'), g['series']('Nomu')
-pt, pn = g['perf'](TS), g['perf'](NS)
+pt = g['perf'](TS) if TASI_OK else None
+pn = g['perf'](NS) if NOMU_OK else None
 names = ['DoD', 'MTD', 'YTD', 'Value Traded DoD', 'Value Traded 3M', 'Value Traded 6M', '1Y', '3Y', '5Y']
-fill('TASI card', 's1.cards.r2c1.0', num(TS[M][0], 2), 'B4.4 TASI close at 2 decimals, from TASI CSV')
-fill('TASI card', 's1.cards.r2c1.1', pct(pt[0]), 'B4.4 TASI DoD %')
-fill('TASI card', 's1.cards.r3c1.0', 'SAR ' + num(TS[M][1] / 1e9, 1) + ' bn', 'B4.2 house format (SAR bn, 1 dp), A2c.1 TASI card in bn')
-fill('TASI card', 's1.cards.r4c1.0', pct(pt[2]), 'B4.4 TASI YTD %')
-for i, x in enumerate(pt): fill('Index Performance TASI', f's1.index.r5c{i}.0', pct(x), f'B4.4 TASI {names[i]}')
-fill('Nomu card', 's1.cards.r2c5.0', num(NS[M][0], 2), 'B4.4 Nomu card: same Close rule (2 dp)')
-fill('Nomu card', 's1.cards.r2c5.1', pct(pn[0]), 'B4.4 Nomu card DoD %')
-fill('Nomu card', 's1.cards.r3c5.0', 'SAR ' + num(NS[M][1] / 1e6, 1) + ' mn', 'B4.4 Nomu Value Traded in SAR mn, 1 dp')
-fill('Nomu card', 's1.cards.r4c5.0', pct(pn[2]), 'B4.4 Nomu card YTD %')
-for i, x in enumerate(pn): fill('Index Performance Nomu', f's1.index.r5c{9+i}.0', pct(x), f'B4.4 Nomu {names[i]}')
+TASI_SLOTS = ['s1.cards.r2c1.0', 's1.cards.r2c1.1', 's1.cards.r3c1.0', 's1.cards.r4c1.0'] + [f's1.index.r5c{i}.0' for i in range(9)]
+NOMU_SLOTS = ['s1.cards.r2c5.0', 's1.cards.r2c5.1', 's1.cards.r3c5.0', 's1.cards.r4c5.0'] + [f's1.index.r5c{9+i}.0' for i in range(9)]
+if not TASI_OK:
+    for k in TASI_SLOTS: tk('TASI card / Index Performance', k, f'no checked TASI row for {M} (E1)')
+if not NOMU_OK:
+    for k in NOMU_SLOTS: tk('Nomu card / Index Performance', k, f'no Nomu row for {M}')
+if TASI_OK:
+    fill('TASI card', 's1.cards.r2c1.0', num(TS[M][0], 2), 'B4.4 TASI close at 2 decimals, from TASI CSV')
+    fill('TASI card', 's1.cards.r2c1.1', pct(pt[0]), 'B4.4 TASI DoD %')
+    fill('TASI card', 's1.cards.r3c1.0', 'SAR ' + num(TS[M][1] / 1e9, 1) + ' bn', 'B4.2 house format (SAR bn, 1 dp), A2c.1 TASI card in bn')
+    fill('TASI card', 's1.cards.r4c1.0', pct(pt[2]), 'B4.4 TASI YTD %')
+    for i, x in enumerate(pt): fill('Index Performance TASI', f's1.index.r5c{i}.0', pct(x), f'B4.4 TASI {names[i]}')
+if NOMU_OK:
+    fill('Nomu card', 's1.cards.r2c5.0', num(NS[M][0], 2), 'B4.4 Nomu card: same Close rule (2 dp)')
+    fill('Nomu card', 's1.cards.r2c5.1', pct(pn[0]), 'B4.4 Nomu card DoD %')
+    fill('Nomu card', 's1.cards.r3c5.0', 'SAR ' + num(NS[M][1] / 1e6, 1) + ' mn', 'B4.4 Nomu Value Traded in SAR mn, 1 dp')
+    fill('Nomu card', 's1.cards.r4c5.0', pct(pn[2]), 'B4.4 Nomu card YTD %')
+    for i, x in enumerate(pn): fill('Index Performance Nomu', f's1.index.r5c{9+i}.0', pct(x), f'B4.4 Nomu {names[i]}')
 
 # ---------- slide 3: sector tables (E1.3 copy from Indices Performance; H5.3 names; B4.2 1 dp) ----------
 SHORT = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary', 'Consumer Staples Distribution & Retail': 'Consumer Staples'}
@@ -90,15 +120,23 @@ SFILE = {'energy': 'Energy', 'materials': 'Materials', 'capital goods': 'Capital
          'insurance': 'Insurance', 'software & services': 'Software and Services', 'telecommunication services': 'Telecom Services',
          'utilities': 'Utilities', 'reits': 'REITs', "real estate mgmt & dev't": 'Real Estate Mgmt and Dev'}
 lb = g['last_before']
-secs = []
+secs, sec_bad = [], []
 for code, txt in SEC.items():
     m = re.match(r"(.+?) (-?[\d,]+\.\d+) (-?[\d.]+)% \|\|", txt)
-    S = g['series'](SFILE[m.group(1).lower()]); c = S[M][0]
-    assert abs(c - f(m.group(2))) < 0.006, f'{m.group(1)}: CSV close {c} differs from Tadawul {m.group(2)}'
+    S = g['series'](SFILE[m.group(1).lower()])
+    if M not in S: sec_bad.append(f'{m.group(1)}: no CSV row for {M}'); continue
+    c = S[M][0]
+    if abs(c - f(m.group(2))) >= 0.006: sec_bad.append(f'{m.group(1)}: CSV close {c} differs from Tadawul {m.group(2)}'); continue
     secs.append((m.group(1), c, (c / lb(S, M) - 1) * 100, (c / lb(S, dt.date(M.year, 1, 1)) - 1) * 100))
 secs.sort(key=lambda z: -z[2])
 top, bot = secs[:5], sorted(secs, key=lambda z: z[2])[:5]
 ties = [a for a in secs if sum(1 for b in secs if b[2] == a[2]) > 1]
+SEC_OK = DD_OK and not sec_bad              # the top and bottom 5 need every sector (E1 "TASI figures")
+if not SEC_OK:
+    alert('sector tables TK: ' + ('; '.join(sec_bad) if sec_bad else 'Detailed Daily date check failed'))
+    top = bot = []
+    for r in list(range(4, 9)) + list(range(12, 17)):
+        for k in range(5): tk('Slide 3 sectors', f's3.tasi.r{r}c{k}.0', 'sector rows not checked for ' + str(M))
 for rows_, tbl in ((top, range(4, 9)), (bot, range(12, 17))):
     for (name, lvl, d1, y), r in zip(rows_, tbl):
         area = 'Slide 3 sectors'
@@ -117,31 +155,43 @@ for key, rr, what in blocks:
     for row, r in zip(dd[key], rr):
         code, name, close, chg, vol, val, mcap = row
         area = 'Slide 3 companies'
+        if not DD_OK:
+            for k in (6, 7, 8, 9, 10): tk(area, f's3.tasi.r{r}c{k}.0', 'Detailed Daily is not dated the market date (E1)')
+            continue
+        v = full_chg(row)
         fill(area, f's3.tasi.r{r}c6.0', name, f'A2.1/E1.1 {what}; H5.1 trading name as printed')
         fill(area, f's3.tasi.r{r}c7.0', num(f(close), 1), 'B4.2 slide 3 Last Close 1 dp')
-        fill(area, f's3.tasi.r{r}c8.0', pct(full_chg(row)), f'B4.6 close / {edn.short(P)} close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
+        if v is None: tk(area, f's3.tasi.r{r}c8.0', 'does not tie to Tadawul 2 dp (B4.4)')
+        else: fill(area, f's3.tasi.r{r}c8.0', pct(v), f'B4.6 close / {edn.short(P)} close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
 
 # ---------- slide 1: TASI bullet (E2, E3, B4.4): dmw/lib/tasi_bullet.py, shared with the Arabic build ----------
 import tasi_bullet as tb
-pts = TS[M][0] - g['last_before'](TS, M)
-dn = tb.direction(dict(pct=pt[0], pts=pts))
-lag = dd['losers' if dn else 'gainers'][:3]
-CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
-SCODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", v).group(1): k for k, v in SEC.items()}
-lead = bot if dn else top
-TB = dict(pct=pt[0], pts=pts, close=TS[M][0], vchg=pt[3],
-          sectors=[(z[0], SCODE[z[0]], z[2]) for z in lead],
-          comps=[(CO[x[0]]['Long Name - English'], x[0], CO[x[0]]['Bloomberg Ticker'], full_chg(x)) for x in lag])
-json.dump(TB, open(f'{OUT}/tasi-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)   # the Arabic build reads this (K2: same figures)
-bullet = tb.en(TB)
-fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
-     'E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from '
-     'Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)"')
+if os.path.exists(f'{OUT}/tasi-bullet-inputs.json'): os.remove(f'{OUT}/tasi-bullet-inputs.json')   # never a stale input for AR
+comps_ok = DD_OK and all(full_chg(x) is not None for x in dd['losers'][:3] + dd['gainers'][:3])
+if not (TASI_OK and SEC_OK and comps_ok):
+    tk('TASI bullet', 's1.news.r2c0.p1.0', 'TASI, sector or company figures not checked (E1, B4.4)')
+else:
+    pts = TS[M][0] - g['last_before'](TS, M)
+    dn = tb.direction(dict(pct=pt[0], pts=pts))
+    lag = dd['losers' if dn else 'gainers'][:3]
+    CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+    SCODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", v).group(1): k for k, v in SEC.items()}
+    lead = bot if dn else top
+    TB = dict(pct=pt[0], pts=pts, close=TS[M][0], vchg=pt[3],
+              sectors=[(z[0], SCODE[z[0]], z[2]) for z in lead],
+              comps=[(CO[x[0]]['Long Name - English'], x[0], CO[x[0]]['Bloomberg Ticker'], full_chg(x)) for x in lag])
+    json.dump(TB, open(f'{OUT}/tasi-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)   # the Arabic build reads this (K2: same figures)
+    bullet = tb.en(TB)
+    fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
+         'E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from '
+         'Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)"')
 
 # ---------- slide 1: Global bullet (F1-F6): dmw/lib/global_bullet.py, shared with the Arabic build ----------
 import global_bullet as gbl
+gerr = []
+if os.path.exists(f'{OUT}/global-bullet-inputs.json'): os.remove(f'{OUT}/global-bullet-inputs.json')   # never a stale input for AR
 if os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
     GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
     GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
@@ -150,7 +200,10 @@ if os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.ex
     gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
     gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
             + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
-    assert not gerr, gerr
+if gerr:
+    alert('Global bullet TK, checks failed: ' + '; '.join(map(str, gerr)))
+    tk('Global bullet', 's1.news.r2c0.p0.0', 'F checks failed: ' + '; '.join(map(str, gerr)))
+elif os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
     json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
     fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
          f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
@@ -172,9 +225,10 @@ LOG.append(('Slide 3 global tables', f'{len(gl)} slots in s3.markets and s3.glob
             "TK: A2.4 International, Regional, Commodities and Interest Rates come in Saad's one Bloomberg Excel on the "
             'morning of the edition; not given. A2.3 Yahoo coverage is OPEN, so no part is filled from Yahoo'))
 # Regional Markets, Saudi (TASI) row: same Tadawul figures as the TASI card (A2.1, B4.4; Saad 9 Dec 2026 11:13 PM). P/E* stays Bloomberg.
-fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
-fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
-fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
+if TASI_OK:
+    fill('Slide 3 Regional TASI', 's3.markets.r15c1.0', num(TS[M][0], 1), 'A2.1/B4.4 TASI close from TASI CSV; B4.2 slide 3 Last Close 1 dp (history: 10,223.8)')
+    fill('Slide 3 Regional TASI', 's3.markets.r15c2.0', pct(pt[0]), 'B4.4 TASI DoD %, same as the TASI card')
+    fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
 # International rows from Yahoo whose session had closed at the read (Saad 9 Dec 2026 11:40 PM); rows not in the extract stay TK for the Excel.
 YI = json.load(open(A + 'yahoo-international-extract.json'))['rows'] if os.path.exists(A + 'yahoo-international-extract.json') else {}
 GI = {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open('dmw/data/market/Global indices.csv', encoding='utf-8'))}
@@ -317,7 +371,9 @@ para = lambda sl, sid: re.search(r'<div class="p bu[^>]*>(?:(?!<div).)*?data-id=
 for sec, ids in NS.items():
     if not NEWS: continue
     rows = sorted([r for r in NEWS if r['section'] == sec], key=lambda r: int(r['rank']))
-    assert len(rows) <= len(ids), f'{sec}: {len(rows)} items, {len(ids)} slots'
+    if len(rows) > len(ids):                    # H3.3: the lowest-ranked items go out; never a crash (audit B-07)
+        alert(f"{sec}: {len(rows)} items for {len(ids)} slots; left out: " + ', '.join(r['rank'] for r in rows[len(ids):]))
+        rows = rows[:len(ids)]
     for sid, r in zip(ids, rows):
         fill(f'{sec} news', sid, r['en'], f"news Doc draft, rank {r['rank']} ({r['url']})")
     for sid in ids[len(rows):]:
@@ -347,4 +403,4 @@ for a, s, v, r in LOG:
     L.append(f'| {a} | {s} | {v.replace("|", "/")} | {r.replace("|", "/")} |')
 open(f'{LOGDIR}/fill-log.md', 'w').write('\n'.join(L) + '\n')
 print(f'{len(E)} slots set ({sum(1 for v in E.values() if v == "TK")} TK); log rows {len(LOG)}')
-print(bullet)
+print(E.get('s1.news.r2c0.p1.0'))
