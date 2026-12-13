@@ -2,7 +2,10 @@
 const VAL={...window.SAMPLE}, put=window.DMWset;
 const NEWS=JSON.parse(document.getElementById('news').textContent);
 for(const [cell,list] of Object.entries(NEWS))list.forEach((t,i)=>{const id=`${cell}.p${i}.0`;if(!(id in VAL))VAL[id]=t});
-const ED={date:'Sunday 13 Dec 2026',mkt:'Thu 10 Dec',glob:'Fri 11 Dec'};
+/* LIVE: served by dmw/dashboard/server.py on the Mac; each button runs that section's real job (Saad, 13 Dec 2026).
+   Without it the page is the prototype, filled from the saved 13 Dec sample. */
+const LIVE=window.DMWLIVE||null;
+const ED=LIVE||{date:'Sunday 13 Dec 2026',mkt:'Thu 10 Dec',glob:'Fri 11 Dec'};
 /* display order = Saad's order; Global bullet (now US/Asia Commentary) and Economic news added, kept by Saad 13 Dec */
 const SECS=[
  /* charts (s1.chart1, s1.chart2, s3.chart1) taken out of Tadawul Data (was TASI data), Saad 13 Dec: no button fills them for now */
@@ -26,9 +29,9 @@ const all=[...document.querySelectorAll('.slot')];
 const grp=Object.fromEntries(SECS.map(s=>[s.k,[]]));grp.title=[];
 for(const el of all){const b=base(el.dataset.id);if(/^s1\.title\./.test(b)){grp.title.push(el);continue}const k=PRI.find(k=>byK[k].re.test(b));if(k)grp[k].push(el)}
 const st=Object.fromEntries(SECS.map(s=>[s.k,'empty'])),note={};
-let open=false;
+let open=!!LIVE;const SV={};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const LBL={empty:'Empty',filled:'Filled',review:'Needs review'};
+const LBL={empty:'Empty',filled:'Filled',review:'Needs review',running:'Running'};
 const secs=document.getElementById('secs');
 const GROUPS=[['Slide data',['tasi','intl','regl','comm','rate']],['Commentary',['tbul','gbul']],['News',['enews','cnews']],['Calendars',['xcal','ecal']],['Results',['res']]];
 const tkn={};
@@ -38,13 +41,14 @@ function card(s){
  const k=s.k,c=cnt(k),b=BK[k]&&bm[k];
  const pct=c.t?Math.round(100*c.f/c.t):(st[k]==='empty'?0:100);
  const num=c.t?`<b>${c.f}</b><span>of ${c.t} slots${c.tk?` · <i>${c.tk} TK</i>`:''}</span>`:`<b>${b&&b.press?b.seen.length:'–'}</b><span>filings read</span>`;
- const btn=b&&b.press?'Check for new':st[k]==='empty'?'Fill':'Refill';
+ const sv=SV[k]||{},wired=!LIVE||sv.wired,busy=LIVE&&Object.values(SV).some(x=>x.status==='running');
+ const btn=LIVE?(!wired?'Not wired yet':st[k]==='running'?'Running…':st[k]==='empty'?'Run':'Run again'):b&&b.press?'Check for new':st[k]==='empty'?'Fill':'Refill';
  return `<article class="sec ${st[k]}" data-k="${k}"><header><h3>${esc(s.name)}</h3><span class="pill ${st[k]}">${LBL[st[k]]}</span></header>
  <div class="num">${num}</div><div class="bar2"><i style="width:${pct}%"></i></div>
  <p class="meta">${esc(cap(s.slides))} · TREE ${esc(s.tree)}${BK[k]?' · bookmark':''}</p>
  ${note[k]?`<p class="note2">${esc(note[k])}</p>`:''}
  <details class="more"><summary>${BK[k]?'Source and bookmark':'Source'}</summary><p>${esc(s.src)}</p>${b&&b.press?`<pre>${esc(bmFile(k))}</pre>`:''}</details>
- <div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${btn}</button><button data-a="show" ${k==='res'?'disabled':''} aria-label="Show ${esc(s.name)} on the slides">Show</button><button data-a="ok" ${st[k]==='review'?'':'disabled'}>OK</button><button data-a="clear" ${st[k]==='empty'?'disabled':''}>Clear</button></div></article>`;
+ <div class="acts"><button class="go" data-a="fill" ${open&&wired&&!busy?'':'disabled'}>${btn}</button><button data-a="show" ${k==='res'?'disabled':''} aria-label="Show ${esc(s.name)} on the slides">Show</button><button data-a="ok" ${st[k]==='review'?'':'disabled'}>OK</button><button data-a="clear" ${st[k]==='empty'||LIVE?'disabled':''}>Clear</button></div></article>`;
 }
 function draw(){
  secs.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}</h2><div class="tiles">${ks.map(k=>card(byK[k])).join('')}</div></section>`).join('');
@@ -58,7 +62,7 @@ function draw(){
   `<div class="kpi${tk?' w':''}"><div><b>${tk}</b><span>TK left</span></div></div>`+
   `<div class="kpi"><div><b>${read}</b><span>items read</span></div></div>`;
  if(open)document.getElementById('ed-sum').textContent=`${n-done} of ${n} sections still empty.`;
- document.getElementById('all').disabled=!open;
+ document.getElementById('all').disabled=!open||!!LIVE;
 }
 const logEl=document.getElementById('log'),LOG=[];
 function log(head,warn,kv){
@@ -121,6 +125,7 @@ function fillInc(k){
  draw();
 }
 function fill(k){
+ if(LIVE)return liveRun(k);
  if(BK[k])return fillInc(k);
  const s=byK[k];
  const kv=[],tk=[],miss=[];let set=0;
@@ -157,12 +162,40 @@ nb.addEventListener('click',()=>{
  log(`New edition ${ED.date} opened from the v2 EN and AR templates: 3 slides each, ${all.length} slots empty, date line set.`);
  draw();
 });
+/* ---- live mode: the Mac runs the job; this page shows its state, values and log every 3 seconds ---- */
+async function liveRun(k){
+ const r=await fetch('/api/run/'+k,{method:'POST'}),j=await r.json();
+ if(r.ok){st[k]='running';SV[k]={...SV[k],status:'running'}}else refused[k]={msg:j.msg,t:Date.now()};draw();poll();
+}
+let stamp=-1,polling=false;const refused={};
+async function poll(){
+ if(polling)return;polling=true;
+ try{
+  const s=await (await fetch('/api/state')).json();
+  for(const [k,o] of Object.entries(s.sections)){SV[k]=o;st[k]=o.status;
+   note[k]=(o.last?`Last run ${o.last} by ${o.by}, ${o.secs} s, ${o.rc?'with errors (see the log)':'ok'}.`:'')+
+    (refused[k]&&Date.now()-refused[k].t<20000?` Not started: ${refused[k].msg}.`:'')}
+  if(s.stamp!==stamp){stamp=s.stamp;const v=await (await fetch('/api/values')).json();
+   for(const el of all){const x=v[el.dataset.id];if((el.textContent||'')!==(x??''))put(el,x??null)}}
+  const L=(await (await fetch('/api/log')).json()).lines;
+  document.getElementById('nolog').hidden=L.length>0;
+  logEl.innerHTML=L.slice().reverse().map(x=>`<li class="${/ALERT/.test(x)?'al':''}"><time>${esc(x.slice(0,8))}</time>${esc(x.slice(9))}</li>`).join('');
+  draw();
+ }catch(e){document.getElementById('ed-sum').textContent='Lost touch with the Mac page server: is it still running?'}
+ polling=false;
+}
 const ab=document.getElementById('all');
 ab.addEventListener('click',async()=>{ab.disabled=true;for(const s of SECS){if(st[s.k]==='empty'){fill(s.k);await new Promise(r=>setTimeout(r,350))}}draw()});
 document.getElementById('copylog').addEventListener('click',async e=>{
- const txt=LOG.slice().reverse().map(r=>`${r.ts}  ${r.head}${r.warn?'  ['+r.warn+']':''}`+(r.kv?'\n'+r.kv.map(([a,b])=>`    ${a} = ${b}`).join('\n'):'')).join('\n');
+ const txt=LIVE?[...logEl.querySelectorAll('li')].reverse().map(li=>li.textContent.replace(/^(\d\d:\d\d:\d\d)/,'$1 ')).join('\n'):LOG.slice().reverse().map(r=>`${r.ts}  ${r.head}${r.warn?'  ['+r.warn+']':''}`+(r.kv?'\n'+r.kv.map(([a,b])=>`    ${a} = ${b}`).join('\n'):'')).join('\n');
  try{await navigator.clipboard.writeText(txt||'(empty log)');e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}
  setTimeout(()=>e.target.textContent='Copy log',1500);
 });
+if(LIVE){
+ document.getElementById('ed-date').textContent=ED.date;document.getElementById('ed-mkt').textContent=ED.mkt;document.getElementById('ed-glob').textContent=ED.glob;
+ nb.disabled=true;nb.title='The edition opens by itself on the Mac (7:15 run or the first button)';
+ ab.title='The 7:15 run presses the buttons in order';
+ poll();setInterval(poll,3000);
+}
 draw();
 }
