@@ -5,7 +5,8 @@ for(const [cell,list] of Object.entries(NEWS))list.forEach((t,i)=>{const id=`${c
 const ED={date:'Sunday 13 Dec 2026',mkt:'Thu 10 Dec',glob:'Fri 11 Dec'};
 /* display order = Saad's order; Global bullet and Economic news added, kept by Saad 13 Dec */
 const SECS=[
- {k:'tasi',name:'TASI data',slides:'slides 1 and 3',tree:'A2, E1, E2',src:'Tadawul Detailed Daily and Indices Performance, TASI and Nomu CSVs; sector P/E from the Bloomberg Excel',re:/^s1\.(cards|index)\.|^s1\.chart[12]$|^s3\.tasi\.|^s3\.chart1$|^s3\.markets\.r15c/},
+ /* charts (s1.chart1, s1.chart2, s3.chart1) taken out of TASI data, Saad 13 Dec: no button fills them for now */
+ {k:'tasi',name:'TASI data',slides:'slides 1 and 3',tree:'A2, E1, E2',src:'Tadawul Detailed Daily and Indices Performance, TASI and Nomu CSVs; sector P/E from the Bloomberg Excel',re:/^s1\.(cards|index)\.|^s3\.tasi\.|^s3\.markets\.r15c/},
  {k:'tbul',name:'TASI bullet',slides:'slide 1',tree:'E3',src:'Slide 3 tables and the TASI CSV; wording from E3',re:/^s1\.news\.r2c0\.p1\./,needs:'tasi'},
  {k:'xcal',name:'Economic calendar',slides:'slide 2',tree:'L1, L3, L4',src:'investing.com; Saudi rows from Argaam and investing.com',re:/^s2\.flow\.r1\dc/},
  {k:'ecal',name:'Event calendar',slides:'slide 2',tree:'L1, L2, L4',src:'Tadawul issuer calendars, Argaam to cross-check',re:/^s2\.flow\.r[5-9]c/},
