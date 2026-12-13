@@ -285,8 +285,10 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     # edition (M = Sunday, G = Friday) shows Friday for International, DFM, ADX, MASI and Sunday for KSE, QE, MSM, BHBX,
     # EGX (History DB, 5 Monday finals 9 Nov-7 Dec 2026); the old "close >= M" test left every International row TK.
     r = csvrow(f_, col, max(G, M))
-    if not r or r[0] < str(min(G, M)): continue                                 # no close since the earlier date: stays TK
+    if not r: continue
     cd, v, p, y0 = r
+    if cd < str(min(G, M)):   # older close: history (6 of 294 Monday cells) printed the last close when the exchange was shut
+        alert(f'{area} {col}: no close since {min(G, M)}; showing the last close {cd} ({num(v, 1)}). Exchange holiday? If not, the read is missing.')
     fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {max(G, M)}); B4.2 1 dp')
     fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
@@ -295,7 +297,20 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
 # Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
 # Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
 import openpyxl
-XW = openpyxl.load_workbook(A + 'dmw-data-bloomberg.xlsx', data_only=True).active if os.path.exists(A + 'dmw-data-bloomberg.xlsx') else None
+XP = A + 'dmw-data-bloomberg.xlsx'
+MON_SKIP = None
+if not os.path.exists(XP) and ED.weekday() == 0:
+    # Monday edition (Saad 13 Dec 2026, History DB 21 Sun/Mon pairs): everything shut on Sunday prints the same as the
+    # Sunday edition (commodities, SOFR, International, DFM/ADX/MASI/BSX, P/E nearly always), so Friday's Excel saved for
+    # the Sunday edition is reused. Not for Sunday-open rows (TASI and sectors, KSE, QE, MSM, BHBX, EGX) or SAIBOR (fixed
+    # on Sunday): those stay TK until Monday's Excel.
+    prev = sorted(d for d in os.listdir('dmw/audit/data') if d < str(M) and os.path.exists(f'dmw/audit/data/{d}/dmw-data-bloomberg.xlsx'))
+    if prev and prev[-1] >= str(G - dt.timedelta(days=1)):
+        XP = f'dmw/audit/data/{prev[-1]}/dmw-data-bloomberg.xlsx'
+        MON_SKIP = lambda slot: slot.startswith('s3.tasi.') or any(slot.startswith(f's3.markets.r{r}c') for r in (15, 18, 19, 20, 21, 22)) \
+            or any(slot.startswith(f's3.global.r{r}c') for r in (17, 18))
+        print(f'Monday edition: reusing Friday Bloomberg Excel {XP} (Sunday-open rows and SAIBOR left TK)')
+XW = openpyxl.load_workbook(XP, data_only=True).active if os.path.exists(XP) else None
 xv = lambda c: XW[c].value
 def xshow(x, kind):
     if not isinstance(x, (int, float)): return str(x).strip()          # "N/A" as printed (history: N/A on 309 P/E cells)
@@ -328,6 +343,7 @@ xblk(48, 12, 'A', 'BCDE', 'global', 2, ('n1', 'p', 'p', 'p')); xblk(48, 4, 'G', 
 XDIFF = []
 for lab, cells in (XMAP if XW else []):
     for cell, slot, kind in cells:
+        if MON_SKIP and MON_SKIP(slot): continue
         x = xshow(xv(cell), kind)
         if E.get(slot) == 'TK':
             fill('Slide 3 Bloomberg Excel', slot, x, f'A2.4 Saad\'s Bloomberg Excel, {cell} ({xv(lab)}) = {xv(cell)}; shown once by fmt.py')
