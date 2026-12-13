@@ -60,6 +60,9 @@ if role == 'mac':
     check('bash available (run.sh)', shutil.which('bash') is not None, 'bash ships with macOS')
     rc, out = run(['claude', '--version'])
     check(f'Claude Code CLI installed ({out[:40]})', rc == 0, 'install Claude Code; then run claude and /login')
+    rc2, out2 = run(['claude', '--help'])
+    check('claude CLI takes --effort (TREE R2: every stage pinned to medium)', rc2 == 0 and '--effort' in out2,
+          'update Claude Code (claude update); the run passes --effort medium to every stage')
     if rc == 0:
         rc, out = run(['claude', '-p', 'Reply with the single word ok', '--model', 'claude-haiku-5-5'])
         check('Claude Code signed in (answers a prompt)', rc == 0 and 'ok' in out.lower(),

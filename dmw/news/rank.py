@@ -40,7 +40,7 @@ def ts(r):
     except ValueError:
         return 0
 
-# ROOM, from the history DB (100 finals, 15 Jul-6 Dec 2026): slide 2 Corporate held up to 5,334 characters with
+# ROOM, from the history DB (approved by Saad 13 Dec 2026, audit T-02; rechecked on 106 finals, 15 Jul-10 Dec 2026, same peaks): slide 2 Corporate held up to 5,334 characters with
 # 4 calendar rows and 4,652 with 10, about 115 characters per calendar row; slide 1 Corporate up to 1,304.
 CAL = 0
 cp = f'dmw/audit/data/{M}/calendar-extract.json'

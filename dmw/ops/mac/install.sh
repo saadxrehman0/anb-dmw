@@ -10,6 +10,11 @@ mkdir -p $HOME/dmw-work; sed "s#__HOME__#$HOME#g" dmw/ops/mac/com.anbcapital.dmw
 launchctl bootout gui/$(id -u) $P 2>/dev/null || true
 launchctl bootstrap gui/$(id -u) $P
 echo "7:15 start installed: $(launchctl list | grep dmw-run)"
+WD=$HOME/Library/LaunchAgents/com.anbcapital.dmw-watchdog.plist   # A2b fixed action 4: heartbeat watchdog, every 5 min
+sed "s#__HOME__#$HOME#g" dmw/ops/mac/com.anbcapital.dmw-watchdog.plist > $WD
+launchctl bootout gui/$(id -u) $WD 2>/dev/null || true
+launchctl bootstrap gui/$(id -u) $WD
+echo "watchdog installed: $(launchctl list | grep dmw-watchdog)"
 OLD=$HOME/Library/LaunchAgents/com.dmwrun.edition.plist
 if [ -f $OLD ]; then   # Saad, 10 Dec 2026 11:21 PM PKT: delete the old dmw-run 8:55 job
   launchctl bootout gui/$(id -u) $OLD 2>/dev/null || true; rm -f $OLD; echo "old dmw-run 8:55 job deleted"

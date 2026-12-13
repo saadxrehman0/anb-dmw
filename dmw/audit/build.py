@@ -13,6 +13,7 @@ import os, sys, re, json, csv, base64, datetime as dt
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 BASE, OUT, CH = sys.argv[1:4]
 import edition as edn, subprocess
+import fmt as fmtmod
 DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M, G = DT['edition'], DT['market'], DT['glob']
 A = f'dmw/audit/data/{M}/'
 ylast = lambda d: dt.date(d.year - 1, 12, 31)
@@ -53,6 +54,14 @@ if not os.path.exists(_dfi): alert('Daily Financial Indicators date not saved: E
 elif json.load(open(_dfi)).get('date') != M.strftime('%Y/%m/%d'):
     DD_OK = False; alert(f"Daily Financial Indicators is dated {json.load(open(_dfi)).get('date')}, not {M}: TASI figures TK (E1)")
 TASI_OK, NOMU_OK = DD_OK and M in T, M in N
+_ms = A + 'market-summary-extract.json'                       # E1.3 cross-check only (Saad, 13 Dec 2026)
+if DD_OK and os.path.exists(_ms):
+    _c = dict(dd['summary']).get('Close'); _t = json.load(open(_ms)).get('tasi_close')
+    try:
+        if abs(float(_c.replace(',', '')) - float(str(_t).replace(',', ''))) > 0.005:
+            alert(f'TASI close: Detailed Daily {_c} vs market summary {_t}; the Detailed Daily figure stays (E1.3)')
+    except (AttributeError, ValueError):
+        alert(f'TASI close cross-check could not compare Detailed Daily {_c} with market summary {_t} (E1.3)')
 if DD_OK and not TASI_OK: alert(f'TASI CSV has no row for {M}: TASI figures TK')
 if not NOMU_OK: alert(f'Nomu CSV has no row for {M}: Nomu figures TK')
 # Company % change, rounded once (B4.6, Saad 9 Dec 2026 11:08 PM): close / previous session close - 1 at full precision,
@@ -131,6 +140,9 @@ for code, txt in SEC.items():
     c = S[M][0]
     if abs(c - f(m.group(2))) >= 0.006: sec_bad.append(f'{m.group(1)}: CSV close {c} differs from Tadawul {m.group(2)}'); continue
     secs.append((m.group(1), c, (c / lb(S, M) - 1) * 100, (c / lb(S, dt.date(M.year, 1, 1)) - 1) * 100))
+    _d1 = float(fmtmod.num(secs[-1][2], 2).replace(',', ''))           # sector 1D tie check (T-11; Saad, 13 Dec 2026, E1.3)
+    if _d1 != float(m.group(3)):
+        alert(f'{m.group(1)}: computed 1D {_d1:.2f}% does not tie to Tadawul {m.group(3)}%; the computed figure stays (E1.3)')
 secs.sort(key=lambda z: -z[2])
 top, bot = secs[:5], sorted(secs, key=lambda z: z[2])[:5]
 ties = [a for a in secs if sum(1 for b in secs if b[2] == a[2]) > 1]
@@ -357,25 +369,8 @@ def resize(ids_used, base_ids, cols):
 tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
 resize(ev_ids[:len(CX['event'])], ['r6', 'r7', 'r8'], ('c0', 'c1', 'c2'))
 resize(ec_ids[:len(CX['economic'])], ['r13', 'r14', 'r15'], ('c0', 'c1', 'c3', 'c4'))
-# news (B/C/D; drafts as approved in the news Doc, saved data/<M>/news-items.csv, rank = D1/D2 order):
-# Economic 1-2 on slide 1; Corporate 1-2 on slide 1, 3+ on slide 2. Unused bullet paragraphs are deleted (B4.7).
-NS = {'Economic': ['s1.news.r6c0.p0.0', 's1.news.r6c0.p1.0'],
-      'Corporate': ['s1.news.r10c0.p0.0', 's1.news.r10c0.p1.0'] + [f's2.flow.r2c0.p{i}.0' for i in range(6)]}
-_np = f'dmw/audit/data/{M}/news-items.csv'
-NEWS = [r for r in csv.DictReader(open(_np, encoding='utf-8')) if r['status'] == 'run'] if os.path.exists(_np) else []
-para = lambda sl, sid: re.search(r'<div class="p bu[^>]*>(?:(?!<div).)*?data-id="' + re.escape(sid) + r'".*?</div>', sl, re.S).group(0)
-for sec, ids in NS.items():
-    if not NEWS: continue
-    rows = sorted([r for r in NEWS if r['section'] == sec], key=lambda r: int(r['rank']))
-    if len(rows) > len(ids):                    # H3.3: the lowest-ranked items go out; never a crash (audit B-07)
-        alert(f"{sec}: {len(rows)} items for {len(ids)} slots; left out: " + ', '.join(r['rank'] for r in rows[len(ids):]))
-        rows = rows[:len(ids)]
-    for sid, r in zip(ids, rows):
-        fill(f'{sec} news', sid, r['en'], f"news Doc draft, rank {r['rank']} ({r['url']})")
-    for sid in ids[len(rows):]:
-        if sid.startswith('s2'): s2 = s2.replace(para(s2, sid), '', 1)
-        else: D['slides'][0] = D['slides'][0].replace(para(D['slides'][0], sid), '', 1)
-        D['slots'][:] = [x for x in D['slots'] if x['id'] != sid]
+# news: not filled here. The run's own path fills the news in the decks (items.csv, rank.py, insert_news.py;
+# Saad, 13 Dec 2026, audit C-05: the old news-items.csv path is removed).
 D['slides'][1] = s2
 
 out = put(h, D, E)
