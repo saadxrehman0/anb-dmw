@@ -293,6 +293,41 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
+# Bloomberg rows that have a database column (Saad 13 Dec 2026: Excel values go into the database first, the deck takes them
+# from the database). run.sh reads the Excel (bloomberg_excel.py) and append_global.py writes these columns; here each row
+# needs a close dated exactly G (SAIBOR: M, a Saudi fixing), else it stays TK. %, MTD and YTD are worked from the CSV:
+# previous = prior non-empty close, MTD base = last close before the month starts, YTD base = last close of the prior year.
+def csvbase(f, col, d):
+    S = csvser(f, col); ks = sorted(k for k in S if k <= str(d))
+    if not ks or ks[-1] != str(d): return None
+    v = S[ks[-1]]; p = S[ks[-2]]
+    mb = S[max(k for k in S if k < str(d.replace(day=1)))]; yb = S[max(k for k in S if k < str(dt.date(d.year, 1, 1)))]
+    return v, p, mb, yb
+DBROWS = [('Global indices', 'MSCI World', 'markets', 2, G, 'idx'), ('Global indices', 'MSCI EM', 'markets', 3, G, 'idx'),
+          ('Regional indices', 'BSX', 'markets', 23, G, 'idx')] + \
+         [('Commodities', c, 'global', r, G, 'com') for c, r in (('WTI', 2), ('Brent', 3), ('Nat Gas', 4), ('Gold', 5), ('Silver', 6),
+          ('Naphtha', 7), ('Ethylene', 8), ('Urea', 9), ('Sugar', 10), ('Wheat', 11), ('Cotton', 12), ('Aluminium', 13))] + \
+         [('KSA rates', c, 'global', r, M, 'rate') for c, r in (('SAIBOR 3M', 17), ('SAIBOR 6M', 18))]
+for f_, col, tab, row, d, kind in DBROWS:
+    slot = f's3.{tab}.r{row}'
+    if E.get(f'{slot}c1.0') != 'TK': continue
+    b = csvbase(f_, col, d)
+    if not b:
+        alert(f'Slide 3 {col}: no {f_}.csv close dated {d}; Bloomberg cells stay TK'); continue
+    v, p, mb, yb = b; src = f'{f_}.csv {col} {d}'
+    if kind == 'rate':
+        fill('Slide 3 Rates (database)', f'{slot}c1.0', num(v, 2), f'{src}; history: 2 dp')
+        for c, base, what in ((2, p, 'previous fixing'), (3, mb, 'last fixing of previous month'), (4, yb, 'last fixing of previous year')):
+            fill('Slide 3 Rates (database)', f'{slot}c{c}.0', bps((v - base) * 100), f'{src} vs {what}, bps, rounded once')
+    elif kind == 'com':
+        fill('Slide 3 Commodities (database)', f'{slot}c1.0', num(v, 1), f'{src}; B4.2 1 dp')
+        for c, base, what in ((2, p, 'previous close'), (3, mb, 'last close of previous month'), (4, yb, 'last close of previous year')):
+            fill('Slide 3 Commodities (database)', f'{slot}c{c}.0', pct((v / base - 1) * 100), f'{src} vs {what}, rounded once')
+    else:
+        fill('Slide 3 Markets (database)', f'{slot}c1.0', num(v, 1), f'{src}; B4.2 1 dp')
+        fill('Slide 3 Markets (database)', f'{slot}c2.0', pct((v / p - 1) * 100), f'{src} vs previous close, rounded once')
+        fill('Slide 3 Markets (database)', f'{slot}c4.0', pct((v / yb - 1) * 100), f'{src} vs last close of previous year, rounded once')
+
 # ---------- slide 3: Saad's Bloomberg Excel (A2.4), saved as dmw-data-bloomberg.xlsx in the edition's data folder ----------
 # Fills only slots still TK. Slots already filled from Tadawul, Yahoo, FRED or the exchanges keep their value; where the
 # Excel disagrees at the shown decimals the difference goes to the log (and to Saad), it is not overwritten.
