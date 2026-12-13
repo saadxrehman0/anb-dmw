@@ -1,4 +1,4 @@
-"""Saves the one-call Tadawul read (dmw/readers/tadawul_js/pull_all.js, run in Claude in Chrome on the Mac, TREE R3)
+"""Saves the one-call Tadawul read (dmw/readers/tadawul_js/2_pull.js, run in Claude in Chrome on the Mac, TREE R3)
 as the day's extracts, in the same file names and shapes as the 10 Dec examples (dmw/audit/data/2026-12-10/).
 Input: the JSON that pull_all.js prints in the page ({"hash", "err", "data"}), copied to a file as is.
 The hash is checked first: if the copy differs from what the page gave by one character, nothing is written.
@@ -21,7 +21,7 @@ W = 'https://www.saudiexchange.sa'
 R2 = W + '/Resources/Reports-v2/'
 IP = W + '/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale='
 MS = W + '/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en'
-VIA = f'read {T} PKT (Claude in Chrome, Mac, tadawul_js/pull_all.js)'
+VIA = f'read {T} PKT, Claude in Chrome, Mac, tadawul_js'
 
 raw = json.load(open(a.raw, encoding='utf-8'))
 data = raw['data']
