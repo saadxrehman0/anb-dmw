@@ -86,7 +86,10 @@ def result_sentence(r, nm):
 
 def build(sec, cal, ed, out_dir, results=None):
     fn = os.path.join(out_dir, f"EMAIL MB {ed.replace('-', '')}.docx")
-    if os.path.exists(fn): sys.exit(f'email_mb: {fn} exists, not overwritten')
+    if os.path.exists(fn):                     # A2b fixed action 5: a change after the final checks redoes the email (B-14)
+        import shutil, datetime as _dt
+        keep = os.path.join(out_dir, 'Archive', _dt.datetime.now().strftime('%H%M%S')); os.makedirs(keep, exist_ok=True)
+        shutil.move(fn, keep); print(f'email_mb: earlier {os.path.basename(fn)} moved to {keep}')
     if results:
         nm = names()
         rs = [result_sentence(r, nm) for r in csv.DictReader(open(results, encoding='utf-8')) if r['status'] == 'in']
