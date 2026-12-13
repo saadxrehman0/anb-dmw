@@ -144,7 +144,7 @@ def table(src, data, main):
         tr = copy.deepcopy(model)
         tcs = tr.findall(A + 'tc')
         c = CO.get(r['code'], {})
-        name = c.get('Short Name - Arabic' if AR else 'Short Name - English') or r['code']
+        name = c.get('Long Name - Arabic' if AR else 'Short Name - English') or r['code']   # I4: AR long name (history 542/604)
         if r['period'] != main:
             name += '*'; stars.append(r['period'])
         vals = [name, r['code'], c.get('Bloomberg Ticker', ''), r['current_mn'], r['prior_mn'], r['change_mn'],

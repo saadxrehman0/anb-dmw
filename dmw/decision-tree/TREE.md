@@ -991,7 +991,8 @@ Cut: the run does not do this.
 ## I. Results (found up to 10:15, written until 10:30)
 
 ### I1. Which filings are results
-- Main Market companies only: Nomu, REIT and fund results are out. The main period is the most
+- Main Market companies only: Nomu, REIT and fund results are out (code: dmw/lib/results_rules.py, used by
+  results.py and by the results-day test, so a Nomu, REIT, fund or late filing never makes a results day). The main period is the most
   common period label that day (tie: the later period); a row with any other label is
   "another period".
 1. Every actual results filing on Tadawul: quarter, half-year or full year, including companies
@@ -1035,7 +1036,8 @@ Cut: the run does not do this.
 - Deck: dmw/output/insert_results.py (Saad's design, 25 Nov 2026): a "Results Announcements" band takes the place
   of Major Corporate News on slide 1; rows that do not fit carry to the top of slide 2 under "(cont.)", then Major
   Corporate News and the calendars. Table look from Saad's results templates (dmw/templates/results/). Names: Tadawul
-  trading name and Bloomberg ticker.
+  trading name and Bloomberg ticker. Arabic deck: companies.csv Long Name - Arabic (history DB: 542 of 604 Arabic
+  results rows; audit C-20, 13 Dec 2026).
 - Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
   results-day finals follow it exactly.
 - Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
