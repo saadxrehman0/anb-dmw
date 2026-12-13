@@ -9,7 +9,9 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 1. Tadawul Detailed Daily EN and AR, Detailed Daily SME (Nomu), Indices Performance (one load per sector, EN names
    and AR names), full close list -> detailed-daily-extract.json, detailed-daily-ar-extract.json,
    nomu-detailed-daily-sme.txt, indices-performance-extract.json, indices-performance-ar-names.json,
-   detailed-daily-close-extract.csv.
+   detailed-daily-close-extract.csv with THREE columns Code,Close,Market Cap (every company in the Detailed Daily
+   list, Market Cap as printed; D2 ranks Corporate news by value / market cap). The 10 Dec example has only two
+   columns: add the third.
    Also open Daily Financial Indicators EN (Reports-v2/DailyFinancialIndicators_en.html) and save only its report date
    -> daily-financial-indicators-extract.json {"source": "<url, time read>", "date": "YYYY/MM/DD"} (TREE E1 market
    date check: both reports must carry the market date).
