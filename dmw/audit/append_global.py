@@ -75,6 +75,10 @@ def candidates(A, md):
     for col, r in (y or {}).get('rows', {}).items():
         if r.get('status') == 'OK':
             yield 'yahoo', r['csv'], r['column'], r.get('close_date') or md, r['close'], r['yahoo_prev'], f"yfinance {r['ticker']}"
+    ym = load(A + 'yahoo-extract-market.json')   # Monday: Gulf rows that trade on Sunday (run.sh pulls the market date too)
+    for col, r in (ym or {}).get('rows', {}).items():
+        if r.get('status') == 'OK' and r['csv'] == 'Regional indices':
+            yield 'yahoo', r['csv'], r['column'], r.get('close_date') or ym['market_date'], r['close'], r['yahoo_prev'], f"yfinance {r['ticker']}"
     b = load(A + 'bloomberg-extract.json')
     for r in (b or {}).get('rows', {}).values():
         if r.get('status') == 'OK':

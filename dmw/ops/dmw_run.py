@@ -281,7 +281,22 @@ def push():
 
 
 # ---------------------------------------------------------------- dashboard sections
-SECTION_JOB = {'tasi': lambda: claude('read_tadawul', until=(now() + dt.timedelta(minutes=25)).strftime('%H:%M'))}   # 25-minute limit                   # Tadawul Data; the rest are wired next
+def _excel():
+    """Commodity Prices (and the Bloomberg cells of every table): Saad's Excel saved as data/<market>/dmw-data-bloomberg.xlsx.
+    A Monday edition reuses Friday's Excel for rows shut on Sunday (build.py). No Excel at all: ALERT, cells stay TK."""
+    if os.path.exists(f'dmw/audit/data/{M}/dmw-data-bloomberg.xlsx') or dt.date.fromisoformat(ED).weekday() == 0:
+        return 0
+    alert(f'Bloomberg Excel not in dmw/audit/data/{M}/: Commodity Prices and the other Bloomberg cells stay TK'); return 0
+
+
+_until = lambda m=25: (now() + dt.timedelta(minutes=m)).strftime('%H:%M')
+SECTION_JOB = {
+    'tasi': lambda: claude('read_tadawul', until=_until()),                        # 25-minute limit
+    'intl': lambda: 0,                                                            # Yahoo rows: run.sh --live in the build
+    'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
+    'comm': _excel,
+    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M),                  # SOFR from FRED; SAIBOR from the Excel
+}
 
 
 def run_section(key, make_decks=True, by='button'):

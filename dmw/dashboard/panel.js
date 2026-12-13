@@ -35,7 +35,7 @@ const LBL={empty:'Empty',filled:'Filled',review:'Needs review',running:'Running'
 const secs=document.getElementById('secs');
 const GROUPS=[['Slide data',['tasi','intl','regl','comm','rate']],['Commentary',['tbul','gbul']],['News',['enews','cnews']],['Calendars',['xcal','ecal']],['Results',['res']]];
 const tkn={};
-function cnt(k){let f=0,t=0,tk=0;for(const el of grp[k]){t++;const v=el.classList.contains('pic')?el.style.backgroundImage:el.textContent;if(v){f++;if(v==='TK')tk++}}return {f,t,tk}}
+function cnt(k){let f=0,t=0,tk=0;for(const el of grp[k]){t++;const v=el.classList.contains('pic')?el.style.backgroundImage:el.textContent;if(v){if(v==='TK')tk++;else f++}}return {f,t,tk}}
 const cap=x=>x[0].toUpperCase()+x.slice(1);
 function card(s){
  const k=s.k,c=cnt(k),b=BK[k]&&bm[k];
