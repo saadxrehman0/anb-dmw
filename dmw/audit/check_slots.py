@@ -8,14 +8,22 @@ With the edition date: every slide 3 global table close and change (Internationa
 Rates) from the market CSVs, and each Global bullet index named in the text: its % from price / previous close,
 the previous close = the CSV for closed US sessions, and the figure present in the text (K3, 10 Dec 2026).
 Also fails on an empty row left inside a filled table (B4.7).
-Does NOT cover: P/E figures (shown as given from Saad's Excel), company tables, bullet wording,
-calendars, chart drawings. Slots showing "TK" are skipped and listed.
+Company tables: each % from the Detailed Daily close / previous session close (B4.6).
+With --pptx <deck> (repeatable; the deck's <deck>.slots.json map from pptx_fill.py): every table cell the page
+filled must show the same text in the deck that goes out, after news, results and the finish step (audit B-15).
+With --results <results.csv>: change (current - prior, rounded figures) and consensus variance recomputed from the
+saved filings, and each row's figures present in every --pptx deck.
+Does NOT cover: P/E figures (shown as given from Saad's Excel), bullet wording, calendars, chart drawings.
+Slots showing "TK" are skipped and listed.
 (10 Dec 2026: generalised from the 9 Dec version, which hard-coded 8 Dec inputs; same results on the
 9 Dec artifact.)"""
 import sys, re, json, csv, calendar, datetime as dt, statistics as st
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 D = dt.date
-if len(sys.argv) < 3: sys.exit('usage: check_slots.py <index.html> <market date> [<edition date>]')
+_opt = lambda k: [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == k]
+PPTX, RESULTS = _opt('--pptx'), (_opt('--results') or [None])[0]
+sys.argv = [a for i, a in enumerate(sys.argv) if a not in ('--pptx', '--results') and (i == 0 or sys.argv[i - 1] not in ('--pptx', '--results'))]
+if len(sys.argv) < 3: sys.exit('usage: check_slots.py <index.html> <market date> [<edition date>] [--pptx deck.pptx ...] [--results results.csv]')
 art = sys.argv[1]
 M = D.fromisoformat(sys.argv[2])
 html = open(art).read()
@@ -139,6 +147,37 @@ if ED:
 else:
     print('no edition date given: global tables and Global bullet not checked (pass it as the 3rd argument)')
 
+# --- Company tables (B4.6): close / previous session's Detailed Daily close - 1, rounded once (position = the report's lists)
+import os as _os
+_A = f'dmw/audit/data/{M}/'
+if _os.path.exists(_A + 'detailed-daily-extract.json'):
+    _dd = json.load(open(_A + 'detailed-daily-extract.json'))
+    _P = max(k for k in T if k < M) if T else None
+    _pp = f'dmw/audit/data/{_P}/detailed-daily-close-extract.csv' if _P else ''
+    _PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pp))} if _pp and _os.path.exists(_pp) else {}
+    for key, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
+        for i, row in enumerate(_dd.get(key, [])[:5]):
+            if E.get(f's3.tasi.r{r0 + i}c6.0') in (None, 'TK') or row[0] not in _PREV: continue
+            exp[f's3.tasi.r{r0 + i}c8.0'] = pct((float(row[2].replace(',', '')) / _PREV[row[0]] - 1) * 100)
+
+# --- Results (I2, I3): from the saved filings, independent of results.py
+RES_ROWS = []
+if RESULTS and _os.path.exists(RESULTS):
+    _raw = {}
+    for _f in __import__('glob').glob(_A + 'results-*.json'):
+        for _r in json.load(open(_f, encoding='utf-8'))['rows']: _raw[str(_r['code'])] = _r
+    _bx = json.load(open(_A + 'bloomberg-extract.json'))['rows'] if _os.path.exists(_A + 'bloomberg-extract.json') else {}
+    for _r in csv.DictReader(open(RESULTS, encoding='utf-8')):
+        if _r['status'] != 'in': continue
+        x = _raw.get(_r['code']); k = f"Results {_r['code']}"
+        if not x: exp[k] = 'filing saved'; E[k] = 'no saved filing'; continue
+        cur, pri = round(x['current_sar'] / 1e6, 1), round(x['prior_sar'] / 1e6, 1)
+        want = [num(cur, 1), num(pri, 1), num(cur - pri, 1)]
+        c = _bx.get(f"Consensus|{_r['code']}", {}).get('close')
+        if c: want.append(num((x['current_sar'] - c) / abs(c) * 100, 1) + '%')
+        got = [_r['current_mn'], _r['prior_mn'], _r['change_mn']] + ([_r['variance']] if c else [])
+        exp[k] = ' | '.join(want); E[k] = ' | '.join(got); RES_ROWS.append(want)
+
 tk = [k for k, v in exp.items() if E.get(k) == 'TK']
 bad = [(k, E.get(k), v) for k, v in exp.items() if E.get(k) != v and k not in tk]
 print(f"market date {M}: checked {len(exp) - len(tk)} computed slots, {len(bad)} mismatch, {len(tk)} TK skipped")
@@ -163,6 +202,35 @@ for si, sl in enumerate(slides, 1):
             if not any(filled): unfilled.append(f"{frame} rows {run[0][0].split('.')[2]}..{run[-1][0].split('.')[2]}")
             else: empty_rows += [ids[0].rsplit('.', 2)[0] + '.' + ids[0].split('.')[2] for ids, f in zip(run, filled) if not f]
 print(f"empty rows inside filled tables: {len(empty_rows)}")
+
+# --- The decks that go out (audit B-15): every filled cell shows the page's value; computed cells the recomputed one
+deck_bad = []
+for deck in PPTX:
+    from pptx import Presentation
+    prs = Presentation(deck); mp = json.load(open(deck + '.slots.json')) if _os.path.exists(deck + '.slots.json') else None
+    if mp is None:
+        deck_bad.append(f'{deck}: no .slots.json map from pptx_fill.py'); continue
+    slides_ = list(prs.slides); n_ok = 0
+    shapes = {(i + 1, sh.name): sh for i, s_ in enumerate(slides_[:3]) for sh in s_.shapes if sh.has_table}
+    for cid, (n, name, ri, ci) in mp.items():
+        sid = cid + '.0'
+        if sid not in E or (n, name) not in shapes: continue
+        rows = shapes[(n, name)]._element.findall('.//a:tbl/a:tr', {'a': 'http://schemas.openxmlformats.org/drawingml/2006/main'})
+        try:
+            tc = rows[ri].findall('{http://schemas.openxmlformats.org/drawingml/2006/main}tc')[ci]
+        except IndexError:
+            deck_bad.append(f'{deck}: {sid} cell missing'); continue
+        runs = [(t.text or '').strip().strip('\u200f\u200e ') for t in tc.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t')]
+        txt = ''.join(runs).strip()
+        want = str(exp.get(sid, E[sid]) if E.get(sid) != 'TK' else 'TK').strip()
+        if want and want not in runs and txt != want: deck_bad.append(f'{deck}: {sid} shows {txt!r}, should be {want!r}')
+        else: n_ok += 1
+    alltxt = ' '.join(t.text or '' for s_ in slides_ for sh in s_.shapes for t in sh._element.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t'))
+    for want in RES_ROWS:
+        for w in want:
+            if w not in alltxt: deck_bad.append(f'{deck}: results figure {w} not in the deck')
+    print(f'deck {deck}: {n_ok} cells tie to the page' + (f', {len(RES_ROWS)} results rows looked up' if RES_ROWS else ''))
+for b in deck_bad: print('  DECK MISMATCH', b)
 for r in empty_rows: print(f"  EMPTY ROW {r}: delete it (B4.7)")
 for u in unfilled: print(f"  not filled yet: {u}")
-sys.exit(1 if bad or empty_rows else 0)
+sys.exit(1 if bad or empty_rows or deck_bad else 0)

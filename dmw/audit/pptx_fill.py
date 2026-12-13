@@ -62,6 +62,7 @@ def fill_cell(tc, cid, done):
 
 prs = Presentation(TPL)
 done, png = set(), {}
+TCMAP = {}   # cell id -> (slide no, shape name, tc element): written next to the deck for the PPTX tie-out (audit B-15)
 for n, slide in enumerate(prs.slides, 1):
     page = PAGE[n - 1]
     for sh in slide.shapes:
@@ -85,7 +86,7 @@ for n, slide in enumerate(prs.slides, 1):
             c = 0
             for tc in tr.findall('a:tc', NS):
                 if tc.get('hMerge') or tc.get('vMerge'): c += 1; continue
-                fill_cell(tc, f'{rid}c{c}', done); c += 1
+                fill_cell(tc, f'{rid}c{c}', done); TCMAP[f'{rid}c{c}'] = (n, name, tc); c += 1
         # cells are counted as pptx_to_sheet counts them: merged continuation cells are skipped, not numbered
 # slots whose template cell has no run (EN slide 1 date): add one run with the page's slot format
 SPEC = {x['id']: x for x in D['slots']}
@@ -137,4 +138,10 @@ for sid, sh in png.items():
     ip = ImagePart.new(prs.part.package, Image.from_blob(data))
     blip.set('{%s}embed' % NS['r'], sh.part.relate_to(ip, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image'))
 prs.save(OUT)
+_map = {}
+for cid, (n, name, tc) in TCMAP.items():
+    tr = tc.getparent(); tbl = tr.getparent()
+    if tbl is None: continue                                   # row deleted after it was filled
+    _map[cid] = [n, name, tbl.findall('a:tr', NS).index(tr), tr.findall('a:tc', NS).index(tc)]
+json.dump(_map, open(OUT + '.slots.json', 'w'), indent=0)
 print(f'{OUT}: {len(done)} slots written, {sum(1 for k in done if E.get(k) == "TK")} TK; not placed: {missing}')
