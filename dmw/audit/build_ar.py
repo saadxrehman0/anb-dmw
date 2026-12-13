@@ -92,6 +92,16 @@ for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value
             A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily {edn.short(M)}, {key} #{i+1}; close and % tie to EN row'))
         else:
             A[a] = 'TK'; LOG.append((a, 'TK', f'Arabic Detailed Daily {key} #{i+1} ({name}) does not tie to EN row'))
+# Saad 13 Dec 2026 9:15 PM PKT: the Arabic names are already in the repo (companies.csv "Short Name - Arabic"); a missing
+# or stale Arabic report never leaves them TK. Matched by the EN row's company code (10 Dec check: 19 of 20 identical,
+# the 20th is 1325 where the report uses a Persian letter and the repo's spelling is right).
+_CO = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+for ek, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
+    for i, row in enumerate(DE[ek][:5]):
+        a = f'ar.s3.tasi.r{r0 + i}c4.0'
+        nm = _CO.get(str(row[0]), {}).get('Short Name - Arabic')
+        if A.get(a) in (None, 'TK') and nm and E.get(f's3.tasi.r{r0 + i}c6.0') not in (None, 'TK'):
+            A[a] = nm; LOG.append((a, nm, f'companies.csv Short Name - Arabic, code {row[0]} (Arabic report missing or stale)'))
 # AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
 # names as printed, matched to the EN row by index code.
 SA = json.load(open(A_ + 'indices-performance-ar-names.json')) if os.path.exists(A_ + 'indices-performance-ar-names.json') else {}   # not read: AR sector names TK
