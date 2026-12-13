@@ -15,6 +15,8 @@ NEWS_CELLS = {'s1.news': (2, 6, 10), 's2.flow': (2,)}
 
 def news(pptx, pre):
     out = {}
+    if not pptx or not pathlib.Path(pptx).exists():                      # live page before any deck is made
+        return out
     for si, s in enumerate(Presentation(pptx).slides):
         if si > 1:
             break
@@ -31,7 +33,8 @@ def swap(h, old, new):
     return h.replace(old, new)
 
 
-def main(src, en, ar, out, theme='t-side'):
+def main(src, en, ar, out, theme='t-side', live=None):
+    """live: {'edition', 'mkt', 'glob'} when dmw/dashboard/server.py serves the page on the Mac (buttons run the real jobs)."""
     h = pathlib.Path(src).read_text(encoding='utf-8')
     nw = {**news(en, ''), **news(ar, 'ar.')}
     t0, t1 = h.index('<title>'), h.index('</head>')
@@ -54,9 +57,12 @@ def main(src, en, ar, out, theme='t-side'):
     h = swap(h, 'window.DMW={', 'window.SAMPLE=SAMPLE;window.DMWset=setSlot;window.DMW={')
     # the old Empty / Show slots / Sample text switch is gone; its handler would catch the language buttons
     h = swap(h, "for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>mode(b.dataset.m));", '')
-    tail = ('<script id="news" type="application/json">' + json.dumps(nw, ensure_ascii=False).replace('</', '<\\/')
+    lv = ('<script>window.DMWLIVE=' + json.dumps(live).replace('</', '<\\/') + ';</script>\n') if live else ''
+    tail = (lv + '<script id="news" type="application/json">' + json.dumps(nw, ensure_ascii=False).replace('</', '<\\/')
             + '</script>\n<script>\n' + (HERE / 'panel.js').read_text(encoding='utf-8') + '</script>\n</body>')
     h = h[:h.rindex('</body>')] + tail + h[h.rindex('</body>') + 7:]
+    if out is None:
+        return h
     pathlib.Path(out).write_text(h, encoding='utf-8')
     print(f'wrote {out}: {len(h):,} bytes; news cells {len(nw)}')
 

@@ -27,7 +27,7 @@ python3 dmw/ops/preflight.py mac --build  # after setup changes: full 10 Dec reb
 ```
 
 ## The run (dmw/ops/timeline.py; work folder ~/dmw-work/<edition>/)
-1. 7:15 read: Claude reads each page and saves it with `dmw/readers/save_extract.py` (prompt `dmw/ops/prompts/read.md`).
+1. 7:15 read: Claude reads each page and saves it with `dmw/readers/save_extract.py`. Tadawul first (prompt `dmw/ops/prompts/read_tadawul.md`, the same job as the dashboard's Tadawul Data button), then the rest (prompt `dmw/ops/prompts/read.md`).
 2. 7:45 and 8:30: decks to the Desktop; 8:00 and 9:00 news checks; 9:30 Asia sentence.
 3. Saad's Excel and Technicals come in the Claude app chat and are saved to `dmw/audit/data/<market>/`
    as `dmw-data-bloomberg.xlsx`, `dmw-technicals-en.pptx`, `dmw-technicals-ar.pptx`. From then on every
@@ -47,3 +47,9 @@ python3 dmw/output/finish_decks_mac.py <deck>.pptx dmw/audit/data/<market>/dmw-t
 - It works in `~/Library/Group Containers/UBF8T346G9.Office/claude-work/finish-stage`, so PowerPoint asks for no
   file access. Presentations already open are left alone.
 - yfinance needs the Mac's network; Yahoo rate limits (HTTP 429) a run that calls it too often.
+
+## Dashboard (Saad, 13 Dec 2026)
+- Start: in Terminal, `cd ~/anb-capital && python3 dmw/dashboard/server.py`, then open http://127.0.0.1:8765 in Chrome. Ctrl+C stops it.
+- Each wired button runs `python3 dmw/ops/dmw_run.py --edition <today> --section <key>`: read that section, rebuild, write the EN/AR decks and the Desktop copies (your Desktop edits kept, as at 7:45 and 8:30).
+- One job at a time; a press while a job runs (the 7:15 run included) is refused. Wired so far: Tadawul Data. The rest show "Not wired yet".
+- State: ~/dmw-work/<edition>/state/ (sections.json, running.json). Log: ~/dmw-work/<edition>/log.txt, shown under the slides.

@@ -1,21 +1,22 @@
 """The DMW run on Saad's Mac, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
 Started by launchd at 7:15 PKT Sun-Thu (dmw/ops/mac/install.sh). Steps that need page reading or writing run
 `claude -p` with a stage prompt from dmw/ops/prompts/; everything else is a script.
-Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--no-wait] [--dry]
+Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--section KEY] [--no-wait] [--dry]
   --no-wait runs the steps back to back (tests); --dry prints what would run.
+  --section KEY runs one dashboard button's job (dmw/ops/sections.py) and writes the decks, then stops.
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
 import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day, results_rules                                   # noqa: E402
+import timeline, run_day, results_rules, sections                                   # noqa: E402
 PKT = dt.timezone(dt.timedelta(hours=5))
 MODEL, EFFORT = 'claude-opus-5-5', 'medium'                              # TREE R2.1 (Saad, 13 Dec 2026: every stage medium)
 APPROVED = {('claude-opus-5-5', 'medium')}                                # R2.5: anything else is refused
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--edition'); ap.add_argument('--from', dest='frm'); ap.add_argument('--only')
-ap.add_argument('--no-wait', action='store_true'); ap.add_argument('--dry', action='store_true')
+ap.add_argument('--section'); ap.add_argument('--no-wait', action='store_true'); ap.add_argument('--dry', action='store_true')
 a = ap.parse_args()
 
 now = lambda: (dt.datetime.fromisoformat(os.environ['DMW_NOW']).replace(tzinfo=PKT) if os.environ.get('DMW_NOW')  # tests only
@@ -222,11 +223,40 @@ def push():
     log('finals pushed to dmw-runs'); return 0
 
 
+# ---------------------------------------------------------------- dashboard sections
+SECTION_JOB = {'tasi': lambda: claude('read_tadawul')}                   # Tadawul Data; the rest are wired next
+
+
+def run_section(key, make_decks=True, by='button'):
+    """One dashboard button (Saad, 13 Dec 2026): read that section, rebuild the page, write the EN/AR decks and the
+    Desktop copies the same way the 7:45 and 8:30 deck steps do (his Desktop edits kept). One job at a time."""
+    if key not in SECTION_JOB:
+        log(f'section {key}: not wired yet'); return 2
+    r = None if a.dry else sections.running(WORK)
+    if r and r['pid'] != os.getpid():                                      # the dashboard writes the lock with this pid
+        log(f'section {key}: another job is running ({r["section"]}); not started'); return 3
+    if not a.dry:
+        sections.lock(WORK, key, os.getpid())
+    t0 = now(); rc = 1; log(f'section {key} ({sections.NAME[key]}) started by {by}')
+    try:
+        rc = SECTION_JOB[key]() or 0
+        rc = (decks(f'section {key}') if make_decks else build()) or rc
+    finally:
+        if not a.dry:
+            st = sections.load(WORK)
+            st[key] = {'last': t0.strftime('%H:%M'), 'secs': int((now() - t0).total_seconds()), 'rc': rc, 'by': by}
+            sections.save(WORK, st); sections.unlock(WORK)
+    log(f'section {key} done ({"ok" if not rc else "with errors, see the log"})')
+    return rc
+
+
 # ---------------------------------------------------------------- the day
 def main():
     log(f'run {ED} market {M} ({msg})')
-    if not a.dry and not a.only:
+    if not a.dry and not a.only and not a.section:
         sh('git', 'pull', '--ff-only', 'origin', 'main')
+    if a.section:                                                        # a dashboard button (dmw/dashboard/server.py)
+        return run_section(a.section)
     if a.only in ('decks_now', 'inbox', 'push'):                       # helpers the stage prompts call
         return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
     results = results_day() if a.frm in ('news_live', 'finals') else False
@@ -244,6 +274,7 @@ def main():
         wait_until(start)
         log(f'step {step} ({start}{"-" + end if end else ""})')
         if step == 'read':
+            run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end); build()
         elif step == 'decks':
             decks(start)
@@ -272,12 +303,12 @@ def main():
     log('run done')
 
 
-if not a.dry and not a.only:
+if not a.dry and not a.only and not a.section:
     heartbeat()
 try:
     sys.exit(main() or 0)
 except Exception as e:  # noqa: BLE001
-    if os.environ.get('DMW_RESTARTED') or a.dry or a.only:               # A2b fixed action 4: one restart only
+    if os.environ.get('DMW_RESTARTED') or a.dry or a.only or a.section:               # A2b fixed action 4: one restart only
         alert(f'run stopped again at step {STEP["now"]}: {e!r}; no more restarts, other sections need you'); raise
     log(f'run stopped at step {STEP["now"]}: {e!r}; restarting once from that step')
     os.environ['DMW_RESTARTED'] = '1'
