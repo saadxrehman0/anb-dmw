@@ -25,15 +25,29 @@ def check_asia_sentence(text, edition_date):
         errs.append('Sunday edition must not say "morning"')
     return errs
 
-def asia_pick(values):
-    """F4 Asia indices from the day's values {index: full-precision %}; an index missing = no session (F4.3).
+EXCHANGE = {'Nikkei 225': 'JPX', 'Hang Seng': 'HKEX', 'CSI 300': 'SSE'}
+
+def closed(day, path='dmw/data/exchange_holidays.csv'):
+    """Indices whose exchange is closed on `day` by the exchange's own holiday list (TREE F4.3)."""
+    import csv, os
+    if not os.path.exists(path):
+        return set()
+    hol = {(r['exchange'], r['date']) for r in csv.DictReader(open(path, encoding='utf-8'))}
+    return {n for n, x in EXCHANGE.items() if (x, str(day)) in hol}
+
+def asia_pick(values, shut=None):
+    """F4 Asia indices from the day's values {index: full-precision %}. An index missing from the values counts as
+    "no session" only when its exchange's holiday list closes that day (`shut`, from closed()); missing on a trading
+    day, or MSCI missing when it is needed, returns None: the Asia figures are TK (F4.4; audit B-13).
     Default Nikkei 225, Hang Seng, CSI 300. One closed: MSCI AC Asia Pacific takes its place. Two closed: the one
     that traded + MSCI. F4.3: one of the three moves against the other two and MSCI moves with the two -> MSCI
     replaces the odd one. Returns [(name as printed, %)]."""
     MS = 'MSCI AC Asia Pacific'; out = lambda ns: [('MSCI Asia Pacific' if n == MS else n, values[n]) for n in ns]
+    if shut is not None and any(n not in values and n not in shut for n in EXCHANGE):
+        return None
     three = [n for n in ('Nikkei 225', 'Hang Seng', 'CSI 300') if n in values]
     if len(three) < 3:
-        return out(three + [MS])
+        return out(three + [MS]) if MS in values else None
     sg = lambda x: (x > 0) - (x < 0)
     for odd in three:
         two = [n for n in three if n != odd]

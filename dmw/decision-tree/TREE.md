@@ -871,7 +871,8 @@ Sector:
   Tadawul list (A1): JPX (jpx.co.jp/english/corporate/about-jpx/calendar/) for Nikkei 225, HKEX
   (hkex.com.hk trading calendar and holiday schedule) for Hang Seng, Shanghai Stock Exchange
   (english.sse.com.cn/start/trading/schedule/) for CSI 300, NYSE for the US indices. Exchange
-  closures are used, not national holidays.
+  closures are used, not national holidays. Saved in dmw/data/exchange_holidays.csv (exchange, date, name,
+  source); an exchange with no rows for the year closes nothing, so a missing figure is TK (13 Dec 2026, audit B-13).
 - The run saves each quote value it used, with the source and time read, to the day's archive as CSV.
 
 | Index | Yahoo (primary) | Reuters (secondary) | Investing.com (tertiary) |
