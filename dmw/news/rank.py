@@ -56,7 +56,11 @@ ROOM1, ROOM2 = (0, 5400 - 115 * CAL - 160 * (max(0, RES - 13) + 1 if RES > 13 el
 
 for i, r in enumerate(items):
     r['_n'] = i   # items.csv row order = source page order, top first (D1.3 / D2 tiebreak, Saad 11 Dec 2026)
-run = [r for r in items if r['triage'] == 'in']
+APPROVED = ('Tadawul', 'Argaam', 'Zawya', 'Arab News')     # B2, same list as sweep.py (Saad 12 Dec 2026: SPA, GASTAT, SAMA out)
+bad = [r for r in items if r['triage'] == 'in' and r.get('source') not in APPROVED]
+for r in bad:
+    print(f"ALERT news item {r.get('id')} from {r.get('source')!r} dropped: not an approved source (B2)")
+run = [r for r in items if r['triage'] == 'in' and r.get('source') in APPROVED]
 eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r), r['_n']))   # D1
 picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
 corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
