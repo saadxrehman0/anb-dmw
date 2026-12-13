@@ -1,0 +1,32 @@
+<div class="app">
+<aside id="ctl" aria-label="Edition controls">
+ <div>
+  <h1>DMW control</h1>
+  <p class="sub">One button per section. Each fills only its own slots, in English and Arabic, across slides 1 to 3.</p>
+ </div>
+ <div class="ed">
+  <div class="row"><span>Edition <b id="ed-date">none open</b></span><span>Market <b id="ed-mkt">-</b></span><span>Global <b id="ed-glob">-</b></span></div>
+  <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+  <div class="row"><span id="ed-sum">Press New edition to open today's empty EN and AR decks.</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="big" id="new" type="button">New edition</button>
+   <button class="big" id="all" type="button" disabled>Fill all in order</button>
+  </div>
+  <p class="sample">Prototype: buttons fill from the saved 13 Dec 2026 edition (market date 10 Dec). No live fetches.</p>
+ </div>
+ <div class="secs" id="secs"></div>
+</aside>
+<div class="view">
+ <div class="bar">
+  <h1>Live preview, slides 1 to 3</h1>
+  <div class="seg" role="group" aria-label="Language"><button aria-pressed="false" data-lang="en">EN</button><button aria-pressed="false" data-lang="ar">AR</button><button aria-pressed="true" data-lang="both">Both</button></div>
+  <button class="btn" id="copy" hidden>Copy slot map</button><span id="count" hidden></span>
+ </div>
+ <main class="pages" id="pages"></main>
+ <section class="logw" aria-label="Run log">
+  <h2>Run log <button type="button" id="copylog">Copy log</button></h2>
+  <ul id="log"></ul>
+  <p class="empty-log" id="nolog">Nothing has run yet.</p>
+ </section>
+</div>
+</div>
