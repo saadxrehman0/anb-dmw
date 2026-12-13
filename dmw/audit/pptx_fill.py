@@ -124,8 +124,7 @@ from pptx.parts.image import ImagePart, Image
 for sid, sh in png.items():
     f = {'s1.chart1': 'tasi_perf', 's3.chart1': 'sector_ytd'}.get(sid[len(PFX):])
     svg = (open(f"{CH}/{f}{'_ar' if AR else ''}.svg", encoding='utf-8').read() if f else   # s1.chart2 P/E and DY: open item, no source
-           '<div style="display:flex;height:100%;align-items:center;justify-content:center;font:16px Segoe UI,sans-serif">'
-           '<span style="background:#FFFF00">TK</span></div>')
+           '<div style="width:100%;height:100%;background:#FFFFFF"></div>')   # TREE A2c.2: box left empty (audit C-22)
     w, hgt = round(sh.width / 914400 * 96), round(sh.height / 914400 * 96)
     with tempfile.TemporaryDirectory() as td:
         open(f'{td}/c.html', 'w', encoding='utf-8').write(

@@ -6,9 +6,12 @@ Consensus (I3) from the Bloomberg Excel's consensus rows when bloomberg-extract.
 (rows "Consensus|<code>": {"close": <SAR>}); none yet: "-".
 Writes dmw/news/<edition date>/results.csv, rows 'in' in I4 order (covered first, then the rest, each by net profit
 high to low, so profits largest first then smallest loss first; another period at the end, starred).
-Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYYY-MM-DD HH:MM>" """
+Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYYY-MM-DD HH:MM>"
+(the run passes the last sweep: 10:15, or 10:30 on a results day; I1.3)"""
 import csv, glob, json, os, sys
 sys.path.insert(0, 'dmw/lib'); from fmt import num
+import results_rules
+CO = results_rules.companies()
 
 ED, M, CUT = sys.argv[1], sys.argv[2], sys.argv[3]
 A = f'dmw/audit/data/{M}/'
@@ -31,13 +34,14 @@ def norm(p):
 
 for r in rows:
     r['period'] = norm(r['period'])
-main = [r for r in rows if r.get('market') == 'Main']                                          # I1: Main only
+main = [r for r in rows if results_rules.out_reason(r, CO) is None]                            # I1: Main only, no REIT or fund
 periods = [r['period'] for r in main]
 mp = max(set(periods), key=lambda p: (periods.count(p), p)) if periods else ''                   # I1 main period
 out = []
 for r in rows:
-    if r.get('market') != 'Main':
-        out.append({**r, 'status': 'left out', 'note': 'not Main Market (I1)'}); continue
+    why = results_rules.out_reason(r, CO)
+    if why:
+        out.append({**r, 'status': 'left out', 'note': why}); continue
     if r['filed'] > CUT:
         out.append({**r, 'status': 'next edition', 'note': 'filed after the last sweep (I1.3)'}); continue
     cur, pri = round(r['current_sar'] / 1e6, 1), round(r['prior_sar'] / 1e6, 1)                 # I2.2 house format
