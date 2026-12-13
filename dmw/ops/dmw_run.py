@@ -8,7 +8,7 @@ import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day                                                  # noqa: E402
+import timeline, run_day, results_rules                                   # noqa: E402
 PKT = dt.timezone(dt.timedelta(hours=5))
 MODEL = 'claude-opus-5-5'                                                 # project rule: Opus 5.5, medium effort
 
@@ -131,15 +131,17 @@ def inbox():
 def results_day():
     """Saad, 10 Dec 2026 11:19 PM PKT: any result found by any news check up to 10:15 makes it a results day
     (checks go on to 10:30, send 10:45). None by 10:15: no-results day; a result filed after 10:15 goes to the
-    next edition. The news checks save each result found as results-<code>.json."""
-    return bool(glob.glob(f'{DATA}/results-*.json'))
+    next edition. The news checks save each result found as results-<code>.json. Only filings that count under I1
+    (Main Market, not REIT or fund) and were filed by 10:15 make a results day (audit B-09)."""
+    return bool(results_rules.counting(DATA, f'{ED} 10:15', REPO))
 
 
 def finals(results):
     claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
     sh('python3', 'dmw/news/rank.py', ED, M)
     if results:
-        sh('python3', 'dmw/news/results.py', ED, M, now().strftime('%Y-%m-%d %H:%M'))
+        last = [e for _, e, n in timeline.steps(True) if n == 'news_live'][0]          # I1.3: cut-off = the last sweep
+        sh('python3', 'dmw/news/results.py', ED, M, f'{ED} {last}')
     if decks('finals'):
         return 1
     d, f = f'{WORK}/decks', f'{WORK}/final'

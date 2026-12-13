@@ -865,3 +865,5 @@ biggest up and down move has no rule: the bullet is TK.
 - 12 Dec 2026, B1 date-without-time (Saad, 10:48 PM PKT): an item dated the previous edition's day with no time is IN (unless already run, B5). The old rule (only dates after the previous edition's date) wrongly dropped afternoon news.
 
 - 12 Dec 2026 11:12 PM PKT (Saad, card): the Market Database Claude Sheet is updated after every market CSV update (CSVs stay the master; replaces 'temporary view, no mirror' of 9 Dec).
+
+- 13 Dec 2026, audit fixes settled from the history DB (Saad, 13 Dec 9:08 AM PKT "make all the fixes"): Arabic results names use Long Name - Arabic (history 542 of 604 rows; was Short Name, audit C-20). The results-day test and results.py share one I1 filter (Main Market, no REIT or fund, filed by the cut-off; audit B-09, B-10); results.py's cut-off is the last sweep, not the time of the call (B-11).
