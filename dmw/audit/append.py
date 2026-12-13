@@ -1,6 +1,6 @@
 """Append the market date's rows to the market CSVs (TASI, Nomu, 22 sectors). Never overwrites a date:
 stops if the date already exists. Usage: python dmw/audit/append.py <market date YYYY-MM-DD>
-Sources (saved in dmw/audit/data/<market date>/, read in the built-in browser, one page at a time):
+Sources (saved in dmw/audit/data/<market date>/, read in Claude in Chrome on the Mac (TREE R3), one page at a time):
 TASI: Detailed Daily (Market Summary). Nomu: DetailedDailySme (Market Summary NomuC).
 Sectors: Indices Performance page, Key Parameters (Open, Day Range high - low, trades, volume, value).
 Checks: each Prev. Close = the CSV's previous session Close; each 31 Dec. Value = the CSV's last year-end Close;

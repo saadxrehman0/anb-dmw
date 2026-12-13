@@ -2,7 +2,7 @@
 Does what finish_decks.py does with PowerPoint COM, so the deck fonts render exactly:
   1. insert the Technicals slides (4 and 5) from Saad's Technicals PPT after slide 3,
   2. save the finished deck (.pptx) and a PDF into the out dir.
-IF the Technicals file is missing: slides 4 and 5 are not inserted and the run lists it (TREE A2b step 8).
+IF the Technicals file is missing: slides 4 and 5 are not inserted and the run lists it (TREE R1.4, A2b).
 
 How it differs from the COM version (PowerPoint for Mac's AppleScript has no InsertFromFile):
   - each Technicals slide is copied and pasted after slide 3 ("copy object" / "paste object"). Like
@@ -170,7 +170,7 @@ def main():
         else:
             tech = os.path.abspath(a.tech)
     else:
-        note.append('Technicals file not given: slides 4 and 5 not inserted (TK, TREE A2b step 8)')
+        note.append('Technicals file not given: slides 4 and 5 not inserted (TK, TREE R1.4)')
 
     os.makedirs(STAGE, exist_ok=True)
     stage = tempfile.mkdtemp(prefix=stem + ' ', dir=STAGE)   # a folder of its own: two runs never collide

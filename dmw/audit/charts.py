@@ -1,6 +1,6 @@
 """DMW charts for one market date, TREE A2c designs (first written for the 10 Dec 2026 audit edition).
-Same drawing as dmw/audit/2026-12-09-charts-v2.py, but every input is read from the repo market
-CSVs (dmw/data/market) up to the market date, and sector short names from dmw/data/sector_short_names.csv (Mapping.xlsx appendix copy).
+Every input is read from the repo market CSVs (dmw/data/market) up to the market date; sector names are the
+slide 3 table names (Tadawul's names with the two H5.3 short forms; Saad, 11 Dec 2026, C5).
 Usage: python dmw/audit/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul

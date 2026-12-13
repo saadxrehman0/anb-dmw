@@ -15,11 +15,13 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 3. Global US session: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,
    plus US index values -> global-bullet-ledes.csv (part US) and global-bullet-values.csv, same columns as 2026-12-09.
    Asia is NOT read now (9:30 stage).
-4. Calendars (L): Tadawul issuer calendars Main + Nomu, Argaam, Investing.com economic calendar -> calendar-extract.json.
+4. Calendars (L): Tadawul issuer calendars Main + Nomu, Argaam, Investing.com economic calendar (US; and KSA option),
+   GASTAT statistical release calendar and the IMF advance release calendar for Saudi Arabia (TREE L3.2) ->
+   calendar-extract.json.
 5. Company list (K7): python3 dmw/data/update_companies.py with the Key Constituents read, as its usage says.
 
-If a page will not open: retry once, then write the missing part as TK (leave its extract out) and add a line to
-{work}/log.txt starting "MISSING". Stop at {until} whatever is left. Do not build decks; the run does that.
+A missing part stays TK (leave its extract out) and gets a line in {work}/log.txt starting "MISSING".
+Stop at {until} whatever is left. Do not build decks; the run does that.
 Finish with one line: what was saved, what is missing.
 A page that will not open: try again each minute, 3 tries in all; still failing, skip that source and print
 one line "ALERT <source> would not open, skipped" (TREE R3.3).

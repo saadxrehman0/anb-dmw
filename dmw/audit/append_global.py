@@ -7,7 +7,7 @@ Reads the saved extracts in dmw/audit/data/<market date>/ (whichever exist):
   yahoo-extract.json            dmw/readers/yahoo_pull.py (yfinance, Mac or office PC: run.sh --live)
   bloomberg-extract.json        dmw/readers/bloomberg_excel.py (Saad's Bloomberg Excel)
   fred-sofr-extract.json        FRED SOFR90DAYAVG / SOFR180DAYAVG
-  sites-extract.json            exchange sites read in the built-in browser: {"rows": {"MSM": {"symbol", "close",
+  sites-extract.json            exchange sites read in Claude in Chrome on the Mac (TREE R3): {"rows": {"MSM": {"symbol", "close",
                                 "prev", "date"}, ...}} (msx.om, bahrainbourse.com, Investing.com for MASI)
   yahoo-regional-extract.json   older hand-saved reads in the same shape as sites-extract.json
   yahoo-us-msci-commod-extract.json  older yfinance series {ticker: {date: close}} (S&P 500, Nasdaq only)
@@ -21,7 +21,8 @@ Rules:
   A value with no previous close to test is not written; it is listed.
 - Each value goes on its own close date (a Sunday edition's Kuwait row is Thursday's, Dubai's Friday's).
 - Never overwrite (Saad, 10 Dec 2026 9:13 PM PKT): a new date adds a row; an existing date gets only its EMPTY
-  cells filled. A filled cell with a different value stops the run before anything is written (message Saad).
+  cells filled. A filled cell with a different value is kept, the rest is written, and the difference is printed
+  as an ALERT line for the chat (Saad's card, 10 Dec 2026 11:25 PM PKT).
   The same value again is a no-op. Rows stay in date order.
 """
 import csv, json, os, struct, sys, datetime as dt
