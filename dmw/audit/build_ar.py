@@ -75,9 +75,13 @@ for en, v in E.items():
     A[a] = 'TK'; LOG.append((a, 'TK', f'words (EN: {v[:60]}): no Arabic source or rule covers this slot'))
 # AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
 # position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
-DA = json.load(open(A_ + 'detailed-daily-ar-extract.json'))
+_daf = A_ + 'detailed-daily-ar-extract.json'
+DA = json.load(open(_daf)) if os.path.exists(_daf) else {'date': 'not read', 'gainers': [], 'losers': [], 'value': [], 'volume': []}
 DA_OK = DA['date'] == M.strftime('%Y/%m/%d')       # E1 market date check; TK + ALERT, never a crash (audit B-07)
 if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}: Arabic company names TK (E1)")
+if not DA_OK:                                       # missing or stale: every AR name cell TK, the rest of the page builds
+    for _r in list(range(4, 9)) + list(range(12, 17)) + list(range(20, 25)) + list(range(28, 33)):
+        A[f'ar.s3.tasi.r{_r}c4.0'] = 'TK'
 DE = json.load(open(A_ + 'detailed-daily-extract.json'))
 for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
     for i, (name, close, ch) in enumerate(DA[key]):
@@ -90,13 +94,13 @@ for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value
             A[a] = 'TK'; LOG.append((a, 'TK', f'Arabic Detailed Daily {key} #{i+1} ({name}) does not tie to EN row'))
 # AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
 # names as printed, matched to the EN row by index code.
-SA = json.load(open(A_ + 'indices-performance-ar-names.json'))
+SA = json.load(open(A_ + 'indices-performance-ar-names.json')) if os.path.exists(A_ + 'indices-performance-ar-names.json') else {}   # not read: AR sector names TK
 SE = json.load(open(A_ + 'indices-performance-extract.json'))
 code = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1): k for k, t in SE.items()}
 code.update({'Consumer Discretionary': 'TRLI', 'Consumer Staples': 'TFSI'})   # EN short names (build.py SHORT)
 for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
     n = E.get(f's3.tasi.r{r}c0.0'); a = f'ar.s3.tasi.r{r}c10.0'
-    if n and n != 'TK' and n in code:
+    if n and n != 'TK' and n in code and code[n] in SA:
         A[a] = SA[code[n]]; LOG.append((a, A[a], f'Indices Performance (Arabic site), {code[n]} = EN "{n}"'))
 # Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
 # Arabic, saved in calendar-extract.json (company_ar), same row order as the EN build.
@@ -111,7 +115,7 @@ for rid, r in zip(ev_ids, CX['event']):
 # sector); names companies.csv Long Name - Arabic + ticker, sector Tadawul Arabic name; wording = the
 # history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py).
 _tbp = os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')
-if os.path.exists(_tbp):                           # the EN build writes it only when the EN bullet is filled
+if os.path.exists(_tbp) and SA:                    # the EN build writes it only when the EN bullet is filled; AR sector names needed
     TB = json.load(open(_tbp))
     COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
     TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
