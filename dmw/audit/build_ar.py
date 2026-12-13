@@ -78,7 +78,7 @@ for en, v in E.items():
 _daf = A_ + 'detailed-daily-ar-extract.json'
 DA = json.load(open(_daf)) if os.path.exists(_daf) else {'date': 'not read', 'gainers': [], 'losers': [], 'value': [], 'volume': []}
 DA_OK = DA['date'] == M.strftime('%Y/%m/%d')       # E1 market date check; TK + ALERT, never a crash (audit B-07)
-if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}: Arabic company names TK (E1)")
+if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}: Arabic company names taken from companies.csv instead (E1)")
 if not DA_OK:                                       # missing or stale: every AR name cell TK, the rest of the page builds
     for _r in list(range(4, 9)) + list(range(12, 17)) + list(range(20, 25)) + list(range(28, 33)):
         A[f'ar.s3.tasi.r{_r}c4.0'] = 'TK'

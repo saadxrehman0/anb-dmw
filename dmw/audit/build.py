@@ -369,8 +369,8 @@ def xsec(lc, cols, row0):
         r = row0 + j; shown = E.get(f's3.tasi.r{r}c1.0')
         hit = [3 + i for i in range(5) if XW is not None and isinstance(xv(f'{cols[0]}{3 + i}'), (int, float))
                and num(xv(f'{cols[0]}{3 + i}'), 1) == shown]
-        if shown in (None, 'TK') or XW is None:
-            continue
+        if shown in (None, 'TK') or XW is None or (MON_SKIP and MON_SKIP(f's3.tasi.r{r}c3.0')):
+            continue   # Monday: sector P/E waits for Monday's Excel by rule, no alert
         if len(hit) != 1:
             alert(f"sector P/E for {E.get(f's3.tasi.r{r}c0.0')} TK: no single Excel row in {lc}3-{lc}7 with Index Level {shown}")
             continue
