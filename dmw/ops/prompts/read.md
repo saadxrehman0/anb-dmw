@@ -10,6 +10,9 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
    and AR names), full close list -> detailed-daily-extract.json, detailed-daily-ar-extract.json,
    nomu-detailed-daily-sme.txt, indices-performance-extract.json, indices-performance-ar-names.json,
    detailed-daily-close-extract.csv.
+   Also open Daily Financial Indicators EN (Reports-v2/DailyFinancialIndicators_en.html) and save only its report date
+   -> daily-financial-indicators-extract.json {"source": "<url, time read>", "date": "YYYY/MM/DD"} (TREE E1 market
+   date check: both reports must carry the market date).
 2. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->
    sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.sh --live; skip them.
 3. Global US session: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,

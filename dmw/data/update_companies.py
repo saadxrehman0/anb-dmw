@@ -43,7 +43,8 @@ if len(log) > 20:
 if not dry:
     rows.sort(key=lambda r: r['Code'])
     with open(CO, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, head, lineterminator='\n')   # the file's own line endings; w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, head, lineterminator='\n')   # the file's own line endings (LF)
+        w.writeheader(); w.writerows(rows)
     with open(HI, 'a', newline='', encoding='utf-8') as f:
         csv.writer(f, lineterminator='\r\n').writerows(log)
 print(f"{'DRY RUN: ' if dry else ''}{len(log)} changes; {len(X['rows'])} codes on the page")
