@@ -53,9 +53,11 @@ button{font:inherit;padding:10px 18px;border:0;border-radius:8px;background:#142
 pre{background:#f3f5f9;padding:10px;border-radius:8px;white-space:pre-wrap;font-size:13px}</style>
 <h1>DMW control, {date}</h1><p>Nothing is built for this edition yet. Press <b>Tadawul Data</b> to read Tadawul and make
 the first EN and AR decks. The page opens by itself when the build is done.</p>
-<p><button id="go">Tadawul Data</button> <span id="msg"></span></p><pre id="log">{log}</pre>
+<p><button id="go">Tadawul Data</button> <button id="bd">Build from saved reads</button> <span id="msg"></span></p>
+<p style="font-size:14px;color:#5b6477">Build from saved reads makes the page and decks from what is already read for this edition (about 30 seconds, no page reading).</p><pre id="log">{log}</pre>
 <script>
-go.onclick=async()=>{go.disabled=true;const r=await fetch('/api/run/tasi',{method:'POST'});msg.textContent=(await r.json()).msg};
+const run=async k=>{go.disabled=bd.disabled=true;const r=await fetch('/api/run/'+k,{method:'POST'});msg.textContent=(await r.json()).msg;if(!r.ok)go.disabled=bd.disabled=false};
+go.onclick=()=>run('tasi');bd.onclick=()=>run('build');
 setInterval(async()=>{const s=await (await fetch('/api/state')).json();if(s.built)location.reload();
  log.textContent=(await (await fetch('/api/log')).json()).lines.join('\\n')},3000);
 </script>"""
@@ -91,13 +93,21 @@ class H(BaseHTTPRequestHandler):
         if self.headers.get('Origin') not in (None, f'http://127.0.0.1:{a.port}', f'http://localhost:{a.port}'):
             return self.send(403, {'msg': 'only this page can start a job'})   # no other web page can press a button
         k = p.rsplit('/', 1)[1]
+        if k == 'build':                                                   # no reading: page + decks from saved reads
+            r = sections.running(WORK)
+            if r:
+                return self.send(409, {'msg': f'{sections.NAME.get(r["section"], r["section"])} is running (since {r["started"]}); press again when it is done'})
+            job = subprocess.Popen([sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--only', 'decks_now'], cwd=REPO,
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+            sections.lock(WORK, 'build', job.pid); threading.Thread(target=job.wait, daemon=True).start()
+            return self.send(202, {'msg': 'Build from saved reads started'})
         if k not in sections.NAME:
             return self.send(404, {'msg': f'no section {k}'})
         if k not in sections.WIRED:
             return self.send(501, {'msg': f'{sections.NAME[k]} is not wired to the run yet'})
         r = sections.running(WORK)
         if r:
-            return self.send(409, {'msg': f'{sections.NAME[r["section"]]} is running (since {r["started"]}); press again when it is done'})
+            return self.send(409, {'msg': f'{sections.NAME.get(r["section"], "A build")} is running (since {r["started"]}); press again when it is done'})
         job = subprocess.Popen([sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--section', k], cwd=REPO,
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
         sections.lock(WORK, k, job.pid)                                    # at once, so a second press is refused
