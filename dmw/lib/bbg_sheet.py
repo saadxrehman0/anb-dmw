@@ -3,12 +3,17 @@
 Two shapes come in (Saad, 13 Dec 2026, card "Map the team workbook"):
   - Saad's one-sheet Terminal export (9 Dec 2026): the layout starts at A1 of the only sheet.
   - The team's full workbook "DMW - Data.xlsx" (26 sheets, team DMW folder): the same layout sits on one sheet
-    (DMU) at another column/row.
+    (PPT-ENG on 11 Dec 2026: title at D107, 32/32 labels match) at another column/row.
 locate() searches every sheet for the "International Markets" title (A33 on 9 Dec) and returns a view whose cell
 names are the 9 Dec ones, so the readers keep one set of cell names. The label check in bloomberg_excel.py still runs
 on that view: if any label differs, the read stops (exit 2) as before.
 """
 import openpyxl
+try:   # the team workbook carries one 227-megapixel picture; Pillow's default guard (179 MP) stops openpyxl loading it.
+    from PIL import Image  # raise the guard to 300 MP for these reads only; anything bigger still stops.
+    Image.MAX_IMAGE_PIXELS = max(Image.MAX_IMAGE_PIXELS or 0, 300_000_000)
+except ImportError:
+    pass
 from openpyxl.utils import column_index_from_string, get_column_letter
 
 ANCHOR = ('A', 33, 'International Markets')
