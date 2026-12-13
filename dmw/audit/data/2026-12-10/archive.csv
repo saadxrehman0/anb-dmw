@@ -1222,103 +1222,10 @@ news-items.csv,news-items.csv,news-items.csv,,Corporate.ar,حصلت الشركة
 news-items.csv,news-items.csv,news-items.csv,,Corporate.url,https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99720&anCat=1&cs=2360&locale=en
 nomu-detailed-daily-sme.txt,"DetailedDailySme_en.html, Market Date 2026/12/10, Market Summary NomuC (read 10 Dec 2026 ~7:00 PM PKT, built-in browser, office PC)",DetailedDailySme_en.html,7:00 PM PKT,line 1,"Open 21,329.01 High 21,486.31 Low 21,325.90 Close 21,432.84 Change 102.22 % Change 0.48 %"
 nomu-detailed-daily-sme.txt,"DetailedDailySme_en.html, Market Date 2026/12/10, Market Summary NomuC (read 10 Dec 2026 ~7:00 PM PKT, built-in browser, office PC)",DetailedDailySme_en.html,7:00 PM PKT,line 2,"Companies Traded 92 Volume Traded 2,418,921 Value Traded (SAR) 14,278,523.06 No. of Trades 3,342 Market Cap (SAR) 33,351,015,090.13"
-sites-extract-1210-pass.json,"Investing.com MASI historical data, Mac 2026-12-12 ~21:40 PKT (pass 1)",,21:40 PKT,rows.MASI.symbol,investing.com/indices/masi-historical-data
-sites-extract-1210-pass.json,"Investing.com MASI historical data, Mac 2026-12-12 ~21:40 PKT (pass 1)",,21:40 PKT,rows.MASI.close,16664.13
-sites-extract-1210-pass.json,"Investing.com MASI historical data, Mac 2026-12-12 ~21:40 PKT (pass 1)",,21:40 PKT,rows.MASI.prev,16683.95
-sites-extract-1210-pass.json,"Investing.com MASI historical data, Mac 2026-12-12 ~21:40 PKT (pass 1)",,21:40 PKT,rows.MASI.date,2026-12-10
 sites-extract.json,"Investing.com World Indices page, Chrome on Saad's Mac, 2026-12-12 ~21:34 PKT (dated 11/12; change -478.17)",,21:34 PKT,rows.MASI.symbol,investing.com world indices (MASI)
 sites-extract.json,"Investing.com World Indices page, Chrome on Saad's Mac, 2026-12-12 ~21:34 PKT (dated 11/12; change -478.17)",,21:34 PKT,rows.MASI.close,16185.95
 sites-extract.json,"Investing.com World Indices page, Chrome on Saad's Mac, 2026-12-12 ~21:34 PKT (dated 11/12; change -478.17)",,21:34 PKT,rows.MASI.prev,16664.12
 sites-extract.json,"Investing.com World Indices page, Chrome on Saad's Mac, 2026-12-12 ~21:34 PKT (dated 11/12; change -478.17)",,21:34 PKT,rows.MASI.date,2026-12-11
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,market_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.column,S&P 500
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.ticker,^GSPC
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.close,7046.57
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.yahoo_prev,7258.07
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.S&P 500.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.column,Nasdaq
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.ticker,^IXIC
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.close,23334.34
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.yahoo_prev,24063.38
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nasdaq.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.column,Dow Jones
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.ticker,^DJI
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.close,49148.59
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.yahoo_prev,50735.17
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Dow Jones.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.column,FTSE 100
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.ticker,^FTSE
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.close,10877.3
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.yahoo_prev,10978.2
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.FTSE 100.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.column,STOXX 600
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.ticker,^STOXX
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.close,647.81
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.yahoo_prev,656.02
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.STOXX 600.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.column,DAX
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.ticker,^GDAXI
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.close,25605.05
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.yahoo_prev,25975.26
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.DAX.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.column,Nikkei 225
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.ticker,^N225
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.close,59814.04
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.yahoo_prev,59354.99
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Nikkei 225.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.column,Shanghai Comp
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.ticker,000001.SS
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.close,3652.71
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.yahoo_prev,3635.07
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Shanghai Comp.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.csv,Global indices
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.column,Hang Seng
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.ticker,^HSI
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.close,22424.43
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.yahoo_prev,22443.29
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.close_date,2026-12-10
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.status,OK
-yahoo-extract-1210-pass.json,"Yahoo chart API daily bars range=10d, Saad's Mac, 2026-12-12 ~21:40 PKT; Thursday 10 Dec closes (pass 1 of 2 for the 13 Dec edition)",,21:40 PKT,rows.Hang Seng.note,"Yahoo chart API daily bars (range=10d), Mac 2026-12-12 ~21:40 PKT"
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.csv,Global indices
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.column,Dow Jones
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.ticker,^DJI
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.close,50735.17
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.yahoo_prev,50738.8
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.close_date,2026-12-09
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.status,OK
-yahoo-extract-dow-2026-12-09-pass.json,Dow pass 2026-12-09,,,rows.Dow Jones.note,"Yahoo chart API daily bars range=10d, Mac 12 Dec"
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.csv,Global indices
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.column,Dow Jones
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.ticker,^DJI
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.close,49148.59
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.yahoo_prev,50735.17
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.close_date,2026-12-10
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.status,OK
-yahoo-extract-dow-2026-12-10-pass.json,Dow pass 2026-12-10,,,rows.Dow Jones.note,"Yahoo chart API daily bars range=10d, Mac 12 Dec"
 yahoo-extract.json,"Saad's Mac, yfinance history_metadata (regularMarketPrice / chartPreviousClose), read 2026-12-12 21:34 PKT",,21:34 PKT,market_date,2026-12-11
 yahoo-extract.json,"Saad's Mac, yfinance history_metadata (regularMarketPrice / chartPreviousClose), read 2026-12-12 21:34 PKT",,21:34 PKT,rows.S&P 500.csv,Global indices
 yahoo-extract.json,"Saad's Mac, yfinance history_metadata (regularMarketPrice / chartPreviousClose), read 2026-12-12 21:34 PKT",,21:34 PKT,rows.S&P 500.column,S&P 500

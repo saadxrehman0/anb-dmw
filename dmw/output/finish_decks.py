@@ -1,10 +1,11 @@
-"""Office PC step after pptx_fill.py (TREE R1.4, A2b step 7, U2; Saad 10 Dec 2026: PowerPoint is on the office PC).
+"""Office PC BACKUP finish after pptx_fill.py (TREE R1.4, A2b: the Mac finishes with finish_decks_mac.py; the PC
+only if the Mac fails, Saad 10 Dec 2026 10:04 PM PKT).
 Drives PowerPoint itself (so the deck fonts render exactly) to:
   1. insert the Technicals slides (4 and 5) unchanged from Saad's Technicals PPT after slide 3,
   2. save the finished deck (.pptx) and a PDF beside it.
-IF the Technicals file is missing: slides 4 and 5 are not inserted and the run lists it (TREE A2b step 8).
-Windows only (PowerPoint COM via pywin32: pip install --user pywin32). NOT YET RUN on the office PC: first
-run = its test.
+IF the Technicals file is missing: slides 4 and 5 are not inserted and the run lists it (TREE R1.4, A2b).
+Windows only (PowerPoint COM via pywin32: pip install --user pywin32). Tested on the office PC
+10 Dec 2026 (Technicals slides 4-5, 5-page PDFs).
 Usage: python dmw/output/finish_decks.py <built deck.pptx> <technicals.pptx or -> <out dir> [--tech-slides 4-5]
   e.g. python dmw/output/finish_decks.py out/en.pptx dmw/audit/data/2026-12-10/dmw-technicals-en.pptx out"""
 import argparse, os, sys
@@ -37,7 +38,7 @@ try:
             p.Slides.InsertFromFile(os.path.abspath(a.tech), 3, lo, hi)
             note.append(f'Technicals slides {lo}-{hi} inserted as slides 4-5')
     else:
-        note.append('Technicals file not given: slides 4 and 5 not inserted (TK, TREE A2b step 8)')
+        note.append('Technicals file not given: slides 4 and 5 not inserted (TK, TREE R1.4)')
     pptx = os.path.join(out, stem + '.pptx'); pdf = os.path.join(out, stem + '.pdf')
     p.SaveAs(pptx)
     p.SaveAs(pdf, 32)                                    # 32 = ppSaveAsPDF

@@ -4,9 +4,9 @@ dmw/templates/DMW Template v2 - AR.pptx by pptx_to_sheet.py) beside the EN pages
 of the filled EN artifact, with an EN | AR | Both switch, and fills the AR slots.
 Rule: an AR slot takes the value of its EN twin slot (same figure, same TREE rule; K2: every
 Arabic figure equals the English), with the AR template's own unit words where the template
-shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Any slot holding words (names, bullets,
-dates, calendar text, sources, chart labels) is TK: TREE has no Arabic wording rule yet
-(TREE "Not branches": Arabic rules live in style files not yet in the repo).
+shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Words follow TREE's Arabic deck rule ("Not branches",
+E1.4; Saad, 10 Dec 2026): names and sectors from Tadawul's Arabic pages, bullets and calendar wording from
+dmw/lib/tasi_bullet.py, global_bullet.py and ar_calendar.py. A word slot no rule covers stays TK.
 Usage: python dmw/audit/build_ar.py <EN filled index.html> <out index.html> <charts dir> <edition date> <market date>"""
 import sys, re, json, csv, os
 sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
@@ -89,7 +89,7 @@ for en, v in E.items():
         LOG.append((a, A[a], f'= EN {en} ({v}); unit words from the AR template sample "{spec[a]["sample"]}"')); continue
     if NUM.match(v):
         A[a] = v; LOG.append((a, v, f'= EN {en} (K2: Arabic figure equals English)')); continue
-    A[a] = 'TK'; LOG.append((a, 'TK', f'words (EN: {v[:60]}): no Arabic wording rule in TREE'))
+    A[a] = 'TK'; LOG.append((a, 'TK', f'words (EN: {v[:60]}): no Arabic source or rule covers this slot'))
 # AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
 # position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
 DA = json.load(open(A_ + 'detailed-daily-ar-extract.json'))
@@ -205,7 +205,7 @@ open(OUT, 'w').write(h)
 last = {}
 for x in LOG: last[x[0]] = x
 LOG = list(last.values())
-L = [f'# {TITLE} edition: AR fill log', '', 'AR slot = EN twin value (K2). Words are TK: TREE has no Arabic wording rule yet.', '', '| AR slot | Value | Rule |', '|---|---|---|']
+L = [f'# {TITLE} edition: AR fill log', '', 'AR slot = EN twin value (K2). Words from the Arabic deck rule; TK where no rule covers the slot.', '', '| AR slot | Value | Rule |', '|---|---|---|']
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
 open(f'dmw/audit/{ED}/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
 tk = sum(1 for k, v in A.items() if v == 'TK')

@@ -15,8 +15,9 @@ calendars, chart drawings. Slots showing "TK" are skipped and listed.
 import sys, re, json, csv, calendar, datetime as dt, statistics as st
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 D = dt.date
-art = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/dmw-artifact/index.html'
-M = D.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else D(2026, 12, 8)
+if len(sys.argv) < 3: sys.exit('usage: check_slots.py <index.html> <market date> [<edition date>]')
+art = sys.argv[1]
+M = D.fromisoformat(sys.argv[2])
 html = open(art).read()
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', html, re.S).group(1))
 exp = {}

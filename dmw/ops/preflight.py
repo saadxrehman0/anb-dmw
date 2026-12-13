@@ -1,8 +1,8 @@
 """Machine check before a DMW run (Saad, 10 Dec 2026: a tested flow for each machine so the run never hits a blocker).
 Each check prints PASS / FAIL with the fix; exit 1 on any FAIL. Run it on each machine after every setup change and
 once each morning before the run (RUNBOOK-mac.md, RUNBOOK-windows.md).
-Roles (TREE A2b): mac  = Saad's Mac: reads, builds, pushes the decks (from 9:10)
-                  pc   = office PC: pulls, finishes in PowerPoint (slides 4-5, PDFs, Desktop copies)
+Roles (TREE A2b): mac  = Saad's Mac: the whole run from 7:15 (reads, builds, PowerPoint for Mac, Desktop copies, push)
+                  pc   = office PC: pulls the finals at 10:15; backup finish in PowerPoint only if the Mac fails
 Usage: python3 dmw/ops/preflight.py mac|pc [--build]   (--build also rebuilds the 10 Dec audit edition end to end)"""
 import importlib, os, platform, shutil, subprocess, sys, tempfile
 
