@@ -19,4 +19,4 @@ Final published DMW decks (EN and AR PPTX only), editions 15 Jul 2026 to 10 Dec 
 - Raw judge transcripts and the old review pages are not on main. They are kept under the git tag archive/claude/project-thread-0qefb2.
 
 No PDFs and no other team files are stored here. The daily run has no access to the work drive.
-Not signed off yet: waiting on Saad's 5-date spot check.
+Signed off by Saad as it is, without the 5-date spot check (13 Dec 2026, audit C-21).

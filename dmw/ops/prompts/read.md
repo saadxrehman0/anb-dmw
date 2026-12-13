@@ -15,6 +15,9 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
    Also open Daily Financial Indicators EN (Reports-v2/DailyFinancialIndicators_en.html) and save only its report date
    -> daily-financial-indicators-extract.json {"source": "<url, time read>", "date": "YYYY/MM/DD"} (TREE E1 market
    date check: both reports must carry the market date).
+   Also open the market summary page (main-market-watch/marketsummary?locale=en) and save only the TASI tile's close
+   -> market-summary-extract.json {"source": "<url, time read>", "tasi_close": "<as printed>"} (TREE E1.3: a
+   cross-check of the Detailed Daily close, nothing else is taken from that page).
 2. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->
    sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.sh --live; skip them.
 3. Global US session: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,

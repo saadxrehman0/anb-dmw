@@ -869,3 +869,24 @@ biggest up and down move has no rule: the bullet is TK.
 - 13 Dec 2026, audit fixes settled from the history DB (Saad, 13 Dec 9:08 AM PKT "make all the fixes"): Arabic results names use Long Name - Arabic (history 542 of 604 rows; was Short Name, audit C-20). The results-day test and results.py share one I1 filter (Main Market, no REIT or fund, filed by the cut-off; audit B-09, B-10); results.py's cut-off is the last sweep, not the time of the call (B-11).
 
 - 13 Dec 2026, audit text fixes (Saad, 13 Dec 9:08 AM PKT "make all the fixes"); each stale line now follows the later dated call already in this log: C-02 J1, J2, K times = the A2b last sweep (10:15 / 10:30) and finals; C-03 A2b fixed action 3, E1 and B2 follow R3.3 (3 tries a minute apart; 11 Dec 12:11 AM); C-04 the Asia lede is read once at 9:30, the F2 retry is for the US lede (10 Dec 10:34 PM); C-06 SOURCES.csv and docstrings say Claude in Chrome on the Mac (11 Dec 12:20 AM); C-07 E1.3 and B4.4 say sector 1D and YTD come from the CSVs (11 Dec 12:11 AM); C-08 A2.4: Yahoo and site rows take their SOURCES.csv source, the Excel cross-checks (10 Dec 09:10); C-09 rates Last Close at 2 decimals (history DB 424 of 424); C-10 I2.3 cites B4.4; C-11 G1 review 9:30; C-12 the Mac runs everything, the office PC pulls (10 Dec 10:04 PM); C-13 read.md reads the L3.2 Saudi calendars; C-18 SAMA and GASTAT data arrive through approved news sources (12 Dec); C-19 the paid press release test is in the triage order.
+
+- 13 Dec 2026, Saad's calls on the audit (Doc "Audit fixes: calls only Saad can make", 9:56 AM PKT):
+  - Effort (C-01, B-05, T-01): every stage at medium (R2.1; dmw_run.py passes --effort medium and refuses any other model or effort). Replaces low.
+  - News (C-05): build.py's news-items.csv path is removed; items.csv, rank.py and insert_news.py are the only news path.
+  - Calendars (C-14): no 9 PM evening stage; Argaam is read at 7:15 with the other calendars (A2b, L1).
+  - yfinance (C-15): kept, written into R3.5 as the one exception to page reads.
+  - Market summary page (C-16, C-07): kept only as a cross-check of the TASI close (E1.3); a difference is a message.
+  - History DB (C-21): signed off as it is, no 5-date spot check.
+  - TASI valuation (D-02): 3 Dec 1Y and 2Y swapped back (13.6548 / 13.0611). 8 Dec to be added from Saad's Bloomberg Excel for that day (the repo has only the 9 Dec Excel).
+  - D-03 stale rate columns: left. L-16 old archive files: kept.
+  - Corporate room (T-02): 1,300 characters on slide 1; 5,400 on slide 2 less 115 per calendar row; results day: slide 1 Corporate goes to the Results table (13 rows), 160 characters of slide 2 per extra results row (rank.py). Peaks unchanged on 15 Jul-10 Dec finals.
+  - Bullet length and forms (T-03): WRITERS.md as built from Saad's 8 Dec marks (Corporate 36-93 words, EN opens Long Name + ticker, fixed source tags).
+  - Reuters copies (T-04): removed; a Reuters lede that will not open is TK (F2.2).
+  - ANB in results order (T-05): with the rest (I4).
+  - Zawya time zone (T-07): compare 5 Zawya items with the same Argaam items, report the offset, then Saad decides.
+  - Tolerances (T-08): written into B4.9 as coded.
+  - One sweep at a time (T-10): kept (A2b).
+  - Sector 1D tie check (T-11): computed 1D at 2 dp must equal Tadawul's printed %; a miss is a message, not a stop (E1.3; build.py).
+  - TASI chart right axis 0 to 20 SAR bn (T-12): kept (A2c.1).
+  - Heartbeat (T-13): built: dmw_run.py heartbeat + one self-restart after a crash; dmw/ops/watchdog.py (launchd every 5 minutes) restarts a stopped run once, then alerts.
+  - T-06 sales email forms come from Saad's 234 past emails (10 Dec 10:20 PM PKT, G: submissions folder); T-09 more than 20 company changes in one update stops it and messages Saad (10 Dec).

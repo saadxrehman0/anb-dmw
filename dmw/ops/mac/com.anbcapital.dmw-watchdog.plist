@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- DMW run watchdog (TREE A2b fixed action 4): every 5 minutes; watchdog.py acts only on a run day with a stopped heartbeat. Installed by dmw/ops/mac/install.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.anbcapital.dmw-watchdog</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string><string>-lc</string>
+    <string>cd "$HOME/anb-capital" &amp;&amp; python3 dmw/ops/watchdog.py</string>
+  </array>
+  <key>StartInterval</key><integer>300</integer>
+  <key>StandardOutPath</key><string>__HOME__/dmw-work/watchdog.log</string>
+  <key>StandardErrorPath</key><string>__HOME__/dmw-work/watchdog.log</string>
+</dict>
+</plist>

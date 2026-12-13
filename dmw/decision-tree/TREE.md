@@ -143,8 +143,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    PPT, in the 10:00 copy (A2b).
 
 ### R2. Model and effort for every stage
-1. Every stage is pinned in code to Opus 5.5 (claude-opus-5-5) at low effort.
-2. A stage moves to Opus medium only after Saad approves that stage by name.
+1. Every stage is pinned in code to Opus 5.5 (claude-opus-5-5) at medium effort (Saad,
+   13 Dec 2026; dmw_run.py passes --effort medium).
+2. A stage moves to another effort only after Saad approves that stage by name.
 3. Fable is never used.
 4. Each stage logs its model and effort.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
@@ -163,6 +164,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
    saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
    read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
+   One exception (Saad, 13 Dec 2026): the Yahoo rows in SOURCES.csv are pulled by yfinance in
+   run.sh --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
 
 ---
 
@@ -274,10 +277,7 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/audit/charts.py.
 - Arabic deck: the same three charts with Arabic labels.
 
 ### A2b. Schedule and Desktop copies
-Evening before:
-- The calendar stage saves Argaam's calendar for the coming days.
-
-Morning:
+Morning (no evening stage: every calendar, Argaam included, is read at 7:15 (L1); Saad, 13 Dec 2026):
 1. 7:15 AM PKT: the scheduler starts the run on its own on Saad's Mac (Saad, 10 Dec 2026 10:34 PM
    PKT; on from 7:00; reaches Tadawul
    through the home VPN). Nothing needs Saad before 9:30. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
@@ -351,6 +351,8 @@ Fixed actions:
    out on time (Saad, 11 Dec 2026 12:11 AM PKT).
 4. A stage crashes or the Mac sleeps: heartbeat every 5 minutes, one automatic restart. Still
    down: message Saad at once; other sections carry on.
+   Code: dmw_run.py writes the heartbeat and restarts itself once after a crash;
+   dmw/ops/watchdog.py (launchd, every 5 minutes) restarts a run whose heartbeat stopped, once.
 5. Any change after the final checks: the run redoes the PDFs and the sales email from the
    final PPT.
 
@@ -484,6 +486,14 @@ Cut: the run does not do this.
 8. Source lines (Saad, 9 Dec 2026): every "Source:" line names only the sources the rows above it
    were actually taken from that day, never a fixed list. Example, 9 Dec 2026 Event Calendar: both
    rows came from Tadawul's calendars, so "Source: Tadawul".
+9. Tolerances for the checks (Saad, 13 Dec 2026; already in the code):
+   - A previous close from Yahoo or an exchange site matches the CSV within 0.06
+     (append_global.py).
+   - A previous close from the Bloomberg Excel or FRED matches within 1 part in 100,000.
+   - Tadawul closes and Prev. Close match the CSV within 0.005 (append.py); a sector close within
+     0.006 (build.py).
+   - A filing's printed % change matches the % worked out from its own figures within 0.1 point
+     (results.py).
 
 ### B5. News that already ran
 - At launch the archive is seeded from the history database's last edition.
@@ -702,10 +712,10 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
    sector, market P/E and P/B.
 3. Market summary page:
    saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en
-   - One page shows all 29 index tiles with Tadawul's own % change. Sector 1D and YTD are not
-     copied from it: they are worked out from the sector CSVs (below; Saad, 11 Dec 2026 12:11 AM PKT).
-   - The run uses the 22 sector tiles and skips 7: TASI, TASI50, Large, Medium and Small Cap,
-     IPO, MSCI Tadawul 30. "Household & Personal Products Index" is the Household sector.
+   - Used only to cross-check the TASI close (Saad, 13 Dec 2026): the run saves the TASI tile's
+     close and compares it with the Detailed Daily close. A difference over 0.005 is a message to
+     Saad, not a stop; the Detailed Daily figure stays. Nothing else is copied from this page:
+     sector 1D and YTD come from the sector CSVs (below; Saad, 11 Dec 2026 12:11 AM PKT).
    - Read from 7:15 PKT, before the Riyadh open (12:00 PKT), so it still shows the previous
      session.
    - Sector tables (Top Performers and Top Laggards, Sectors): Tadawul's Indices Performance
@@ -829,11 +839,8 @@ Sector:
    PKT (A2b); Morning Bid reaches Gmail at about 11:00 AM and 4:30 PM PKT, after the read
    (Saad, 10 Dec 2026 10:37 PM PKT). The lede is
    copied word for word and saved with dmw/readers/save_extract.py.
-2. IF none: the news Doc notes it (no message), then use a Reuters-credited copy (gvwire.com, virginiabusiness.com
-   first), with the lede copied word for word and compared with the Reuters text (the Asia
-   sentence then takes the house form below). It is still Reuters text,
-   credited "(Reuters)".
-3. IF none: TK.
+2. IF none: TK. No copies on other sites are used (Saad, 13 Dec 2026: the gvwire.com and
+   virginiabusiness.com fallbacks are removed).
 - A TK US lede gets one retry at the next set of decks. The Asia lede is read once at 9:30 and
   never re-read (A2b; Saad, 10 Dec 2026 10:34 PM PKT).
 
@@ -1120,8 +1127,8 @@ Cut: the run does not do this.
 ## L. Calendars (built 7:15 to 7:35, A2b)
 
 ### L1. Which dates the calendars cover
-- The Argaam calendar is saved at 9 PM PKT the night before each run day (Thursday night for
-  Sunday). IF it is missing at 7:15: the run fetches it then.
+- The Argaam calendar is read at 7:15 PKT on the run day with the other calendars (Saad,
+  13 Dec 2026; replaces the 9 PM save the night before).
 - The run builds both calendars itself from scratch, never from a team file.
 1. Each calendar shows the edition day only.
 2. IF the edition day has no items: the next day that has items, with its real date. Never a

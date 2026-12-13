@@ -10,7 +10,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
 import timeline, run_day, results_rules                                   # noqa: E402
 PKT = dt.timezone(dt.timedelta(hours=5))
-MODEL = 'claude-opus-5-5'                                                 # project rule: Opus 5.5, medium effort
+MODEL, EFFORT = 'claude-opus-5-5', 'medium'                              # TREE R2.1 (Saad, 13 Dec 2026: every stage medium)
+APPROVED = {('claude-opus-5-5', 'medium')}                                # R2.5: anything else is refused
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--edition'); ap.add_argument('--from', dest='frm'); ap.add_argument('--only')
@@ -45,6 +46,21 @@ def alert(s):
                         '-e', 'end run', s[:180]], check=False, capture_output=True)   # text passed as data, any quotes
 
 
+STEP = {'now': 'read'}
+
+
+def heartbeat():
+    """A2b fixed action 4: every 5 minutes write ~/dmw-work/<edition>/heartbeat.json (pid, step, time).
+    dmw/ops/watchdog.py (launchd, every 5 minutes) restarts a run whose heartbeat stopped, once."""
+    import threading
+    def beat():
+        while True:
+            json.dump({'pid': os.getpid(), 'step': STEP['now'], 'time': now().isoformat()},
+                      open(f'{WORK}/heartbeat.json', 'w'))
+            time.sleep(300)
+    threading.Thread(target=beat, daemon=True).start()
+
+
 def sh(*cmd, ok=(0,), timeout=1800):
     log('$ ' + (f'claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>' if cmd[0] == 'claude' else ' '.join(cmd)))
     if a.dry:
@@ -72,7 +88,11 @@ def claude(stage, until=None, **kw):
     for k, v in vals.items():
         p = p.replace('{' + k + '}', str(v))
     secs = 1500 if not until else max(60, int((hm(until) - now()).total_seconds()) + 120)
-    return sh('claude', '-p', p, '--model', MODEL, '--chrome', '--permission-mode', 'acceptEdits',
+    if (MODEL, EFFORT) not in APPROVED:                                    # R2.5
+        alert(f'stage {stage} refused: {MODEL} at {EFFORT} effort is not the approved model and effort (TREE R2); its section stays TK')
+        return 1
+    log(f'stage {stage}: model {MODEL}, effort {EFFORT}')                  # R2.4
+    return sh('claude', '-p', p, '--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
               '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', timeout=secs)
 
 
@@ -216,6 +236,7 @@ def main():
         seen = seen or step == a.frm
         if not seen or (a.only and step != a.only):
             continue
+        STEP['now'] = step
         wait_until(start)
         log(f'step {step} ({start}{"-" + end if end else ""})')
         if step == 'read':
@@ -247,7 +268,14 @@ def main():
     log('run done')
 
 
+if not a.dry and not a.only:
+    heartbeat()
 try:
     sys.exit(main() or 0)
 except Exception as e:  # noqa: BLE001
-    alert(f'run stopped: {e!r}'); raise
+    if os.environ.get('DMW_RESTARTED') or a.dry or a.only:               # A2b fixed action 4: one restart only
+        alert(f'run stopped again at step {STEP["now"]}: {e!r}; no more restarts, other sections need you'); raise
+    log(f'run stopped at step {STEP["now"]}: {e!r}; restarting once from that step')
+    os.environ['DMW_RESTARTED'] = '1'
+    open(f'{WORK}/restarted', 'w').write(now().isoformat())
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']])
