@@ -51,5 +51,5 @@ python3 dmw/output/finish_decks_mac.py <deck>.pptx dmw/audit/data/<market>/dmw-t
 ## Dashboard (Saad, 13 Dec 2026)
 - Start: in Terminal, `cd ~/anb-capital && python3 dmw/dashboard/server.py`, then open http://127.0.0.1:8765 in Chrome. Ctrl+C stops it.
 - Each wired button runs `python3 dmw/ops/dmw_run.py --edition <today> --section <key>`: read that section, rebuild, write the EN/AR decks and the Desktop copies (your Desktop edits kept, as at 7:45 and 8:30).
-- One job at a time; a press while a job runs (the 7:15 run included) is refused. Wired so far: Tadawul Data. The rest show "Not wired yet".
+- One job at a time; a press while a job runs (the 7:15 run included) is refused. All 12 buttons are wired. After a merge: `git pull` and restart the server, or the page keeps the old buttons.
 - State: ~/dmw-work/<edition>/state/ (sections.json, running.json). Log: ~/dmw-work/<edition>/log.txt, shown under the slides.
