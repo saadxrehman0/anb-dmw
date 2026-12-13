@@ -8,7 +8,7 @@ Sectors: Indices Performance page, Key Parameters (Open, Day Range high - low, t
 Checks: each Prev. Close = the CSV's previous session Close; each 31 Dec. Value = the CSV's last year-end Close;
 TASI/Nomu close = previous session close + Tadawul's change.
 (One set of scripts for every edition, dates as arguments: Saad 10 Dec 2026 6:44 PM PKT.)"""
-import csv, json, re, sys
+import os, csv, json, re, sys
 import datetime as _dt
 D = _dt.date.fromisoformat(sys.argv[1]).isoformat(); M = 'dmw/data/market/'; A = f'dmw/audit/data/{D}/'
 f = lambda s: float(s.replace(',', ''))
@@ -31,10 +31,13 @@ if dd.get('date') != D.replace('-', '/'):                       # E1 market date
     skip.add('TASI')
 new['TASI'] = [S['Open'], S['High'], S['Low'], S['Close'], S['Volume Traded'], S['Value Traded (SAR)'], S['No. of Trades']]
 chk = [('TASI close', close_on(rows('TASI'), prev_d(rows('TASI'))) + f(S['Change']), f(S['Close']))]
-nm = open(A + 'nomu-detailed-daily-sme.txt').read()
-g = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', nm).group(1)
-new['Nomu'] = [g('Open'), g('High'), g('Low'), g('Close'), g('Volume Traded'), g('Value Traded (SAR)'), g('No. of Trades')]
-chk.append(('Nomu close', close_on(rows('Nomu'), prev_d(rows('Nomu'))) + f(g('Change')), f(g('Close'))))
+if os.path.exists(A + 'nomu-detailed-daily-sme.txt'):
+    nm = open(A + 'nomu-detailed-daily-sme.txt').read()
+    g = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', nm).group(1)
+    new['Nomu'] = [g('Open'), g('High'), g('Low'), g('Close'), g('Volume Traded'), g('Value Traded (SAR)'), g('No. of Trades')]
+    chk.append(('Nomu close', close_on(rows('Nomu'), prev_d(rows('Nomu'))) + f(g('Change')), f(g('Close'))))
+else:                                               # not read: no Nomu row today, Nomu figures stay as the CSV has them
+    print('ALERT Nomu Detailed Daily not read (nomu-detailed-daily-sme.txt missing): Nomu row not written')
 for code, txt in json.load(open(A + 'indices-performance-extract.json')).items():
     p = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', txt).group(1)
     last = re.search(r' (-?[\d,]+\.\d+) -?[\d.]+% \|\|', txt).group(1)

@@ -6,7 +6,7 @@ With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
 Indices Performance page in Arabic (dmw/audit/data/<date>/indices-performance-ar-names.json).
 Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
-import csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
+import os, csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
 matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
 import matplotlib.pyplot as plt, matplotlib.dates as md
 from matplotlib.ticker import FuncFormatter, MultipleLocator
@@ -75,10 +75,13 @@ H53 = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary',
 SHORT = {k.lower(): H53.get(k, k) for k in FILE}
 if AR:
     D_ = f'dmw/audit/data/{M}/'
-    SA = json.load(open(D_ + 'indices-performance-ar-names.json'))
-    SE = json.load(open(D_ + 'indices-performance-extract.json'))
-    CODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1).lower(): k for k, t in SE.items()}
-    SHORT = {k: SA[CODE[k]] for k in SHORT if k in CODE}
+    if os.path.exists(D_ + 'indices-performance-ar-names.json'):
+        SA = json.load(open(D_ + 'indices-performance-ar-names.json'))
+        SE = json.load(open(D_ + 'indices-performance-extract.json'))
+        CODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1).lower(): k for k, t in SE.items()}
+        SHORT = {k: SA[CODE[k]] for k in SHORT if k in CODE and CODE[k] in SA}
+    else:                                           # AR sector names not read yet: chart labels stay English
+        print('ALERT Arabic sector names not read (indices-performance-ar-names.json missing): AR sector chart labels in English')
 ytd, miss = [], []
 for tad, f in FILE.items():
     s = rows(f)
