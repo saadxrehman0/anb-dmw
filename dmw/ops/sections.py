@@ -10,10 +10,10 @@ SECTIONS = [
     ('tbul', 'Tadawul Commentary', r'^s1\.news\.r2c0\.p1\.', False),
     ('xcal', 'Economic calendar', r'^s2\.flow\.r1\dc', False),
     ('ecal', 'Event calendar', r'^s2\.flow\.r[5-9]c', False),
-    ('intl', 'International Markets', r'^s3\.markets\.r([2-9]|1[01])c', False),
-    ('regl', 'Regional Markets', r'^s3\.markets\.r(1[2-9]|2\d)c', False),
-    ('comm', 'Commodity Prices', r'^s3\.global\.r([2-9]|1[0-3])c', False),
-    ('rate', 'Interest Rates', r'^s3\.global\.r(1[4-9]|2\d)c', False),
+    ('intl', 'International Markets', r'^s3\.markets\.r([2-9]|1[01])c', True),
+    ('regl', 'Regional Markets', r'^s3\.markets\.r(1[2-9]|2\d)c', True),
+    ('comm', 'Commodity Prices', r'^s3\.global\.r([2-9]|1[0-3])c', True),
+    ('rate', 'Interest Rates', r'^s3\.global\.r(1[4-9]|2\d)c', True),
     ('gbul', 'US/Asia Commentary', r'^s1\.news\.r2c0\.p0\.', False),
     ('enews', 'Economic news', r'^s1\.news\.r6c0\.', False),
     ('cnews', 'Corporate news', r'^s1\.news\.r10c0\.|^s2\.flow\.r2c0\.', False),
@@ -91,11 +91,11 @@ def summary(work, index_html):
     for sid, v in vals.items():
         k = section_of(sid)
         if k and v not in (None, ''):
-            out[k]['filled'] += 1; out[k]['tk'] += v == 'TK'
+            out[k]['tk'] += v == 'TK'; out[k]['filled'] += v != 'TK'   # TK is not filled (Saad, 13 Dec 2026)
     for k, o in out.items():
         last = st.get(k, {})
         o.update(last)
         o['status'] = ('running' if run and run['section'] == k else
-                       'empty' if not o['filled'] and not last else
+                       'empty' if not o['filled'] and not o['tk'] and not last else
                        'review' if o['tk'] or last.get('rc', 0) or not o['filled'] else 'filled')
     return out
