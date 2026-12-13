@@ -143,11 +143,15 @@ def finals(results):
     if decks('finals'):
         return 1
     d, f = f'{WORK}/decks', f'{WORK}/final'
-    rc = sh('python3', 'dmw/audit/check_slots.py', f'{OUT}/index.html', M, ED)
     for lang in ('en', 'ar'):
         tech = f'{DATA}/dmw-technicals-{lang}.pptx'
         sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech if os.path.exists(tech) else '-', f)
     en = sorted(glob.glob(f'{f}/*en*.pptx')) or [f'{d}/en.pptx']; ar = sorted(glob.glob(f'{f}/*ar*.pptx')) or [f'{d}/ar.pptx']
+    for lang, deck in (('en', en[0]), ('ar', ar[0])):                     # the slot map travels with the finished deck
+        if not os.path.exists(deck + '.slots.json') and os.path.exists(f'{d}/{lang}.pptx.slots.json'):
+            shutil.copy2(f'{d}/{lang}.pptx.slots.json', deck + '.slots.json')
+    rs = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
+    rc = sh('python3', 'dmw/audit/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
     em = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
     sh('python3', 'dmw/output/email_mb.py', en[0], ED, f, *em)
     emails = glob.glob(f'{f}/EMAIL MB *.docx')

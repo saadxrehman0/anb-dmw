@@ -78,11 +78,17 @@ def _full_chg(row):
     return v
 SEC = json.load(open(A + 'indices-performance-extract.json'))
 
-# ---------- slide 1: cards + Index Performance (B4.4, computed exactly as check_slots.py) ----------
-cs_src = open('dmw/audit/check_slots.py').read()
-calc = cs_src[cs_src.index('def series(name):'):cs_src.index("T = series('TASI')")]
-g = {'D': dt.date, 'M': M, 'csv': csv, 'calendar': __import__('calendar'), 'st': __import__('statistics')}
-exec(calc, g)
+# ---------- slide 1: cards + Index Performance (B4.4; dmw/lib/perf.py) ----------
+# The build's own code (dmw/lib/perf.py), not check_slots.py's, so the tie-out recomputes independently (audit B-15).
+import perf as _perf
+def series_m(name):                                  # {date: (close, value)} up to the market date
+    out = {}
+    for r in csv.DictReader(open(f'dmw/data/market/{name}.csv', encoding='utf-8')):
+        d = dt.date.fromisoformat(r['Date'])
+        if r['Close'] and d <= M: out[d] = (float(r['Close']), float(r['Value (SAR)']) if r['Value (SAR)'] else None)
+    return out
+def last_close_before(S, d): return S[max(k for k in S if k < d)][0]
+g = {'series': series_m, 'perf': lambda S: _perf.figures(S, M), 'last_before': last_close_before}
 TS, NS = g['series']('TASI'), g['series']('Nomu')
 pt = g['perf'](TS) if TASI_OK else None
 pn = g['perf'](NS) if NOMU_OK else None
