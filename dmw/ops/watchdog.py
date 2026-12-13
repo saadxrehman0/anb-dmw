@@ -5,7 +5,7 @@ IF today's run wrote a heartbeat, has not logged "run done", its process is gone
 IF it already restarted once: ALERT line in the run log (the run companion posts it in the project chat) and a Mac
 notification; the run is not started again.
 Usage: python3 dmw/ops/watchdog.py [--edition YYYY-MM-DD]"""
-import datetime as dt, json, os, subprocess, sys
+import datetime as dt, json, os, shutil, subprocess, sys
 
 PKT = dt.timezone(dt.timedelta(hours=5))
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -36,11 +36,12 @@ if os.path.exists(f'{W}/restarted'):
         open(f'{W}/watchdog-alerted', 'w').write(now.isoformat())
         msg = f'run is down at step {h["step"]} after its one restart; other sections need you'
         note('ALERT ' + msg)
-        subprocess.run(['osascript', '-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "DMW run"',
-                        '-e', 'end run', msg], check=False, capture_output=True)
+        if shutil.which('osascript'):
+            subprocess.run(['osascript', '-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "DMW run"',
+                            '-e', 'end run', msg], check=False, capture_output=True)
     sys.exit(0)
 open(f'{W}/restarted', 'w').write(now.isoformat())
 note(f'watchdog: heartbeat stopped {int(age // 60)} min ago at step {h["step"]}; restarting once from that step')
-subprocess.Popen(['caffeinate', '-dimsu', sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--from', h['step']],
+subprocess.Popen((['caffeinate', '-dimsu'] if shutil.which('caffeinate') else []) + [sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--from', h['step']],
                  cwd=REPO, env=dict(os.environ, DMW_RESTARTED='1'), start_new_session=True,
                  stdout=open(f'{W}/restart.log', 'a'), stderr=subprocess.STDOUT)
