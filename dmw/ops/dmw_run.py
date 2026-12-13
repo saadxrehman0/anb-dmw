@@ -69,7 +69,7 @@ def sh(*cmd, ok=(0,), timeout=1800):
     r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
     LOG.write(r.stdout[-4000:] + r.stderr[-4000:]); LOG.flush()
     for line in r.stdout.splitlines():
-        if 'ALERT' in line:                                                # a script's own alert line (append_global)
+        if line.lstrip().startswith('ALERT'):                                                # a script's own alert line (append_global)
             alert(line.split('ALERT', 1)[1].strip())
     if r.returncode not in ok:
         alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {r.stderr.strip()[-300:]}")
@@ -147,7 +147,7 @@ def stream_claude(cmd, timeout):
     err = pr.stderr.read()
     LOG.write('\n'.join(text)[-4000:] + '\n' + err[-4000:]); LOG.flush()
     for line in text:
-        if 'ALERT' in line:
+        if line.lstrip().lstrip('-*> ').startswith('ALERT'):              # a line that starts with ALERT, not one that mentions it
             alert(line.split('ALERT', 1)[1].strip())
     if pr.returncode:
         alert(f"claude {'timed out' if pr.returncode < 0 else 'failed'} ({pr.returncode}): {err.strip()[-300:]}")
@@ -281,7 +281,7 @@ def push():
 
 
 # ---------------------------------------------------------------- dashboard sections
-SECTION_JOB = {'tasi': lambda: claude('read_tadawul')}                   # Tadawul Data; the rest are wired next
+SECTION_JOB = {'tasi': lambda: claude('read_tadawul', until=(now() + dt.timedelta(minutes=25)).strftime('%H:%M'))}   # 25-minute limit                   # Tadawul Data; the rest are wired next
 
 
 def run_section(key, make_decks=True, by='button'):

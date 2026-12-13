@@ -101,7 +101,7 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
 # Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
 # Arabic, saved in calendar-extract.json (company_ar), same row order as the EN build.
 import os; sys.path.insert(0, 'dmw/lib'); import tasi_bullet as tb, ar_calendar as ac
-CX = json.load(open(A_ + 'calendar-extract.json'))
+CX = json.load(open(A_ + 'calendar-extract.json')) if os.path.exists(A_ + 'calendar-extract.json') else {'event': [], 'economic': []}   # not read yet: TK
 ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['event']) - 3))]
 ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
 for rid, r in zip(ev_ids, CX['event']):
@@ -157,7 +157,7 @@ for rid, r in zip(ec_ids, CX['economic']):
 # source lines: translated (Argaam AR names GASTAT "الهيئة العامة للإحصاء"; Tadawul "تداول" as in AR bullets)
 SRC_AR = {'Tadawul': 'تداول', 'GASTAT, Investing.com': 'الهيئة العامة للإحصاء، وإنفستينغ.كوم', 'Tadawul, Argaam': 'تداول، أرقام', 'Investing.com': 'إنفستينغ.كوم'}   # AR finals: "إنفستينغ.كوم" (Saad 10 Dec 8:48 PM)
 for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.s2.flow.r16c0.0')):
-    A[ar] = SRC_AR[E[en]]; LOG.append((ar, A[ar], f'EN "{E[en]}" translated'))
+    A[ar] = 'TK' if E[en] == 'TK' else SRC_AR[E[en]]; LOG.append((ar, A[ar], f'EN "{E[en]}" translated'))
     r_ = ar.split('.')[3]
     AR[1] = re.sub(r'<span[^>]*>، </span><span class="slot" data-id="ar\.s2\.flow\.' + r_ + r'\.1"[^>]*></span>', '', AR[1])
     slots = [x for x in slots if x['id'] != f'ar.s2.flow.{r_}.1']
