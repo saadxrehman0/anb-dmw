@@ -8,7 +8,7 @@ import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day                                                  # noqa: E402
+import timeline, run_day, results_rules                                   # noqa: E402
 PKT = dt.timezone(dt.timedelta(hours=5))
 MODEL = 'claude-opus-5-5'                                                 # project rule: Opus 5.5, medium effort
 
@@ -108,7 +108,15 @@ def decks(tag):
         if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
             sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
     log(f'decks made ({tag})')
-    sh('python3', 'dmw/output/desktop_copies.py', ED, f'{d}/en.pptx', f'{d}/ar.pptx')   # a failed copy alerts, never stops finals
+    en, ar = f'{d}/en.pptx', f'{d}/ar.pptx'
+    tech = {lang: f'{DATA}/dmw-technicals-{lang}.pptx' for lang in ('en', 'ar')}
+    if tag != 'finals' and any(os.path.exists(t) for t in tech.values()):
+        # R1.4, A2b: once Saad's Technicals are in, every Desktop copy carries slides 4 and 5 (audit B-04)
+        t = f'{WORK}/with-technicals'; shutil.rmtree(t, ignore_errors=True)
+        for lang in ('en', 'ar'):
+            sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech[lang] if os.path.exists(tech[lang]) else '-', t)
+        en = (sorted(glob.glob(f'{t}/*en*.pptx')) or [en])[0]; ar = (sorted(glob.glob(f'{t}/*ar*.pptx')) or [ar])[0]
+    sh('python3', 'dmw/output/desktop_copies.py', ED, en, ar)   # a failed copy alerts, never stops finals
     return 0
 
 
@@ -131,15 +139,17 @@ def inbox():
 def results_day():
     """Saad, 10 Dec 2026 11:19 PM PKT: any result found by any news check up to 10:15 makes it a results day
     (checks go on to 10:30, send 10:45). None by 10:15: no-results day; a result filed after 10:15 goes to the
-    next edition. The news checks save each result found as results-<code>.json."""
-    return bool(glob.glob(f'{DATA}/results-*.json'))
+    next edition. The news checks save each result found as results-<code>.json. Only filings that count under I1
+    (Main Market, not REIT or fund) and were filed by 10:15 make a results day (audit B-09)."""
+    return bool(results_rules.counting(DATA, f'{ED} 10:15', REPO))
 
 
 def finals(results):
     claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
     sh('python3', 'dmw/news/rank.py', ED, M)
     if results:
-        sh('python3', 'dmw/news/results.py', ED, M, now().strftime('%Y-%m-%d %H:%M'))
+        last = [e for _, e, n in timeline.steps(True) if n == 'news_live'][0]          # I1.3: cut-off = the last sweep
+        sh('python3', 'dmw/news/results.py', ED, M, f'{ED} {last}')
     if decks('finals'):
         return 1
     d, f = f'{WORK}/decks', f'{WORK}/final'
@@ -172,6 +182,7 @@ def push():
                 if x != '.git':
                     p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
+    sh('python3', 'dmw/archive/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
     for p in glob.glob(os.path.expanduser('~/Desktop/ANB Daily Market Watch - *')) + glob.glob(os.path.expanduser('~/Desktop/EMAIL MB *')):
         if ED.replace('-', '') in p:
             shutil.copy2(p, dst)

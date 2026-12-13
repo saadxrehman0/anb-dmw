@@ -12,12 +12,22 @@ ED, M = sys.argv[1], sys.argv[2]
 D = f'dmw/news/{ED}'
 os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
-MC = {}
-p = f'dmw/audit/data/{M}/detailed-daily-close-extract.csv'
-if os.path.exists(p):
+MC, MCDATE = {}, ''
+# The market date's list; if it has no Market Cap (TK day, or an older two-column extract), the latest saved list that
+# has one (TREE E1 "When they are TK, D2 ranks with the latest saved market caps"; audit B-02).
+import glob
+for p in sorted(glob.glob('dmw/audit/data/*/detailed-daily-close-extract.csv'), reverse=True):
+    if p.split('/')[-2] > M:
+        continue
     for r in csv.DictReader(open(p, encoding='utf-8')):
-        if r.get('Market Cap'):
+        if (r.get('Market Cap') or '').strip():
             MC[r['Code']] = float(r['Market Cap'].replace(',', ''))
+    if MC:
+        MCDATE = p.split('/')[-2]; break
+if not MC:
+    print('ALERT no saved market caps: D2 ranks valued items by SAR value only (audit B-02)')
+elif MCDATE != M:
+    print(f'market caps from {MCDATE} (latest saved; {M} has none)')
 f = lambda x: float(x) if x not in (None, '') else None
 
 
@@ -63,17 +73,20 @@ def key(r):
 
 
 corp.sort(key=key)
+# H3: fill slide 1, then slide 2, in D2 order. Once an item moves to slide 2, no later item goes back to slide 1; once an
+# item does not fit slide 2, it and every lower-ranked item go to Left out (H3.3: the lowest-ranked go). Audit B-12.
 used1 = used2 = 0
-left = []
-for i, r in enumerate(corp):
+left, on2, full = [], False, False
+for r in corp:
     n = len(r['text_en'])
-    if used1 + n <= ROOM1:
+    if not on2 and used1 + n <= ROOM1:
         used1 += n; s = '1'
-    elif used2 + n <= ROOM2:
-        used2 += n; s = '2'
+    elif not full and used2 + n <= ROOM2:
+        on2 = True; used2 += n; s = '2'
     else:
-        left.append(dict(r, triage='left out', reason='no room')); continue
-    picks.append(dict(r, slot=f'Corporate {i + 1}', slide=s, rank_note=f"D2 group {r['group']}"))
+        full = True; left.append(dict(r, triage='left out', reason='no room')); continue
+    k = sum(1 for x in picks if x['slot'].startswith('Corporate')) + 1
+    picks.append(dict(r, slot=f'Corporate {k}', slide=s, rank_note=f"D2 group {r['group']}"))
 cols = ['slot', 'slide', 'rank_note', 'id', 'section', 'group', 'topic', 'value_sar', 'company_code', 'source', 'text_en', 'text_ar']
 with open(f'{D}/picks.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, cols, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(picks)
