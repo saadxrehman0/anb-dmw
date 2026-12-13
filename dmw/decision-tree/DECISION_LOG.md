@@ -879,7 +879,7 @@ biggest up and down move has no rule: the bullet is TK.
   - yfinance (C-15): kept, written into R3.5 as the one exception to page reads.
   - Market summary page (C-16, C-07): kept only as a cross-check of the TASI close (E1.3); a difference is a message.
   - History DB (C-21): signed off as it is, no 5-date spot check.
-  - TASI valuation (D-02): 3 Dec 1Y and 2Y swapped back (13.6548 / 13.0611). From the team's 13 Dec "DMW - Data.xlsx" (Best PE sheet, SASEIDX; Saad 10:05 AM PKT: use it): 9 Dec 1Y filled (13.4875, empty cell), 10 Dec added (13.54 / 12.909, 2Y = the deck's 12.909x). The team sheet's 8 Dec row repeats 7 Dec exactly and its 6 Dec row repeats the swapped 3 Dec, so neither is a real print; both wait for Saad's call.
+  - TASI valuation (D-02): 3 Dec 1Y and 2Y swapped back (13.6548 / 13.0611). From the team's 13 Dec "DMW - Data.xlsx" (Best PE sheet, SASEIDX; Saad 10:05 AM PKT: use it): 9 Dec 1Y filled (13.4875, empty cell), 10 Dec added (13.54 / 12.909, 2Y = the deck's 12.909x). The team sheet's 8 Dec row repeats 7 Dec exactly and its 6 Dec row repeats the swapped 3 Dec, so neither is a real print: Saad (card, 10:08 AM PKT) left both dates out.
   - D-03 stale rate columns: left. L-16 old archive files: kept.
   - Corporate room (T-02): 1,300 characters on slide 1; 5,400 on slide 2 less 115 per calendar row; results day: slide 1 Corporate goes to the Results table (13 rows), 160 characters of slide 2 per extra results row (rank.py). Peaks unchanged on 15 Jul-10 Dec finals.
   - Bullet length and forms (T-03): WRITERS.md as built from Saad's 8 Dec marks (Corporate 36-93 words, EN opens Long Name + ticker, fixed source tags).
