@@ -7,17 +7,17 @@ import datetime as dt, json, os, re
 # key, name, slot pattern (EN id), wired: True once the job exists in dmw_run.run_section
 SECTIONS = [
     ('tasi', 'Tadawul Data', r'^s1\.(cards|index)\.|^s3\.tasi\.|^s3\.markets\.r15c', True),
-    ('tbul', 'Tadawul Commentary', r'^s1\.news\.r2c0\.p1\.', False),
-    ('xcal', 'Economic calendar', r'^s2\.flow\.r1\dc', False),
-    ('ecal', 'Event calendar', r'^s2\.flow\.r[5-9]c', False),
+    ('tbul', 'Tadawul Commentary', r'^s1\.news\.r2c0\.p1\.', True),
+    ('xcal', 'Economic calendar', r'^s2\.flow\.r1\dc', True),
+    ('ecal', 'Event calendar', r'^s2\.flow\.r[5-9]c', True),
     ('intl', 'International Markets', r'^s3\.markets\.r([2-9]|1[01])c', True),
     ('regl', 'Regional Markets', r'^s3\.markets\.r(1[2-9]|2\d)c', True),
     ('comm', 'Commodity Prices', r'^s3\.global\.r([2-9]|1[0-3])c', True),
     ('rate', 'Interest Rates', r'^s3\.global\.r(1[4-9]|2\d)c', True),
-    ('gbul', 'US/Asia Commentary', r'^s1\.news\.r2c0\.p0\.', False),
-    ('enews', 'Economic news', r'^s1\.news\.r6c0\.', False),
-    ('cnews', 'Corporate news', r'^s1\.news\.r10c0\.|^s2\.flow\.r2c0\.', False),
-    ('res', 'Results', r'$^', False),
+    ('gbul', 'US/Asia Commentary', r'^s1\.news\.r2c0\.p0\.', True),
+    ('enews', 'Economic news', r'^s1\.news\.r6c0\.', True),
+    ('cnews', 'Corporate news', r'^s1\.news\.r10c0\.|^s2\.flow\.r2c0\.', True),
+    ('res', 'Results', r'$^', True),
 ]
 PRI = ['tasi', 'intl', 'regl', 'comm', 'rate', 'tbul', 'gbul', 'xcal', 'ecal', 'enews', 'cnews', 'res']   # first match wins
 NAME = {k: n for k, n, _, _ in SECTIONS}

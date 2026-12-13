@@ -296,6 +296,13 @@ SECTION_JOB = {
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
     'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M),                  # SOFR from FRED; SAIBOR from the Excel
+    'xcal': lambda: claude('read_calendars', until=_until(15)),                    # one read fills both calendars
+    'ecal': lambda: claude('read_calendars', until=_until(15)),
+    'enews': lambda: news(),                                                       # news step (sweep, write, rank); fills both news tiles
+    'cnews': lambda: news(),
+    'res': lambda: news(),                                                         # the news step also saves results filings (step 4)
+    'tbul': lambda: 0,                                                             # built from Tadawul Data in the build
+    'gbul': lambda: claude('read_us_lede', until=_until(10)) or claude('asia', until=_until(10)),  # US lede (skipped Monday), then Asia
 }
 
 
