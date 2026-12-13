@@ -6,9 +6,27 @@ Names (Saad, 10 Dec 2026), YYYYMMDD = edition date:
 PDFs are taken from beside each deck (same file stem), as finish_decks*.py writes them.
 Before a Desktop copy is replaced, the current one is moved to Desktop/Archive/<edition date>/<HHMMSS>/
 (K3.2). An identical file is left alone. Nothing is ever deleted.
-Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.pptx> <AR deck.pptx> [<email.docx>] [--desktop DIR]
+
+Saad's edits (TREE A2b "Working on Saad's file", audit B-03, 13 Dec 2026):
+  - Every deck the run puts on the Desktop is also kept, as the run built it (before Saad's edits went in), as
+    Desktop/Archive/<edition date>/last-run-copy/<name>. Saad's edits = his Desktop file minus that copy, so they
+    are found again at every step, since each step rebuilds the run's deck.
+  - IF the Desktop deck differs from that last copy, Saad edited it: his edits are laid onto the run's new deck
+    (dmw/output/keep_edits.py) and the source deck is rewritten with them, so later steps (PDFs, email) use it.
+  - IF the Desktop deck is open or locked (a "~$" lock file beside it, or lsof shows it open): the run's deck goes
+    beside it as "<name>-run.pptx" with an ALERT, and its PDF as "<name>-run.pdf". When his file is closed, the
+    next copy merges again onto his file (the run's additions are in its new deck, so nothing in "-run" is lost);
+    the "-run" files then move to the Archive.
+  - IF he added or removed slides, nothing can be merged: "-run" copy + ALERT.
+  - IF only his English changed, K2 (rewrite the Arabic twin) is NOT done here: ALERT names the slide.
+The source deck itself is rewritten with Saad's edits (the run's own deck kept as <deck>.raw.pptx). At finals the
+deck step (dmw_run decks) runs this before finish_decks_mac makes the PDFs, so the final PDFs carry his edits.
+Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.pptx> <AR deck.pptx> [<email.docx>]
+       [--desktop DIR]
 """
-import filecmp, os, shutil, sys, time
+import filecmp, glob, os, shutil, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import keep_edits
 
 a = sys.argv[1:]
 desk = os.path.expanduser('~/Desktop')
@@ -17,25 +35,79 @@ if '--desktop' in a:
 if len(a) < 3: sys.exit(__doc__)
 ed, en, ar = a[0], a[1], a[2]; email = a[3] if len(a) > 3 else None
 ymd = ed.replace('-', '')
+lastdir = os.path.join(desk, 'Archive', ed, 'last-run-copy')
+arc = os.path.join(desk, 'Archive', ed, time.strftime('%H%M%S'))
+
+
+def alert(m):
+    print(f'ALERT: {m}')
+
+
+def locked(path):
+    d, b = os.path.split(path)
+    if os.path.exists(os.path.join(d, '~$' + b)):
+        return True
+    try:
+        return subprocess.run(['lsof', '-t', path], capture_output=True, timeout=20).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def stash(path, name):
+    """Move a Desktop file into this step's Archive folder (K3.2)."""
+    os.makedirs(arc, exist_ok=True)
+    to = os.path.join(arc, name)
+    if os.path.exists(to): sys.exit(f'desktop_copies: {to} exists; nothing replaced')
+    shutil.move(path, to)
+
+
+# 1. Saad's edits onto the run's decks
+side = {}                                            # deck name -> True when the run's copy must go to "-run"
+for lang, deck in (('EN', en), ('AR', ar)):
+    name = f'ANB Daily Market Watch - {lang} {ymd}.pptx'
+    dst, last = os.path.join(desk, name), os.path.join(lastdir, name)
+    if os.path.exists(deck[:-5] + '.raw.pptx'): os.remove(deck[:-5] + '.raw.pptx')   # the run's own stale work file
+    if not (os.path.exists(deck) and os.path.exists(dst) and os.path.exists(last)) or filecmp.cmp(dst, last, shallow=False):
+        continue                                     # no Desktop file yet, or Saad has not changed it
+    if locked(dst):
+        side[name] = True
+        alert(f'{name} is open on the Desktop: the run saves its copy as "-run" beside it; close yours and the next step merges')
+        continue
+    tmp = deck + '.merged.pptx'
+    notes = keep_edits.merge(deck, dst, last, tmp)
+    if notes is None:
+        side[name] = True
+        alert(f'{name}: you added or removed slides, so the run cannot merge; its copy is saved as "-run" beside yours')
+        continue
+    shutil.copy2(deck, deck[:-5] + '.raw.pptx')      # the run's own deck: the next step's "last copy" (Saad's edits = Desktop - this)
+    os.replace(tmp, deck)
+    print(f'{name}: {len(notes)} of Saad\'s edits kept')
+    for n in notes: print(f'  {n}')
+    if lang == 'EN' and any('kept Saad' in n for n in notes):
+        alert(f'{name}: you edited the English; K2 (match the Arabic twin) is not automatic yet, check the AR deck')
+
+# 2. Copies
 pairs = []
 for lang, deck in (('EN', en), ('AR', ar)):
     name = f'ANB Daily Market Watch - {lang} {ymd}'
-    pairs.append((deck, f'{name}.pptx'))
-    pairs.append((os.path.splitext(deck)[0] + '.pdf', f'{name}.pdf'))
-if email: pairs.append((email, f'EMAIL MB {ymd}.docx'))
+    run = side.get(name + '.pptx')
+    pairs.append((deck, f'{name}{"-run" if run else ""}.pptx', None if run else name + '.pptx'))
+    pairs.append((os.path.splitext(deck)[0] + '.pdf', f'{name}{"-run" if run else ""}.pdf', None))
+if email: pairs.append((email, f'EMAIL MB {ymd}.docx', None))
 
-arc = os.path.join(desk, 'Archive', ed, time.strftime('%H%M%S'))
 done, same, missing, archived = [], [], [], []
-for src, name in pairs:
+for src, name, keep in pairs:
     if not os.path.exists(src): missing.append(name); continue
     dst = os.path.join(desk, name)
     if os.path.exists(dst):
         if filecmp.cmp(src, dst, shallow=False): same.append(name); continue
-        os.makedirs(arc, exist_ok=True)
-        to = os.path.join(arc, name)
-        if os.path.exists(to): sys.exit(f'desktop_copies: {to} exists; nothing replaced')
-        shutil.move(dst, to); archived.append(name)
+        stash(dst, name); archived.append(name)
     shutil.copy2(src, dst); done.append(name)
+    if keep:                                         # Saad's file now holds the run's copy: remember it, retire "-run"
+        raw = src[:-5] + '.raw.pptx'
+        os.makedirs(lastdir, exist_ok=True); shutil.copy2(raw if os.path.exists(raw) else src, os.path.join(lastdir, keep))
+        for r in glob.glob(os.path.join(desk, keep[:-5] + '-run.p*')):
+            stash(r, os.path.basename(r)); archived.append(os.path.basename(r))
 print(f'Desktop {desk}: {len(done)} copied, {len(same)} unchanged, {len(archived)} archived to {arc if archived else "-"}')
 for n in missing: print(f'  missing: {n} (source not found)')
 sys.exit(1 if missing and not done and not same else 0)
