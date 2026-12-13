@@ -1,6 +1,6 @@
 """Build the DMW control dashboard prototype (one HTML page) from an edition build.
 
-Usage: python3 dmw/dashboard/build_dashboard.py <built index.html> <final EN pptx> <final AR pptx> <out.html>
+Usage: python3 dmw/dashboard/build_dashboard.py <built index.html> <final EN pptx> <final AR pptx> <out.html> [t-side (Saad's pick, 13 Dec)|t-light|t-dark]
   <built index.html>  output of dmw/audit/run.sh (EN + AR pages, slot map, EDITION values)
   <final EN/AR pptx>  the edition's final decks; only the news bullets are read from them
                       (s1.news rows 2, 6, 10 and s2.flow row 2), since run.sh builds no news
@@ -31,7 +31,7 @@ def swap(h, old, new):
     return h.replace(old, new)
 
 
-def main(src, en, ar, out):
+def main(src, en, ar, out, theme='t-side'):
     h = pathlib.Path(src).read_text(encoding='utf-8')
     nw = {**news(en, ''), **news(ar, 'ar.')}
     t0, t1 = h.index('<title>'), h.index('</head>')
@@ -49,6 +49,7 @@ def main(src, en, ar, out):
     b1 = h.index('<div class="tip" id="tip">')
     h = h[:b0] + (HERE / 'panel.html').read_text(encoding='utf-8') + h[b1:]
     # page opens empty; the edition values become the sample the buttons copy from
+    h = swap(h, '<body data-m="empty"', f'<body class="{theme}" data-m="empty"')
     h = swap(h, 'const EDITION=', 'const EDITION={};const SAMPLE=')
     h = swap(h, 'window.DMW={', 'window.SAMPLE=SAMPLE;window.DMWset=setSlot;window.DMW={')
     # the old Empty / Show slots / Sample text switch is gone; its handler would catch the language buttons
@@ -61,4 +62,4 @@ def main(src, en, ar, out):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:5])
+    main(*sys.argv[1:6])

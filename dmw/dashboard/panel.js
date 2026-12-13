@@ -30,18 +30,34 @@ let open=false;
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LBL={empty:'Empty',filled:'Filled',review:'Needs review'};
 const secs=document.getElementById('secs');
+const GROUPS=[['Slide data',['tasi','intl','regl','comm','rate']],['Commentary',['tbul','gbul']],['News',['enews','cnews']],['Calendars',['xcal','ecal']],['Results',['res']]];
+const tkn={};
+function cnt(k){let f=0,t=0,tk=0;for(const el of grp[k]){t++;const v=el.classList.contains('pic')?el.style.backgroundImage:el.textContent;if(v){f++;if(v==='TK')tk++}}return {f,t,tk}}
+const cap=x=>x[0].toUpperCase()+x.slice(1);
 function card(s){
- const en=grp[s.k].filter(e=>!e.dataset.id.startsWith('ar.')).length,ar=grp[s.k].length-en;
- const cnt=(s.k==='res'?'own page, no slots on slides 1 to 3':`${en} EN and ${ar} AR slots`)+(BK[s.k]?' · keeps a bookmark':'');
- return `<div class="sec${st[s.k]!=='empty'?' on':''}" data-k="${s.k}"><h3>${esc(s.name)}</h3><span class="pill ${st[s.k]}">${LBL[st[s.k]]}</span>
- <div class="meta">${esc(s.slides[0].toUpperCase()+s.slides.slice(1))} · ${cnt} · TREE ${esc(s.tree)}<br>${esc(s.src)}${note[s.k]?`<br><em>${esc(note[s.k])}</em>`:''}</div>
- ${BK[s.k]&&bm[s.k].press?`<details class="bmf"><summary>Bookmark file</summary><pre>${esc(bmFile(s.k))}</pre></details>`:''}<div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${BK[s.k]&&bm[s.k].press?'Check for new':st[s.k]==='empty'?'Fill':'Fill again'}</button><button data-a="show" ${s.k==='res'?'disabled':''}>Show</button><button data-a="ok" ${st[s.k]==='review'?'':'disabled'}>Mark OK</button><button data-a="clear" ${st[s.k]==='empty'?'disabled':''}>Clear</button></div></div>`;
+ const k=s.k,c=cnt(k),b=BK[k]&&bm[k];
+ const pct=c.t?Math.round(100*c.f/c.t):(st[k]==='empty'?0:100);
+ const num=c.t?`<b>${c.f}</b><span>of ${c.t} slots${c.tk?` · <i>${c.tk} TK</i>`:''}</span>`:`<b>${b&&b.press?b.seen.length:'–'}</b><span>filings read</span>`;
+ const btn=b&&b.press?'Check for new':st[k]==='empty'?'Fill':'Refill';
+ return `<article class="sec ${st[k]}" data-k="${k}"><header><h3>${esc(s.name)}</h3><span class="pill ${st[k]}">${LBL[st[k]]}</span></header>
+ <div class="num">${num}</div><div class="bar2"><i style="width:${pct}%"></i></div>
+ <p class="meta">${esc(cap(s.slides))} · TREE ${esc(s.tree)}${BK[k]?' · bookmark':''}</p>
+ ${note[k]?`<p class="note2">${esc(note[k])}</p>`:''}
+ <details class="more"><summary>${BK[k]?'Source and bookmark':'Source'}</summary><p>${esc(s.src)}</p>${b&&b.press?`<pre>${esc(bmFile(k))}</pre>`:''}</details>
+ <div class="acts"><button class="go" data-a="fill" ${open?'':'disabled'}>${btn}</button><button data-a="show" ${k==='res'?'disabled':''} aria-label="Show ${esc(s.name)} on the slides">Show</button><button data-a="ok" ${st[k]==='review'?'':'disabled'}>OK</button><button data-a="clear" ${st[k]==='empty'?'disabled':''}>Clear</button></div></article>`;
 }
 function draw(){
- secs.innerHTML=SECS.map(card).join('');
- const done=SECS.filter(s=>st[s.k]!=='empty').length,rev=SECS.filter(s=>st[s.k]==='review').length,ok=SECS.filter(s=>st[s.k]==='filled').length;
- document.getElementById('prog').style.width=(100*done/SECS.length)+'%';
- if(open)document.getElementById('ed-sum').textContent=`${ok} of ${SECS.length} sections filled, ${rev} need review, ${SECS.length-done} empty.`;
+ secs.innerHTML=GROUPS.map(([g,ks])=>`<section class="grp"><h2>${g}</h2><div class="tiles">${ks.map(k=>card(byK[k])).join('')}</div></section>`).join('');
+ const n=SECS.length,done=SECS.filter(s=>st[s.k]!=='empty').length,rev=SECS.filter(s=>st[s.k]==='review').length;
+ let f=0,tk=0;for(const s of SECS){const c=cnt(s.k);f+=c.f;tk+=c.tk}
+ const read=Object.values(bm).reduce((a,b)=>a+b.seen.length,0),C=2*Math.PI*24;
+ document.getElementById('kpis').innerHTML=
+  `<div class="kpi"><svg class="ring" viewBox="0 0 58 58" aria-hidden="true"><circle class="bg" cx="29" cy="29" r="24"/><circle class="fg" cx="29" cy="29" r="24" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-done/n)}"/></svg><div><b>${done}/${n}</b><span>sections run</span></div></div>`+
+  `<div class="kpi${rev?' w':''}"><div><b>${rev}</b><span>to review</span></div></div>`+
+  `<div class="kpi"><div><b>${f.toLocaleString()}</b><span>slots filled</span></div></div>`+
+  `<div class="kpi${tk?' w':''}"><div><b>${tk}</b><span>TK left</span></div></div>`+
+  `<div class="kpi"><div><b>${read}</b><span>items read</span></div></div>`;
+ if(open)document.getElementById('ed-sum').textContent=`${n-done} of ${n} sections still empty.`;
  document.getElementById('all').disabled=!open;
 }
 const logEl=document.getElementById('log'),LOG=[];
