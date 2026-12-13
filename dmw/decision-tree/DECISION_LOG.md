@@ -892,3 +892,4 @@ biggest up and down move has no rule: the bullet is TK.
   - TASI chart right axis 0 to 20 SAR bn (T-12): kept (A2c.1).
   - Heartbeat (T-13): built: dmw_run.py heartbeat + one self-restart after a crash; dmw/ops/watchdog.py (launchd every 5 minutes) restarts a stopped run once, then alerts.
   - T-06 sales email forms come from Saad's 234 past emails (10 Dec 10:20 PM PKT, G: submissions folder); T-09 more than 20 company changes in one update stops it and messages Saad (10 Dec).
+- 13 Dec 2026 9:15 PM PKT, Saad: slide 3 Arabic company names fall back to companies.csv Short Name - Arabic (by code) when the Arabic Detailed Daily is missing or stale; never TK for that reason (TREE E, build_ar.py).

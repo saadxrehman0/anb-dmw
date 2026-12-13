@@ -281,10 +281,13 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
                            [('Regional indices', c, f's3.markets.r{r}', 'Slide 3 Regional') for c, r in
                             (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24))]:
     if E.get(f'{slot}c1.0') != 'TK': continue
-    r = csvrow(f_, col, G)
-    if not r or r[0] < str(M): continue                                         # no close since the market date: stays TK
+    # Each row's own latest close on or before the later of G and M, and not older than the earlier of the two. A Monday
+    # edition (M = Sunday, G = Friday) shows Friday for International, DFM, ADX, MASI and Sunday for KSE, QE, MSM, BHBX,
+    # EGX (History DB, 5 Monday finals 9 Nov-7 Dec 2026); the old "close >= M" test left every International row TK.
+    r = csvrow(f_, col, max(G, M))
+    if not r or r[0] < str(min(G, M)): continue                                 # no close since the earlier date: stays TK
     cd, v, p, y0 = r
-    fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {G}); B4.2 1 dp')
+    fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {max(G, M)}); B4.2 1 dp')
     fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 

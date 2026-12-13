@@ -740,7 +740,9 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
      and Volume Leaders): Tadawul's Arabic Detailed Daily report (DetailedDaily_ar.html, from
      the Market Reports page opened in Arabic), names copied as printed. Each row is matched
      to its English Detailed Daily row by list and position; the printed close and % must be
-     the same in both, else TK (Saad, 10 Dec 2026).
+     the same in both, else TK (Saad, 10 Dec 2026). If that report is missing or not yet on the market
+     date, the name comes from dmw/data/companies.csv "Short Name - Arabic" by company code, never TK
+     (Saad, 13 Dec 2026).
    - Arabic sector names in the slide 3 sector tables: the same Indices Performance page with
      the site switched to Arabic, names as printed, matched to the English row by index code
      (Saad, 10 Dec 2026).
