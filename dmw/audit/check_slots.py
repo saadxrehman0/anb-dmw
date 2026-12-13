@@ -43,13 +43,15 @@ def perf(S):
             ch(on_or_before(S, back(M, years=1))), ch(on_or_before(S, back(M, years=3))),
             ch(on_or_before(S, back(M, years=5)))]
 T = series('TASI'); N = series('Nomu')
-pt, pn = perf(T), perf(N)
-for i, x in enumerate(pt): exp[f's1.index.r5c{i}.0'] = pct(x)
-for i, x in enumerate(pn): exp[f's1.index.r5c{9+i}.0'] = pct(x)
-exp['s1.cards.r2c1.0'] = num(T[M][0], 2); exp['s1.cards.r2c1.1'] = pct(pt[0]); exp['s1.cards.r4c1.0'] = pct(pt[2])
-exp['s1.cards.r3c1.0'] = 'SAR ' + num(T[M][1] / 1e9, 1) + ' bn'
-exp['s1.cards.r2c5.0'] = num(N[M][0], 2); exp['s1.cards.r2c5.1'] = pct(pn[0]); exp['s1.cards.r4c5.0'] = pct(pn[2])
-exp['s1.cards.r3c5.0'] = 'SAR ' + num(N[M][1] / 1e6, 1) + ' mn'
+pt = perf(T) if M in T else None; pn = perf(N) if M in N else None     # no row: the build shows TK (audit B-07)
+if pt:
+    for i, x in enumerate(pt): exp[f's1.index.r5c{i}.0'] = pct(x)
+    exp['s1.cards.r2c1.0'] = num(T[M][0], 2); exp['s1.cards.r2c1.1'] = pct(pt[0]); exp['s1.cards.r4c1.0'] = pct(pt[2])
+    exp['s1.cards.r3c1.0'] = 'SAR ' + num(T[M][1] / 1e9, 1) + ' bn'
+if pn:
+    for i, x in enumerate(pn): exp[f's1.index.r5c{9+i}.0'] = pct(x)
+    exp['s1.cards.r2c5.0'] = num(N[M][0], 2); exp['s1.cards.r2c5.1'] = pct(pn[0]); exp['s1.cards.r4c5.0'] = pct(pn[2])
+    exp['s1.cards.r3c5.0'] = 'SAR ' + num(N[M][1] / 1e6, 1) + ' mn'
 
 # Slide 3 sector tables: name shown (Tadawul name, H5.3 short forms) -> CSV file
 FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods',
@@ -72,7 +74,7 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
 
 # TASI bullet opening figures (E3, B4.4), when filled
 b = E.get('s1.news.r2c0.p1.0', '')
-if b and not b.startswith('TK'):
+if b and not b.startswith('TK') and pt:
     pts = T[M][0] - last_before(T, M)
     want = [pct(abs(pt[0]))[:-1], num(pts, 1), num(T[M][0], 2), pct(abs(pt[3]))[:-1]]
     got = re.match(r'TASI \w+ \w+ ([\d.]+)% \((-?[\d.,]+) points\) to close at ([\d,.]+)\. Trading value \w+ by ([\d.]+)%', b)
@@ -114,7 +116,7 @@ if ED:
             for k, w in want.items():
                 exp[f'{slot}c{k}.0'] = w; GCHK.append(f'{slot}c{k}.0')
     # TASI row of Regional Markets: same figures as the TASI card
-    exp['s3.markets.r15c1.0'] = num(T[M][0], 1); exp['s3.markets.r15c2.0'] = pct(pt[0]); exp['s3.markets.r15c4.0'] = pct(pt[2])
+    if pt: exp['s3.markets.r15c1.0'] = num(T[M][0], 1); exp['s3.markets.r15c2.0'] = pct(pt[0]); exp['s3.markets.r15c4.0'] = pct(pt[2])
     # Global bullet (F4, F5): each index % recomputed from price / previous close; US closes must be the CSV's.
     gv = f'dmw/audit/data/{M}/global-bullet-values.csv'; gb = E.get('s1.news.r2c0.p0.0', '')
     if gb and not gb.startswith('TK') and __import__('os').path.exists(gv):
