@@ -10,13 +10,16 @@ const SECS=[
  {k:'tbul',name:'Tadawul Commentary',slides:'slide 1',tree:'E3',src:'Slide 3 tables and the TASI CSV; wording from E3',re:/^s1\.news\.r2c0\.p1\./,needs:'tasi'},
  {k:'xcal',name:'Economic calendar',slides:'slide 2',tree:'L1, L3, L4',src:'investing.com; Saudi rows from Argaam and investing.com',re:/^s2\.flow\.r1\dc/},
  {k:'ecal',name:'Event calendar',slides:'slide 2',tree:'L1, L2, L4',src:'Tadawul issuer calendars, Argaam to cross-check',re:/^s2\.flow\.r[5-9]c/},
- {k:'gdat',name:'Global data',slides:'slide 3',tree:'A2',src:'Yahoo, exchange sites, FRED SOFR; Bloomberg Excel for MSCI, P/E, commodities, SAIBOR and Lebanon',re:/^s3\.(markets|global)\./},
- {k:'gbul',name:'US/Asia Commentary',added:1,slides:'slide 1',tree:'F1 to F6',src:'Reuters lede from the Gmail newsletter; index figures from slide 3',re:/^s1\.news\.r2c0\.p0\./,needs:'gdat'},
+ {k:'intl',name:'International Markets',slides:'slide 3',tree:'A2',src:'Yahoo for S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei, Shanghai, Hang Seng; Bloomberg Excel for MSCI and P/E',re:/^s3\.markets\.r([2-9]|1[01])c/},
+ {k:'regl',name:'Regional Markets',slides:'slide 3',tree:'A2',src:'Yahoo for DFM, ADX, KSE, QE, EGX; msx.om, bahrainbourse.com, Investing.com (Morocco); Bloomberg Excel for Lebanon and P/E. Saudi row comes with Tadawul Data',re:/^s3\.markets\.r(1[2-9]|2\d)c/},
+ {k:'comm',name:'Commodity Prices',slides:'slide 3',tree:'A2',src:'Bloomberg Excel (settlement prices)',re:/^s3\.global\.r([2-9]|1[0-3])c/},
+ {k:'rate',name:'Interest Rates',slides:'slide 3',tree:'A2',src:'FRED for SOFR 3M and 6M; Bloomberg Excel for SAIBOR',re:/^s3\.global\.r(1[4-9]|2\d)c/},
+ {k:'gbul',name:'US/Asia Commentary',added:1,slides:'slide 1',tree:'F1 to F6',src:'Reuters lede from the Gmail newsletter; index figures from slide 3',re:/^s1\.news\.r2c0\.p0\./,needs:'intl'},
  {k:'enews',name:'Economic news',added:1,slides:'slide 1',tree:'B, C, D1',src:'Morning news sweep; two items ranked by D1',re:/^s1\.news\.r6c0\./},
  {k:'cnews',name:'Corporate news',slides:'slides 1 and 2',tree:'B, C, D2',src:'Tadawul, Argaam, Zawya; order from D2',re:/^s1\.news\.r10c0\.|^s2\.flow\.r2c0\./},
  {k:'res',name:'Results',slides:'a Results page after slide 3',tree:'I1 to I4',src:'Tadawul results filings found by 10:15',re:/$^/}
 ];
-const PRI=['tasi','gdat','tbul','gbul','xcal','ecal','enews','cnews','res'];
+const PRI=['tasi','intl','regl','comm','rate','tbul','gbul','xcal','ecal','enews','cnews','res'];
 const byK=Object.fromEntries(SECS.map(s=>[s.k,s]));
 const base=id=>id.replace(/^ar\./,'');
 const all=[...document.querySelectorAll('.slot')];
