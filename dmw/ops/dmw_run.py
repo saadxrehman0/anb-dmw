@@ -315,7 +315,11 @@ def main():
     if a.section:                                                        # a dashboard button (dmw/dashboard/server.py)
         return run_section(a.section)
     if a.only in ('decks_now', 'inbox', 'push'):                       # helpers the stage prompts call
-        return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
+        try:
+            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
+        finally:
+            if a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build':
+                sections.unlock(WORK)                                      # the dashboard's "Build from saved reads" lock
     results = results_day() if a.frm in ('news_live', 'finals') else False
     plan = timeline.steps(results)
     seen = not a.frm
