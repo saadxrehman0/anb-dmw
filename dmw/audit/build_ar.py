@@ -93,12 +93,13 @@ for en, v in E.items():
 # AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
 # position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
 DA = json.load(open(A_ + 'detailed-daily-ar-extract.json'))
-assert DA['date'] == M.strftime('%Y/%m/%d'), DA['date']
+DA_OK = DA['date'] == M.strftime('%Y/%m/%d')       # E1 market date check; TK + ALERT, never a crash (audit B-07)
+if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}: Arabic company names TK (E1)")
 DE = json.load(open(A_ + 'detailed-daily-extract.json'))
 for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
     for i, (name, close, ch) in enumerate(DA[key]):
         r = r0 + i
-        ok = DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
+        ok = DA_OK and DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
         a = f'ar.s3.tasi.r{r}c4.0'
         if ok:
             A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily {edn.short(M)}, {key} #{i+1}; close and % tie to EN row'))
@@ -126,11 +127,15 @@ for rid, r in zip(ev_ids, CX['event']):
 # TASI bullet (K2): dmw/lib/tasi_bullet.ar on the EN build's own inputs (same figures, same companies and
 # sector); names companies.csv Long Name - Arabic + ticker, sector Tadawul Arabic name; wording = the
 # history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py).
-TB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')))
-COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
-TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
-TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
-A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
+_tbp = os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')
+if os.path.exists(_tbp):                           # the EN build writes it only when the EN bullet is filled
+    TB = json.load(open(_tbp))
+    COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
+    TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
+    TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
+    A['ar.s1.news.r2c0.p1.0'] = tb.ar(TB)
+else:
+    A['ar.s1.news.r2c0.p1.0'] = 'TK'; LOG.append(('ar.s1.news.r2c0.p1.0', 'TK', 'EN TASI bullet is TK (K2)'))
 for _a, _v in (NEWS_AR if 'NEWS_AR' in dir() else {}).items():
     A[_a] = _v; LOG.append((_a, _v[:40], 'news Doc Arabic draft (twin of the EN item)'))
 import global_bullet as gbl

@@ -5,8 +5,8 @@ Exit 0 = run, 3 = no run, 2 = holiday list has no row for the edition's year (th
 but the line says so, so Saad is told the list needs his check; TREE A1).
 - Friday and Saturday: no run. A date in dmw/data/holidays.csv: no run.
 - Market date = the latest Tadawul session before the edition date: the last Sunday to Thursday
-  that is not on the holiday list. The page date read at 7:15 must match it (R3.5); a mismatch stops
-  the run and messages Saad.
+  that is not on the holiday list. The report dates read at 7:15 must match it (E1); on a mismatch
+  the TASI figures are TK and the run messages Saad (build.py ALERT lines), the rest of the deck still goes.
 """
 import csv, datetime as dt, os, sys
 
