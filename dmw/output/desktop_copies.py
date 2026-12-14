@@ -50,6 +50,13 @@ def locked(path):
     d, b = os.path.split(path)
     if os.path.exists(os.path.join(d, '~$' + b)):
         return True
+    if machine.IS_WIN:                               # Windows: an open Office file cannot be opened for writing
+        try:
+            open(path, 'r+b').close(); return False
+        except PermissionError:
+            return True
+        except OSError:
+            return False
     try:
         return subprocess.run(['lsof', '-t', path], capture_output=True, timeout=20).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
@@ -104,7 +111,10 @@ for src, name, keep in pairs:
     dst = os.path.join(desk, name)
     if os.path.exists(dst):
         if filecmp.cmp(src, dst, shallow=False): same.append(name); continue
-        stash(dst, name); archived.append(name)
+        try:
+            stash(dst, name); archived.append(name)
+        except PermissionError:                      # Windows: the file is open in PowerPoint, Word or a PDF viewer
+            alert(f'{name} is open on the Desktop and was not replaced: close it; the next step replaces it'); continue
     shutil.copy2(src, dst); done.append(name)
     if keep:                                         # Saad's file now holds the run's copy: remember it, retire "-run"
         raw = src[:-5] + '.raw.pptx'

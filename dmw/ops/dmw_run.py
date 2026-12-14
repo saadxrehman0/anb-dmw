@@ -5,7 +5,7 @@ Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only S
   --no-wait runs the steps back to back (tests); --dry prints what would run.
   --section KEY runs one dashboard button's job (dmw/ops/sections.py) and writes the decks, then stops.
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
-import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
+import argparse, datetime as dt, glob, json, os, platform, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
@@ -291,6 +291,15 @@ def push():
     if a.dry:
         log('(dry) push finals to dmw-runs'); return 0
     tmp = f'{WORK}/dmw-runs'
+    # One run machine at a time (TREE A2b, any team laptop): if another machine already pushed this edition, stop here.
+    me = platform.node() or 'unknown'
+    subprocess.run(['git', 'fetch', '-q', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True)
+    r = subprocess.run(['git', 'show', f'origin/dmw-runs:runs/{ED}/host.txt'], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    other = r.stdout.strip() if r.returncode == 0 else ''
+    if other and other != me and not os.environ.get('DMW_TAKE_OVER'):
+        alert(f'another machine ({other}) already pushed edition {ED}: nothing pushed from this one ({me}). Only one machine may have the run '
+              'installed (dmw/docs/SETUP.md). To take over on purpose, run again with DMW_TAKE_OVER=1 set')
+        return 1
     if not os.path.isdir(tmp):
         has = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True).returncode == 0
         if has:
@@ -304,6 +313,7 @@ def push():
                     p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
     sh(PY, 'dmw/past-editions/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
+    open(f'{dst}/host.txt', 'w', encoding='utf-8', newline='\n').write(me + '\n')   # which machine made this edition
     desk = machine.desktop()
     for p in glob.glob(f'{desk}/ANB Daily Market Watch - *') + glob.glob(f'{desk}/EMAIL MB *'):
         if ED.replace('-', '') in p:

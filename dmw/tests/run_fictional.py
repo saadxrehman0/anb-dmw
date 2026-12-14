@@ -46,7 +46,7 @@ if SCEN in ('inbox', 'results'):      # Saad's change sent in the chat, saved by
     os.makedirs(f'{C}/runs/{ED}/inbox')
     with open(f'{C}/runs/{ED}/inbox/changes.txt', 'w', encoding='utf-8', newline='\n') as f:
         f.write('Slide 1 corporate item 2: say "24-month" not "24 months"\n')
-    git('add', f'runs/{ED}/inbox', cwd=C); git('commit', '-qm', f'inbox {ED}', cwd=C); git('push', '-q', 'origin', 'dmw-runs', cwd=C)
+    git('add', f'runs/{ED}/inbox', cwd=C); git('commit', '-qm', f'inbox {ED}', cwd=C); git('push', '-q', '-f', 'origin', 'dmw-runs', cwd=C)   # -f: the source repo may already hold a dmw-runs branch
 FS, FF = SCEN, ''
 if SCEN == 'sitedown':
     FS, FF = 'noresults', 'sitedown'

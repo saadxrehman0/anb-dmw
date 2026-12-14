@@ -184,6 +184,8 @@ for key, rr, what in blocks:
         else: fill(area, f's3.tasi.r{r}c8.0', pct(v), f'B4.6 close / {edn.short(P)} close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
+    for r in list(rr)[len(dd[key]):]:                # rows with nothing read (K6): TK, never an empty cell
+        for k in (6, 7, 8, 9, 10): tk('Slide 3 companies', f's3.tasi.r{r}c{k}.0', f'{what}: not read (K6)')
 
 # ---------- slide 1: TASI bullet (E2, E3, B4.4): dmw/lib/tasi_bullet.py, shared with the Arabic build ----------
 import tasi_bullet as tb
