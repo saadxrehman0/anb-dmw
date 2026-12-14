@@ -7,7 +7,7 @@ Inputs are full-precision figures; every figure is shown through fmt.py, rounded
 EN wording follows TREE E3 word for word. "Each" (E2): shown figures equal.
 AR wording: the most used frame in the history DB's Arabic TASI bullets (101 finals, 15 Jul to
 6 Dec 2026), per part and direction; counts in AR_FRAMES_EVIDENCE and in
-dmw/audit/backtest_ar_bullet.py. Arabic figures = English figures (K2). Names: companies.csv
+dmw/audit/backtest_ar_bullet.py (on branch pre-prune-2026-12). Arabic figures = English figures (K2). Names: companies.csv
 Long Name - Arabic + Bloomberg ticker (EN uses Long Name - English); sector: Tadawul Arabic name.
 """
 import os, sys

@@ -110,10 +110,10 @@ A results day is one where any check found a result by 10:15.
 | dmw/ops | dmw_run.py, timeline.py, run_day.py, prompts/, mac/ (launchd), pc/ (pull_finals), inbox_push.py, preflight.py, runbooks | Claude | launchd, Task Scheduler | A1, A2b, R2, R3 |
 | dmw/templates | EN artifact template, v2 PPTX templates, email template and samples | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
 | dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
-| dmw/archive | archive.csv per day, past_items.py, seed_from_history.py, editions/ | archive.py, push step | Repeat test | B5 |
+| dmw/archive | archive.csv per day, past_items.py, write_edition.py, editions/ | archive.py, push step | Repeat test | B5 |
 | dmw/fonts | anb Apercu TTFs | One-off | Mac and PC installs | H |
 | dmw/tests | run_fictional.sh (whole-run test), fake_claude.py, results_fictional.py | Claude | Before merges | None |
-| dmw/lessons, dmw/reviews | Old dmw-run notes and files; review reports | Archive | Nothing in the run | None |
+| legacy/dmw-run | The first build (dmw-run repo), kept for reference | Archive | Nothing in the run | None |
 
 ## TREE map
 

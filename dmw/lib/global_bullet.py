@@ -126,7 +126,7 @@ def mixed_order(ups, dns):
     return ((ups, "U"), (dns, "D"))
 
 def figures(items):
-    """Figure line from the study of all past finals (dmw/audit/2026-12-10/global-bullet-study.md).
+    """Figure line from the study of all past finals (dmw/audit/2026-12-10/global-bullet-study.md, on branch pre-prune-2026-12).
     One direction, 3 indices: "The A rose x%, followed by the B and C, which increased y% and z%, respectively"
     (equal pair: "which increased y%, each"). One direction, 2: "The A rose x%, followed by the B, which increased y%".
     Mixed: the direction holding the biggest move first, then the other, then flat (F6, Saad 10 Dec 2026), joined by ", while": a direction with 2 indices is

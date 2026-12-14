@@ -123,7 +123,7 @@ for rid, r in zip(ev_ids, CX['event']):
     LOG.append((a_, A[a_], f"Tadawul issuer calendar (Arabic site), {r['code']}, {r['type']} {r['date']}"))
 # TASI bullet (K2): dmw/lib/tasi_bullet.ar on the EN build's own inputs (same figures, same companies and
 # sector); names companies.csv Long Name - Arabic + ticker, sector Tadawul Arabic name; wording = the
-# history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py).
+# history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py, on branch pre-prune-2026-12).
 _tbp = os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')
 if os.path.exists(_tbp) and SA:                    # the EN build writes it only when the EN bullet is filled; AR sector names needed
     TB = json.load(open(_tbp))
