@@ -902,3 +902,4 @@ biggest up and down move has no rule: the bullet is TK.
 - Saad: in the ANB Rough Draft tab each item is English, Arabic, then the link (the 15 Dec post had the link between them and was fixed). Added to the fixed writing rules; it matches the DMW Write Up template.
 - Saad: ANB Rough Draft tab paragraphs use line spacing 1.5, 0 pt before, 10 pt after. Added to the fixed writing rules.
 - Saad: D2 within-group order by value/market cap was added in error; the history was never ordered that way. Replaced with largest SAR value first (history DB counts in D2). rank.py still divides by market cap and needs the same change.
+- Saad: D2 within a group puts coverage-list companies first, then largest SAR value, then no-value items newest first. TREE D2 and rank.py.

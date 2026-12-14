@@ -696,6 +696,11 @@ Groups, top to bottom:
 6. Routine: updates on earlier news, name changes, other events, then financing last.
 
 Within a group:
+0. Companies on the coverage list (dmw/coverage/anb_coverage.csv) first (Saad, 14 Dec 2026). History
+   DB: a covered company ran ahead of an uncovered one in 70% of pairs, 81% of same-type pairs, and
+   63% even when the covered item had the smaller value. Scored on all 104 editions, "group, then
+   coverage, then size" matches 65.4% of published pairs against 63.8% for "group, then size".
+   Then, among covered and among uncovered items separately:
 1. Items with a SAR value first, largest SAR value first (USD at 3.75). Market cap is NOT used: the
    earlier "value divided by market cap" rule was added in error (Saad, 14 Dec 2026). History DB
    check, 104 editions: within contracts the larger value ran first in 121 of 172 pairs, within bank

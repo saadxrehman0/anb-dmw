@@ -1,7 +1,8 @@
 """Order and room for the news (TREE D1, D2, H3). Reads dmw/news/<edition>/items.csv, writes picks.csv:
 Economic (2, D1), then Corporate in D2 order, each with its slide (1 or 2); items that do not fit go to the
 Left out list, reason "no room" (H3.3).
-D2 within a group: largest SAR value first, then items with no value, newest first. Market cap is not used
+D2 within a group: covered companies first (dmw/coverage/anb_coverage.csv), then largest SAR value first, then
+items with no value, newest first. Market cap is not used
 (Saad, 14 Dec 2026: the value / market cap rule was added in error; TREE D2 has the history counts).
 Room (H3): characters that fit, measured on the history finals (most Corporate text that fitted with the day's
 calendar rows; see ROOM below). An estimate: the final check list says when the last item is within 10% of it.
@@ -66,12 +67,27 @@ picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['t
 corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
 
 
+def coverage():
+    """Codes (and Bloomberg tickers) of Saad's coverage list, dmw/coverage/anb_coverage.csv (trading names) via
+    dmw/data/companies.csv Short Name - English."""
+    names = {x['symbol'].strip().upper() for x in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
+    out = set()
+    for x in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8')):
+        if x['Short Name - English'].strip().upper() in names:
+            out |= {x['Code'].strip(), x['Bloomberg Ticker'].strip(), x['Bloomberg Ticker'].replace(' AB', '').strip()}
+    return out
+
+
+COV = coverage()
+
+
 def key(r):
     g = int(r['group'] or 6)
+    cov = 0 if (r.get('company_code') or '').strip() in COV else 1   # D2: covered companies first within the group
     v = f(r['value_sar'])
     if v is not None:
-        return (g, 0, -v, r['_n'])        # D2 within group: largest SAR value first (not value / market cap; Saad, 14 Dec 2026)
-    return (g, 1, -ts(r), r['_n'])        # no value: newest first
+        return (g, cov, 0, -v, r['_n'])   # then largest SAR value first (not value / market cap; Saad, 14 Dec 2026)
+    return (g, cov, 1, -ts(r), r['_n'])   # then no value: newest first
 
 
 corp.sort(key=key)
