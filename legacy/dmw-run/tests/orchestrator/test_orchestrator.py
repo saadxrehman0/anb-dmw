@@ -91,6 +91,19 @@ def test_conflict_has_no_default_and_late_news_holds(tmp_path):
     assert gates.get_answer(rn, "late-sabic")["choice"] == "hold"
 
 
+def test_lede_gate_has_no_reminder_and_no_default(tmp_path):
+    rn = str(tmp_path)
+    assert gates.main(["open", "--run", rn, "--id", "lede", "--kind", "lede",
+                       "--text", "Reuters lede needed"]) == 0
+    gates.tick(rn, at("09:16"))
+    gates.tick(rn, at("09:20"))
+    gates.tick(rn, at("11:00"))
+    assert gates.get_answer(rn, "lede") is None  # no default: the clause stays TK
+    assert not [f for f in gates.pending_outbox(rn) if "reminder" in f]
+    gates.answer(rn, "lede", "reuters_page", by="relay", text="U.S. stocks ended ...")
+    assert gates.get_answer(rn, "lede")["text"] == "U.S. stocks ended ..."
+
+
 def test_outbox_marks(tmp_path):
     rn = str(tmp_path)
     gates.ping(rn, "alert", "Data file late")

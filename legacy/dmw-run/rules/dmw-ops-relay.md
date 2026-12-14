@@ -32,6 +32,16 @@ RUN = `<runs root>\<YYYY-MM-DD>\` on the runner (practice on Saad's PC:
    Saad did not give. If `inbox\<gate>.json` is already there (the run's default at 9:25 came
    first), tell him the run already went ahead and that the pick can still change in the Doc until
    10:00. Update the card so it shows what happened.
+   **Lede gate** (`gates\lede.json`, 6 Dec 2026): the run found no Reuters text for a Global
+   clause. The relay reads it in Saad's own Chrome with Claude in Chrome (select the PC's
+   browser): open the Reuters section page (reuters.com/markets/us/ for the U.S. close,
+   /markets/asia/ for Asia), click the story for the session the gate names, and read its text:
+   one normal page view per story, never scripted fetches or page APIs. Write
+   `inbox\lede.json` with `{"id": "lede", "choice": "reuters_page", "by": "relay", "at": ...,
+   "text": "<the story's first paragraph exactly, dateline included>", "url": "<page>",
+   "headline": "...", "updated": "<the page's time line>"}` (one entry per story under "items"
+   when both are missing), then close the tab. If Chrome is not connected, or Reuters shows a
+   block, post that in the thread once and leave the gate open; never retry in a loop.
 3. **Watch.** If `run_state.json`'s heartbeat is more than 10 minutes old on an edition day
    between 8:58 and 10:40, or there is no run folder by 9:00, post an alert: the run is down, run
    it by hand (`python scripts\run_edition.py` on the runner).
