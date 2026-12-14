@@ -1213,7 +1213,8 @@ history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same wi
 
 ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each news item is
 three paragraphs in this order: English (ending with its source tag), Arabic (right-to-left),
-then the source link on its own line. One blank paragraph between items. The TASI and Global
+then the source link on its own line. Exactly one blank paragraph after each item's link, so
+items are visibly separated; no blank paragraph inside an item (English, Arabic and link stay together). The TASI and Global
 write-ups have no link line. Never put the link between the English and the Arabic.
 Every paragraph posted to the Draft tab (items, blank separators, TASI and Global write-ups)
 gets line spacing 1.5, paragraph spacing 0 pt before and 10 pt after (Docs API: lineSpacing 150,
