@@ -1,8 +1,8 @@
 """The run's own copy of an edition's news (TREE K3.4, B5; audit B-06, 13 Dec 2026). Called by the run's push step
 after the finals: writes <out dir>/edition.csv from dmw/news/<edition>/picks.csv (Economic and Corporate items as
-placed) and results.csv (rows "in"), in the same columns as dmw/archive/editions/*.csv. The push step puts it on the
-dmw-runs branch as runs/<edition>/edition.csv; dmw/archive/past_items.py reads it from there for the B5 repeat test.
-Usage: python3 dmw/archive/write_edition.py <edition date> <out dir>"""
+placed) and results.csv (rows "in"), in the same columns as dmw/past-editions/editions/*.csv. The push step puts it on the
+dmw-runs branch as runs/<edition>/edition.csv; dmw/past-editions/past_items.py reads it from there for the B5 repeat test.
+Usage: python3 dmw/past-editions/write_edition.py <edition date> <out dir>"""
 import csv, os, sys
 
 ED, OUT = sys.argv[1], sys.argv[2]

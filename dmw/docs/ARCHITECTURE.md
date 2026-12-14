@@ -1,22 +1,23 @@
 # DMW architecture
 
-Updated 14 Dec 2026. Describes anb-dmw main at b128d30: the repo that joins anb-capital and dmw-run (new layout, run data saved
-to main). PR numbers up to 69 in this file and in the code are anb-capital's; that repo is the archive.
+Updated 14 Dec 2026 (evening: any-laptop run, folder READMEs). Describes anb-dmw main: the repo that joins anb-capital and dmw-run
+(run data saved to main). PR numbers up to 69 in this file and in the code are anb-capital's; that repo is the archive.
 The live version with drawn diagrams, which people can edit and comment on, is the Claude Doc
 "DMW architecture": https://claude.ai/artifact/8wfSqLSBWwveYHSEzSTYyd
 This file is a copy kept next to the code. When they differ, update this file from the Doc.
-The 12 Dec code audit (dmw/docs/2026-12-12-code-audit.md, PR 41) has the full list of open findings (B, C, L, T, D IDs).
+The 12 Dec code audit (dmw/docs/audits/2026-12-12-code-audit.md, PR 41) has the full list of open findings (B, C, L, T, D IDs).
 
 ## Summary
 
-The whole run is on Saad's Mac. launchd starts dmw/ops/dmw_run.py at 7:15 PKT on run days. Each stage is a
-`claude -p` call (prompts in dmw/ops/prompts) that reads pages with Claude in Chrome on the Mac and saves extracts;
+The whole run is on one run machine, a team MacBook or Windows laptop (dmw/docs/SETUP.md; dmw/lib/machine.py holds the differences).
+The machine's scheduler (dmw/ops/schedule.py) starts dmw/ops/dmw_run.py at 7:15 PKT on run days. Each stage is a
+`claude -p` call (prompts in dmw/ops/prompts) that reads pages with Claude in Chrome and saves extracts;
 scripts then append the CSVs, build EN and AR, run the tie-out, fill the decks, add news and results, add Saad's
-Technicals, make the PDFs and the sales email Word file, and copy everything to the Mac Desktop. Finals are pushed
+Technicals, make the PDFs and the sales email Word file, and copy everything to the Desktop. Finals are pushed
 to branch dmw-runs (runs/<edition>/); the run's own data (market CSV rows, company list, the day's reads, news files,
-archive) then goes to main as one "Run data <edition>" commit (save_data in dmw_run.py). The office PC only copies the finals to its Desktop (pull_finals.ps1, 10:15 to
+archive) then goes to main as one "Run data <edition>" commit (save_data in dmw_run.py). A second machine may copy the finals to its Desktop (pull_finals.py, 10:15 to
 10:50) and is the backup for PowerPoint. Saad's files (Bloomberg Excel, Technicals, changes) reach the run through
-the project chat: dmw/ops/inbox_push.py saves them to dmw-runs runs/<edition>/inbox/, and the Mac picks them up
+the project chat: dmw/ops/inbox_push.py saves them to dmw-runs runs/<edition>/inbox/, and the run picks them up
 every minute.
 
 Every stage runs Opus 5.5 at medium effort; any other model or effort is refused with an ALERT. All calendars,
@@ -47,9 +48,9 @@ flowchart TD
   N["News<br/>sweep.py, items.csv written by Claude (WRITERS.md, writers.py check), rank.py, results.py"]
   B["Build EN and AR, slides 1 to 3<br/>run.py: build.py, build_ar.py, charts.py, lib/fmt.py"]
   C["check_slots.py tie-out<br/>artifact slots, decks and results"]
-  O2["Decks<br/>pptx_fill.py, insert_news.py, insert_results.py, finish_decks_mac.py (Technicals, PDFs)"]
+  O2["Decks<br/>pptx_fill.py, insert_news.py, insert_results.py, finish_decks.py (Technicals, PDFs)"]
   O3["Sales email and Desktop<br/>email_mb.py, desktop_copies.py (Saad's edits kept)"]
-  P["Push finals to dmw-runs<br/>office PC pull_finals.ps1 copies to its Desktop"]
+  P["Push finals to dmw-runs<br/>a second machine: pull_finals.py copies to its Desktop"]
   T0 --> X
   S1 & S2 & S3 & S4 --> X
   X --> D1 & D2 & D4 & N
@@ -67,7 +68,7 @@ flowchart LR
   E --> W2["append.py<br/>never overwrites a date"] --> T["TASI, Nomu, 22 sector CSVs"]
   E --> W3["append_global.py<br/>Excel, Yahoo, sites; blanks only"] --> G["Global, regional, commodities, FX, rates, TASI valuation CSVs"]
   E --> W4["update_companies.py<br/>daily"] --> CO["companies.csv + companies_history.csv"]
-  W5["Saad"] --> CV["anb_coverage.csv"]
+  W5["Saad"] --> CV["data/coverage.csv"]
   W6["import_finals.py + labels, flags"] --> H["dmw_history.sqlite"]
   E --> W7["archive.py"] --> AR["archive.csv per day"]
   N1["sweep.py + Claude"] --> IT["dmw/news/(edition)/items.csv, picks.csv, results.csv"]
@@ -89,7 +90,7 @@ flowchart LR
 | Decks with Saad's files | 10:00 | same | decks_files (with Technicals) |
 | News every minute, items written as found | 10:00 to 10:15 | 10:00 to 10:30 | stage news_live |
 | Late news, finals, PDFs, email, push | 10:15 to 10:20 | 10:30 to 10:35 | finals() |
-| Office PC copies the finals | from 10:15 | same | pull_finals.ps1 |
+| A second machine copies the finals | from 10:15 | same | pull_finals.py |
 | Saad checks | 10:20 to 10:25 | 10:35 to 10:40 | Saad |
 | Saad sends | 10:25 to 10:30 | 10:40 to 10:45 | Saad |
 
@@ -103,22 +104,22 @@ A results day is one where any check found a result by 10:15.
 | dmw/data/SOURCES.csv | One row per slide row: source, how read, check, who decided | Claude with Saad | Stages, build | A2 |
 | dmw/data/market | 31 CSVs | append.py, append_global.py | charts.py, build.py, check_slots.py | B4.4, A2c |
 | dmw/data/companies*.csv | Company master and dated changes | update_companies.py | build.py, tasi_bullet.py, writers, results | E3, R1 |
-| dmw/coverage | anb_coverage.csv | Saad | Results order | I4 |
+| dmw/data/coverage.csv | The coverage list | Saad | News and results order | D2, I4 |
 | dmw/extracts/(date) | Source extracts per market date | Stages via save_extract.py | append*, build.py, archive.py | E1, L, A2 |
 | dmw/build | run.py, append.py, append_global.py, archive.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py | Claude | run.py, dmw_run.py | A2c, B4.6, E, L |
-| dmw/lib | fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py, perf.py, bbg_sheet.py, results_rules.py, names.py (file names) | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
+| dmw/lib | machine.py (Mac/Windows differences), fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py, perf.py, bbg_sheet.py, results_rules.py, names.py (file names) | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
 | dmw/readers | bloomberg_excel.py, yahoo_pull.py, fred_pull.py (SOFR), save_extract.py, tadawul_js/ + tadawul_save.py (fast Tadawul read) | Claude | Stages, append_global.py | A2, R3.5 |
 | dmw/news | sweep.py, writers.py + WRITERS.md, rank.py, results.py, insert_news.py; (edition)/ items, picks, results | Stages and scripts | decks(), email_mb.py | B, C, D, H3, I, J |
-| dmw/output | finish_decks_mac.py (Mac), finish_decks.py (PC backup), insert_results.py, email_mb.py, desktop_copies.py, keep_edits.py | Claude | dmw_run.py | H3, I, K |
-| dmw/ops | dmw_run.py (run, push to dmw-runs, save_data to main), timeline.py, run_day.py, sections.py, watchdog.py, prompts/, mac/ (launchd), pc/ (pull_finals), inbox_push.py, whatsapp_files.py, preflight.py, runbooks | Claude | launchd, Task Scheduler | A1, A2b, R2, R3 |
+| dmw/output | finish_decks.py (picks finish_decks_mac.py or finish_decks_windows.py), insert_results.py, email_mb.py, desktop_copies.py, keep_edits.py | Claude | dmw_run.py | H3, I, K |
+| dmw/ops | dmw_run.py (run, push to dmw-runs, save_data to main), timeline.py, run_day.py, sections.py, watchdog.py, prompts/, schedule.py + start.py (launchd or Task Scheduler), pull_finals.py, inbox_push.py, whatsapp_files.py, preflight.py | Claude | The machine's scheduler | A1, A2b, R2, R3 |
 | dmw/dashboard | server.py, build_dashboard.py, panel.html/css/js: the section buttons page (127.0.0.1:8765) | Claude | Saad, in Chrome | A2b |
 | dmw/templates | EN artifact template, v2 PPTX templates, Results templates, email template | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
 | dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
-| dmw/archive | past_items.py, write_edition.py, editions/, sweeps.csv (the per-day archive.csv is in dmw/extracts/(date)) | write_edition.py, sweep.py | Repeat test | B5 |
-| dmw/fonts | anb Apercu TTFs | One-off | Mac and PC installs | H |
-| dmw/tests | run_all.py (everything, one result), run_fictional.py (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py | Claude | CI on every pull request | None |
-| dmw/docs | 2026-12-12-code-audit.md | Archive | Nothing in the run | None |
-| legacy/dmw-run | The first build (dmw-run repo), kept for reference | Archive | Nothing in the run | None |
+| dmw/past-editions | past_items.py, write_edition.py, editions/, sweeps.csv (the per-day archive.csv is in dmw/extracts/(date)) | write_edition.py, sweep.py | Repeat test | B5 |
+| dmw/fonts | anb Apercu TTFs | One-off | Every run machine | H |
+| dmw/tests | run_all.py (everything, one result), run_fictional.py (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py, test_catch_up.py, test_ar_text.py, test_reuters_clause.py, test_machine.py | Claude | CI on every pull request | None |
+| dmw/docs | SETUP.md, DAILY.md, this file, audits/2026-12-12-code-audit.md | Claude | People | None |
+| archive/dmw-run-v1 | The first build (dmw-run repo), kept for reference and as the R3.6 fallback source | Archive | Nothing in the run | R3.6 |
 
 ## TREE map
 
@@ -136,7 +137,7 @@ A results day is one where any check found a result by 10:15.
 | H. Decks | Overlap, room, carry-over, name width | build.py, pptx_fill.py, insert_news.py, text_fit.py | Built |
 | I. Results | Filings, figures, consensus, row order | results.py, insert_results.py | Built |
 | J. Late news | During run vs after last sweep | prompts late.md, news_live.md | Built |
-| K. Finals | Checks, Arabic twin, files, times, sales email | check_slots.py (artifact, decks, results), finish_decks_mac.py, email_mb.py, desktop_copies.py | Built, K2 twin not |
+| K. Finals | Checks, Arabic twin, files, times, sales email | check_slots.py (artifact, decks, results), finish_decks.py, email_mb.py, desktop_copies.py | Built, K2 twin not |
 | L. Calendars | Dates, events, row wording | build.py, build_ar.py, ar_calendar.py; all calendars read at 7:15 | Built |
 
 ## Rule health check

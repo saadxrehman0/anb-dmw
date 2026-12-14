@@ -16,7 +16,7 @@ jobs:
       - name: DMW run tests
         run: python dmw/tests/run_all.py
       - name: Legacy tests
-        run: cd legacy/dmw-run && python -m pytest -q
+        run: cd archive/dmw-run-v1 && python -m pytest -q
   laptops:                    # the same DMW tests on the two laptop systems (no PowerPoint there: the finish step alerts)
     if: github.event_name == 'pull_request'
     strategy:

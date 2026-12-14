@@ -1,0 +1,20 @@
+# tests
+
+```bash
+python3 dmw/tests/run_all.py
+```
+
+runs everything and ends with `ALL PASS` or the list of failures (about 12 minutes; `--quick` about 2).
+Works on macOS, Windows and Linux. Nothing reaches GitHub, the real Desktop or `~/dmw-work`.
+
+| File | Purpose |
+|---|---|
+| `run_all.py` | Every test, one result |
+| `run_fictional.py` | One whole run in a throwaway clone with made-up data: `noresults`, `results`, `morning`, `sitedown`, `inbox` |
+| `fake_claude.py` | The stand-in for Claude in those runs: does what each prompt asks, with made-up items |
+| `results_fictional.py` | Results day in depth: made-up filings through the real results path |
+| `test_keep_edits.py` | Desktop edits survive the run's next copy |
+| `test_catch_up.py` | Missed market days |
+| `test_ar_text.py` | Arabic text checks |
+| `test_reuters_clause.py` | Reuters wording check |
+| `test_machine.py` | The Mac/Windows helpers |

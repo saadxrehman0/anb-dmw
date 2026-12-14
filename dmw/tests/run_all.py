@@ -60,6 +60,9 @@ for s in (['noresults'] if QUICK else ['noresults', 'results', 'morning', 'sited
     ok = (clean_run(summary, out) and any(l.startswith('  Run data ') for l in summary.splitlines())    # run data on main
           and has(summary, '  branch: main'))
     result(ok, f'run {s}', f'{T}/run-{s}.log')
+# Results day in depth: made-up filings through results.py and insert_results.py, on the decks the first run made.
+_d = f'{T}/e2e/noresults/home/dmw-work/2026-12-13/decks'
+step('results_table', 'dmw/tests/results_fictional.py', f'{_d}/en.pptx', f'{_d}/ar.pptx', f'{T}/results-table')
 if not QUICK:
     # The prompt sent to claude on stdin (the Windows .cmd launcher path), same run.
     summary, out, _ = run('stdin', 'noresults', 'e2e-stdin', env={'DMW_CLAUDE_STDIN': '1'})

@@ -20,7 +20,7 @@ Saad's edits (TREE A2b "Working on Saad's file", audit B-03, 13 Dec 2026):
   - IF he added or removed slides, nothing can be merged: run copy + ALERT.
   - IF only his English changed, K2 (rewrite the Arabic twin) is NOT done here: ALERT names the slide.
 The source deck itself is rewritten with Saad's edits (the run's own deck kept as <deck>.raw.pptx). At finals the
-deck step (dmw_run decks) runs this before finish_decks_mac makes the PDFs, so the final PDFs carry his edits.
+deck step (dmw_run decks) runs this before finish_decks makes the PDFs, so the final PDFs carry his edits.
 Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.pptx> <AR deck.pptx> [<email.docx>]
        [--desktop DIR]
 """

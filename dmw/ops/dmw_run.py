@@ -303,7 +303,7 @@ def push():
                 if x != '.git':
                     p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
-    sh(PY, 'dmw/archive/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
+    sh(PY, 'dmw/past-editions/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
     desk = machine.desktop()
     for p in glob.glob(f'{desk}/ANB Daily Market Watch - *') + glob.glob(f'{desk}/EMAIL MB *'):
         if ED.replace('-', '') in p:
@@ -321,7 +321,7 @@ def push():
 
 
 RUN_DATA = ('dmw/data/market', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
-            'dmw/news', 'dmw/archive')
+            'dmw/news', 'dmw/past-editions')
 
 
 def save_data():

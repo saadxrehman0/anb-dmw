@@ -6,5 +6,5 @@ lxml
 matplotlib
 yfinance
 Pillow
-# Office PC only (dmw/output/finish_decks.py, PowerPoint backup)
+# Windows only (dmw/output/finish_decks_windows.py drives PowerPoint)
 pywin32; sys_platform == "win32"

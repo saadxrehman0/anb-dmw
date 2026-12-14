@@ -8,7 +8,7 @@ EN, AR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 M, ED = '2099-01-01', '2099-01-02'
 D, N = f'dmw/extracts/{M}/', f'dmw/news/{ED}'
 C = {c['Code']: c for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
-cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
+cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/data/coverage.csv', encoding='utf-8'))}
 COV = sorted(k for k, c in C.items() if any(str(v).lower() in cov for v in c.values()))
 REST = sorted(k for k, c in C.items() if c['Market Type'] == 'Main' and k not in COV)
 NOMU = sorted(k for k, c in C.items() if c['Market Type'] != 'Main')
@@ -114,7 +114,7 @@ def run(tag, filings, cons):
         gap, txt = geometry(out)
         stars = [r for r in ins if 'starred' in r['note']]
         for r in stars:
-            nm = C.get(r['code'], {}).get('Short Name - Arabic' if lang == 'ar' else 'Short Name - English', r['code'])
+            nm = C.get(r['code'], {}).get('Long Name - Arabic' if lang == 'ar' else 'Short Name - English', r['code'])   # I4: AR long name, as insert_results.py
             assert nm + '*' in txt, f'{r["code"]} not starred in {lang}'
         print('  ', lang, 'geometry ok', gap, '| starred', [r['code'] for r in stars])
     print(tag, 'filings', len(rows), '| in', len(ins), '| held:', [(r['code'], r['status'], r['note']) for r in rows if r['status'] != 'in'])
