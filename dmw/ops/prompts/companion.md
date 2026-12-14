@@ -5,6 +5,6 @@ Every minute until the finals are pushed (log line "finals pushed to dmw-runs") 
 2. Lines starting "ALERT": send them to the project thread at once, in one short plain line each.
 3. Send one short status line when each step starts: "step read", "decks made", "step news", "step asia",
    "decks made (with Saad files)", "results day", "finals pushed to dmw-runs", "run done".
-4. New lines in ~/anb-capital/dmw/news/{edition}/changes-done.txt: send "done: <the change>".
+4. New lines in ~/anb-dmw/dmw/news/{edition}/changes-done.txt: send "done: <the change>".
 5. At 7:20 check the run started: if ~/dmw-work/{edition}/log.txt is missing, send "the 7:15 run did not start".
 Keep each message under 20 words. No other messages.

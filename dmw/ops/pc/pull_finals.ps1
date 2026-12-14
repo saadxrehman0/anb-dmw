@@ -2,7 +2,7 @@
 # Runs 10:15 to 10:50 PKT on run days, checking every 15 s. Older Desktop copies go to Desktop\Archive\<edition>\<HHMM>.
 # Started by Task Scheduler (install.ps1). Usage: powershell -File pull_finals.ps1 [-Edition YYYY-MM-DD]
 param([string]$Edition = (Get-Date -Format 'yyyy-MM-dd'))
-$repo = "$env:USERPROFILE\Desktop\ANB Capital - DMW\anb-capital"
+$repo = "$env:USERPROFILE\Desktop\ANB Capital - DMW\anb-dmw"
 $desk = [Environment]::GetFolderPath('Desktop')
 $log = "$repo\..\pull_finals.log"
 $end = (Get-Date).Date.AddHours(10).AddMinutes(50)
