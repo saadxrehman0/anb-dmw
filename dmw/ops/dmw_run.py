@@ -358,7 +358,9 @@ def main():
         log(f'step {step} ({start}{"-" + end if end else ""})')
         if step == 'read':
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
-            claude('read', until=end); build()
+            claude('read', until=end)
+            sh('python3', 'dmw/readers/fred_pull.py', M)                 # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
+            build()
         elif step == 'decks':
             decks(start)
         elif step == 'news':

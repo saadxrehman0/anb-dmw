@@ -9,8 +9,13 @@ message Saad. Tickers are never touched here (monthly Bloomberg list, R1).
 Usage: python3 dmw/data/update_companies.py <market date YYYY-MM-DD> [--dry]"""
 import csv, json, sys
 
+import os
 M = sys.argv[1]; dry = '--dry' in sys.argv
-X = json.load(open(f'dmw/extracts/{M}/key-constituents-extract.json', encoding='utf-8'))
+SRC = f'dmw/extracts/{M}/key-constituents-extract.json'
+if not os.path.exists(SRC):   # the fast Tadawul read (tadawul_js) does not pull this table yet: say so, change nothing
+    print(f'ALERT company list not updated: {SRC} was not saved (new listings and renames since the last update are missing)')
+    sys.exit(0)
+X = json.load(open(SRC, encoding='utf-8'))
 CO, HI = 'dmw/data/companies.csv', 'dmw/data/companies_history.csv'
 rows = list(csv.DictReader(open(CO, encoding='utf-8')))
 head = list(rows[0].keys())
