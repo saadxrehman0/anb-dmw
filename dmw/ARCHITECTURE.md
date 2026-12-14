@@ -154,7 +154,7 @@ The 30 problems found on 10 Dec against main b074f3e. Status on main b351453, af
 | K1, K2, K5, K8 | Fixed (K2 Arabic rewrite still an ALERT only) | |
 | K3 | Fixed | PR 49 |
 | K4 | Fixed | PR 45 |
-| K6 | Closed by rule change (no Chrome-script fallback) | |
+| K6 | Rule changed again 14 Dec: a scripted reader may be the fallback after the R3.3 tries (TREE R3.6); none is built yet | |
 | K7 | Fixed | PR 42 |
 | U1 | Partly: P/E and DY source, consensus layout, name width. Zawya time (UTC) and Reuters copies (removed) fixed | PR 52 |
 | U2 | Partly: HKEX, SSE, NYSE holiday lists. Effort pin, heartbeat, watchdog, 7:15 calendars, Saad's-edit merge, edition archive, JPX holidays fixed | PRs 45, 47, 50, 52 |
