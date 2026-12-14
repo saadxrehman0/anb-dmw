@@ -73,7 +73,7 @@ def sh(*cmd, ok=(0,), timeout=1800):
         if line.lstrip().startswith('ALERT'):                                                # a script's own alert line (append_global)
             alert(line.split('ALERT', 1)[1].strip())
     if r.returncode not in ok:
-        alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {r.stderr.strip()[-300:]}")
+        alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {(r.stderr.strip() or r.stdout.strip())[-300:]}")
     return r.returncode
 
 
