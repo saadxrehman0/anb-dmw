@@ -903,3 +903,4 @@ biggest up and down move has no rule: the bullet is TK.
 - Saad: ANB Rough Draft tab paragraphs use line spacing 1.5, 0 pt before, 10 pt after. Added to the fixed writing rules.
 - Saad: D2 within-group order by value/market cap was added in error; the history was never ordered that way. Replaced with largest SAR value first (history DB counts in D2). rank.py still divides by market cap and needs the same change.
 - Saad: D2 within a group puts coverage-list companies first, then largest SAR value, then no-value items newest first. TREE D2 and rank.py.
+- Saad: all team file names end with " - YYYYMMDD" (names were inconsistent: "EN 20261215", "EMAIL MB 20261215", "20261215 Manual File-Calendar"). New dmw/lib/names.py used by desktop_copies, email_mb, whatsapp_files; old names still found when reading earlier files.

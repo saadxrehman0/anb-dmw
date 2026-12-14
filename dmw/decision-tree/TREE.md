@@ -1106,8 +1106,9 @@ Cut: the run does not do this.
 
 ### K3. Where the files go
 1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (Saad, 10 Dec 2026),
-   YYYYMMDD = edition date: "ANB Daily Market Watch - EN YYYYMMDD.pptx" and ".pdf", the same
-   with AR, and "EMAIL MB YYYYMMDD.docx". Script: dmw/output/desktop_copies.py.
+   YYYYMMDD = edition date: "ANB Daily Market Watch - EN - YYYYMMDD.pptx" and ".pdf", the same
+   with AR, and "EMAIL MB - YYYYMMDD.docx". Script: dmw/output/desktop_copies.py. Names from
+   dmw/lib/names.py (file names rule, fixed writing rules).
 2. Before the run edits or replaces a Desktop copy, it saves the current one to
    Desktop\Archive\<edition date>\<time>, then edits in place (A2b). Nothing is ever deleted.
 3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
@@ -1118,7 +1119,7 @@ Cut: the run does not do this.
 2. Saad saves by 10:30 (10:45 on a results day).
 
 ### K5. Sales email (EMAIL MB)
-1. Built only from the final decks, after K2. A Word file, "EMAIL MB YYYYMMDD.docx", on the
+1. Built only from the final decks, after K2. A Word file, "EMAIL MB - YYYYMMDD.docx", on the
    Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
    (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
    10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
@@ -1218,6 +1219,12 @@ like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero,
 form; source lines translated ("تداول", "الهيئة العامة للإحصاء", Investing.com = "إنفستينغ.كوم" as in every AR
 final; Saad, 10 Dec 2026 8:48 PM PKT); TASI bullet learned from the
 history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.
+
+File names (Saad, 14 Dec 2026): every file the run hands to the team ends with " - YYYYMMDD" (edition
+date) before the extension: "ANB Daily Market Watch - EN - YYYYMMDD.pptx" / ".pdf" (AR the same),
+"ANB Daily Market Watch - EN run copy - YYYYMMDD.pptx" when Saad's deck is open, "EMAIL MB - YYYYMMDD.docx",
+"DMW Write Up - YYYYMMDD.docx", "Manual File-Calendar - YYYYMMDD.xlsx". Scripts take the names from
+dmw/lib/names.py only; readers of earlier files also accept the older names (names.find).
 
 ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each news item is
 three paragraphs in this order: English (ending with its source tag), Arabic (right-to-left),

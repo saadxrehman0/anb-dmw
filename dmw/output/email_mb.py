@@ -8,7 +8,7 @@ Sections, in this order, with text exactly as in the deck:
   Corporate Calendar        <- s2.flow Event Calendar rows, "DD-Mmm-YY: Company, Event", every row except EGMs (K5.2)
 Usage: python3 dmw/output/email_mb.py <final EN deck.pptx> <edition date YYYY-MM-DD> <out dir> [--results results.csv]
        python3 dmw/output/email_mb.py --history <edition date> <out dir>   (backtest: text from the history DB)
-Writes <out dir>/EMAIL MB YYYYMMDD.docx; never overwrites (stops)."""
+Writes <out dir>/EMAIL MB - YYYYMMDD.docx (dmw/lib/names.py); never overwrites (stops)."""
 import copy, csv, os, re, sqlite3, sys
 from lxml import etree
 import docx
@@ -85,7 +85,8 @@ def result_sentence(r, nm):
 
 
 def build(sec, cal, ed, out_dir, results=None):
-    fn = os.path.join(out_dir, f"EMAIL MB {ed.replace('-', '')}.docx")
+    sys.path.insert(0, os.path.join(ROOT, 'dmw', 'lib')); import names
+    fn = os.path.join(out_dir, names.email(ed))
     if os.path.exists(fn):                     # A2b fixed action 5: a change after the final checks redoes the email (B-14)
         import shutil, datetime as _dt
         keep = os.path.join(out_dir, 'Archive', _dt.datetime.now().strftime('%H%M%S')); os.makedirs(keep, exist_ok=True)
