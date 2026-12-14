@@ -27,10 +27,12 @@ Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.p
 import filecmp, glob, os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-import keep_edits, names
+import keep_edits, machine, names
+
+machine.utf8_console()
 
 a = sys.argv[1:]
-desk = os.path.expanduser('~/Desktop')
+desk = machine.desktop()
 if '--desktop' in a:
     i = a.index('--desktop'); desk = a[i + 1]; del a[i:i + 2]
 if len(a) < 3: sys.exit(__doc__)

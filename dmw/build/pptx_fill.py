@@ -143,5 +143,5 @@ for cid, (n, name, tc) in TCMAP.items():
     tr = tc.getparent(); tbl = tr.getparent()
     if tbl is None: continue                                   # row deleted after it was filled
     _map[cid] = [n, name, tbl.findall('a:tr', NS).index(tr), tr.findall('a:tc', NS).index(tc)]
-json.dump(_map, open(OUT + '.slots.json', 'w'), indent=0)
+json.dump(_map, open(OUT + '.slots.json', 'w', encoding='utf-8'), indent=0)
 print(f'{OUT}: {len(done)} slots written, {sum(1 for k in done if E.get(k) == "TK")} TK; not placed: {missing}')

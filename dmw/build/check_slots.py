@@ -26,7 +26,7 @@ sys.argv = [a for i, a in enumerate(sys.argv) if a not in ('--pptx', '--results'
 if len(sys.argv) < 3: sys.exit('usage: check_slots.py <index.html> <market date> [<edition date>] [--pptx deck.pptx ...] [--results results.csv]')
 art = sys.argv[1]
 M = D.fromisoformat(sys.argv[2])
-html = open(art).read()
+html = open(art, encoding='utf-8').read()
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', html, re.S).group(1))
 exp = {}
 
@@ -151,10 +151,10 @@ else:
 import os as _os
 _A = f'dmw/extracts/{M}/'
 if _os.path.exists(_A + 'detailed-daily-extract.json'):
-    _dd = json.load(open(_A + 'detailed-daily-extract.json'))
+    _dd = json.load(open(_A + 'detailed-daily-extract.json', encoding='utf-8'))
     _P = max(k for k in T if k < M) if T else None
     _pp = f'dmw/extracts/{_P}/detailed-daily-close-extract.csv' if _P else ''
-    _PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pp))} if _pp and _os.path.exists(_pp) else {}
+    _PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pp, encoding='utf-8'))} if _pp and _os.path.exists(_pp) else {}
     for key, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
         for i, row in enumerate(_dd.get(key, [])[:5]):
             if E.get(f's3.tasi.r{r0 + i}c6.0') in (None, 'TK') or row[0] not in _PREV: continue
@@ -166,7 +166,7 @@ if RESULTS and _os.path.exists(RESULTS):
     _raw = {}
     for _f in __import__('glob').glob(_A + 'results-*.json'):
         for _r in json.load(open(_f, encoding='utf-8'))['rows']: _raw[str(_r['code'])] = _r
-    _bx = json.load(open(_A + 'bloomberg-extract.json'))['rows'] if _os.path.exists(_A + 'bloomberg-extract.json') else {}
+    _bx = json.load(open(_A + 'bloomberg-extract.json', encoding='utf-8'))['rows'] if _os.path.exists(_A + 'bloomberg-extract.json') else {}
     for _r in csv.DictReader(open(RESULTS, encoding='utf-8')):
         if _r['status'] != 'in': continue
         x = _raw.get(_r['code']); k = f"Results {_r['code']}"
@@ -207,7 +207,7 @@ print(f"empty rows inside filled tables: {len(empty_rows)}")
 deck_bad = []
 for deck in PPTX:
     from pptx import Presentation
-    prs = Presentation(deck); mp = json.load(open(deck + '.slots.json')) if _os.path.exists(deck + '.slots.json') else None
+    prs = Presentation(deck); mp = json.load(open(deck + '.slots.json', encoding='utf-8')) if _os.path.exists(deck + '.slots.json') else None
     if mp is None:
         deck_bad.append(f'{deck}: no .slots.json map from pptx_fill.py'); continue
     slides_ = list(prs.slides); n_ok = 0

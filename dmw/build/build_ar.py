@@ -16,7 +16,7 @@ DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M = DT['edition'], DT['market']
 A_ = f'dmw/extracts/{M}/'; TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
 import base64
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-h = open(SRC).read()
+h = open(SRC, encoding='utf-8').read()
 D = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', h, re.S).group(1))
 E = json.loads(re.search(r'const EDITION=(\{.*?\});', h, re.S).group(1))
 AR, slots, pics = P.convert('dmw/templates/DMW Template v2 - AR.pptx', 'ar.',
@@ -76,13 +76,13 @@ for en, v in E.items():
 # AR company names (Saad 10 Dec 2026 00:08 PKT): Arabic Detailed Daily, names as printed, same list and
 # position as the EN row; tie check: printed close and % equal the EN Detailed Daily row, else TK.
 _daf = A_ + 'detailed-daily-ar-extract.json'
-DA = json.load(open(_daf)) if os.path.exists(_daf) else {'date': 'not read', 'gainers': [], 'losers': [], 'value': [], 'volume': []}
+DA = json.load(open(_daf, encoding='utf-8')) if os.path.exists(_daf) else {'date': 'not read', 'gainers': [], 'losers': [], 'value': [], 'volume': []}
 DA_OK = DA['date'] == M.strftime('%Y/%m/%d')       # E1 market date check; TK + ALERT, never a crash (audit B-07)
 if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}: Arabic company names taken from companies.csv instead (E1)")
 if not DA_OK:                                       # missing or stale: every AR name cell TK, the rest of the page builds
     for _r in list(range(4, 9)) + list(range(12, 17)) + list(range(20, 25)) + list(range(28, 33)):
         A[f'ar.s3.tasi.r{_r}c4.0'] = 'TK'
-DE = json.load(open(A_ + 'detailed-daily-extract.json')) if os.path.exists(A_ + 'detailed-daily-extract.json') else {'gainers': [], 'losers': [], 'val': [], 'vol': []}   # not read: TK
+DE = json.load(open(A_ + 'detailed-daily-extract.json', encoding='utf-8')) if os.path.exists(A_ + 'detailed-daily-extract.json') else {'gainers': [], 'losers': [], 'val': [], 'vol': []}   # not read: TK
 for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
     for i, (name, close, ch) in enumerate(DA[key]):
         r = r0 + i
@@ -104,8 +104,8 @@ for ek, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
             A[a] = nm; LOG.append((a, nm, f'companies.csv Short Name - Arabic, code {row[0]} (Arabic report missing or stale)'))
 # AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
 # names as printed, matched to the EN row by index code.
-SA = json.load(open(A_ + 'indices-performance-ar-names.json')) if os.path.exists(A_ + 'indices-performance-ar-names.json') else {}   # not read: AR sector names TK
-SE = json.load(open(A_ + 'indices-performance-extract.json')) if os.path.exists(A_ + 'indices-performance-extract.json') else {}   # not read: TK
+SA = json.load(open(A_ + 'indices-performance-ar-names.json', encoding='utf-8')) if os.path.exists(A_ + 'indices-performance-ar-names.json') else {}   # not read: AR sector names TK
+SE = json.load(open(A_ + 'indices-performance-extract.json', encoding='utf-8')) if os.path.exists(A_ + 'indices-performance-extract.json') else {}   # not read: TK
 code = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1): k for k, t in SE.items()}
 code.update({'Consumer Discretionary': 'TRLI', 'Consumer Staples': 'TFSI'})   # EN short names (build.py SHORT)
 for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
@@ -115,7 +115,7 @@ for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):
 # Event calendar company (mimic EN L1.3: name as Tadawul prints it): Tadawul issuer calendar, site in
 # Arabic, saved in calendar-extract.json (company_ar), same row order as the EN build.
 import os; sys.path.insert(0, 'dmw/lib'); import tasi_bullet as tb, ar_calendar as ac
-CX = json.load(open(A_ + 'calendar-extract.json')) if os.path.exists(A_ + 'calendar-extract.json') else {'event': [], 'economic': []}   # not read yet: TK
+CX = json.load(open(A_ + 'calendar-extract.json', encoding='utf-8')) if os.path.exists(A_ + 'calendar-extract.json') else {'event': [], 'economic': []}   # not read yet: TK
 ev_ids = ['r6', 'r7', 'r8'] + [f'r8{chr(98 + i)}' for i in range(max(0, len(CX['event']) - 3))]
 ec_ids = ['r13', 'r14', 'r15'] + [f'r15{chr(98 + i)}' for i in range(max(0, len(CX['economic']) - 3))]
 for rid, r in zip(ev_ids, CX['event']):
@@ -126,7 +126,7 @@ for rid, r in zip(ev_ids, CX['event']):
 # history's most used Arabic frame per part (backtest: dmw/audit/backtest_ar_bullet.py, on branch pre-prune-2026-12).
 _tbp = os.path.join(os.path.dirname(sys.argv[1]), 'tasi-bullet-inputs.json')
 if os.path.exists(_tbp) and SA:                    # the EN build writes it only when the EN bullet is filled; AR sector names needed
-    TB = json.load(open(_tbp))
+    TB = json.load(open(_tbp, encoding='utf-8'))
     COA = {r['Code']: r for r in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
     TB['sectors'] = [(z[0], SA[z[1]], z[2]) for z in TB['sectors']]
     TB['comps'] = [(z[0], COA[z[1]]['Long Name - Arabic'], z[2], z[3]) for z in TB['comps']]
@@ -196,13 +196,13 @@ h = h.replace('<button class="btn" id="copy">', '<div class="seg" role="group" a
 h = h.replace('<body data-m="empty">', '<body data-m="empty" data-lang="both">', 1)
 h = h.replace('const fit=new ResizeObserver', "for(const b of document.querySelectorAll('[data-lang] button,button[data-lang]'))b.addEventListener('click',()=>{document.body.dataset.lang=b.dataset.lang;for(const o of document.querySelectorAll('button[data-lang]'))o.setAttribute('aria-pressed',o===b)});\nconst fit=new ResizeObserver", 1)
 h = h.replace(f'<title>DMW EN, {TITLE} edition</title>', f'<title>DMW EN + AR, {TITLE} edition</title>')
-open(OUT, 'w').write(h)
+open(OUT, 'w', encoding='utf-8').write(h)
 last = {}
 for x in LOG: last[x[0]] = x
 LOG = list(last.values())
 L = [f'# {TITLE} edition: AR fill log', '', 'AR slot = EN twin value (K2). Words from the Arabic deck rule; TK where no rule covers the slot.', '', '| AR slot | Value | Rule |', '|---|---|---|']
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
-open(os.path.join(os.path.dirname(OUT) or '.', 'fill-log-ar.md'), 'w').write('\n'.join(L) + '\n')
+open(os.path.join(os.path.dirname(OUT) or '.', 'fill-log-ar.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 tk = sum(1 for k, v in A.items() if v == 'TK')
 print(f'AR slots {sum(1 for x in slots if not x.get("kind", "").startswith("Static"))} (+{sum(1 for x in slots if x.get("kind", "").startswith("Static"))} fixed-text specs); filled {len(A) - tk}; TK {tk}; unmapped {sum(1 for x in LOG if x[0] == "no AR slot")}')
 for x in LOG:

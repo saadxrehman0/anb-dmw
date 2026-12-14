@@ -18,7 +18,7 @@ TEST = {'confirmed': 'Type and sub-type: 5 of 5 blind judges chose this exact la
         'switched_unanimous': 'All 5 judges chose this label over mine; switched'}
 def key_ev(s): return re.sub(r'\s*\(SAR [^)]*\)', '', (s or '')).strip()
 def main():
-    U = json.load(open(os.path.join(D, 'unique.json'))); F = json.load(open(os.path.join(D, 'final.json')))
+    U = json.load(open(os.path.join(D, 'unique.json'), encoding='utf-8')); F = json.load(open(os.path.join(D, 'final.json'), encoding='utf-8'))
     lab = {(kind, s): (k, F[k]) for k, (kind, s) in U.items()}
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite')); n = 0
     for iid, kind, ev in c.execute('select item_id, kind, event_en from calendar').fetchall():

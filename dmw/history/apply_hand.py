@@ -19,7 +19,7 @@ TEST = {'pass': 'Type: 5 of 5 blind judges agree (p=0.031)', 'switched': 'Type: 
   'kept_majority': 'Type: 3 or 4 of 5 judges agree (not proven at p<=0.05)', 'kept_against': 'Type: kept against the judges; on Saad\'s review list',
   'kept_split': 'Type: judges split; on Saad\'s review list'}
 FAMOF = {t: f for f, ts in FAM for t in ts}
-F = json.load(open(os.path.join(H, 'hand_types', 'final.json')))
+F = json.load(open(os.path.join(H, 'hand_types', 'final.json'), encoding='utf-8'))
 c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
 c.execute('DROP TABLE IF EXISTS item_types')
 c.execute("""CREATE TABLE item_types (item_id INTEGER PRIMARY KEY REFERENCES items(item_id), family TEXT, type_code TEXT,

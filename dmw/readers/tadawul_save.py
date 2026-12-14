@@ -39,7 +39,7 @@ def alert(msg):
     bad += 1
     print(f'{dt.datetime.now():%H:%M:%S} ALERT {msg}')
     if a.log:
-        with open(a.log, 'a') as f:
+        with open(a.log, 'a', encoding='utf-8') as f:
             f.write(f'{dt.datetime.now():%H:%M:%S} MISSING {msg}\n')
 
 def put(name, text, note=''):

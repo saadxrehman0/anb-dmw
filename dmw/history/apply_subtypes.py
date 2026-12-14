@@ -13,7 +13,7 @@ T = {'pass': 'Sub-type: 5 of 5 blind judges agree (p=0.031)', 'not_proven': 'Sub
      'switched': "Sub-type: switched to the judges' majority ({n} of 5)", 'split': 'Sub-type: judges split; set to Not stated',
      'switched_unanimous': "Sub-type: all 5 judges chose this over mine", 'unconfirmed': 'Sub-type: unconfirmed (judges not 5 of 5); held back', 'unverified_client': 'Sub-type: unconfirmed (client ownership not verifiable); held back'}
 def main():
-    R = json.load(open(os.path.join(H, 'hand_types', 'subtype', 'sub_res.json')))
+    R = json.load(open(os.path.join(H, 'hand_types', 'subtype', 'sub_res.json'), encoding='utf-8'))
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
     cols = [r[1] for r in c.execute('pragma table_info(item_types)')]
     if 'subtype_test' not in cols: c.execute('ALTER TABLE item_types ADD COLUMN subtype_test TEXT')

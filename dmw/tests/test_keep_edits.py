@@ -21,7 +21,7 @@ import tempfile; os.chdir(tempfile.mkdtemp()); D='desk'; os.makedirs(D,exist_ok=
 def copyrun(en):
     import time; time.sleep(1.1)
     shutil.copy(en,'w/ar.pptx')   # AR stand-in
-    r=subprocess.run(['python3',f'{R}/dmw/output/desktop_copies.py','2026-12-14',en,'w/ar.pptx','--desktop',D],capture_output=True,text=True)
+    r=subprocess.run([sys.executable,f'{R}/dmw/output/desktop_copies.py','2026-12-14',en,'w/ar.pptx','--desktop',D],capture_output=True,text=True, encoding='utf-8', errors='replace')
     print(r.stdout.strip()); return r.returncode
 N='ANB Daily Market Watch - EN - 20261214.pptx'
 # step 1 (9:35): run copy, no edits
@@ -37,7 +37,7 @@ build('w/en.pptx',['Econ A','Econ B','Econ C'],['Corp 1','Corp 2','Corp 3'],'fig
 s3=show(f'{D}/{N}'); print('after step 3', s3)
 assert s3==[['fig SAAD'],['Econ A','Econ B (Saad)','Econ C'],['Corp 1','Corp 3']], s3
 # step 4: Saad has it open (lock file) -> -run beside
-open(f'{D}/~${N}','w').close()
+open(f'{D}/~${N}','w', encoding='utf-8').close()
 build('w/en.pptx',['Econ A','Econ B','Econ C','Econ D'],['Corp 1','Corp 2','Corp 3'],'fig 4'); rc=copyrun('w/en.pptx')
 assert os.path.exists(f'{D}/ANB Daily Market Watch - EN run copy - 20261214.pptx'); assert show(f'{D}/{N}')==s3
 # step 5: closed -> merged onto his file, -run archived

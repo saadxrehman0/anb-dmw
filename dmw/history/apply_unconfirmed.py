@@ -6,8 +6,8 @@ Candidates and votes are kept in item_unconfirmed; bullet text is never changed.
 import json, os, sqlite3
 H = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(H, 'hand_types')
 def main():
-    F = json.load(open(os.path.join(T, 'final.json'))); J = json.load(open(os.path.join(T, 'judge_res.json')))
-    S = json.load(open(os.path.join(T, 'subtype', 'sub_res.json')))
+    F = json.load(open(os.path.join(T, 'final.json'), encoding='utf-8')); J = json.load(open(os.path.join(T, 'judge_res.json'), encoding='utf-8'))
+    S = json.load(open(os.path.join(T, 'subtype', 'sub_res.json'), encoding='utf-8'))
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
     c.execute('DROP TABLE IF EXISTS item_unconfirmed')
     c.execute("""CREATE TABLE item_unconfirmed (item_id INTEGER REFERENCES items(item_id), level TEXT, candidate TEXT,

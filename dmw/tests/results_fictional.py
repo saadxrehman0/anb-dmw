@@ -88,9 +88,9 @@ def geometry(deck):
 
 def run(tag, filings, cons):
     shutil.rmtree(D, ignore_errors=True); shutil.rmtree(N, ignore_errors=True); os.makedirs(D)
-    json.dump({'rows': filings}, open(D + 'results-fictional.json', 'w'))
-    json.dump({'rows': {f'Consensus|{k}': {'close': v * 1e6} for k, v in cons.items()}}, open(D + 'bloomberg-extract.json', 'w'))
-    subprocess.run(['python3', 'dmw/news/results.py', ED, M, '2099-01-02 10:15'], check=True)
+    json.dump({'rows': filings}, open(D + 'results-fictional.json', 'w', encoding='utf-8'))
+    json.dump({'rows': {f'Consensus|{k}': {'close': v * 1e6} for k, v in cons.items()}}, open(D + 'bloomberg-extract.json', 'w', encoding='utf-8'))
+    subprocess.run([sys.executable, 'dmw/news/results.py', ED, M, '2099-01-02 10:15'], check=True)
     rows = list(csv.DictReader(open(f'{N}/results.csv', encoding='utf-8')))
     ins = [r for r in rows if r['status'] == 'in']
     # every printed figure checked against its own sum (I2, I3), order checked against I4
@@ -110,7 +110,7 @@ def run(tag, filings, cons):
         out = f'{OUT}/{tag}-{lang}.pptx'; shutil.copy(deck, out)
         if tag == 'C':
             fill_econ(out, lang)
-        subprocess.run(['python3', 'dmw/output/insert_results.py', out, ED, lang], check=True)
+        subprocess.run([sys.executable, 'dmw/output/insert_results.py', out, ED, lang], check=True)
         gap, txt = geometry(out)
         stars = [r for r in ins if 'starred' in r['note']]
         for r in stars:

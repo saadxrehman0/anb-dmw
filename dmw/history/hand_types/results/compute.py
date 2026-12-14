@@ -59,7 +59,7 @@ def main():
         pc = (period or '')
         pclass = None if not period else 'Half year' if re.search(r'1H|2H|half', pc, re.I) else 'Quarter' if re.search(r'[1-4]Q', pc) else 'Full year' if re.search(r'20\d\d|FY|year|June|March', pc, re.I) else None
         out[i] = dict(edition=d, name=name, type=typ, subtype=sub, period=period, period_class=pclass, stars=stars, checks=chk, ar_only=not en)
-    json.dump(out, open(os.path.join(H, 'computed.json'), 'w'), indent=0, ensure_ascii=False)
+    json.dump(out, open(os.path.join(H, 'computed.json'), 'w', encoding='utf-8'), indent=0, ensure_ascii=False)
     return out
 if __name__ == '__main__':
     o = main()

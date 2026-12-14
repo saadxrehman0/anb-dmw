@@ -10,7 +10,7 @@ import csv, glob, io, os, subprocess, sys
 code = sys.argv[1].upper() if len(sys.argv) > 1 else None
 eds = {os.path.basename(p)[:-4]: (lambda p=p: open(p, encoding='utf-8').read()) for p in glob.glob('dmw/archive/editions/*.csv')}
 subprocess.run(['git', 'fetch', '-q', 'origin', 'dmw-runs'], capture_output=True)
-ls = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'origin/dmw-runs', 'runs/'], capture_output=True, text=True)
+ls = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'origin/dmw-runs', 'runs/'], capture_output=True, text=True, encoding='utf-8', errors='replace')
 for p in ls.stdout.split():
     if p.endswith('/edition.csv'):
         eds[p.split('/')[1]] = (lambda p=p: subprocess.run(['git', 'show', f'origin/dmw-runs:{p}'], capture_output=True,

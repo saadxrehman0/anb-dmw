@@ -26,7 +26,7 @@ def fmtv(x): return ('%.2f' % x).rstrip('0').rstrip('.') if x != int(x) else str
 new = {}
 skip = set(); chk = []
 if os.path.exists(A + 'detailed-daily-extract.json'):
-    dd = json.load(open(A + 'detailed-daily-extract.json')); S = dict(dd['summary'])
+    dd = json.load(open(A + 'detailed-daily-extract.json', encoding='utf-8')); S = dict(dd['summary'])
     if dd.get('date') != D.replace('-', '/'):                       # E1 market date check, English Detailed Daily
         print(f"ALERT Detailed Daily report is dated {dd.get('date')}, not {D}: TASI row not written, TASI figures TK (E1)")
         skip.add('TASI')
@@ -35,7 +35,7 @@ if os.path.exists(A + 'detailed-daily-extract.json'):
 else:                                               # not read (site down, K6): no TASI row today, TASI figures TK
     print('ALERT Detailed Daily not read (detailed-daily-extract.json missing): TASI row not written, TASI figures TK')
 if os.path.exists(A + 'nomu-detailed-daily-sme.txt'):
-    nm = open(A + 'nomu-detailed-daily-sme.txt').read()
+    nm = open(A + 'nomu-detailed-daily-sme.txt', encoding='utf-8').read()
     g = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', nm).group(1)
     new['Nomu'] = [g('Open'), g('High'), g('Low'), g('Close'), g('Volume Traded'), g('Value Traded (SAR)'), g('No. of Trades')]
     chk.append(('Nomu close', close_on(rows('Nomu'), prev_d(rows('Nomu'))) + f(g('Change')), f(g('Close'))))
@@ -43,7 +43,7 @@ else:                                               # not read: no Nomu row toda
     print('ALERT Nomu Detailed Daily not read (nomu-detailed-daily-sme.txt missing): Nomu row not written')
 if not os.path.exists(A + 'indices-performance-extract.json'):
     print('ALERT Indices Performance not read (indices-performance-extract.json missing): sector rows not written, sector figures TK')
-for code, txt in (json.load(open(A + 'indices-performance-extract.json')) if os.path.exists(A + 'indices-performance-extract.json') else {}).items():
+for code, txt in (json.load(open(A + 'indices-performance-extract.json', encoding='utf-8')) if os.path.exists(A + 'indices-performance-extract.json') else {}).items():
     p = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', txt).group(1)
     last = re.search(r' (-?[\d,]+\.\d+) -?[\d.]+% \|\|', txt).group(1)
     hi, lo = re.search(r'Day Range ([\d,.]+) - ([\d,.]+)', txt).groups()
