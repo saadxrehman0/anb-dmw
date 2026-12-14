@@ -17,15 +17,19 @@ printf '#!/bin/sh\necho "osascript $*" >> "%s/osascript.log"\nexit 0\n' "$T" > "
 cd "$T/repo"
 rm -rf "dmw/news/$ED"; git config user.email test@example.invalid; git config user.name test
 if [ "$SCEN" = inbox ] || [ "$SCEN" = results ]; then          # Saad's change sent in the chat, saved by a thread to dmw-runs
-  git checkout -q --orphan dmw-runs && git rm -rqf --cached . && mkdir -p "runs/$ED/inbox"
-  printf 'Slide 1 corporate item 2: say "24-month" not "24 months"\n' > "runs/$ED/inbox/changes.txt"
-  git add "runs/$ED/inbox" && git commit -qm "inbox $ED" && git push -q origin dmw-runs && git checkout -qf main
+  # made in a second clone, so the run's own clone stays on main with a clean tree
+  git clone -q "$T/origin.git" "$T/inbox-clone" && ( cd "$T/inbox-clone" && git config user.email test@example.invalid && git config user.name test \
+    && git checkout -q --orphan dmw-runs && git rm -rqf . && mkdir -p "runs/$ED/inbox" \
+    && printf 'Slide 1 corporate item 2: say "24-month" not "24 months"\n' > "runs/$ED/inbox/changes.txt" \
+    && git add "runs/$ED/inbox" && git commit -qm "inbox $ED" && git push -q origin dmw-runs )
 fi
 FS=$SCEN; FF=''; [ "$SCEN" = sitedown ] && FS=noresults && FF=sitedown; [ "$SCEN" = inbox ] && FS=noresults
 export HOME="$T/home" PATH="$T/bin:$PATH" FAKE_SCEN=$FS FAKE_FAIL=$FF DMW_NOW="$ED 10:30"
 python3 dmw/ops/dmw_run.py --edition $ED --no-wait > "$T/run.out" 2>&1; echo "exit $?" >> "$T/run.out"
 echo "== $SCEN: steps and alerts"; grep -E "step |ALERT|results day|result found|decks made|inbox:|pushed|run done|exit" "$T/run.out"
 echo "== Desktop"; ls "$HOME/Desktop"
+echo "== main after the run"; git -C "$T/origin.git" log -1 --format='  %s' main; echo "  branch: $(git rev-parse --abbrev-ref HEAD)"
+echo "  uncommitted: $(git status --porcelain | wc -l | tr -d ' ')"; git status --porcelain | sed 's/^/    /'
 echo "== dmw-runs"; git -C "$T/origin.git" ls-tree -r --name-only dmw-runs 2>/dev/null | sed 's/^/  /'
 echo "== news"; ls "dmw/news/$ED"; [ -f "dmw/news/$ED/results.csv" ] && cut -d, -f1-12 "dmw/news/$ED/results.csv"
 [ -f "dmw/news/$ED/changes-done.txt" ] && cat "dmw/news/$ED/changes-done.txt"
