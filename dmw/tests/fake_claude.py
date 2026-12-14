@@ -61,7 +61,20 @@ codes = [k for k, c in CO.items() if c['Market Type'] == 'Main']
 stage = p.split('Stage: ', 1)[1].split(' (')[0].split('.')[0]
 if FAIL == 'sitedown' and stage.startswith('read'):
     print('ALERT Bahrain Bourse would not open, skipped')
-if stage.startswith('news check'):
+if stage.startswith('catch up'):                                   # a missed day: made-up rows that tie to the CSVs' last closes
+    day = stage.split()[-1]; os.makedirs(f'dmw/extracts/{day}', exist_ok=True)
+    import glob
+    with open(f'dmw/extracts/{day}/catch-up.csv', 'w', newline='', encoding='utf-8') as fh:
+        w = csv.writer(fh); w.writerow(['name', 'open', 'high', 'low', 'close', 'volume', 'value', 'trades', 'change', 'source'])
+        for f in sorted(glob.glob('dmw/data/market/*.csv')):
+            rows = [r for r in csv.reader(open(f, encoding='utf-8')) if r]
+            if rows[0][:5] != ['Date', 'Open', 'High', 'Low', 'Close'] or len(rows[0]) != 8:
+                continue                                              # only the index files (TASI, Nomu, sectors)
+            c = float(rows[-1][4])
+            w.writerow([os.path.basename(f)[:-4], f'{c:.2f}', f'{c + 2:.2f}', f'{c - 1:.2f}', f'{c + 1:.2f}', rows[-1][5], rows[-1][6],
+                        rows[-1][7], '1.00', 'fictional'])
+    print(f'catch up {day}: 24 indices saved (fictional)')
+elif stage.startswith('news check'):
     if cnt <= 3:
         add([eco(cnt, '1'), corp(1, codes[10 + cnt], 250e6 * cnt), corp(2, codes[20 + cnt], 90e6, group='3'),
              corp(3, codes[30 + cnt], 40e6, paid=True)])

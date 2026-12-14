@@ -168,6 +168,31 @@ def wait_until(s):
 
 
 # ---------------------------------------------------------------- steps
+def catchup():
+    """Missed market days (the Mac was off, no run): read each past day from Tadawul, oldest first, and append its rows
+    before today's read, so today's previous-close checks tie (TREE A1 catch-up; Saad, 14 Dec 2026)."""
+    import csv as _csv
+    last = max(r[0] for r in list(_csv.reader(open(f'{REPO}/dmw/data/market/TASI.csv', encoding='utf-8')))[1:] if r and r[4])
+    days = run_day.missed_sessions(dt.date.fromisoformat(last), dt.date.fromisoformat(M), hol)
+    if not days:
+        return 0
+    if len(days) > 10:
+        alert(f'{len(days)} market days missing since {last}: too many for the catch-up (limit 10); TASI and sector figures stay TK until the rows are added')
+        return 1
+    log('catch-up: missing market days ' + ', '.join(map(str, days)))
+    for d in days:
+        g = _edn.dates(run_day.next_edition(d, hol), d)['glob']
+        claude('catch_up', until=_until(15), day=d.isoformat())
+        if sh('python3', 'dmw/build/catch_up.py', d.isoformat()):
+            alert(f'catch-up stopped at {d}: later days not read; TASI and sector figures stay TK today'); return 1
+        os.makedirs(f'{REPO}/dmw/extracts/{d}', exist_ok=True)
+        sh('python3', 'dmw/readers/yahoo_pull.py', str(g), '--out', f'dmw/extracts/{d}/yahoo-extract.json', ok=(0, 1, 2))
+        if d > g:
+            sh('python3', 'dmw/readers/yahoo_pull.py', str(d), '--out', f'dmw/extracts/{d}/yahoo-extract-market.json', ok=(0, 1, 2))
+        sh('python3', 'dmw/build/append_global.py', d.isoformat(), str(g))
+    return 0
+
+
 def build():
     """Slides 1-3 from the repo (append, charts, EN, AR, tie-out). --live pulls yfinance here."""
     return sh('bash', 'dmw/build/run.sh', ED, M, OUT, '--live')
@@ -364,9 +389,9 @@ def main():
         sh('git', 'pull', '--ff-only', 'origin', 'main')
     if a.section:                                                        # a dashboard button (dmw/dashboard/server.py)
         return run_section(a.section)
-    if a.only in ('decks_now', 'inbox', 'push'):                       # helpers the stage prompts call
+    if a.only in ('decks_now', 'inbox', 'push', 'catchup'):                       # helpers the stage prompts call
         try:
-            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push}[a.only]()
+            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup}[a.only]()
         finally:
             if a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build':
                 sections.unlock(WORK)                                      # the dashboard's "Build from saved reads" lock
@@ -385,6 +410,7 @@ def main():
         wait_until(start)
         log(f'step {step} ({start}{"-" + end if end else ""})')
         if step == 'read':
+            catchup()                                                    # missed market days first, oldest first
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end)
             sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
