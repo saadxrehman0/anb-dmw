@@ -7,7 +7,7 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 (and 2026-12-09/ for the global files). Open the example first and copy its shape.
 
 1. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->
-   sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.sh --live; skip them.
+   sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.py --live; skip them.
 2. Global US session (SKIP on a Monday edition: Monday is Asia only, TREE F1 and every Monday final in the history DB;
    run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`
    and skip this step when it prints None): Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,

@@ -1,4 +1,4 @@
-# Tests: dmw/tests/run_all.sh and legacy/dmw-run/tests
+# Tests: dmw/tests/run_all.py and archive/dmw-run-v1/tests
 -r requirements.txt
 pytest
 fonttools

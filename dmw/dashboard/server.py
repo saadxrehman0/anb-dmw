@@ -1,9 +1,9 @@
-"""The DMW control dashboard on Saad's Mac (Saad, 13 Dec 2026: buttons reach the Mac through a local page).
+"""The DMW control dashboard on the run machine (Saad, 13 Dec 2026: buttons reach the run machine through a local page).
 Each section button runs that section's job: python3 dmw/ops/dmw_run.py --edition <ED> --section <key>, which reads the
 section, rebuilds the page and writes the EN/AR decks and Desktop copies the same way the 7:45 and 8:30 deck steps do.
 The 7:15 run presses the same jobs in order; this page shows their state too. One job runs at a time.
 
-Usage (on the Mac, from the repo folder):  python3 dmw/dashboard/server.py [--edition YYYY-MM-DD] [--port 8765]
+Usage (on the run machine, from the repo folder):  python3 dmw/dashboard/server.py [--edition YYYY-MM-DD] [--port 8765]
 Then open http://127.0.0.1:8765 in Chrome. Stop with Ctrl+C. Listens on this computer only (127.0.0.1).
 Reads ~/dmw-work/<edition>/ (out/index.html, decks/, state/, log.txt). Needs no Claude app and no internet itself."""
 import argparse, datetime as dt, html, json, os, subprocess, sys, threading
@@ -12,7 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'dashboard'))
-import sections, run_day, edition, build_dashboard                        # noqa: E402
+import sections, run_day, edition, build_dashboard, machine                        # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--edition'); ap.add_argument('--port', type=int, default=8765)
@@ -21,7 +21,8 @@ PKT = dt.timezone(dt.timedelta(hours=5))
 ED = a.edition or dt.datetime.now(PKT).strftime('%Y-%m-%d')
 M = run_day.market_date(dt.date.fromisoformat(ED), run_day.holidays()).isoformat()
 D = edition.dates(ED, M)
-LIVE = {'edition': ED, 'date': f"{D['edition']:%A %-d %b %Y}", 'mkt': f"{D['market']:%a %-d %b}", 'glob': f"{D['glob']:%a %-d %b}"}
+LIVE = {'edition': ED, 'date': f"{D['edition']:%A} {D['edition'].day} {D['edition']:%b %Y}",       # no %-d: Windows has no such format
+        'mkt': f"{D['market']:%a} {D['market'].day} {D['market']:%b}", 'glob': f"{D['glob']:%a} {D['glob'].day} {D['glob']:%b}"}
 WORK = os.path.expanduser(f'~/dmw-work/{ED}')
 INDEX, DECKS = f'{WORK}/out/index.html', f'{WORK}/decks'
 os.makedirs(WORK, exist_ok=True)
@@ -98,7 +99,7 @@ class H(BaseHTTPRequestHandler):
             if r:
                 return self.send(409, {'msg': f'{sections.NAME.get(r["section"], r["section"])} is running (since {r["started"]}); press again when it is done'})
             job = subprocess.Popen([sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--only', 'decks_now'], cwd=REPO,
-                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=machine.env(), **machine.detached())
             sections.lock(WORK, 'build', job.pid); threading.Thread(target=job.wait, daemon=True).start()
             return self.send(202, {'msg': 'Build from saved reads started'})
         if k not in sections.NAME:
@@ -109,7 +110,7 @@ class H(BaseHTTPRequestHandler):
         if r:
             return self.send(409, {'msg': f'{sections.NAME.get(r["section"], "A build")} is running (since {r["started"]}); press again when it is done'})
         job = subprocess.Popen([sys.executable, f'{REPO}/dmw/ops/dmw_run.py', '--edition', ED, '--section', k], cwd=REPO,
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=machine.env(), **machine.detached())
         sections.lock(WORK, k, job.pid)                                    # at once, so a second press is refused
         threading.Thread(target=job.wait, daemon=True).start()            # reap it, so a finished job never looks alive
         self.send(202, {'msg': f'{sections.NAME[k]} started'})

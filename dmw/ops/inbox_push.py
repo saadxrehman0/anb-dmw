@@ -9,7 +9,7 @@ import datetime as dt, os, shutil, subprocess, sys, tempfile
 ED, KIND = sys.argv[1], sys.argv[2]
 NAMES = {'dmw-data-bloomberg.xlsx', 'dmw-technicals-en.pptx', 'dmw-technicals-ar.pptx'}
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-g = lambda *c, cwd=REPO: subprocess.run(['git', *c], cwd=cwd, check=True, capture_output=True, text=True)
+g = lambda *c, cwd=REPO: subprocess.run(['git', *c], cwd=cwd, check=True, capture_output=True, text=True, encoding='utf-8', errors='replace')
 tmp = tempfile.mkdtemp()
 r = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True)
 if r.returncode == 0:

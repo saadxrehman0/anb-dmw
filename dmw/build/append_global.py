@@ -4,10 +4,10 @@ Usage: python dmw/build/append_global.py <market date YYYY-MM-DD> [<global date 
   market date = the edition's Tadawul session (its data folder); global date = the session of the slide 3 global
   tables (dmw/lib/edition.py: the last weekday before the edition date), default = the market date.
 Reads the saved extracts in dmw/extracts/<market date>/ (whichever exist):
-  yahoo-extract.json            dmw/readers/yahoo_pull.py (yfinance, Mac or office PC: run.sh --live)
+  yahoo-extract.json            dmw/readers/yahoo_pull.py (yfinance, Mac or office PC: run.py --live)
   bloomberg-extract.json        dmw/readers/bloomberg_excel.py (Saad's Bloomberg Excel)
   fred-sofr-extract.json        FRED SOFR90DAYAVG / SOFR180DAYAVG
-  sites-extract.json            exchange sites read in Claude in Chrome on the Mac (TREE R3): {"rows": {"MSM": {"symbol", "close",
+  sites-extract.json            exchange sites read in Claude in Chrome on the run machine (TREE R3): {"rows": {"MSM": {"symbol", "close",
                                 "prev", "date"}, ...}} (msx.om, bahrainbourse.com, Investing.com for MASI)
   yahoo-regional-extract.json   older hand-saved reads in the same shape as sites-extract.json
   yahoo-us-msci-commod-extract.json  older yfinance series {ticker: {date: close}} (S&P 500, Nasdaq only)
@@ -75,7 +75,7 @@ def candidates(A, md):
     for col, r in (y or {}).get('rows', {}).items():
         if r.get('status') == 'OK':
             yield 'yahoo', r['csv'], r['column'], r.get('close_date') or md, r['close'], r['yahoo_prev'], f"yfinance {r['ticker']}"
-    ym = load(A + 'yahoo-extract-market.json')   # Monday: Gulf rows that trade on Sunday (run.sh pulls the market date too)
+    ym = load(A + 'yahoo-extract-market.json')   # Monday: Gulf rows that trade on Sunday (run.py pulls the market date too)
     for col, r in (ym or {}).get('rows', {}).items():
         if r.get('status') == 'OK' and r['csv'] == 'Regional indices':
             yield 'yahoo', r['csv'], r['column'], r.get('close_date') or ym['market_date'], r['close'], r['yahoo_prev'], f"yfinance {r['ticker']}"

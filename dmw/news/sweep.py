@@ -1,12 +1,12 @@
-"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the Mac (TREE R3) and
+"""One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the run machine (TREE R3) and
 saves what it read with dmw/readers/save_extract.py as dmw/extracts/<market date>/news-<source>*.json, rows:
   {"source": "Tadawul|Argaam|Zawya|Arab News", "title": "...", "url": "...",
    "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT|UTC",
    "locked": false, "company_code": "2222" or "", "text": "<the item as published>"}
 This script applies the mechanical rules only and writes dmw/news/<edition date>/candidates.csv (status in or
 left out, with the TREE reason). Judgment stays with Claude: same event on two sources (B3), repeat test against
-dmw/archive/past_items.py (B5), triage (C) and ranking (D).
-The sweep's start time is logged in dmw/archive/sweeps.csv (edition, start PKT, last yes/no); the next edition's
+dmw/past-editions/past_items.py (B5), triage (C) and ranking (D).
+The sweep's start time is logged in dmw/past-editions/sweeps.csv (edition, start PKT, last yes/no); the next edition's
 window starts at this edition's last sweep (B1, A2b).
 Usage: python3 dmw/news/sweep.py <edition date> <market date> "<sweep start YYYY-MM-DD HH:MM PKT>" [--last]
        [--window-start "YYYY-MM-DD HH:MM"]  (only when sweeps.csv has no last sweep: B1 says 10:00 PKT on the
@@ -19,7 +19,7 @@ ap.add_argument('--last', action='store_true'); ap.add_argument('--window-start'
 a = ap.parse_args()
 P = lambda s: dt.datetime.strptime(s.replace(' PKT', ''), '%Y-%m-%d %H:%M')
 start = P(a.start)
-SW = 'dmw/archive/sweeps.csv'
+SW = 'dmw/past-editions/sweeps.csv'
 past = list(csv.DictReader(open(SW, encoding='utf-8'))) if os.path.exists(SW) else []
 lasts = [P(r['start_pkt']) for r in past if r['last'] == 'yes' and r['edition'] < a.edition]
 if lasts:

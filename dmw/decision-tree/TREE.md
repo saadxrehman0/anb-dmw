@@ -82,7 +82,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Technicals PPT: Saad's own PowerPoint file holding slides 4 and 5.
 - Bloomberg Excel: Saad's own Excel file exported from the Bloomberg terminal (last close,
   forward P/E, daily change, MTD, YTD, consensus net profit).
-- Coverage list: Saad's own list of ANB-covered companies, dmw/coverage/anb_coverage.csv.
+- Coverage list: Saad's own list of ANB-covered companies, dmw/data/coverage.csv.
 - Holiday list: the run's own list of Tadawul holidays (A1).
 - Archive: the run's own store of the values it read, kept by market date or edition date.
   It keeps only the values the deck uses, as CSV files (source, page, time read, value), never
@@ -102,11 +102,11 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   calendar, and the quote link table in F4. Pages are never saved, only their values as CSV
   in the archive (glossary "Archive", Saad, 10 Dec 2026).
 - Saad's own files: the Technicals PPT, the Bloomberg Excel and the
-  coverage list (dmw/coverage/anb_coverage.csv).
+  coverage list (dmw/data/coverage.csv).
 - dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
   Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
 - Mapping.xlsx and its short sector names are no longer used (the YTD chart uses the table names,
-  H5.3; Saad, 11 Dec 2026). The old file is in legacy/dmw-run/data (archive).
+  H5.3; Saad, 11 Dec 2026). The old file is in archive/dmw-run-v1/data (archive).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
 - Never: any team file, the team drive (G:), the work drive.
@@ -140,7 +140,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 1. The run never opens any team file. There is no list of allowed team files.
 2. The run has no access to the team drive (G:).
 3. Saad's own files the run may open: the Technicals PPT, the Bloomberg Excel and the coverage
-   list (dmw/coverage/anb_coverage.csv).
+   list (dmw/data/coverage.csv).
 4. The run builds slides 1 to 3. It inserts slides 4 and 5 unchanged from Saad's Technicals
    PPT, in the 10:00 copy (A2b).
 
@@ -153,7 +153,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 5. IF a stage would start on any other model or effort: the run refuses to start it and
    messages Saad. The other stages carry on; that stage's section is TK and listed.
 
-### R3. Browser: Claude in Chrome on the Mac
+### R3. Browser: Claude in Chrome on the run machine
 1. The scheduled run (A2b) reads every page with Claude in Chrome on the Mac (Browser 1, macOS),
    one page at a time. The Mac's claude CLI cannot drive the built-in browser (Saad approved
    launchd + claude CLI + Claude in Chrome, 10 Dec 2026). Tadawul, Argaam, Yahoo, Investing.com,
@@ -167,14 +167,14 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
    read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
    One exception (Saad, 13 Dec 2026): the Yahoo rows in SOURCES.csv are pulled by yfinance in
-   run.sh --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
+   run.py --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
 6. Scripted fallback (Saad, 14 Dec 2026). IF a source is still failing after the 3 tries in R3.3
    and a scripted reader exists for it: the run may read that source once with the script before
    skipping it. The read is saved with dmw/readers/save_extract.py like any other, its source
    says "scripted fallback", and the run alerts Saad in the chat with the source's name. A
    scripted read is never tried first and never replaces a Chrome read that worked.
    Not built yet: the old readers (Tadawul, calendars, Argaam, index quotes) are in
-   legacy/dmw-run/scripts for reference. Until one is moved into dmw/readers and tested, a
+   archive/dmw-run-v1/scripts for reference. Until one is moved into dmw/readers and tested, a
    failing source is skipped as R3.3 says.
 
 ---
@@ -263,7 +263,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
    - IF a filled cell differs from its source: that cell is kept as it is, the other cells are written, the run
      carries on and posts the difference in the project chat (Saad, 10 Dec 2026 11:25 PM PKT).
-   - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.sh --live); the cloud
+   - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.py --live); the cloud
      cannot reach Yahoo.
 5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
    day, year). History DB printed dates, 100 of 100.
@@ -311,10 +311,17 @@ Morning (no evening stage: every calendar, Argaam included, is read at 7:15 (L1)
    PKT; on from 7:00; reaches Tadawul
    through the home VPN). Nothing needs Saad before 9:30. Machines (Saad, 10 Dec 2026 9:30 PM PKT):
    the Mac does everything (Saad, 10 Dec 2026 10:04 PM PKT): reads, builds, runs PowerPoint for Mac
-   (dmw/output/finish_decks_mac.py: slides 4 and 5, PDFs), writes the Desktop copies and pushes
+   (dmw/output/finish_decks.py: slides 4 and 5, PDFs), writes the Desktop copies and pushes
    the finals to the repo. The office PC pulls the finals from 10:15 and copies them
    to its Desktop, where Saad saves them to G:. Backup only: IF the Mac fails, the office PC
    finishes with dmw/output/finish_decks.py (Windows needs the .ttf fonts in dmw/fonts/).
+   Any team laptop (Saad, 14 Dec 2026): the run machine may be any team MacBook or Windows laptop,
+   set up with dmw/docs/SETUP.md. "The Mac" in these rules means the run machine; "the office PC"
+   means a machine that only pulls the finals. One code path for both systems (dmw/lib/machine.py
+   holds the differences); dmw/output/finish_decks.py picks the PowerPoint step for the machine
+   (finish_decks_mac.py or finish_decks_windows.py); dmw/ops/schedule.py installs the 7:15 PKT
+   start on either. Only ONE machine has the run installed at a time. The clock stays PKT on
+   every machine.
 2. Clock (Saad, 10 Dec 2026 11:05-11:10 PM PKT; code: dmw/ops/timeline.py, dmw/ops/dmw_run.py).
    Same on both days until 10:00:
    - 7:15 to 7:35: read markets, fill slides 1 to 3. No deck.
@@ -423,7 +430,7 @@ Cut: the run does not do this.
 - The page date decides, never the article ID or a list-page date.
 - No item is dropped without a line on the Left out list.
 - Code: dmw/news/sweep.py applies B1, B2 and the locked rule to the saved news extracts and writes
-  dmw/news/<edition>/candidates.csv; it logs each sweep in dmw/archive/sweeps.csv (10 Dec 2026).
+  dmw/news/<edition>/candidates.csv; it logs each sweep in dmw/past-editions/sweeps.csv (10 Dec 2026).
 
 ### B2. Which news sources, in what order
 - Approved sources for Economic and Corporate news, and no others: Tadawul, Argaam, Zawya and Arab
@@ -723,7 +730,7 @@ Groups, top to bottom:
 6. Routine: updates on earlier news, name changes, other events, then financing last.
 
 Within a group:
-0. Companies on the coverage list (dmw/coverage/anb_coverage.csv) first (Saad, 14 Dec 2026). History
+0. Companies on the coverage list (dmw/data/coverage.csv) first (Saad, 14 Dec 2026). History
    DB: a covered company ran ahead of an uncovered one in 70% of pairs, 81% of same-type pairs, and
    63% even when the covered item had the smaller value. Scored on all 104 editions, "group, then
    coverage, then size" matches 65.4% of published pairs against 63.8% for "group, then size".
@@ -1098,7 +1105,7 @@ Cut: the run does not do this.
   results rows; audit C-20, 13 Dec 2026).
 - Code: dmw/news/results.py writes results.csv in this order (Saad, 11 Dec 2026). History: 40 of 62
   results-day finals follow it exactly.
-- Coverage list: dmw/coverage/anb_coverage.csv, Saad's own list (R1). He sends changes when
+- Coverage list: dmw/data/coverage.csv, Saad's own list (R1). He sends changes when
   coverage changes. ANB itself sits with "the rest".
 - Period labels follow a fixed format, for example 3Q26, 1H26, FY26 (off-calendar years by the
   company's own fiscal year, for example 1Q27). No question.

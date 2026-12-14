@@ -26,7 +26,7 @@ try:
         with open(f'{T}/dmw/extracts/{day}/catch-up.csv', 'w', newline='', encoding='utf-8') as fh:
             w = csv.writer(fh); w.writerow(['name', 'open', 'high', 'low', 'close', 'volume', 'value', 'trades', 'change', 'source'])
             w.writerows(rows)
-        r = subprocess.run([sys.executable, 'dmw/build/catch_up.py', day], cwd=T, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, 'dmw/build/catch_up.py', day], cwd=T, capture_output=True, text=True, encoding='utf-8', errors='replace')
         return r.returncode, r.stdout
     c = float(last('TASI')[4]); b = float(last('Banks')[4])
     row = lambda n, c0, ch, close=None: [n, f'{c0:,.2f}', f'{c0 + 5:,.2f}', f'{c0 - 5:,.2f}', f'{(close if close is not None else c0 + ch):,.2f}', '1,000', '2,000.5', '30', ch, 'test']
@@ -40,11 +40,11 @@ try:
     # the corrected TASI row goes in; the Banks row already there is left alone; a second run changes nothing
     rc, out = run('2026-12-13', [row('TASI', c, 1.0), row('Banks', b, -2.0)])
     assert rc == 0 and last('TASI')[0] == '2026-12-13' and '1 already had the identical row' in out, out
-    n = len(open(f'{T}/dmw/data/market/TASI.csv').read()); rc, out = run('2026-12-13', [row('TASI', c, 1.0)])
-    assert rc == 0 and len(open(f'{T}/dmw/data/market/TASI.csv').read()) == n
+    n = len(open(f'{T}/dmw/data/market/TASI.csv', encoding='utf-8').read()); rc, out = run('2026-12-13', [row('TASI', c, 1.0)])
+    assert rc == 0 and len(open(f'{T}/dmw/data/market/TASI.csv', encoding='utf-8').read()) == n
     # a different figure for a date already saved is never overwritten
     rc, out = run('2026-12-13', [row('TASI', c, 2.0)])
-    assert rc == 1 and 'not overwritten' in out and len(open(f'{T}/dmw/data/market/TASI.csv').read()) == n, out
+    assert rc == 1 and 'not overwritten' in out and len(open(f'{T}/dmw/data/market/TASI.csv', encoding='utf-8').read()) == n, out
     # high below the close is refused; a Friday is not a session
     rc, out = run('2026-12-14', [['TASI', '100', '101', '99', '150', '1', '1', '1', '', 'test']])
     assert rc == 1 and 'outside low' in out, out

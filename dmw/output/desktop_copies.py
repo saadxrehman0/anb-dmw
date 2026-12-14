@@ -20,17 +20,19 @@ Saad's edits (TREE A2b "Working on Saad's file", audit B-03, 13 Dec 2026):
   - IF he added or removed slides, nothing can be merged: run copy + ALERT.
   - IF only his English changed, K2 (rewrite the Arabic twin) is NOT done here: ALERT names the slide.
 The source deck itself is rewritten with Saad's edits (the run's own deck kept as <deck>.raw.pptx). At finals the
-deck step (dmw_run decks) runs this before finish_decks_mac makes the PDFs, so the final PDFs carry his edits.
+deck step (dmw_run decks) runs this before finish_decks makes the PDFs, so the final PDFs carry his edits.
 Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.pptx> <AR deck.pptx> [<email.docx>]
        [--desktop DIR]
 """
 import filecmp, glob, os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-import keep_edits, names
+import keep_edits, machine, names
+
+machine.utf8_console()
 
 a = sys.argv[1:]
-desk = os.path.expanduser('~/Desktop')
+desk = machine.desktop()
 if '--desktop' in a:
     i = a.index('--desktop'); desk = a[i + 1]; del a[i:i + 2]
 if len(a) < 3: sys.exit(__doc__)
@@ -48,6 +50,13 @@ def locked(path):
     d, b = os.path.split(path)
     if os.path.exists(os.path.join(d, '~$' + b)):
         return True
+    if machine.IS_WIN:                               # Windows: an open Office file cannot be opened for writing
+        try:
+            open(path, 'r+b').close(); return False
+        except PermissionError:
+            return True
+        except OSError:
+            return False
     try:
         return subprocess.run(['lsof', '-t', path], capture_output=True, timeout=20).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
@@ -102,7 +111,10 @@ for src, name, keep in pairs:
     dst = os.path.join(desk, name)
     if os.path.exists(dst):
         if filecmp.cmp(src, dst, shallow=False): same.append(name); continue
-        stash(dst, name); archived.append(name)
+        try:
+            stash(dst, name); archived.append(name)
+        except PermissionError:                      # Windows: the file is open in PowerPoint, Word or a PDF viewer
+            alert(f'{name} is open on the Desktop and was not replaced: close it; the next step replaces it'); continue
     shutil.copy2(src, dst); done.append(name)
     if keep:                                         # Saad's file now holds the run's copy: remember it, retire "-run"
         raw = src[:-5] + '.raw.pptx'

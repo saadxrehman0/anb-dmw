@@ -1,4 +1,4 @@
-"""Edition dates (TREE A1, F1), one place for every script: python dmw/build/run.sh <edition date> <market date>.
+"""Edition dates (TREE A1, F1), one place for every script: python dmw/build/run.py <edition date> <market date>.
 - market date: the Tadawul session the edition reports (given, never guessed).
 - global date: the last weekday before the edition date; slide 3 global tables and the US session use it.
 - US session (F1): Sunday and Tuesday to Thursday editions report the global date's US close; Monday: Asia only.

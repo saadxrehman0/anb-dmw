@@ -7,14 +7,14 @@ Refuses an id that already has a label. Calendar names: {"C101": ["economic", "U
 import collections, json, os, re, sqlite3, sys
 H = os.path.dirname(os.path.abspath(__file__)); T = os.path.join(H, 'hand_types')
 SUBBED = {'CS': 'contract_signed', 'CA': 'contract_award', 'BF': 'bank_facility', 'MA': 'acquisition', 'RE': 'real_estate_deal', 'MF': 'market_flows', 'BM': 'board_mgmt'}
-def load(p): return json.load(open(os.path.join(T, p)))
-def save(p, d, indent): json.dump(d, open(os.path.join(T, p), 'w'), indent=indent, ensure_ascii=False)
+def load(p): return json.load(open(os.path.join(T, p), encoding='utf-8'))
+def save(p, d, indent): json.dump(d, open(os.path.join(T, p), 'w', encoding='utf-8'), indent=indent, ensure_ascii=False)
 def indent_of(p):
-    L = open(os.path.join(T, p)).read(400).split('\n')
+    L = open(os.path.join(T, p), encoding='utf-8').read(400).split('\n')
     return None if len(L) == 1 else len(L[1]) - len(L[1].lstrip())
 def lines(p):
     out = {}
-    for l in open(p):
+    for l in open(p, encoding='utf-8'):
         m = re.match(r'\s*(C?\d+)\s+([A-Z]+(?:/[A-Z])?)\s*(?:#\s*(.*))?$', l)
         if l.strip():
             assert m and m.group(1) not in out, (p, l); out[m.group(1)] = (m.group(2), (m.group(3) or '').strip())
@@ -25,7 +25,7 @@ def main(mine_p, judges, names=None):
     sec = dict(sqlite3.connect(os.path.join(H, 'dmw_history.sqlite')).execute('select item_id, section from items'))
     files = ['final.json', 'judge_res.json', 'subtype/sub_res.json'] + [f'{s}/{f}.json' for s in ('economic', 'market', 'calendar') for f in ('final', 'judge_res')] + ['calendar/unique.json']
     D = {f: load(f) for f in files}; ind = {f: indent_of(f) for f in files}
-    if names: D['calendar/unique.json'].update(json.load(open(names)))
+    if names: D['calendar/unique.json'].update(json.load(open(names, encoding='utf-8')))
     for i, (lab, why) in mine.items():
         votes = [j[i][0] for j in J]; s = 'Calendar' if i[0] == 'C' else sec[int(i)]
         if s == 'Corporate':
@@ -51,6 +51,6 @@ def main(mine_p, judges, names=None):
     for f in files: save(f, D[f], ind[f])
     import subprocess
     for s in ('apply_hand', 'apply_calendar_flags', 'apply_style_flags', 'apply_tasi_flags'):
-        print(subprocess.run([sys.executable, os.path.join(H, s + '.py')], check=True, capture_output=True, text=True).stdout)
+        print(subprocess.run([sys.executable, os.path.join(H, s + '.py')], check=True, capture_output=True, text=True, encoding='utf-8', errors='replace').stdout)
 if __name__ == '__main__':
     main(*sys.argv[1:])

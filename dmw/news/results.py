@@ -61,8 +61,8 @@ for r in rows:
                 + ('' if r['period'] == mp else ' another period'),
                 'current_mn': num(cur, 1), 'prior_mn': num(pri, 1), 'change_mn': chg, 'pct': pct,
                 'consensus_mn': cons, 'variance': varp, 'verdict': verdict})
-# I4 order. Coverage list = dmw/coverage/anb_coverage.csv (symbols), matched to codes through companies.csv.
-cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
+# I4 order. Coverage list = dmw/data/coverage.csv (symbols), matched to codes through companies.csv.
+cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/data/coverage.csv', encoding='utf-8'))}
 COV = {c['Code'] for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))
        if any(str(v).lower() in cov for v in c.values())}
 def i4(r):

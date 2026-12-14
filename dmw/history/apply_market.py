@@ -12,7 +12,7 @@ TEST = {'confirmed': 'Type and sub-type: 5 of 5 blind judges chose this exact la
         'switched_unanimous': 'Type and sub-type: all 5 blind judges chose this label over mine; switched',
         'unconfirmed_type': 'Type: judges split ({a} of 5); held back', 'unconfirmed_subtype': 'Sub-type: split ({a} of 5); held back'}
 def main():
-    F = json.load(open(os.path.join(H, 'hand_types', 'market', 'final.json')))
+    F = json.load(open(os.path.join(H, 'hand_types', 'market', 'final.json'), encoding='utf-8'))
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
     for i, f in F.items():
         t, s = f['final'].split('/'); fam, tn = TYPE[t]; sn = SUB.get((t, s)) or SUB[s]; txt = TEST[f['status']].format(a=f['agree'])

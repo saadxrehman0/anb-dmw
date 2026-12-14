@@ -1,8 +1,10 @@
-"""Dashboard sections (Saad, 13 Dec 2026): one button = one job on the Mac. The same jobs are pressed in order by
+"""Dashboard sections (Saad, 13 Dec 2026): one button = one job on the run machine. The same jobs are pressed in order by
 the 7:15 run (dmw_run.py), and the local dashboard (dmw/dashboard/server.py) shows each tile's state.
 Slot ids are the page's own (dmw/templates/dmw-en-template.html); an Arabic id is the same id with "ar." in front.
 State per edition: ~/dmw-work/<edition>/state/sections.json and running.json (one job at a time)."""
-import datetime as dt, json, os, re
+import datetime as dt, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import machine                                                    # noqa: E402
 
 # key, name, slot pattern (EN id), wired: True once the job exists in dmw_run.run_section
 SECTIONS = [
@@ -63,9 +65,7 @@ def running(work):
     if not os.path.exists(f):
         return None
     r = json.load(open(f, encoding='utf-8'))
-    try:
-        os.kill(r['pid'], 0)
-    except OSError:
+    if not machine.pid_alive(r['pid']):
         os.remove(f); return None
     return r
 
@@ -75,7 +75,7 @@ def lock(work, key, pid):
     if r and r['pid'] != pid:
         return False
     json.dump({'section': key, 'pid': pid, 'started': dt.datetime.now(dt.timezone(dt.timedelta(hours=5))).strftime('%H:%M:%S')},
-              open(os.path.join(state_dir(work), 'running.json'), 'w')); return True
+              open(os.path.join(state_dir(work), 'running.json'), 'w', encoding='utf-8')); return True
 
 
 def unlock(work):

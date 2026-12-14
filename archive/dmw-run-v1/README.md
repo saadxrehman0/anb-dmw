@@ -1,4 +1,4 @@
-# legacy/dmw-run: the first DMW build, kept for reference
+# archive/dmw-run-v1: the first DMW build, kept for reference
 
 Nothing here is run. The live run is `dmw/`, and `dmw/decision-tree/TREE.md` is the authority;
 where a rule or script here differs from TREE.md, TREE.md wins.
@@ -30,7 +30,7 @@ Scripted fetchers stay reference-only while TREE.md says pages are read with Cla
 ## Running the tests
 
 ```bash
-cd legacy/dmw-run && python3 -m pytest -q
+cd archive/dmw-run-v1 && python3 -m pytest -q
 ```
 
 Needs python-pptx, openpyxl, lxml, python-docx, fonttools, numpy and pypdf.

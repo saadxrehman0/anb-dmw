@@ -1,5 +1,5 @@
-"""Mac version of finish_decks.py (the office PC step), for PowerPoint for Mac 16.x through osascript.
-Does what finish_decks.py does with PowerPoint COM, so the deck fonts render exactly:
+"""Mac version of the PowerPoint finish step (dmw/output/finish_decks.py picks it), for PowerPoint for Mac 16.x through osascript.
+Does what finish_decks_windows.py does with PowerPoint COM, so the deck fonts render exactly:
   1. insert the Technicals slides (4 and 5) from Saad's Technicals PPT after slide 3,
   2. save the finished deck (.pptx) and a PDF into the out dir.
 IF the Technicals file is missing: slides 4 and 5 are not inserted and the run lists it (TREE R1.4, A2b).
@@ -138,7 +138,7 @@ function run(argv) {
 
 def osa(args, timeout=300, js=False):
     r = subprocess.run(['osascript'] + (['-l', 'JavaScript'] if js else []) + args,
-                       capture_output=True, text=True, timeout=timeout)
+                       capture_output=True, text=True, timeout=timeout, encoding='utf-8', errors='replace')
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip())
     return r.stdout.strip()
@@ -154,7 +154,11 @@ def main():
     ap.add_argument('--tech-slides', default='4-5', help='slide range in the Technicals file; a 2-slide file uses 1-2')
     a = ap.parse_args()
     if sys.platform != 'darwin':
-        sys.exit('finish_decks_mac.py runs on the Mac only (needs PowerPoint for Mac); use finish_decks.py on the PC')
+        sys.exit('finish_decks_mac.py runs on the Mac only (needs PowerPoint for Mac); use finish_decks_windows.py on Windows')
+    if not any(os.path.isdir(os.path.join(d, 'Microsoft PowerPoint.app')) for d in ('/Applications', os.path.expanduser('~/Applications'))):
+        # without this, macOS shows a "Where is Microsoft PowerPoint?" window and the step hangs until its time-out
+        print(f'FAIL {os.path.basename(a.deck)}: Microsoft PowerPoint is not installed in Applications; decks stay as built, no PDF')
+        sys.exit(1)
     from pptx import Presentation
 
     deck, out = os.path.abspath(a.deck), os.path.abspath(a.out)

@@ -1,5 +1,5 @@
-"""The DMW run on Saad's Mac, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
-Started by launchd at 7:15 PKT Sun-Thu (dmw/ops/mac/install.sh). Steps that need page reading or writing run
+"""The DMW run on the run machine, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
+Started by the machine's scheduler at 7:15 PKT Sun-Thu (dmw/ops/schedule.py; a Mac or a Windows laptop). Steps that need page reading or writing run
 `claude -p` with a stage prompt from dmw/ops/prompts/; everything else is a script.
 Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--section KEY] [--no-wait] [--dry]
   --no-wait runs the steps back to back (tests); --dry prints what would run.
@@ -7,9 +7,10 @@ Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only S
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
 import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
-REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day, results_rules, sections                                   # noqa: E402
+import timeline, run_day, results_rules, sections, machine                          # noqa: E402
+PY = machine.PY; machine.utf8_console()
 PKT = dt.timezone(dt.timedelta(hours=5))
 MODEL, EFFORT = 'claude-opus-5-5', 'medium'                              # TREE R2.1 (Saad, 13 Dec 2026: every stage medium)
 APPROVED = {('claude-opus-5-5', 'medium')}                                # R2.5: anything else is refused
@@ -28,7 +29,7 @@ if code == 3:
     print(msg); sys.exit(0)                                               # Fri, Sat or a holiday: no run
 M = run_day.market_date(dt.date.fromisoformat(ED), hol).isoformat()
 import edition as _edn; G = str(_edn.dates(ED, M)['glob'])   # global date: after M on a Sunday edition
-WORK = os.path.expanduser(f'~/dmw-work/{ED}'); OUT = f'{WORK}/out'
+WORK = machine.slash(os.path.expanduser(f'~/dmw-work/{ED}')); OUT = f'{WORK}/out'
 for d in (OUT, f'{WORK}/decks', f'{WORK}/final'):
     os.makedirs(d, exist_ok=True)
 LOG = open(f'{WORK}/log.txt', 'a', encoding='utf-8')
@@ -44,43 +45,44 @@ def alert(s):
     """Failure alert (A2b): an ALERT line in the log; the run companion posts it in the project chat (Saad, 10 Dec)."""
     log('ALERT ' + s)
     if not a.dry:
-        subprocess.run(['osascript', '-e', 'on run argv', '-e', 'display notification (item 1 of argv) with title "DMW run"',
-                        '-e', 'end run', s[:180]], check=False, capture_output=True)   # text passed as data, any quotes
+        machine.notify(s)
 
 
 STEP = {'now': 'read'}
+BEAT = {'on': True}
 
 
 def heartbeat():
     """A2b fixed action 4: every 5 minutes write ~/dmw-work/<edition>/heartbeat.json (pid, step, time).
-    dmw/ops/watchdog.py (launchd, every 5 minutes) restarts a run whose heartbeat stopped, once."""
+    dmw/ops/watchdog.py (the scheduler, every 5 minutes) restarts a run whose heartbeat stopped, once."""
     import threading
     def beat():
-        while True:
+        while BEAT['on']:
             json.dump({'pid': os.getpid(), 'step': STEP['now'], 'time': now().isoformat()},
-                      open(f'{WORK}/heartbeat.json', 'w'))
+                      open(f'{WORK}/heartbeat.json', 'w', encoding='utf-8'))
             time.sleep(300)
     threading.Thread(target=beat, daemon=True).start()
 
 
 def sh(*cmd, ok=(0,), timeout=1800):
-    log('$ ' + (f'claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>' if cmd[0] == 'claude' else ' '.join(cmd)))
+    log('$ ' + ' '.join('python3' if c == PY else c for c in cmd))
     if a.dry:
         return 0
-    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, timeout=timeout)
+    r = subprocess.run(cmd, cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=timeout, env=machine.env())
     LOG.write(r.stdout[-4000:] + r.stderr[-4000:]); LOG.flush()
     for line in r.stdout.splitlines():
         if line.lstrip().startswith('ALERT'):                                                # a script's own alert line (append_global)
             alert(line.split('ALERT', 1)[1].strip())
     if r.returncode not in ok:
-        alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {r.stderr.strip()[-300:]}")
+        alert(f"{cmd[0]} {cmd[1] if len(cmd) > 1 else ''} failed ({r.returncode}): {(r.stderr.strip() or r.stdout.strip())[-300:]}")
     return r.returncode
 
 
 def claude(stage, until=None, **kw):
-    """Run one stage prompt with Claude Code on the Mac (Claude in Chrome reads the pages)."""
-    p = ('Browser: Claude in Chrome on this Mac, "Browser 1 (macOS)". If more than one browser is connected, select that '
-         'one yourself (select_browser); never ask a question, nobody is at the keyboard.\n\n'
+    """Run one stage prompt with Claude Code on this machine (Claude in Chrome reads the pages)."""
+    p = (f'Browser: Claude in Chrome on this machine, "{machine.browser_label()}". If more than one browser is connected, select '
+         'that one yourself (select_browser); never ask a question, nobody is at the keyboard.\n'
+         f'Python: where a stage note says python3, run "{machine.slash(PY)}" (this machine\'s Python). Paths use forward slashes.\n\n'
          + open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read())
     prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
     while run_day.check(prev, hol)[0] == 3:
@@ -94,9 +96,16 @@ def claude(stage, until=None, **kw):
         alert(f'stage {stage} refused: {MODEL} at {EFFORT} effort is not the approved model and effort (TREE R2); its section stays TK')
         return 1
     log(f'stage {stage}: model {MODEL}, effort {EFFORT}')                  # R2.4
-    cmd = ['claude', '-p', p, '--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
-           '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', '--output-format', 'stream-json', '--verbose']
-    return sh(*cmd, timeout=secs) if a.dry else stream_claude(cmd, secs)
+    exe, on_stdin = machine.claude_cmd()
+    flags = ['--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
+             '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', '--output-format', 'stream-json', '--verbose']
+    label = p[p.find('Stage:'):][:60]
+    if a.dry:
+        log(f'$ claude -p <{label}...>'); return 0
+    if not exe:
+        alert(f'stage {stage} not run: Claude Code (claude) is not installed or not on PATH; its section stays TK'); return 1
+    # a .cmd launcher on Windows cannot carry the prompt as an argument: it goes on stdin (dmw/lib/machine.py)
+    return stream_claude(exe + ['-p'] + ([] if on_stdin else [p]) + flags, secs, label, p if on_stdin else None)
 
 
 def step_line(ev):
@@ -119,12 +128,17 @@ def step_line(ev):
     return '; '.join(out) or None
 
 
-def stream_claude(cmd, timeout):
+def stream_claude(cmd, timeout, label, prompt=None):
     """Run claude -p and log its steps as they happen (pages opened, files saved), then its final text."""
-    log(f'$ claude -p <{cmd[2][cmd[2].find("Stage:"):][:60]}...>')
-    import threading
-    pr = subprocess.Popen(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    timer = threading.Timer(timeout, pr.kill); timer.start()
+    log(f'$ claude -p <{label}...>')
+    import tempfile, threading
+    errf = tempfile.TemporaryFile(mode='w+', encoding='utf-8', errors='replace')       # a file, so a full pipe never blocks claude
+    pr = subprocess.Popen(cmd, cwd=REPO, stdin=subprocess.PIPE if prompt is not None else subprocess.DEVNULL, stdout=subprocess.PIPE,
+                          stderr=errf, text=True, encoding='utf-8', errors='replace', env=machine.env())
+    if prompt is not None:
+        threading.Thread(target=lambda: (pr.stdin.write(prompt), pr.stdin.close()), daemon=True).start()
+    timed_out = []
+    timer = threading.Timer(timeout, lambda: (timed_out.append(1), machine.kill_tree(pr))); timer.start()
     text = []
     try:
         for raw in pr.stdout:
@@ -145,13 +159,13 @@ def stream_claude(cmd, timeout):
         pr.wait()
     finally:
         timer.cancel()
-    err = pr.stderr.read()
+    errf.seek(0); err = errf.read(); errf.close()
     LOG.write('\n'.join(text)[-4000:] + '\n' + err[-4000:]); LOG.flush()
     for line in text:
         if line.lstrip().lstrip('-*> ').startswith('ALERT'):              # a line that starts with ALERT, not one that mentions it
             alert(line.split('ALERT', 1)[1].strip())
     if pr.returncode:
-        alert(f"claude {'timed out' if pr.returncode < 0 else 'failed'} ({pr.returncode}): {err.strip()[-300:]}")
+        alert(f"claude {'timed out' if timed_out or pr.returncode < 0 else 'failed'} ({pr.returncode}): {err.strip()[-300:]}")
     return pr.returncode
 
 
@@ -183,19 +197,19 @@ def catchup():
     for d in days:
         g = _edn.dates(run_day.next_edition(d, hol), d)['glob']
         claude('catch_up', until=_until(15), day=d.isoformat())
-        if sh('python3', 'dmw/build/catch_up.py', d.isoformat()):
+        if sh(PY, 'dmw/build/catch_up.py', d.isoformat()):
             alert(f'catch-up stopped at {d}: later days not read; TASI and sector figures stay TK today'); return 1
         os.makedirs(f'{REPO}/dmw/extracts/{d}', exist_ok=True)
-        sh('python3', 'dmw/readers/yahoo_pull.py', str(g), '--out', f'dmw/extracts/{d}/yahoo-extract.json', ok=(0, 1, 2))
+        sh(PY, 'dmw/readers/yahoo_pull.py', str(g), '--out', f'dmw/extracts/{d}/yahoo-extract.json', ok=(0, 1, 2))
         if d > g:
-            sh('python3', 'dmw/readers/yahoo_pull.py', str(d), '--out', f'dmw/extracts/{d}/yahoo-extract-market.json', ok=(0, 1, 2))
-        sh('python3', 'dmw/build/append_global.py', d.isoformat(), str(g))
+            sh(PY, 'dmw/readers/yahoo_pull.py', str(d), '--out', f'dmw/extracts/{d}/yahoo-extract-market.json', ok=(0, 1, 2))
+        sh(PY, 'dmw/build/append_global.py', d.isoformat(), str(g))
     return 0
 
 
 def build():
     """Slides 1-3 from the repo (append, charts, EN, AR, tie-out). --live pulls yfinance here."""
-    return sh('bash', 'dmw/build/run.sh', ED, M, OUT, '--live')
+    return sh(PY, 'dmw/build/run.py', ED, M, OUT, '--live')
 
 
 def decks(tag):
@@ -204,13 +218,13 @@ def decks(tag):
         return 1
     d = f'{WORK}/decks'
     for lang in ('en', 'ar'):
-        args = ['python3', 'dmw/build/pptx_fill.py', f'{OUT}/index.html', f'{OUT}/charts', f'{d}/{lang}.pptx'] + (['ar'] if lang == 'ar' else [])
+        args = [PY, 'dmw/build/pptx_fill.py', f'{OUT}/index.html', f'{OUT}/charts', f'{d}/{lang}.pptx'] + (['ar'] if lang == 'ar' else [])
         if sh(*args):
             return 1
         if os.path.exists(f'{NEWS}/picks.csv'):
-            sh('python3', 'dmw/news/insert_news.py', f'{d}/{lang}.pptx', ED, lang)
+            sh(PY, 'dmw/news/insert_news.py', f'{d}/{lang}.pptx', ED, lang)
         if os.path.exists(f'{NEWS}/results.csv'):                          # results day: Results table (I, H3)
-            sh('python3', 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
+            sh(PY, 'dmw/output/insert_results.py', f'{d}/{lang}.pptx', ED, lang)
     log(f'decks made ({tag})')
     en, ar = f'{d}/en.pptx', f'{d}/ar.pptx'
     tech = {lang: f'{DATA}/dmw-technicals-{lang}.pptx' for lang in ('en', 'ar')}
@@ -218,15 +232,15 @@ def decks(tag):
         # R1.4, A2b: once Saad's Technicals are in, every Desktop copy carries slides 4 and 5 (audit B-04)
         t = f'{WORK}/with-technicals'; shutil.rmtree(t, ignore_errors=True)
         for lang in ('en', 'ar'):
-            sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech[lang] if os.path.exists(tech[lang]) else '-', t)
+            sh(PY, 'dmw/output/finish_decks.py', f'{d}/{lang}.pptx', tech[lang] if os.path.exists(tech[lang]) else '-', t)
         en = (sorted(glob.glob(f'{t}/*en*.pptx')) or [en])[0]; ar = (sorted(glob.glob(f'{t}/*ar*.pptx')) or [ar])[0]
-    sh('python3', 'dmw/output/desktop_copies.py', ED, en, ar)   # a failed copy alerts, never stops finals
+    sh(PY, 'dmw/output/desktop_copies.py', ED, en, ar)   # a failed copy alerts, never stops finals
     return 0
 
 
 def news(last=False):
     rc = claude('news', last='yes' if last else 'no')
-    sh('python3', 'dmw/news/rank.py', ED, M)
+    sh(PY, 'dmw/news/rank.py', ED, M)
     return rc
 
 
@@ -250,26 +264,26 @@ def results_day():
 
 def finals(results):
     claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
-    sh('python3', 'dmw/news/rank.py', ED, M)
+    sh(PY, 'dmw/news/rank.py', ED, M)
     if results:
         last = [e for _, e, n in timeline.steps(True) if n == 'news_live'][0]          # I1.3: cut-off = the last sweep
-        sh('python3', 'dmw/news/results.py', ED, M, f'{ED} {last}')
+        sh(PY, 'dmw/news/results.py', ED, M, f'{ED} {last}')
     if decks('finals'):
         return 1
     d, f = f'{WORK}/decks', f'{WORK}/final'
     for lang in ('en', 'ar'):
         tech = f'{DATA}/dmw-technicals-{lang}.pptx'
-        sh('python3', 'dmw/output/finish_decks_mac.py', f'{d}/{lang}.pptx', tech if os.path.exists(tech) else '-', f)
+        sh(PY, 'dmw/output/finish_decks.py', f'{d}/{lang}.pptx', tech if os.path.exists(tech) else '-', f)
     en = sorted(glob.glob(f'{f}/*en*.pptx')) or [f'{d}/en.pptx']; ar = sorted(glob.glob(f'{f}/*ar*.pptx')) or [f'{d}/ar.pptx']
     for lang, deck in (('en', en[0]), ('ar', ar[0])):                     # the slot map travels with the finished deck
         if not os.path.exists(deck + '.slots.json') and os.path.exists(f'{d}/{lang}.pptx.slots.json'):
             shutil.copy2(f'{d}/{lang}.pptx.slots.json', deck + '.slots.json')
     rs = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
-    rc = sh('python3', 'dmw/build/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
+    rc = sh(PY, 'dmw/build/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
     em = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
-    sh('python3', 'dmw/output/email_mb.py', en[0], ED, f, *em)
+    sh(PY, 'dmw/output/email_mb.py', en[0], ED, f, *em)
     emails = glob.glob(f'{f}/EMAIL MB *.docx')   # "EMAIL MB - YYYYMMDD.docx" (dmw/lib/names.py)
-    sh('python3', 'dmw/output/desktop_copies.py', ED, en[0], ar[0], *emails[:1])
+    sh(PY, 'dmw/output/desktop_copies.py', ED, en[0], ar[0], *emails[:1])
     return push() or rc
 
 
@@ -278,6 +292,15 @@ def push():
     if a.dry:
         log('(dry) push finals to dmw-runs'); return 0
     tmp = f'{WORK}/dmw-runs'
+    # One run machine at a time (TREE A2b, any team laptop): if another machine already pushed this edition, stop here.
+    me = machine.host()
+    subprocess.run(['git', 'fetch', '-q', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True)
+    r = subprocess.run(['git', 'show', f'origin/dmw-runs:runs/{ED}/host.txt'], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
+    other = r.stdout.strip() if r.returncode == 0 else ''
+    if other and other != me and not os.environ.get('DMW_TAKE_OVER'):
+        alert(f'another machine ({other}) already pushed edition {ED}: nothing pushed from this one ({me}). Only one machine may have the run '
+              'installed (dmw/docs/SETUP.md). To take over on purpose, run again with DMW_TAKE_OVER=1 set')
+        return 1
     if not os.path.isdir(tmp):
         has = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True).returncode == 0
         if has:
@@ -290,14 +313,16 @@ def push():
                 if x != '.git':
                     p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
-    sh('python3', 'dmw/archive/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
-    for p in glob.glob(os.path.expanduser('~/Desktop/ANB Daily Market Watch - *')) + glob.glob(os.path.expanduser('~/Desktop/EMAIL MB *')):
+    sh(PY, 'dmw/past-editions/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
+    open(f'{dst}/host.txt', 'w', encoding='utf-8', newline='\n').write(me + '\n')   # which machine made this edition
+    desk = machine.desktop()
+    for p in glob.glob(f'{desk}/ANB Daily Market Watch - *') + glob.glob(f'{desk}/EMAIL MB *'):
         if ED.replace('-', '') in p:
             shutil.copy2(p, dst)
     for p in [f'{NEWS}/{x}' for x in ('items.csv', 'picks.csv', 'candidates.csv', 'results.csv')] + [f'{WORK}/log.txt']:
         if os.path.exists(p):
             shutil.copy2(p, dst)
-    g = lambda *c: subprocess.run(['git', '-C', tmp, *c], capture_output=True, text=True)
+    g = lambda *c: subprocess.run(['git', '-C', tmp, *c], capture_output=True, text=True, encoding='utf-8', errors='replace')
     g('pull', '--rebase', 'origin', 'dmw-runs'); g('add', '-A', f'runs/{ED}')
     g('commit', '-m', f'DMW finals {ED} {now():%H:%M}')
     r = g('push', 'origin', 'dmw-runs')
@@ -307,14 +332,14 @@ def push():
 
 
 RUN_DATA = ('dmw/data/market', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
-            'dmw/news', 'dmw/archive')
+            'dmw/news', 'dmw/past-editions')
 
 
 def save_data():
     """The run's own data to main (Saad, 14 Dec 2026): the market CSV rows, the company list, the day's reads, the
-    news files and the archive, as one commit. Until now they stayed on the Mac only. The run is the only writer of
+    news files and the archive, as one commit. Until now they stayed on the run machine only. The run is the only writer of
     these files, so the commit goes straight to main; Technicals decks and .raw pulls are not committed (.gitignore)."""
-    g = lambda *c: subprocess.run(['git', *c], cwd=REPO, capture_output=True, text=True)
+    g = lambda *c: subprocess.run(['git', *c], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip() != 'main':
         alert('run data not saved to main: the clone is not on branch main'); return 1
     g('add', '-A', '--', *RUN_DATA)
@@ -326,10 +351,10 @@ def save_data():
     r = g('pull', '--rebase', '--autostash', 'origin', 'main')
     if r.returncode:
         g('rebase', '--abort')
-        alert('run data committed on the Mac but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
+        alert('run data committed on this machine but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
     r = g('push', 'origin', 'HEAD:main')
     if r.returncode:
-        alert('run data committed on the Mac but not pushed: ' + r.stderr[-300:]); return 1
+        alert('run data committed on this machine but not pushed: ' + r.stderr[-300:]); return 1
     log('run data saved to main'); return 0
 
 
@@ -345,10 +370,10 @@ def _excel():
 _until = lambda m=25: (now() + dt.timedelta(minutes=m)).strftime('%H:%M')
 SECTION_JOB = {
     'tasi': lambda: claude('read_tadawul', until=_until()),                        # 25-minute limit
-    'intl': lambda: 0,                                                            # Yahoo rows: run.sh --live in the build
+    'intl': lambda: 0,                                                            # Yahoo rows: run.py --live in the build
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
-    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G),            # SOFR from FRED; SAIBOR from the Excel
+    'rate': lambda: sh(PY, 'dmw/readers/fred_pull.py', M, '--upto', G),            # SOFR from FRED; SAIBOR from the Excel
     'xcal': lambda: claude('read_calendars', until=_until(15)),                    # one read fills both calendars
     'ecal': lambda: claude('read_calendars', until=_until(15)),
     'enews': lambda: news(),                                                       # news step (sweep, write, rank); fills both news tiles
@@ -413,7 +438,7 @@ def main():
             catchup()                                                    # missed market days first, oldest first
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end)
-            sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
+            sh(PY, 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
             build()
         elif step == 'decks':
             decks(start)
@@ -429,13 +454,13 @@ def main():
             decks('with Saad files')
         elif step == 'news_live':
             claude('news_live', until=end, results='yes' if results else 'no')
-            sh('python3', 'dmw/news/rank.py', ED, M)
+            sh(PY, 'dmw/news/rank.py', ED, M)
             if not results and results_day():                              # a result came in by 10:15
                 results = True; plan = timeline.steps(True)
                 i = [n for _, _, n in plan].index('news_live') + 1
                 log('result found by 10:15: results day, news checks to 10:30, finish 10:45')
                 claude('news_live', until='10:30', results='yes')
-                sh('python3', 'dmw/news/rank.py', ED, M)
+                sh(PY, 'dmw/news/rank.py', ED, M)
         elif step == 'finals':
             if finals(results):
                 alert('finals step had errors: check the log')
@@ -443,6 +468,7 @@ def main():
 
 
 if not a.dry and not a.only and not a.section:
+    machine.keep_awake()                                # the laptop must not sleep mid-run (Mac caffeinate, Windows power request)
     heartbeat()
 try:
     sys.exit(main() or 0)
@@ -451,5 +477,9 @@ except Exception as e:  # noqa: BLE001
         alert(f'run stopped again at step {STEP["now"]}: {e!r}; no more restarts, other sections need you'); raise
     log(f'run stopped at step {STEP["now"]}: {e!r}; restarting once from that step')
     os.environ['DMW_RESTARTED'] = '1'
-    open(f'{WORK}/restarted', 'w').write(now().isoformat())
-    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']])
+    open(f'{WORK}/restarted', 'w', encoding='utf-8').write(now().isoformat())
+    again = [PY, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']]
+    if machine.IS_WIN:                                  # os.execv on Windows starts a child and does not quote the path
+        BEAT['on'] = False                              # the restarted run writes the heartbeat from here on
+        sys.exit(subprocess.run(again, cwd=REPO, env=machine.env()).returncode)
+    os.execv(PY, again)

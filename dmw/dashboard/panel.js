@@ -2,7 +2,7 @@
 const VAL={...window.SAMPLE}, put=window.DMWset;
 const NEWS=JSON.parse(document.getElementById('news').textContent);
 for(const [cell,list] of Object.entries(NEWS))list.forEach((t,i)=>{const id=`${cell}.p${i}.0`;if(!(id in VAL))VAL[id]=t});
-/* LIVE: served by dmw/dashboard/server.py on the Mac; each button runs that section's real job (Saad, 13 Dec 2026).
+/* LIVE: served by dmw/dashboard/server.py on the run machine; each button runs that section's real job (Saad, 13 Dec 2026).
    Without it the page is the prototype, filled from the saved 13 Dec sample. */
 const LIVE=window.DMWLIVE||null;
 const ED=LIVE||{date:'Sunday 13 Dec 2026',mkt:'Thu 10 Dec',glob:'Fri 11 Dec'};
@@ -199,7 +199,7 @@ document.getElementById('copylog').addEventListener('click',async e=>{
 });
 if(LIVE){
  document.getElementById('ed-date').textContent=ED.date;document.getElementById('ed-mkt').textContent=ED.mkt;document.getElementById('ed-glob').textContent=ED.glob;
- nb.disabled=true;nb.title='The edition opens by itself on the Mac (7:15 run or the first button)';
+ nb.disabled=true;nb.title='The edition opens by itself on the run machine (7:15 run or the first button)';
  ab.title='The 7:15 run presses the buttons in order';
  poll();setInterval(poll,3000);
 }

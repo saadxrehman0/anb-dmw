@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Stand-in for `claude -p` in the fictional run test (dmw/tests/run_fictional.sh). It does what each stage prompt
+"""Stand-in for `claude -p` in the fictional run test (dmw/tests/run_fictional.py). It does what each stage prompt
 asks, with made-up items, so dmw_run.py's own steps (clock order, rank, decks, results switch, inbox, finals, push,
 alerts) run for real. Scenario from env FAKE_SCEN: noresults | results | morning; FAKE_FAIL=sitedown adds a K6 alert.
 Never reads a web page. Runs in the test clone only (cwd)."""
 import csv, json, os, subprocess, sys
 
-p = sys.argv[sys.argv.index('-p') + 1]
+p = sys.stdin.read() if os.environ.get('DMW_CLAUDE_STDIN') else sys.argv[sys.argv.index('-p') + 1]   # prompt: argument, or stdin
 get = lambda k: p.split(k, 1)[1].split()[0].rstrip('.,)')
 ED, M = get('edition '), get('market date ')
 SCEN, FAIL = os.environ.get('FAKE_SCEN', 'noresults'), os.environ.get('FAKE_FAIL', '')
 N, D = f'dmw/news/{ED}', f'dmw/extracts/{M}'
 os.makedirs(N, exist_ok=True)
 cnt_f = f'{N}/.fake-count'
-cnt = int(open(cnt_f).read()) + 1 if os.path.exists(cnt_f) else 1
-open(cnt_f, 'w').write(str(cnt))
+cnt = int(open(cnt_f, encoding='utf-8').read()) + 1 if os.path.exists(cnt_f) else 1
+open(cnt_f, 'w', encoding='utf-8').write(str(cnt))
 sys.path.insert(0, 'dmw/news'); from writers import COLS                                           # noqa: E402
 CO = {c['Code']: c for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
 
@@ -54,7 +54,7 @@ def result(code, cur, pri, filed):
     pct = '' if (cur < 0) != (pri < 0) else round((cur - pri) / abs(pri) * 100, 1)
     json.dump({'rows': [{'code': code, 'market': 'Main', 'period': 'Q4 2026', 'current_sar': cur * 1e6, 'prior_sar': pri * 1e6,
                          'filing_pct': pct, 'filed': filed, 'url': 'fictional'}]},
-              open(f'{D}/results-{code}.json', 'w'))
+              open(f'{D}/results-{code}.json', 'w', encoding='utf-8'))
 
 
 codes = [k for k, c in CO.items() if c['Market Type'] == 'Main']
@@ -80,7 +80,7 @@ elif stage.startswith('news check'):
              corp(3, codes[30 + cnt], 40e6, paid=True)])
     if SCEN == 'morning' and cnt == 2:
         result(codes[0], 1250.4, 1100.0, f'{ED} 08:40')
-    subprocess.run(['python3', 'dmw/news/rank.py', ED, M], check=False)
+    subprocess.run([sys.executable, 'dmw/news/rank.py', ED, M], check=False)
     print(f'news check {cnt}: 4 items, 3 written, 1 left out')
 elif stage.startswith('news every minute'):
     until = p.split('until ', 1)[1].split()[0]
@@ -90,7 +90,7 @@ elif stage.startswith('news every minute'):
         result(codes[2], 88.8, 88.8, f'{ED} 10:12')
     if until == '10:30' and SCEN in ('results', 'morning'):
         result(codes[3], 30.2, -14.1, f'{ED} 10:22')
-    subprocess.run(['python3', 'dmw/ops/dmw_run.py', '--edition', ED, '--only', 'inbox'], check=False)
+    subprocess.run([sys.executable, 'dmw/ops/dmw_run.py', '--edition', ED, '--only', 'inbox'], check=False)
     work = os.path.expanduser(f'~/dmw-work/{ED}')
     done = f'{N}/changes-done.txt'
     seen = open(done, encoding='utf-8').read() if os.path.exists(done) else ''
@@ -98,9 +98,9 @@ elif stage.startswith('news every minute'):
         for line in open(f'{work}/changes.txt', encoding='utf-8').read().splitlines():
             if line.strip() and line not in seen:
                 open(done, 'a', encoding='utf-8').write(f'{line} -- done 10:0{cnt % 10}\n')
-    subprocess.run(['python3', 'dmw/news/rank.py', ED, M], check=False)
+    subprocess.run([sys.executable, 'dmw/news/rank.py', ED, M], check=False)
     if os.path.exists(f'{D}/results-{codes[1]}.json') or SCEN == 'morning':
-        subprocess.run(['python3', 'dmw/news/results.py', ED, M, f'{ED} {until}'], check=False)
+        subprocess.run([sys.executable, 'dmw/news/results.py', ED, M, f'{ED} {until}'], check=False)
     print(f'news every minute to {until}: 1 item added, changes done')
 elif stage.startswith('late'):
     open(f'{N}/final-check.txt', 'a', encoding='utf-8').write('nothing held (fictional)\n')

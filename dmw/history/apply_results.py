@@ -9,7 +9,7 @@ from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__))
 def main():
     import subprocess, sys; subprocess.run([sys.executable, os.path.join(H, 'hand_types', 'results', 'compute.py')], check=True, capture_output=True)
-    R = json.load(open(os.path.join(H, 'hand_types', 'results', 'computed.json')))
+    R = json.load(open(os.path.join(H, 'hand_types', 'results', 'computed.json'), encoding='utf-8'))
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
     if 'period' not in [r[1] for r in c.execute('pragma table_info(item_types)')]:
         c.execute('ALTER TABLE item_types ADD COLUMN period TEXT')

@@ -7,7 +7,7 @@ from decided import decided_at
 H = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(H, 'hand_types', 'economic')
 def parse_defs():
     fam, T, S, FAM = None, {}, {}, {}
-    for l in open(os.path.join(E, 'defs.md')):
+    for l in open(os.path.join(E, 'defs.md'), encoding='utf-8'):
         m = re.match(r'FAMILY (.+?)(?: \(.*\))?$', l.strip())
         if m: fam = m.group(1); continue
         m = re.match(r'([A-Z]{2}) (.+?): (.*)$', l.strip())
@@ -42,7 +42,7 @@ TEST = {'confirmed': 'Type and sub-type: 5 of 5 blind judges chose this exact la
         'unconfirmed_type': 'Type: judges split ({a} of 5 on this label); held back',
         'unconfirmed_subtype': 'Sub-type: type 5 of 5, sub-type split ({a} of 5); sub-type held back'}
 def main():
-    FAM, T, S = parse_defs(); F = json.load(open(os.path.join(E, 'final.json')))
+    FAM, T, S = parse_defs(); F = json.load(open(os.path.join(E, 'final.json'), encoding='utf-8'))
     c = sqlite3.connect(os.path.join(H, 'dmw_history.sqlite'))
     ids = [r[0] for r in c.execute("select item_id from items where section='Economic'")]
     c.executemany('DELETE FROM item_types WHERE item_id=?', [(i,) for i in ids])

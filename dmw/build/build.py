@@ -26,7 +26,7 @@ def tk(area, slot, reason, would=''):
     E[slot] = 'TK'; LOG.append((area, slot, 'TK', 'TK: ' + reason + (f' (source value: {would})' if would else '')))
 
 # ---------- template ----------
-h = open(BASE).read()
+h = open(BASE, encoding='utf-8').read()
 data_m = re.search(r'(<script id="data" type="application/json">)(.*?)(</script>)', h, re.S)
 D = json.loads(data_m.group(2))
 s2 = D['slides'][1]
@@ -37,7 +37,7 @@ def put(html, d, edition):
     return re.sub(r'const EDITION=\{.*?\};', lambda m: 'const EDITION=' + json.dumps(edition, ensure_ascii=False) + ';', html, flags=re.S)
 empty = put(h, D, {})
 empty = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', '/* Empty template. The daily fill goes in EDITION. */', empty, flags=re.S)
-open(f'{OUT}/empty.html', 'w').write(empty)
+open(f'{OUT}/empty.html', 'w', encoding='utf-8').write(empty)
 
 # ---------- inputs ----------
 def series(name):
@@ -45,19 +45,19 @@ def series(name):
 T, N = series('TASI'), series('Nomu')
 def alert(s): print('ALERT ' + s)
 _NOT_READ = {'date': 'not read', 'summary': [], 'gainers': [], 'losers': [], 'val': [], 'vol': []}   # K6: page not read = TK, never a crash
-dd = json.load(open(A + 'detailed-daily-extract.json')) if os.path.exists(A + 'detailed-daily-extract.json') else _NOT_READ                    # the run posts ALERT lines in the project chat (A2b)
+dd = json.load(open(A + 'detailed-daily-extract.json', encoding='utf-8')) if os.path.exists(A + 'detailed-daily-extract.json') else _NOT_READ                    # the run posts ALERT lines in the project chat (A2b)
 # A problem gives TK + an ALERT, never a crash, so the decks still go out on time (audit B-07, 13 Dec 2026; TREE B4.4,
 # E1, K1.3). E1 market date check (audit B-16): the English Detailed Daily must carry the market date.
 DD_OK = dd.get('date') == M.strftime('%Y/%m/%d')
 if not DD_OK: alert(f"Detailed Daily report is dated {dd.get('date')}, not {M}: TASI figures TK (E1)")
 _dfi = A + 'daily-financial-indicators-extract.json'
 if not os.path.exists(_dfi): alert('Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only')
-elif json.load(open(_dfi)).get('date') != M.strftime('%Y/%m/%d'):
-    DD_OK = False; alert(f"Daily Financial Indicators is dated {json.load(open(_dfi)).get('date')}, not {M}: TASI figures TK (E1)")
+elif json.load(open(_dfi, encoding='utf-8')).get('date') != M.strftime('%Y/%m/%d'):
+    DD_OK = False; alert(f"Daily Financial Indicators is dated {json.load(open(_dfi, encoding='utf-8')).get('date')}, not {M}: TASI figures TK (E1)")
 TASI_OK, NOMU_OK = DD_OK and M in T, M in N
 _ms = A + 'market-summary-extract.json'                       # E1.3 cross-check only (Saad, 13 Dec 2026)
 if DD_OK and os.path.exists(_ms):
-    _c = dict(dd['summary']).get('Close'); _t = json.load(open(_ms)).get('tasi_close')
+    _c = dict(dd['summary']).get('Close'); _t = json.load(open(_ms, encoding='utf-8')).get('tasi_close')
     try:
         if abs(float(_c.replace(',', '')) - float(str(_t).replace(',', ''))) > 0.005:
             alert(f'TASI close: Detailed Daily {_c} vs market summary {_t}; the Detailed Daily figure stays (E1.3)')
@@ -71,7 +71,7 @@ if not NOMU_OK: alert(f'Nomu CSV has no row for {M}: Nomu figures TK')
 P = max(d for d in T if d < M)
 _pf = f'dmw/extracts/{P}/detailed-daily-close-extract.csv'
 if not os.path.exists(_pf): alert(f'no saved Detailed Daily closes for {P} (previous session): company % changes TK')
-PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pf))} if os.path.exists(_pf) else {}
+PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pf, encoding='utf-8'))} if os.path.exists(_pf) else {}
 _said = set()
 def full_chg(row):
     v = _full_chg(row)
@@ -85,7 +85,7 @@ def _full_chg(row):
     if abs(round(v, 2) - f(row[3])) >= 0.0051:
         _why[row[0]] = f'{row[1]}: computed {v:.4f}% does not tie to Tadawul {row[3]}, % TK (B4.4)'; return None
     return v
-SEC = json.load(open(A + 'indices-performance-extract.json')) if os.path.exists(A + 'indices-performance-extract.json') else {}
+SEC = json.load(open(A + 'indices-performance-extract.json', encoding='utf-8')) if os.path.exists(A + 'indices-performance-extract.json') else {}
 if not SEC: alert('Indices Performance not read: sector figures TK')
 
 # ---------- slide 1: cards + Index Performance (B4.4; dmw/lib/perf.py) ----------
@@ -184,6 +184,8 @@ for key, rr, what in blocks:
         else: fill(area, f's3.tasi.r{r}c8.0', pct(v), f'B4.6 close / {edn.short(P)} close - 1 at full precision, rounded once to 1 dp; ties to Tadawul 2 dp')
         fill(area, f's3.tasi.r{r}c9.0', num(f(vol) / 1e6, 1), 'E1.1 volume (Companies List); B4.4 scaling to mn is house format')
         fill(area, f's3.tasi.r{r}c10.0', num(f(val) / 1e6, 1), 'E1.1 value traded (Companies List); scaling to SAR mn is house format')
+    for r in list(rr)[len(dd[key]):]:                # rows with nothing read (K6): TK, never an empty cell
+        for k in (6, 7, 8, 9, 10): tk('Slide 3 companies', f's3.tasi.r{r}c{k}.0', f'{what}: not read (K6)')
 
 # ---------- slide 1: TASI bullet (E2, E3, B4.4): dmw/lib/tasi_bullet.py, shared with the Arabic build ----------
 import tasi_bullet as tb
@@ -201,7 +203,7 @@ else:
     TB = dict(pct=pt[0], pts=pts, close=TS[M][0], vchg=pt[3],
               sectors=[(z[0], SCODE[z[0]], z[2]) for z in lead],
               comps=[(CO[x[0]]['Long Name - English'], x[0], CO[x[0]]['Bloomberg Ticker'], full_chg(x)) for x in lag])
-    json.dump(TB, open(f'{OUT}/tasi-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)   # the Arabic build reads this (K2: same figures)
+    json.dump(TB, open(f'{OUT}/tasi-bullet-inputs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)   # the Arabic build reads this (K2: same figures)
     bullet = tb.en(TB)
     fill('TASI bullet', 's1.news.r2c0.p1.0', bullet,
          'E3 opening + trading value sentence + sector + company sentence ("each" when shown figures are equal, E2); E2 3 companies from '
@@ -232,7 +234,7 @@ if gerr:
     alert('Global bullet TK, checks failed: ' + '; '.join(map(str, gerr)))
     tk('Global bullet', 's1.news.r2c0.p0.0', 'F checks failed: ' + '; '.join(map(str, gerr)))
 elif os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
-    json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
+    json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
          f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
          'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
@@ -259,7 +261,7 @@ if TASI_OK:
     fill('Slide 3 Regional TASI', 's3.markets.r15c4.0', pct(pt[2]), 'B4.4 TASI YTD %, same as the TASI card')
 # Interest Rates, SOFR 3M/6M = FRED SOFR90DAYAVG/SOFR180DAYAVG (equal to the CSV on all 1,731 shared days; Saad 9 Dec 2026).
 # History format: Last Close 2 dp; changes in bps, whole numbers, negatives in brackets, e.g. "(12) bps".
-FR = json.load(open(A + 'fred-sofr-extract.json'))['rows'] if os.path.exists(A + 'fred-sofr-extract.json') else {}
+FR = json.load(open(A + 'fred-sofr-extract.json', encoding='utf-8'))['rows'] if os.path.exists(A + 'fred-sofr-extract.json') else {}
 def bps(x):
     v = num(x, 0)
     return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
@@ -303,7 +305,7 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
 # Bloomberg rows that have a database column (Saad 13 Dec 2026: Excel values go into the database first, the deck takes them
-# from the database). run.sh reads the Excel (bloomberg_excel.py) and append_global.py writes these columns; here each row
+# from the database). run.py reads the Excel (bloomberg_excel.py) and append_global.py writes these columns; here each row
 # needs a close dated exactly G (SAIBOR: M, a Saudi fixing), else it stays TK. %, MTD and YTD are worked from the CSV:
 # previous = prior non-empty close, MTD base = last close before the month starts, YTD base = last close of the prior year.
 def csvbase(f, col, d):
@@ -405,7 +407,7 @@ LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept val
 CX_OK = os.path.exists(A + 'calendar-extract.json')   # not read yet (e.g. only the Tadawul Data button has run): rows stay TK
 if not CX_OK:
     alert('calendars not read yet (calendar-extract.json missing): Event and Economic calendar rows stay TK')
-CX = json.load(open(A + 'calendar-extract.json')) if CX_OK else {'source': '', 'event': [], 'economic': [], 'left_out': '',
+CX = json.load(open(A + 'calendar-extract.json', encoding='utf-8')) if CX_OK else {'source': '', 'event': [], 'economic': [], 'left_out': '',
                                                                  'sources_used': {'event': 'TK', 'economic': 'TK'}}
 CAL = CX['source']
 EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -456,16 +458,16 @@ TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
 out = re.sub(r'/\* 9 Dec 2026 edition, audit fill\..*?\*/', f'/* {TITLE} edition (market date {M}), fill from TREE.md only. Log: {LOGDIR}/fill-log.md */', out, flags=re.S)
 out = out.replace('<title>DMW EN template, slides 1 to 3</title>', f'<title>DMW EN, {TITLE} edition</title>')
 out = re.sub(r'<meta name="claude:search" content="[^"]*">', '<meta name="claude:search" content="A page-accurate web version of the first three pages of a daily equity market report in English, filled for one edition. Cards, index performance, sector and company tables, charts and calendars carry values; slots the rulebook does not cover show TK in yellow. Hover a cell to read its slot spec.">', out)
-open(f'{OUT}/index.html', 'w').write(out)
+open(f'{OUT}/index.html', 'w', encoding='utf-8').write(out)
 
 # ---------- log ----------
-REV = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'dmw/decision-tree/TREE.md'], capture_output=True, text=True).stdout.strip()
+REV = subprocess.run(['git', 'log', '-1', '--format=%h', '--', 'dmw/decision-tree/TREE.md'], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout.strip()
 L = [f'# {TITLE} edition: fill log', '', f'Market date {M}; global date {G}. Rulebook: TREE.md ({REV}), plus the history DB where Saad asked (9 Dec 11 PM PKT). '
      'Each slot: value and the TREE rule or history count it follows, or TK and why.', '', CAL, '',
      f'Sector ties on the printed 1D %: {ties or "none"}.', '', '| Area | Slot | Value | Rule |', '|---|---|---|---|']
 for a, s, v, r in LOG:
     v = v if not v.startswith('data:') else '(SVG chart)'
     L.append(f'| {a} | {s} | {v.replace("|", "/")} | {r.replace("|", "/")} |')
-open(f'{LOGDIR}/fill-log.md', 'w').write('\n'.join(L) + '\n')
+open(f'{LOGDIR}/fill-log.md', 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print(f'{len(E)} slots set ({sum(1 for v in E.values() if v == "TK")} TK); log rows {len(LOG)}')
 print(E.get('s1.news.r2c0.p1.0'))
