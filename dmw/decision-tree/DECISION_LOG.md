@@ -900,3 +900,4 @@ biggest up and down move has no rule: the bullet is TK.
 ## 14 Dec 2026, API row figures and ANB Rough item order
 - Saad: follow the history for the API row: "-" as Prior and Estimate (13 of 13 API rows in the history DB). L3.3 changed; EIA unchanged (history mixed, 10 of 21 EIA rows printed a Prior).
 - Saad: in the ANB Rough Draft tab each item is English, Arabic, then the link (the 15 Dec post had the link between them and was fixed). Added to the fixed writing rules; it matches the DMW Write Up template.
+- Saad: ANB Rough Draft tab paragraphs use line spacing 1.5, 0 pt before, 10 pt after. Added to the fixed writing rules.

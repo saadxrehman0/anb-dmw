@@ -1215,6 +1215,9 @@ ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each 
 three paragraphs in this order: English (ending with its source tag), Arabic (right-to-left),
 then the source link on its own line. One blank paragraph between items. The TASI and Global
 write-ups have no link line. Never put the link between the English and the Arabic.
+Every paragraph posted to the Draft tab (items, blank separators, TASI and Global write-ups)
+gets line spacing 1.5, paragraph spacing 0 pt before and 10 pt after (Docs API: lineSpacing 150,
+spaceAbove 0 PT, spaceBelow 10 PT; Saad, 14 Dec 2026). Check it on the read-back.
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by
