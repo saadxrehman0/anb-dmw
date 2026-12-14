@@ -1142,6 +1142,10 @@ Cut: the run does not do this.
 3. IF sources disagree on a date: the official publisher wins (Tadawul for company events,
    the official calendars for Saudi data, GASTAT and Saudi Arabia's IMF advance release calendar,
    investing.com for US data). Bloomberg is not used.
+   Example, 14 Dec 2026 run: Argaam's calendar listed GASTAT's November CPI and Average Prices
+   of Goods and Services report under 14 Dec; GASTAT releases them on 15 Dec, so they go in the
+   15 Dec edition. Argaam can list GASTAT releases a day early: always check the date against
+   GASTAT's own calendar (Saad, 14 Dec 2026).
 
 ### L2. Which events go in
 1. In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,

@@ -893,3 +893,6 @@ biggest up and down move has no rule: the bullet is TK.
   - Heartbeat (T-13): built: dmw_run.py heartbeat + one self-restart after a crash; dmw/ops/watchdog.py (launchd every 5 minutes) restarts a stopped run once, then alerts.
   - T-06 sales email forms come from Saad's 234 past emails (10 Dec 10:20 PM PKT, G: submissions folder); T-09 more than 20 company changes in one update stops it and messages Saad (10 Dec).
 - 13 Dec 2026 9:15 PM PKT, Saad: slide 3 Arabic company names fall back to companies.csv Short Name - Arabic (by code) when the Arabic Detailed Daily is missing or stale; never TK for that reason (TREE E, build_ar.py).
+
+## 14 Dec 2026, Argaam lists GASTAT releases a day early
+- Saad (chat): Argaam's calendar showed GASTAT's November CPI and Average Prices of Goods and Services report under 14 Dec, but both are 15 Dec releases. Added as an example under L1.3 (the official publisher wins on dates). Open: the Average Prices report has no row in the economic calendar history, so L3.2 keeps it out unless Saad adds the series.
