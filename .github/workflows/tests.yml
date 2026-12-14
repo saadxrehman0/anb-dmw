@@ -3,6 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:          # the Actions tab: Run workflow (runs all three jobs on the chosen branch)
 jobs:
   tests:                      # the gate: every DMW test and the archived first build's tests, on Linux
     runs-on: ubuntu-latest
@@ -18,11 +19,11 @@ jobs:
       - name: Legacy tests
         run: cd archive/dmw-run-v1 && python -m pytest -q
   laptops:                    # the same DMW tests on the two laptop systems (no PowerPoint there: the finish step alerts)
-    if: github.event_name == 'pull_request'
+    if: github.event_name != 'push'
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [windows-latest, macos-15-intel]   # Intel Mac image: GitHub's Apple-silicon machines were out of capacity on 14 Dec 2026
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     steps:
