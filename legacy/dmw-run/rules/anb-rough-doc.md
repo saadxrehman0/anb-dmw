@@ -19,7 +19,8 @@ recreate the doc.
   link between English and Arabic). The write-ups have no link line.
 - **Items are normal text** (10.5 pt EN, link underlined). **Spacing on every posted paragraph**
   (Saad, 14 Dec 2026): line spacing 1.5, 0 pt before, 10 pt after (`updateParagraphStyle` with
-  lineSpacing 150, spaceAbove 0 PT, spaceBelow 10 PT); check it on the read-back. Only section titles are headings.
+  lineSpacing 150, spaceAbove 0 PT, spaceBelow 10 PT) and justified: English left-to-right,
+  Arabic right-to-left (justified from the right); check both on the read-back. Only section titles are headings.
   Locate sections by heading text, not by style.
 - There is no **Final - Sequenced** tab now. If the team ever brings one back, it is theirs:
   never write into it; ask the user before clearing it.
