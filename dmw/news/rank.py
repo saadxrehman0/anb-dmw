@@ -68,12 +68,10 @@ corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for
 
 def key(r):
     g = int(r['group'] or 6)
-    v = f(r['value_sar']); mc = MC.get(r['company_code'])
-    if v is not None and mc:
-        return (g, 0, -v / mc, r['_n'])                         # D2 within group: value / market cap, largest first
+    v = f(r['value_sar'])
     if v is not None:
-        return (g, 1, -v, r['_n'])                              # value but no Saudi market cap: after the valued ones
-    return (g, 2, -ts(r), r['_n'])                              # no value: newest first
+        return (g, 0, -v, r['_n'])        # D2 within group: largest SAR value first (not value / market cap; Saad, 14 Dec 2026)
+    return (g, 1, -ts(r), r['_n'])        # no value: newest first
 
 
 corp.sort(key=key)

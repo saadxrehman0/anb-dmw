@@ -696,13 +696,15 @@ Groups, top to bottom:
 6. Routine: updates on earlier news, name changes, other events, then financing last.
 
 Within a group:
-1. Items with a SAR value first, ranked by value divided by the company's market cap (Tadawul
-   close on the day before the edition), largest first.
-2. IF the company is not listed in Saudi Arabia: use the listed counterparty's market cap. IF
-   there is none: the item goes after the valued ones.
-3. Items with no SAR value next, newest publish time first.
-- Example: ADES SAR 439.6 mn rig contracts against Al Sagr about SAR 29.6 mn policy: whichever is
-  larger against its own market cap goes first; the SIDC MoU sits below both.
+1. Items with a SAR value first, largest SAR value first (USD at 3.75). Market cap is NOT used: the
+   earlier "value divided by market cap" rule was added in error (Saad, 14 Dec 2026). History DB
+   check, 104 editions: within contracts the larger value ran first in 121 of 172 pairs, within bank
+   facilities 25 of 32, contract against land/asset sale 63 of 91.
+2. Items with no SAR value next, newest publish time first.
+- Across groups the history agrees with the group order: contracts before bank facilities 166 to 17,
+  MoUs before bank facilities 32 to 4; SIDF financing ran last or second to last in 4 of 5 editions.
+- Example, 15 Dec 2026 edition: flows, KEC land sale SAR 692.3 mn, Saleh Al Rashed SAR 350.0 mn,
+  Shalfa SAR 24.9 mn, PIF framework agreements, Taiba MoU, SIIG SIDF financing.
 
 ---
 
