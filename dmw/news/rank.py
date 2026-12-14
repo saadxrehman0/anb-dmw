@@ -1,8 +1,8 @@
 """Order and room for the news (TREE D1, D2, H3). Reads dmw/news/<edition>/items.csv, writes picks.csv:
 Economic (2, D1), then Corporate in D2 order, each with its slide (1 or 2); items that do not fit go to the
 Left out list, reason "no room" (H3.3).
-Market cap for D2 = Tadawul close on the day before the edition: the "Market Cap" column of
-dmw/audit/data/<market date>/detailed-daily-close-extract.csv (read with the full list at 7:15).
+D2 within a group: largest SAR value first, then items with no value, newest first. Market cap is not used
+(Saad, 14 Dec 2026: the value / market cap rule was added in error; TREE D2 has the history counts).
 Room (H3): characters that fit, measured on the history finals (most Corporate text that fitted with the day's
 calendar rows; see ROOM below). An estimate: the final check list says when the last item is within 10% of it.
 Usage: python3 dmw/news/rank.py <edition date> <market date>"""

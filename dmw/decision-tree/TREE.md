@@ -704,7 +704,8 @@ Within a group:
 - Across groups the history agrees with the group order: contracts before bank facilities 166 to 17,
   MoUs before bank facilities 32 to 4; SIDF financing ran last or second to last in 4 of 5 editions.
 - Example, 15 Dec 2026 edition: flows, KEC land sale SAR 692.3 mn, Saleh Al Rashed SAR 350.0 mn,
-  Shalfa SAR 24.9 mn, PIF framework agreements, Taiba MoU, SIIG SIDF financing.
+  Shalfa SAR 24.9 mn (group 3), Taiba MoU with SAR 152.0 mn sales value, then PIF framework
+  agreements with no value (group 5), SIIG SIDF financing (group 6).
 
 ---
 
