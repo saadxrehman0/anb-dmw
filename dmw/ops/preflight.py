@@ -25,7 +25,7 @@ check(f'OS is {"macOS" if role == "mac" else "Windows"} ({osname})', (osname == 
 check(f'Python 3.10+ ({sys.version.split()[0]})', sys.version_info >= (3, 10), 'install Python 3.12 or later from python.org')
 mods = {'openpyxl': 'openpyxl', 'pptx': 'python-pptx', 'lxml': 'lxml'}
 if role == 'mac':
-    mods.update({'matplotlib': 'matplotlib', 'yfinance': 'yfinance'})
+    mods.update({'matplotlib': 'matplotlib', 'yfinance': 'yfinance', 'docx': 'python-docx', 'PIL': 'Pillow'})
 else:
     mods.update({'win32com.client': 'pywin32'})
 for m, pkg in mods.items():
