@@ -27,6 +27,7 @@ code, msg = run_day.check(dt.date.fromisoformat(ED), hol)
 if code == 3:
     print(msg); sys.exit(0)                                               # Fri, Sat or a holiday: no run
 M = run_day.market_date(dt.date.fromisoformat(ED), hol).isoformat()
+import edition as _edn; G = str(_edn.dates(ED, M)['glob'])   # global date: after M on a Sunday edition
 WORK = os.path.expanduser(f'~/dmw-work/{ED}'); OUT = f'{WORK}/out'
 for d in (OUT, f'{WORK}/decks', f'{WORK}/final'):
     os.makedirs(d, exist_ok=True)
@@ -276,8 +277,35 @@ def push():
     g('commit', '-m', f'DMW finals {ED} {now():%H:%M}')
     r = g('push', 'origin', 'dmw-runs')
     if r.returncode:
-        alert('push to dmw-runs failed: ' + r.stderr[-300:]); return 1
-    log('finals pushed to dmw-runs'); return 0
+        alert('push to dmw-runs failed: ' + r.stderr[-300:]); save_data(); return 1
+    log('finals pushed to dmw-runs'); return save_data()
+
+
+RUN_DATA = ('dmw/data/market', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
+            'dmw/news', 'dmw/archive')
+
+
+def save_data():
+    """The run's own data to main (Saad, 14 Dec 2026): the market CSV rows, the company list, the day's reads, the
+    news files and the archive, as one commit. Until now they stayed on the Mac only. The run is the only writer of
+    these files, so the commit goes straight to main; Technicals decks and .raw pulls are not committed (.gitignore)."""
+    g = lambda *c: subprocess.run(['git', *c], cwd=REPO, capture_output=True, text=True)
+    if g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip() != 'main':
+        alert('run data not saved to main: the clone is not on branch main'); return 1
+    g('add', '-A', '--', *RUN_DATA)
+    if g('diff', '--cached', '--quiet').returncode == 0:
+        log('run data: nothing new to save'); return 0
+    r = g('commit', '-m', f'Run data {ED} (market {M})')
+    if r.returncode:
+        alert('run data not saved to main: commit failed: ' + (r.stderr or r.stdout)[-300:]); return 1
+    r = g('pull', '--rebase', '--autostash', 'origin', 'main')
+    if r.returncode:
+        g('rebase', '--abort')
+        alert('run data committed on the Mac but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
+    r = g('push', 'origin', 'HEAD:main')
+    if r.returncode:
+        alert('run data committed on the Mac but not pushed: ' + r.stderr[-300:]); return 1
+    log('run data saved to main'); return 0
 
 
 # ---------------------------------------------------------------- dashboard sections
@@ -295,7 +323,7 @@ SECTION_JOB = {
     'intl': lambda: 0,                                                            # Yahoo rows: run.sh --live in the build
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
-    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M),                  # SOFR from FRED; SAIBOR from the Excel
+    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G),            # SOFR from FRED; SAIBOR from the Excel
     'xcal': lambda: claude('read_calendars', until=_until(15)),                    # one read fills both calendars
     'ecal': lambda: claude('read_calendars', until=_until(15)),
     'enews': lambda: news(),                                                       # news step (sweep, write, rank); fills both news tiles
@@ -359,7 +387,7 @@ def main():
         if step == 'read':
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end)
-            sh('python3', 'dmw/readers/fred_pull.py', M)                 # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
+            sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
             build()
         elif step == 'decks':
             decks(start)

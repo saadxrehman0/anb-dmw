@@ -258,6 +258,8 @@ def bps(x):
     return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
 for col, row in ((('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)) if FR else ()):
     fb = lambda d: max(k for k in FR if k < str(d) and FR[k].get(col))       # last FRED day before d
+    if not FR.get(str(G), {}).get(col):
+        alert(f'Slide 3 {col}: the FRED extract has no {G} row; cells stay TK'); continue
     v = float(FR[str(G)][col]); p = float(FR[fb(G)][col]); m = float(FR[fb(G.replace(day=1))][col]); y = float(FR[fb(dt.date(G.year, 1, 1))][col])
     fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} {edn.short(G)}; history: 2 dp')
     fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), f'vs {fb(G)}, bps, rounded once')
