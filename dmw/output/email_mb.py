@@ -85,8 +85,8 @@ def result_sentence(r, nm):
 
 
 def build(sec, cal, ed, out_dir, results=None):
-    sys.path.insert(0, os.path.join(ROOT, 'dmw', 'lib')); import names
-    fn = os.path.join(out_dir, names.email(ed))
+    sys.path.insert(0, os.path.join(ROOT, 'dmw', 'lib')); import names as file_names   # not `names`: that would hide names() below
+    fn = os.path.join(out_dir, file_names.email(ed))
     if os.path.exists(fn):                     # A2b fixed action 5: a change after the final checks redoes the email (B-14)
         import shutil, datetime as _dt
         keep = os.path.join(out_dir, 'Archive', _dt.datetime.now().strftime('%H%M%S')); os.makedirs(keep, exist_ok=True)
