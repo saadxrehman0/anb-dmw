@@ -893,3 +893,14 @@ biggest up and down move has no rule: the bullet is TK.
   - Heartbeat (T-13): built: dmw_run.py heartbeat + one self-restart after a crash; dmw/ops/watchdog.py (launchd every 5 minutes) restarts a stopped run once, then alerts.
   - T-06 sales email forms come from Saad's 234 past emails (10 Dec 10:20 PM PKT, G: submissions folder); T-09 more than 20 company changes in one update stops it and messages Saad (10 Dec).
 - 13 Dec 2026 9:15 PM PKT, Saad: slide 3 Arabic company names fall back to companies.csv Short Name - Arabic (by code) when the Arabic Detailed Daily is missing or stale; never TK for that reason (TREE E, build_ar.py).
+
+## 14 Dec 2026, Argaam lists GASTAT releases a day early
+- Saad (chat): Argaam's calendar showed GASTAT's November CPI and Average Prices of Goods and Services report under 14 Dec, but both are 15 Dec releases. Added as an example under L1.3 (the official publisher wins on dates). Open: the Average Prices report has no row in the economic calendar history, so L3.2 keeps it out unless Saad adds the series.
+
+## 14 Dec 2026, API row figures and ANB Rough item order
+- Saad: follow the history for the API row: "-" as Prior and Estimate (13 of 13 API rows in the history DB). L3.3 changed; EIA unchanged (history mixed, 10 of 21 EIA rows printed a Prior).
+- Saad: in the ANB Rough Draft tab each item is English, Arabic, then the link (the 15 Dec post had the link between them and was fixed). Added to the fixed writing rules; it matches the DMW Write Up template.
+- Saad: ANB Rough Draft tab paragraphs use line spacing 1.5, 0 pt before, 10 pt after. Added to the fixed writing rules.
+- Saad: D2 within-group order by value/market cap was added in error; the history was never ordered that way. Replaced with largest SAR value first (history DB counts in D2). rank.py still divides by market cap and needs the same change.
+- Saad: D2 within a group puts coverage-list companies first, then largest SAR value, then no-value items newest first. TREE D2 and rank.py.
+- Saad: all team file names end with " - YYYYMMDD" (names were inconsistent: "EN 20261215", "EMAIL MB 20261215", "20261215 Manual File-Calendar"). New dmw/lib/names.py used by desktop_copies, email_mb, whatsapp_files; old names still found when reading earlier files.

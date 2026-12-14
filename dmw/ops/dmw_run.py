@@ -242,7 +242,7 @@ def finals(results):
     rc = sh('python3', 'dmw/audit/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
     em = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
     sh('python3', 'dmw/output/email_mb.py', en[0], ED, f, *em)
-    emails = glob.glob(f'{f}/EMAIL MB *.docx')
+    emails = glob.glob(f'{f}/EMAIL MB *.docx')   # "EMAIL MB - YYYYMMDD.docx" (dmw/lib/names.py)
     sh('python3', 'dmw/output/desktop_copies.py', ED, en[0], ar[0], *emails[:1])
     return push() or rc
 

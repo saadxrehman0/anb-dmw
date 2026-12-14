@@ -10,10 +10,11 @@
         [--news PICKS.csv]     default dmw/news/<edition>/picks.csv
 
 Writes, from the previous edition's files used read-only as templates:
-    DMW Write Up YYYYMMDD.docx          Economic / Corporate news (approved picks),
+    DMW Write Up - YYYYMMDD.docx        Economic / Corporate news (approved picks),
                                         GLOBAL and TASI bullets EN+AR, Event and
                                         Economic calendar tables EN+AR
-    YYYYMMDD Manual File-Calendar.xlsx  the same calendar rows
+    Manual File-Calendar - YYYYMMDD.xlsx  the same calendar rows
+(names from dmw/lib/names.py: every name ends with " - YYYYMMDD"; templates found under old or new names)
 
 Every value comes from the edition's rebuilt deck page (index.html, the EDITION
 slot map) except the news, which comes from the edition's approved picks. A
@@ -30,6 +31,8 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(REPO, "dmw", "lib"))
+import names
 # the team work drive's Submission tree; DMW_SUBMISSION overrides the search
 WORKDRIVE = os.environ.get("DMW_SUBMISSION") or next(iter(sorted(glob.glob(os.path.expanduser(
     "~/Library/CloudStorage/GoogleDrive-*/.shortcut-targets-by-id/*/2026/03. Submission")))), "")
@@ -117,8 +120,8 @@ def find_templates(edition, given):
             if os.path.basename(d)[-8:] < ed:
                 cands.append(d)
     for d in cands:
-        w = sorted(glob.glob(os.path.join(d, "DMW Write Up 2026????.docx")))
-        x = sorted(glob.glob(os.path.join(d, "*Manual File-Calendar.xlsx")))
+        w = names.find(d, names.WRITE_UP, "docx")
+        x = names.find(d, names.CALENDAR, "xlsx")
         if w and x:
             return w[-1], x[-1]
     sys.exit("no folder with a DMW Write Up docx and a Manual File-Calendar xlsx before " + ed)
@@ -279,7 +282,32 @@ def build_docx(tpl, out, slots, ev, eco, nws):
     fill_table(tbls[3], [[r["est"], r["prior"], r["event_ar"], ar_date(r["date"])] for r in eco])
     for t in d.tables:
         autofit(t)
+    write_up_spacing(d)
     d.save(out)
+
+
+def write_up_spacing(d):
+    """Body paragraphs (not table cells), the same as the ANB Rough Draft tab (Saad, 14 Dec 2026;
+    TREE, fixed writing rules): justified, line spacing 1.5, 0 pt before, 10 pt after. A paragraph
+    with Arabic letters is right-to-left (w:bidi) so Word justifies it from the right; any other
+    paragraph is left-to-right."""
+    from docx.shared import Pt
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    for p in d.paragraphs:
+        pf = p.paragraph_format
+        pf.line_spacing = 1.5
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(10)
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        ppr = p._p.get_or_add_pPr()
+        bidi = ppr.find(qn("w:bidi"))
+        if re.search("[\u0600-\u06FF]", p.text):
+            if bidi is None:
+                bidi = OxmlElement("w:bidi")
+                ppr.insert(0, bidi)
+            bidi.set(qn("w:val"), "1")
+        elif bidi is not None:
+            ppr.remove(bidi)
 
 
 # ---------------------------------------------------------------- xlsx (XML edit, keeps the logo image and styles)
@@ -370,6 +398,10 @@ def check(docx_path, xlsx_path):
             txt += "\n" + " | ".join(c.text for c in row.cells)
         assert t._tbl.tblPr.find(qn("w:tblLayout")).get(qn("w:type")) == "autofit"
         assert t._tbl.tblPr.find(qn("w:tblW")).get(qn("w:type")) == "pct"
+    for p in d.paragraphs:
+        pf = p.paragraph_format
+        assert pf.line_spacing == 1.5 and pf.space_before.pt == 0 and pf.space_after.pt == 10, p.text[:40]
+        assert p.alignment == 3, 'not justified: ' + p.text[:40]   # WD_ALIGN_PARAGRAPH.JUSTIFY
     wb = openpyxl.load_workbook(xlsx_path)
     for row in wb.active.iter_rows(values_only=True):
         txt += "\n" + " | ".join("" if v is None else str(v) for v in row)
@@ -398,8 +430,8 @@ def main():
     nws = news(picks, ed)
 
     os.makedirs(outdir, exist_ok=True)
-    out_docx = os.path.join(outdir, f"DMW Write Up {ed}.docx")
-    out_xlsx = os.path.join(outdir, f"{ed} Manual File-Calendar.xlsx")
+    out_docx = os.path.join(outdir, names.write_up(ed))
+    out_xlsx = os.path.join(outdir, names.calendar(ed))
     for p in (out_docx, out_xlsx):  # never overwrite: move an older copy aside
         if os.path.exists(p):
             old = os.path.join(outdir, "old", dt.datetime.now().strftime("%H%M%S"))

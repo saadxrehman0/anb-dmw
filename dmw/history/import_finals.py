@@ -175,7 +175,8 @@ def main(src, dbpath):
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     def deck(d, lang):
         # 16 Jul 2026 is saved as "... EN 16.pptx": the day number after the language is accepted
-        for name in (f'ANB Daily Market Watch - {lang}.pptx', f'ANB Daily Market Watch - {lang} {int(d[6:])}.pptx'):
+        for name in (f'ANB Daily Market Watch - {lang} - {d}.pptx', f'ANB Daily Market Watch - {lang}.pptx',
+                     f'ANB Daily Market Watch - {lang} {d}.pptx', f'ANB Daily Market Watch - {lang} {int(d[6:])}.pptx'):
             hit = glob.glob(os.path.join(src, '**', d, name), recursive=True)
             if hit:
                 return hit

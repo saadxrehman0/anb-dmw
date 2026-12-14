@@ -1,8 +1,9 @@
 """Order and room for the news (TREE D1, D2, H3). Reads dmw/news/<edition>/items.csv, writes picks.csv:
 Economic (2, D1), then Corporate in D2 order, each with its slide (1 or 2); items that do not fit go to the
 Left out list, reason "no room" (H3.3).
-Market cap for D2 = Tadawul close on the day before the edition: the "Market Cap" column of
-dmw/audit/data/<market date>/detailed-daily-close-extract.csv (read with the full list at 7:15).
+D2 within a group: covered companies first (dmw/coverage/anb_coverage.csv), then largest SAR value first, then
+items with no value, newest first. Market cap is not used
+(Saad, 14 Dec 2026: the value / market cap rule was added in error; TREE D2 has the history counts).
 Room (H3): characters that fit, measured on the history finals (most Corporate text that fitted with the day's
 calendar rows; see ROOM below). An estimate: the final check list says when the last item is within 10% of it.
 Usage: python3 dmw/news/rank.py <edition date> <market date>"""
@@ -12,22 +13,6 @@ ED, M = sys.argv[1], sys.argv[2]
 D = f'dmw/news/{ED}'
 os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
-MC, MCDATE = {}, ''
-# The market date's list; if it has no Market Cap (TK day, or an older two-column extract), the latest saved list that
-# has one (TREE E1 "When they are TK, D2 ranks with the latest saved market caps"; audit B-02).
-import glob
-for p in sorted(glob.glob('dmw/audit/data/*/detailed-daily-close-extract.csv'), reverse=True):
-    if p.split('/')[-2] > M:
-        continue
-    for r in csv.DictReader(open(p, encoding='utf-8')):
-        if (r.get('Market Cap') or '').strip():
-            MC[r['Code']] = float(r['Market Cap'].replace(',', ''))
-    if MC:
-        MCDATE = p.split('/')[-2]; break
-if not MC:
-    print('ALERT no saved market caps: D2 ranks valued items by SAR value only (audit B-02)')
-elif MCDATE != M:
-    print(f'market caps from {MCDATE} (latest saved; {M} has none)')
 f = lambda x: float(x) if x not in (None, '') else None
 
 
@@ -66,14 +51,27 @@ picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['t
 corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
 
 
+def coverage():
+    """Codes (and Bloomberg tickers) of Saad's coverage list, dmw/coverage/anb_coverage.csv (trading names) via
+    dmw/data/companies.csv Short Name - English."""
+    names = {x['symbol'].strip().upper() for x in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
+    out = set()
+    for x in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8')):
+        if x['Short Name - English'].strip().upper() in names:
+            out |= {x['Code'].strip(), x['Bloomberg Ticker'].strip(), x['Bloomberg Ticker'].replace(' AB', '').strip()}
+    return out
+
+
+COV = coverage()
+
+
 def key(r):
     g = int(r['group'] or 6)
-    v = f(r['value_sar']); mc = MC.get(r['company_code'])
-    if v is not None and mc:
-        return (g, 0, -v / mc, r['_n'])                         # D2 within group: value / market cap, largest first
+    cov = 0 if (r.get('company_code') or '').strip() in COV else 1   # D2: covered companies first within the group
+    v = f(r['value_sar'])
     if v is not None:
-        return (g, 1, -v, r['_n'])                              # value but no Saudi market cap: after the valued ones
-    return (g, 2, -ts(r), r['_n'])                              # no value: newest first
+        return (g, cov, 0, -v, r['_n'])   # then largest SAR value first (not value / market cap; Saad, 14 Dec 2026)
+    return (g, cov, 1, -ts(r), r['_n'])   # then no value: newest first
 
 
 corp.sort(key=key)

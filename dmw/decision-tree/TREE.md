@@ -696,13 +696,21 @@ Groups, top to bottom:
 6. Routine: updates on earlier news, name changes, other events, then financing last.
 
 Within a group:
-1. Items with a SAR value first, ranked by value divided by the company's market cap (Tadawul
-   close on the day before the edition), largest first.
-2. IF the company is not listed in Saudi Arabia: use the listed counterparty's market cap. IF
-   there is none: the item goes after the valued ones.
-3. Items with no SAR value next, newest publish time first.
-- Example: ADES SAR 439.6 mn rig contracts against Al Sagr about SAR 29.6 mn policy: whichever is
-  larger against its own market cap goes first; the SIDC MoU sits below both.
+0. Companies on the coverage list (dmw/coverage/anb_coverage.csv) first (Saad, 14 Dec 2026). History
+   DB: a covered company ran ahead of an uncovered one in 70% of pairs, 81% of same-type pairs, and
+   63% even when the covered item had the smaller value. Scored on all 104 editions, "group, then
+   coverage, then size" matches 65.4% of published pairs against 63.8% for "group, then size".
+   Then, among covered and among uncovered items separately:
+1. Items with a SAR value first, largest SAR value first (USD at 3.75). Market cap is NOT used: the
+   earlier "value divided by market cap" rule was added in error (Saad, 14 Dec 2026). History DB
+   check, 104 editions: within contracts the larger value ran first in 121 of 172 pairs, within bank
+   facilities 25 of 32, contract against land/asset sale 63 of 91.
+2. Items with no SAR value next, newest publish time first.
+- Across groups the history agrees with the group order: contracts before bank facilities 166 to 17,
+  MoUs before bank facilities 32 to 4; SIDF financing ran last or second to last in 4 of 5 editions.
+- Example, 15 Dec 2026 edition: flows, KEC land sale SAR 692.3 mn, Saleh Al Rashed SAR 350.0 mn,
+  Shalfa SAR 24.9 mn (group 3), Taiba MoU with SAR 152.0 mn sales value, then PIF framework
+  agreements with no value (group 5), SIIG SIDF financing (group 6).
 
 ---
 
@@ -749,7 +757,7 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
 
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
-  When they are TK, D2 ranks with the latest saved market caps.
+  (D2 does not use market caps, so a TK day does not affect the news order.)
 
 Market date check (both Tadawul reports, items 1 and 2):
 1. IF either report's market date is not the previous session: TASI figures stay TK and the
@@ -1098,8 +1106,9 @@ Cut: the run does not do this.
 
 ### K3. Where the files go
 1. Each Desktop copy (A2b) goes to the Desktop root under fixed names (Saad, 10 Dec 2026),
-   YYYYMMDD = edition date: "ANB Daily Market Watch - EN YYYYMMDD.pptx" and ".pdf", the same
-   with AR, and "EMAIL MB YYYYMMDD.docx". Script: dmw/output/desktop_copies.py.
+   YYYYMMDD = edition date: "ANB Daily Market Watch - EN - YYYYMMDD.pptx" and ".pdf", the same
+   with AR, and "EMAIL MB - YYYYMMDD.docx". Script: dmw/output/desktop_copies.py. Names from
+   dmw/lib/names.py (file names rule, fixed writing rules).
 2. Before the run edits or replaces a Desktop copy, it saves the current one to
    Desktop\Archive\<edition date>\<time>, then edits in place (A2b). Nothing is ever deleted.
 3. The run never writes to G: or any work drive. Saad saves the finals himself (A2b).
@@ -1110,7 +1119,7 @@ Cut: the run does not do this.
 2. Saad saves by 10:30 (10:45 on a results day).
 
 ### K5. Sales email (EMAIL MB)
-1. Built only from the final decks, after K2. A Word file, "EMAIL MB YYYYMMDD.docx", on the
+1. Built only from the final decks, after K2. A Word file, "EMAIL MB - YYYYMMDD.docx", on the
    Desktop beside the finals (Saad, 10 Dec 2026: Word, not a Gmail draft); Saad sends it himself
    (A2b). Script: dmw/output/email_mb.py, layout from dmw/templates/email-mb-template.docx (the
    10 Dec 2026 email). Bullets are the deck's text unchanged; results sentences go first in
@@ -1142,6 +1151,10 @@ Cut: the run does not do this.
 3. IF sources disagree on a date: the official publisher wins (Tadawul for company events,
    the official calendars for Saudi data, GASTAT and Saudi Arabia's IMF advance release calendar,
    investing.com for US data). Bloomberg is not used.
+   Example, 14 Dec 2026 run: Argaam's calendar listed GASTAT's November CPI and Average Prices
+   of Goods and Services report under 14 Dec; GASTAT releases them on 15 Dec, so they go in the
+   15 Dec edition. Argaam can list GASTAT releases a day early: always check the date against
+   GASTAT's own calendar (Saad, 14 Dec 2026).
 
 ### L2. Which events go in
 1. In: cash dividend eligibility and payment, bonus-share eligibility, rights issue steps,
@@ -1168,8 +1181,9 @@ Cut: the run does not do this.
    CPI, Trade Balance, Industrial Production, Official Reserve Assets, GDP, S&P Global PMI,
    SAMA Monthly Statistical Bulletin, Real Estate Price Index, Budget Balance, Unemployment Rate,
    Current Account Balance.
-3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
-   Estimate like any other row.
+3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays). The API row
+   always shows "-" as Prior and Estimate, whatever investing.com prints (history DB: 13 of 13 API
+   rows, all Tuesdays; Saad, 14 Dec 2026). EIA rows carry Prior and Estimate like any other row.
 4. US rows carry the US Eastern date.
 5. Saudi rows come first, then US rows in release-time order, as investing.com lists them
    (Saad, 9 Dec 2026; Saudi first: history DB, 28 of 28 editions with both).
@@ -1205,6 +1219,25 @@ like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero,
 form; source lines translated ("تداول", "الهيئة العامة للإحصاء", Investing.com = "إنفستينغ.كوم" as in every AR
 final; Saad, 10 Dec 2026 8:48 PM PKT); TASI bullet learned from the
 history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.
+
+File names (Saad, 14 Dec 2026): every file the run hands to the team ends with " - YYYYMMDD" (edition
+date) before the extension: "ANB Daily Market Watch - EN - YYYYMMDD.pptx" / ".pdf" (AR the same),
+"ANB Daily Market Watch - EN run copy - YYYYMMDD.pptx" when Saad's deck is open, "EMAIL MB - YYYYMMDD.docx",
+"DMW Write Up - YYYYMMDD.docx", "Manual File-Calendar - YYYYMMDD.xlsx". Scripts take the names from
+dmw/lib/names.py only; readers of earlier files also accept the older names (names.find).
+
+ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each news item is
+three paragraphs in this order: English (ending with its source tag), Arabic (right-to-left),
+then the source link on its own line. Exactly one blank paragraph after each item's link, so
+items are visibly separated; no blank paragraph inside an item (English, Arabic and link stay together). The TASI and Global
+write-ups have no link line. Never put the link between the English and the Arabic.
+Every paragraph posted to the Draft tab (items, blank separators, TASI and Global write-ups)
+gets line spacing 1.5, paragraph spacing 0 pt before and 10 pt after (Docs API: lineSpacing 150,
+spaceAbove 0 PT, spaceBelow 10 PT; Saad, 14 Dec 2026). Check it on the read-back.
+Every posted paragraph is justified: English left-to-right, Arabic right-to-left (justified from
+the right). The DMW Write Up (Word) has the same item order, blank paragraph after each item,
+justification, direction and paragraph spacing on its body paragraphs (tables unchanged);
+whatsapp_files.py sets and checks them.
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by

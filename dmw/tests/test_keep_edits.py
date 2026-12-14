@@ -23,7 +23,7 @@ def copyrun(en):
     shutil.copy(en,'w/ar.pptx')   # AR stand-in
     r=subprocess.run(['python3',f'{R}/dmw/output/desktop_copies.py','2026-12-14',en,'w/ar.pptx','--desktop',D],capture_output=True,text=True)
     print(r.stdout.strip()); return r.returncode
-N='ANB Daily Market Watch - EN 20261214.pptx'
+N='ANB Daily Market Watch - EN - 20261214.pptx'
 # step 1 (9:35): run copy, no edits
 build('w/en.pptx',['Econ A','Econ B'],['Corp 1','Corp 2'],'fig 1'); copyrun('w/en.pptx')
 # Saad edits Desktop: reword Econ B, delete Corp 2, change figure cell
@@ -39,16 +39,16 @@ assert s3==[['fig SAAD'],['Econ A','Econ B (Saad)','Econ C'],['Corp 1','Corp 3']
 # step 4: Saad has it open (lock file) -> -run beside
 open(f'{D}/~${N}','w').close()
 build('w/en.pptx',['Econ A','Econ B','Econ C','Econ D'],['Corp 1','Corp 2','Corp 3'],'fig 4'); rc=copyrun('w/en.pptx')
-assert os.path.exists(f'{D}/ANB Daily Market Watch - EN 20261214-run.pptx'); assert show(f'{D}/{N}')==s3
+assert os.path.exists(f'{D}/ANB Daily Market Watch - EN run copy - 20261214.pptx'); assert show(f'{D}/{N}')==s3
 # step 5: closed -> merged onto his file, -run archived
 os.remove(f'{D}/~${N}')
 build('w/en.pptx',['Econ A','Econ B','Econ C','Econ D'],['Corp 1','Corp 2','Corp 3'],'fig 5'); copyrun('w/en.pptx')
 s5=show(f'{D}/{N}'); print('after step 5', s5)
 assert s5==[['fig SAAD'],['Econ A','Econ B (Saad)','Econ C','Econ D'],['Corp 1','Corp 3']], s5
-assert not glob.glob(f'{D}/*-run.pptx')
+assert not glob.glob(f'{D}/* run copy - *.pptx')
 # step 6: Saad adds a slide -> cannot merge -> -run
 P=Presentation(f'{D}/{N}'); P.slides.add_slide(P.slide_layouts[0]); P.save(f'{D}/{N}')
 build('w/en.pptx',['Econ A'],['Corp 1'],'fig 6'); copyrun('w/en.pptx')
-assert os.path.exists(f'{D}/ANB Daily Market Watch - EN 20261214-run.pptx')
+assert os.path.exists(f'{D}/ANB Daily Market Watch - EN run copy - 20261214.pptx')
 print('archive:', sorted(os.listdir(f'{D}/Archive/2026-12-14')))
 print('ALL PASS')
