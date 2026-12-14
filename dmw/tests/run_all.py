@@ -17,6 +17,7 @@ def result(ok, name, log):
     print(f'PASS {name}' if ok else f'FAIL {name} (log: {log})', flush=True)
     if not ok:
         fail.append(name)
+        print('  ---- last lines of the log ----'); print('\n'.join('  ' + l for l in text(log).splitlines()[-25:]), flush=True)
 
 
 def step(name, *cmd):
@@ -36,7 +37,11 @@ def run(label, scen, sub, edition=None, env=None):
     with open(log, 'w', encoding='utf-8') as f:
         subprocess.run([PY, 'dmw/tests/run_fictional.py', scen, f'{T}/{sub}'] + ([edition] if edition else []),
                        stdout=f, stderr=subprocess.STDOUT, env=dict(ENV, **(env or {})))
-    return text(log), text(f'{T}/{sub}/{scen}/run.out'), f'{T}/{sub}/{scen}'
+    out = text(f'{T}/{sub}/{scen}/run.out')
+    if 'Traceback' in out:                                         # the crash itself, into the log that is shown on a failure
+        with open(log, 'a', encoding='utf-8') as f:
+            f.write('---- crash in the run ----\n' + out[out.index('Traceback') - 600:][:3000] + '\n')
+    return text(log), out, f'{T}/{sub}/{scen}'
 
 
 def has(s, line):
