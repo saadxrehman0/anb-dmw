@@ -10,6 +10,7 @@ step() {   # name, command...
 }
 step keep_edits python3 dmw/tests/test_keep_edits.py
 step names python3 dmw/lib/names.py
+step reuters_clause python3 dmw/tests/test_reuters_clause.py
 for s in noresults results morning sitedown inbox; do
   bash dmw/tests/run_fictional.sh "$s" "$T/e2e" > "$T/run-$s.log" 2>&1
   if grep -q '^exit 0$' "$T/run-$s.log" && ! grep -q 'Traceback' "$T/e2e/$s/run.out" \
