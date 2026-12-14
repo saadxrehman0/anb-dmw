@@ -6,6 +6,8 @@ Repo: the current folder. Rules: dmw/decision-tree/TREE.md (F1-F6) and dmw/data/
 2. Do read.md step 2 exactly: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,
    plus US index values -> dmw/extracts/{market}/global-bullet-ledes.csv (part US) and global-bullet-values.csv,
    same columns as 2026-12-09. Keep rows already saved; replace only the US row.
+   The reuters_lede column holds the Reuters sentence word for word, never a note; reason_clause uses words from that
+   sentence only, in its order.
 3. If a Reuters clause would have to be cut (quote limit), do not trim it: print
    "ALERT US lede clause cut, Saad must paste it" and leave the reason clause empty.
 Save every read with dmw/readers/save_extract.py too (archive). One line at the end: the US lede you saved.

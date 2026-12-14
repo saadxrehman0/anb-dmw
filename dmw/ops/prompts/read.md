@@ -12,6 +12,8 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
    run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`
    and skip this step when it prints None): Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,
    plus US index values -> global-bullet-ledes.csv (part US) and global-bullet-values.csv, same columns as 2026-12-09.
+   The reuters_lede column holds the Reuters sentence word for word, never a note; reason_clause uses words from that
+   sentence only, in its order.
    Asia is NOT read now (9:30 stage).
 3. Calendars (L): Tadawul issuer calendars Main + Nomu, Argaam, Investing.com economic calendar (US; and KSA option),
    GASTAT statistical release calendar and the IMF advance release calendar for Saudi Arabia (TREE L3.2) ->
