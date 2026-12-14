@@ -101,10 +101,10 @@ else:
 
 if '--build' in sys.argv and role == 'mac':
     out_dir = tempfile.mkdtemp(prefix='dmw-preflight-')
-    rc, out = run(['bash', 'dmw/audit/run.sh', '2026-12-10', '2026-12-09', out_dir])
+    rc, out = run(['bash', 'dmw/build/run.sh', '2026-12-10', '2026-12-09', out_dir])
     check('10 Dec audit edition rebuilds, tie-out 0 mismatch', rc == 0 and '0 mismatch' in out, '\n      '.join(out.splitlines()[-6:]))
-    run(['git', 'checkout', '--', 'dmw/audit/2026-12-10', 'dmw/audit/data'])
-    rc, out = run([sys.executable, 'dmw/audit/pptx_fill.py', f'{out_dir}/index.html', f'{out_dir}/charts', f'{out_dir}/en.pptx'])
+    run(['git', 'checkout', '--', 'dmw/extracts'])
+    rc, out = run([sys.executable, 'dmw/build/pptx_fill.py', f'{out_dir}/index.html', f'{out_dir}/charts', f'{out_dir}/en.pptx'])
     check('EN deck written from the page', rc == 0 and '0 TK' in out, '\n      '.join(out.splitlines()[-4:]))
 print(f"\n{sum(R)} of {len(R)} checks pass" + ('' if all(R) else ' -- fix the FAIL lines before the run'))
 sys.exit(0 if all(R) else 1)

@@ -1,5 +1,5 @@
 """Daily company master update (TREE E1.4, K7; Saad, 9 and 10 Dec 2026) from Tadawul's Indices Performance page,
-Key Constituents table, saved by the run as dmw/audit/data/<market date>/key-constituents-extract.json:
+Key Constituents table, saved by the run as dmw/extracts/<market date>/key-constituents-extract.json:
   {"source": "<page, time read>", "rows": [{"code": "2222", "name_en": "...", "sector_en": "...",
                                            "name_ar": "...", "sector_ar": "..."}, ...]}   (Arabic: locale=ar, same day)
 Rules (Saad, 9 Dec 2026): a new code is added; a changed name or sector is updated and logged in
@@ -10,7 +10,7 @@ Usage: python3 dmw/data/update_companies.py <market date YYYY-MM-DD> [--dry]"""
 import csv, json, sys
 
 M = sys.argv[1]; dry = '--dry' in sys.argv
-X = json.load(open(f'dmw/audit/data/{M}/key-constituents-extract.json', encoding='utf-8'))
+X = json.load(open(f'dmw/extracts/{M}/key-constituents-extract.json', encoding='utf-8'))
 CO, HI = 'dmw/data/companies.csv', 'dmw/data/companies_history.csv'
 rows = list(csv.DictReader(open(CO, encoding='utf-8')))
 head = list(rows[0].keys())

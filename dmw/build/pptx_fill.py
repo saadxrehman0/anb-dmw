@@ -1,5 +1,5 @@
 """Write a filled DMW deck (.pptx, slides 1-3) from a built edition page.
-Usage: python dmw/audit/pptx_fill.py <index.html> <charts dir> <out.pptx> [ar]
+Usage: python dmw/build/pptx_fill.py <index.html> <charts dir> <out.pptx> [ar]
 Template: dmw/templates/DMW Template v2 - EN.pptx (or - AR.pptx).
 Slot ids are found exactly as pptx_to_sheet.convert() makes them (table name + r/c + p + run index), so each
 value goes into the run that holds the template sample and keeps that run's font, size and weight.

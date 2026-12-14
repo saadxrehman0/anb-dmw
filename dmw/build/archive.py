@@ -1,16 +1,16 @@
 """Archive CSV for one market date (TREE glossary "Archive", E1 Other rules; Saad, 10 Dec 2026):
-every value the run read that day, one row per value, as dmw/audit/data/<market date>/archive.csv with
+every value the run read that day, one row per value, as dmw/extracts/<market date>/archive.csv with
 columns file, source, page, time_read, item, value. Pages are never kept, only their values.
 
 Reads every saved extract in the day's folder (.json, .csv, .txt; the Bloomberg .xlsx is read through
 its extract). source = the extract's own "source"/"read" note; page = the first URL or file name in it;
 time_read = the first clock time in it (blank when the note has none). item = the key path of the value.
 Rewritten each run from the extracts, so it always matches them.
-Usage: python3 dmw/audit/archive.py <market date YYYY-MM-DD>"""
+Usage: python3 dmw/build/archive.py <market date YYYY-MM-DD>"""
 import csv, json, os, re, sys
 
 M = sys.argv[1]
-D = f'dmw/audit/data/{M}'
+D = f'dmw/extracts/{M}'
 OUT = f'{D}/archive.csv'
 NOTE_KEYS = ('source', 'read', 'note', 'sources_used')
 URL = re.compile(r'(https?://\S+?|[\w.-]+\.(?:html|xlsx|csv|aspx))(?=[\s,;)]|$)')

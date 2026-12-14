@@ -28,7 +28,7 @@ def ts(r):
 # ROOM, from the history DB (approved by Saad 13 Dec 2026, audit T-02; rechecked on 106 finals, 15 Jul-10 Dec 2026, same peaks): slide 2 Corporate held up to 5,334 characters with
 # 4 calendar rows and 4,652 with 10, about 115 characters per calendar row; slide 1 Corporate up to 1,304.
 CAL = 0
-cp = f'dmw/audit/data/{M}/calendar-extract.json'
+cp = f'dmw/extracts/{M}/calendar-extract.json'
 if os.path.exists(cp):
     import json
     c = json.load(open(cp, encoding='utf-8')); CAL = len(c.get('event', [])) + len(c.get('economic', []))

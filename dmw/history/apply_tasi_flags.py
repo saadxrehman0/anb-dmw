@@ -56,7 +56,7 @@ for iid, t, ta in c.execute("select item_id, text_en, text_ar from items where s
 
 # slide 3 labels: Tadawul sector names (Indices Performance reads) + H5.3 short names; companies: Tadawul short names
 secs = set()
-for f in glob.glob('dmw/audit/data/*/indices-performance-extract.json'):
+for f in glob.glob('dmw/extracts/*/indices-performance-extract.json'):
     for txt in json.load(open(f, encoding='utf-8')).values():
         m = re.match(r'(.+?) -?[\d,]+\.\d+ -?[\d.]+% \|\|', txt if isinstance(txt, str) else '')
         if m: secs.add(m.group(1))

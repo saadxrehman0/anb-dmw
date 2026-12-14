@@ -1,7 +1,7 @@
 """Tie-out: recompute every computed slot of an audit edition from full-precision inputs (the repo
 market CSVs, dmw/data/market), format with dmw/lib/fmt.py (round once), and compare to what the
 artifact shows. Exit 1 on any mismatch. Run before every publish (TREE B4.6).
-Usage: python dmw/audit/check_slots.py <artifact index.html> [market date YYYY-MM-DD, default 2026-12-08] [edition date]
+Usage: python dmw/build/check_slots.py <artifact index.html> [market date YYYY-MM-DD, default 2026-12-08] [edition date]
 Covers: slide 1 TASI + Nomu cards, Index Performance (18), slide 3 sector tables (close, %Δ, YTD),
 and the TASI bullet's opening figures (%, points, close, value change) when the bullet is filled.
 With the edition date: every slide 3 global table close and change (International, Regional, Commodities,
@@ -127,7 +127,7 @@ if ED:
     # TASI row of Regional Markets: same figures as the TASI card
     if pt: exp['s3.markets.r15c1.0'] = num(T[M][0], 1); exp['s3.markets.r15c2.0'] = pct(pt[0]); exp['s3.markets.r15c4.0'] = pct(pt[2])
     # Global bullet (F4, F5): each index % recomputed from price / previous close; US closes must be the CSV's.
-    gv = f'dmw/audit/data/{M}/global-bullet-values.csv'; gb = E.get('s1.news.r2c0.p0.0', '')
+    gv = f'dmw/extracts/{M}/global-bullet-values.csv'; gb = E.get('s1.news.r2c0.p0.0', '')
     if gb and not gb.startswith('TK') and __import__('os').path.exists(gv):
         GI = {c: col('Global indices', c) for c in ('S&P 500', 'Nasdaq', 'Dow Jones')}
         for r in csv.DictReader(open(gv, encoding='utf-8')):
@@ -149,11 +149,11 @@ else:
 
 # --- Company tables (B4.6): close / previous session's Detailed Daily close - 1, rounded once (position = the report's lists)
 import os as _os
-_A = f'dmw/audit/data/{M}/'
+_A = f'dmw/extracts/{M}/'
 if _os.path.exists(_A + 'detailed-daily-extract.json'):
     _dd = json.load(open(_A + 'detailed-daily-extract.json'))
     _P = max(k for k in T if k < M) if T else None
-    _pp = f'dmw/audit/data/{_P}/detailed-daily-close-extract.csv' if _P else ''
+    _pp = f'dmw/extracts/{_P}/detailed-daily-close-extract.csv' if _P else ''
     _PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pp))} if _pp and _os.path.exists(_pp) else {}
     for key, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
         for i, row in enumerate(_dd.get(key, [])[:5]):

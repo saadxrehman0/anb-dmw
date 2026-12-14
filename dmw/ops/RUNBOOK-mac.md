@@ -29,7 +29,7 @@ python3 dmw/ops/preflight.py mac --build  # after setup changes: full 10 Dec reb
 ## The run (dmw/ops/timeline.py; work folder ~/dmw-work/<edition>/)
 1. 7:15 read: Claude reads each page and saves it with `dmw/readers/save_extract.py`. Tadawul first (prompt `dmw/ops/prompts/read_tadawul.md`, the same job as the dashboard's Tadawul Data button), then the rest (prompt `dmw/ops/prompts/read.md`).
 2. 7:45 and 8:30: decks to the Desktop; 8:00 and 9:00 news checks; 9:30 Asia sentence.
-3. Saad's Excel and Technicals come in the Claude app chat and are saved to `dmw/audit/data/<market>/`
+3. Saad's Excel and Technicals come in the Claude app chat and are saved to `dmw/extracts/<market>/`
    as `dmw-data-bloomberg.xlsx`, `dmw-technicals-en.pptx`, `dmw-technicals-ar.pptx`. From then on every
    Desktop copy carries slides 4 and 5.
 4. 10:00 decks with Saad's files; news every minute to 10:15 (10:30 on a results day).
@@ -39,7 +39,7 @@ Restart from a step: `python3 dmw/ops/dmw_run.py --from <step>`; test without wa
 
 ## Finish step (finish_decks_mac.py, tested 10 Dec 2026 on PowerPoint for Mac 16.115.3)
 ```
-python3 dmw/output/finish_decks_mac.py <deck>.pptx dmw/audit/data/<market>/dmw-technicals-en.pptx <out dir>
+python3 dmw/output/finish_decks_mac.py <deck>.pptx dmw/extracts/<market>/dmw-technicals-en.pptx <out dir>
 ```
 - Use `-` for the Technicals file if there is none: slides 4-5 are left out and the script says so.
 - Each Technicals slide is copied and pasted (PowerPoint for Mac's AppleScript has no InsertFromFile); the clipboard

@@ -33,7 +33,7 @@ def section_of(slot_id):
 
 
 def edition_values(index_html):
-    """The EDITION map that dmw/audit/build.py and build_ar.py write into the page ({} if none yet)."""
+    """The EDITION map that dmw/build/build.py and build_ar.py write into the page ({} if none yet)."""
     if not os.path.exists(index_html):
         return {}
     h = open(index_html, encoding='utf-8').read()

@@ -4,7 +4,7 @@ Repo: the current folder. Rules: dmw/decision-tree/TREE.md (F1-F6) and dmw/data/
 1. Run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`.
    If it prints None (Monday edition: Asia only, TREE F1), print "US part skipped: Monday edition" and stop.
 2. Do read.md step 2 exactly: Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,
-   plus US index values -> dmw/audit/data/{market}/global-bullet-ledes.csv (part US) and global-bullet-values.csv,
+   plus US index values -> dmw/extracts/{market}/global-bullet-ledes.csv (part US) and global-bullet-values.csv,
    same columns as 2026-12-09. Keep rows already saved; replace only the US row.
 3. If a Reuters clause would have to be cut (quote limit), do not trim it: print
    "ALERT US lede clause cut, Saad must paste it" and leave the reason clause empty.

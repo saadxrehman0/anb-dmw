@@ -1,7 +1,7 @@
 """Build the DMW control dashboard prototype (one HTML page) from an edition build.
 
 Usage: python3 dmw/dashboard/build_dashboard.py <built index.html> <final EN pptx> <final AR pptx> <out.html> [t-side (Saad's pick, 13 Dec)|t-light|t-dark]
-  <built index.html>  output of dmw/audit/run.sh (EN + AR pages, slot map, EDITION values)
+  <built index.html>  output of dmw/build/run.sh (EN + AR pages, slot map, EDITION values)
   <final EN/AR pptx>  the edition's final decks; only the news bullets are read from them
                       (s1.news rows 2, 6, 10 and s2.flow row 2), since run.sh builds no news
 The page opens empty; each section button copies its own slots from the saved edition values.

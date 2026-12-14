@@ -1,9 +1,9 @@
 """Append the global rows (Global indices, Regional indices, Commodities, FX, US rates, KSA rates) to the market CSVs.
 
-Usage: python dmw/audit/append_global.py <market date YYYY-MM-DD> [<global date YYYY-MM-DD>] [--dry]
+Usage: python dmw/build/append_global.py <market date YYYY-MM-DD> [<global date YYYY-MM-DD>] [--dry]
   market date = the edition's Tadawul session (its data folder); global date = the session of the slide 3 global
   tables (dmw/lib/edition.py: the last weekday before the edition date), default = the market date.
-Reads the saved extracts in dmw/audit/data/<market date>/ (whichever exist):
+Reads the saved extracts in dmw/extracts/<market date>/ (whichever exist):
   yahoo-extract.json            dmw/readers/yahoo_pull.py (yfinance, Mac or office PC: run.sh --live)
   bloomberg-extract.json        dmw/readers/bloomberg_excel.py (Saad's Bloomberg Excel)
   fred-sofr-extract.json        FRED SOFR90DAYAVG / SOFR180DAYAVG
@@ -107,7 +107,7 @@ def candidates(A, md):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]; dry = '--dry' in sys.argv
     md = dt.date.fromisoformat(args[0]).isoformat(); gd = dt.date.fromisoformat(args[1]).isoformat() if len(args) > 1 else md
-    A = f'dmw/audit/data/{md}/'
+    A = f'dmw/extracts/{md}/'
     tables = {}
     for fn in SOURCE:
         rows = list(csv.reader(open(M + fn + '.csv', encoding='utf-8')))

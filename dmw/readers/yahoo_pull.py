@@ -110,7 +110,7 @@ def main():
             rec['status'] = 'OK'
         out['rows'][col] = rec
 
-    path = a.out or f'dmw/audit/data/{md}/yahoo-extract.json'
+    path = a.out or f'dmw/extracts/{md}/yahoo-extract.json'
     import os; os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, default=str)
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())

@@ -2,8 +2,8 @@
 
 Usage (from the repo root):
     python dmw/readers/bloomberg_excel.py <xlsx> <close date YYYY-MM-DD> [--out x.json]
-    e.g. python dmw/readers/bloomberg_excel.py dmw/audit/data/2026-12-09/dmw-data-bloomberg.xlsx 2026-12-09
-Default out: dmw/audit/data/<close date>/bloomberg-extract.json
+    e.g. python dmw/readers/bloomberg_excel.py dmw/extracts/2026-12-09/dmw-data-bloomberg.xlsx 2026-12-09
+Default out: dmw/extracts/<close date>/bloomberg-extract.json
 
 Layout: the 9 Dec 2026 file (one sheet, slide 3 tables at fixed cells). Before reading a value the reader checks
 every label it relies on (table titles, column headers, row names). IF any label differs: it stops (exit 2) and
@@ -116,7 +116,7 @@ def main():
     ap.add_argument('xlsx'); ap.add_argument('date'); ap.add_argument('--out'); ap.add_argument('--market')
     a = ap.parse_args()
     out = read(a.xlsx, a.date, a.market)
-    path = a.out or f'dmw/audit/data/{a.date}/bloomberg-extract.json'
+    path = a.out or f'dmw/extracts/{a.date}/bloomberg-extract.json'
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())

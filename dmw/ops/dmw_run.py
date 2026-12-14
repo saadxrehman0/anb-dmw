@@ -31,7 +31,7 @@ WORK = os.path.expanduser(f'~/dmw-work/{ED}'); OUT = f'{WORK}/out'
 for d in (OUT, f'{WORK}/decks', f'{WORK}/final'):
     os.makedirs(d, exist_ok=True)
 LOG = open(f'{WORK}/log.txt', 'a', encoding='utf-8')
-DATA = f'{REPO}/dmw/audit/data/{M}'
+DATA = f'{REPO}/dmw/extracts/{M}'
 NEWS = f'{REPO}/dmw/news/{ED}'
 
 
@@ -169,7 +169,7 @@ def wait_until(s):
 # ---------------------------------------------------------------- steps
 def build():
     """Slides 1-3 from the repo (append, charts, EN, AR, tie-out). --live pulls yfinance here."""
-    return sh('bash', 'dmw/audit/run.sh', ED, M, OUT, '--live')
+    return sh('bash', 'dmw/build/run.sh', ED, M, OUT, '--live')
 
 
 def decks(tag):
@@ -178,7 +178,7 @@ def decks(tag):
         return 1
     d = f'{WORK}/decks'
     for lang in ('en', 'ar'):
-        args = ['python3', 'dmw/audit/pptx_fill.py', f'{OUT}/index.html', f'{OUT}/charts', f'{d}/{lang}.pptx'] + (['ar'] if lang == 'ar' else [])
+        args = ['python3', 'dmw/build/pptx_fill.py', f'{OUT}/index.html', f'{OUT}/charts', f'{d}/{lang}.pptx'] + (['ar'] if lang == 'ar' else [])
         if sh(*args):
             return 1
         if os.path.exists(f'{NEWS}/picks.csv'):
@@ -239,7 +239,7 @@ def finals(results):
         if not os.path.exists(deck + '.slots.json') and os.path.exists(f'{d}/{lang}.pptx.slots.json'):
             shutil.copy2(f'{d}/{lang}.pptx.slots.json', deck + '.slots.json')
     rs = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
-    rc = sh('python3', 'dmw/audit/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
+    rc = sh('python3', 'dmw/build/check_slots.py', f'{OUT}/index.html', M, ED, '--pptx', en[0], '--pptx', ar[0], *rs)   # B4.6 on the decks that go out (audit B-15)
     em = ['--results', f'{NEWS}/results.csv'] if results and os.path.exists(f'{NEWS}/results.csv') else []
     sh('python3', 'dmw/output/email_mb.py', en[0], ED, f, *em)
     emails = glob.glob(f'{f}/EMAIL MB *.docx')   # "EMAIL MB - YYYYMMDD.docx" (dmw/lib/names.py)
@@ -284,9 +284,9 @@ def push():
 def _excel():
     """Commodity Prices (and the Bloomberg cells of every table): Saad's Excel saved as data/<market>/dmw-data-bloomberg.xlsx.
     A Monday edition reuses Friday's Excel for rows shut on Sunday (build.py). No Excel at all: ALERT, cells stay TK."""
-    if os.path.exists(f'dmw/audit/data/{M}/dmw-data-bloomberg.xlsx') or dt.date.fromisoformat(ED).weekday() == 0:
+    if os.path.exists(f'dmw/extracts/{M}/dmw-data-bloomberg.xlsx') or dt.date.fromisoformat(ED).weekday() == 0:
         return 0
-    alert(f'Bloomberg Excel not in dmw/audit/data/{M}/: Commodity Prices and the other Bloomberg cells stay TK'); return 0
+    alert(f'Bloomberg Excel not in dmw/extracts/{M}/: Commodity Prices and the other Bloomberg cells stay TK'); return 0
 
 
 _until = lambda m=25: (now() + dt.timedelta(minutes=m)).strftime('%H:%M')

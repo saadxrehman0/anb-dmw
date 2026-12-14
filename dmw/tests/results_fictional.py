@@ -6,7 +6,7 @@ Writes <out>/A-en.pptx, A-ar.pptx, B-en.pptx, B-ar.pptx. Leaves no files in the 
 import csv, json, os, random, shutil, subprocess, sys
 EN, AR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 M, ED = '2099-01-01', '2099-01-02'
-D, N = f'dmw/audit/data/{M}/', f'dmw/news/{ED}'
+D, N = f'dmw/extracts/{M}/', f'dmw/news/{ED}'
 C = {c['Code']: c for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}
 cov = {r['symbol'].lower() for r in csv.DictReader(open('dmw/coverage/anb_coverage.csv', encoding='utf-8'))}
 COV = sorted(k for k, c in C.items() if any(str(v).lower() in cov for v in c.values()))
