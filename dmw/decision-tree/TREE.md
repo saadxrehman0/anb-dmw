@@ -105,8 +105,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   coverage list (dmw/coverage/anb_coverage.csv).
 - dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
   Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
-- dmw/data/sector_short_names.csv: old Mapping.xlsx short names, no longer used (the YTD chart uses the
-  table names, H5.3; Saad, 11 Dec 2026). Mapping.xlsx itself stays in dmw/lessons (archive).
+- Mapping.xlsx and its short sector names are no longer used (the YTD chart uses the table names,
+  H5.3; Saad, 11 Dec 2026). The old file is in legacy/dmw-run/data (archive).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
 - Never: any team file, the team drive (G:), the work drive.
