@@ -52,6 +52,34 @@ def nums(s):
     return sorted(set(n.replace(',', '') for n in NUM.findall((s or '').translate(AR_DIG)) if '.' in n))
 
 
+PERIOD = re.compile(r'(?<![A-Za-z0-9])(?:([1-4])Q(\d{2})|([12])H(\d{2})|9M(\d{2}))(?![A-Za-z0-9])')
+Q_AR = {'1': 'الربع الأول', '2': 'الربع الثاني', '3': 'الربع الثالث', '4': 'الربع الرابع'}
+H_AR = {'1': 'النصف الأول', '2': 'النصف الثاني'}
+
+
+def period_ar(m):
+    """Arabic form of a Latin period label: 3Q26 -> الربع الثالث 2026."""
+    if m.group(1):
+        return f'{Q_AR[m.group(1)]} 20{m.group(2)}'
+    if m.group(3):
+        return f'{H_AR[m.group(3)]} 20{m.group(4)}'
+    return f'التسعة أشهر الأولى 20{m.group(5)}'
+
+
+def ar_text(ar):
+    """Arabic text slips, ported from the old run's check_ar_text.py. History DB, 1,116 finals: no Persian
+    letter, no double space; a Latin period label in 20 finals, none after 25 Oct 2026 (the team's change).
+    The old "Latin text in Arabic" flag is not ported: 490 finals keep Latin names (PIF, GASTAT, SAMA)."""
+    p = []
+    if re.search('[\u06a9\u06cc\u06c0\u06d5]', ar):
+        p.append('AR Persian letter: use the Arabic kaf / yeh')
+    if re.search(r'[ \t\u00a0]{2,}', ar.strip()):
+        p.append('AR double space')
+    for m in PERIOD.finditer(ar):
+        p.append(f"AR period label '{m.group()}': write '{period_ar(m)}'")
+    return p
+
+
 def check(sec, en, ar, source, code='', rng=None, tickers=None):
     """Problems with one EN/AR pair (empty = pass). House style: Not branches, B4.2, E3 tickers, K2 twin."""
     p = []
@@ -82,6 +110,7 @@ def check(sec, en, ar, source, code='', rng=None, tickers=None):
             p.append('no Arabic')
         elif nums(en) != nums(ar):
             p.append(f'K2: figures differ EN {nums(en)} vs AR {nums(ar)}')
+        p += ar_text(ar)
     return p
 
 

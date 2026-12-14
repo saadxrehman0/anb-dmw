@@ -17,7 +17,7 @@ branch `pre-prune-2026-12`.
 | `scripts/index_quotes.py` | Quote chain Yahoo, CNBC, Google, Eastmoney with a cross-check. The live run has Yahoo only. |
 | `scripts/chrome_start.py` | Starts Chrome and checks Claude in Chrome is signed in. |
 | `scripts/newsletter_lede.py`, `check_lede.py` | Reuters lede from the newsletters, and the check that a lede only drops words. To port into `dmw/`. |
-| `scripts/check_ar_text.py`, `insert_ar_news.py`, `news_text.py` | Arabic text checks, Latin runs split inside Arabic text, EN/AR number parity. To port into `dmw/`. |
+| `scripts/check_ar_text.py`, `insert_ar_news.py`, `news_text.py` | Arabic text checks, Latin runs split inside Arabic text, EN/AR number parity. Ported: the Persian-letter, double-space and period-label checks (`ar_text()` in `dmw/news/writers.py`) and number parity (K2 in the same file). `check_ar_text.py` stays until `insert_ar_news.py`, which imports it, is ported. |
 | `scripts/check_house_format.py`, `global_line.py` | House-format checks for the Global and TASI bullets. |
 | `scripts/rough_map.py`, `rules/anb-rough-doc.md` | Posting to the ANB Rough Google Doc (TREE.md requires it; `dmw/` has no code for it yet). |
 | `scripts/build_dmu.py`, `check_dmu.py`, `tasks/task-09-dmu/`, `data/name_overrides_dmu.json` | The internal Daily Market Update deck. `dmw/` has nothing for it. |
