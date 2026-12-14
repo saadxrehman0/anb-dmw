@@ -32,11 +32,11 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      - name: DMW run tests (Windows: all of them)
+      - name: "DMW run tests, Windows, all of them"
         if: runner.os == 'Windows'
         run: python dmw/tests/run_all.py
       # macOS: the quick set (unit checks, one whole run, results table). The whole set passed there on 14 Dec 2026
       # as far as the 60-minute limit let it run; Mac minutes on a private repo are billed at 10 times.
-      - name: DMW run tests (macOS: quick set)
+      - name: "DMW run tests, macOS, quick set"
         if: runner.os == 'macOS'
         run: python dmw/tests/run_all.py --quick
