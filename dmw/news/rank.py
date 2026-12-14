@@ -13,22 +13,6 @@ ED, M = sys.argv[1], sys.argv[2]
 D = f'dmw/news/{ED}'
 os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
-MC, MCDATE = {}, ''
-# The market date's list; if it has no Market Cap (TK day, or an older two-column extract), the latest saved list that
-# has one (TREE E1 "When they are TK, D2 ranks with the latest saved market caps"; audit B-02).
-import glob
-for p in sorted(glob.glob('dmw/audit/data/*/detailed-daily-close-extract.csv'), reverse=True):
-    if p.split('/')[-2] > M:
-        continue
-    for r in csv.DictReader(open(p, encoding='utf-8')):
-        if (r.get('Market Cap') or '').strip():
-            MC[r['Code']] = float(r['Market Cap'].replace(',', ''))
-    if MC:
-        MCDATE = p.split('/')[-2]; break
-if not MC:
-    print('ALERT no saved market caps: D2 ranks valued items by SAR value only (audit B-02)')
-elif MCDATE != M:
-    print(f'market caps from {MCDATE} (latest saved; {M} has none)')
 f = lambda x: float(x) if x not in (None, '') else None
 
 
