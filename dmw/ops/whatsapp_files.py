@@ -279,7 +279,19 @@ def build_docx(tpl, out, slots, ev, eco, nws):
     fill_table(tbls[3], [[r["est"], r["prior"], r["event_ar"], ar_date(r["date"])] for r in eco])
     for t in d.tables:
         autofit(t)
+    write_up_spacing(d)
     d.save(out)
+
+
+def write_up_spacing(d):
+    """Body paragraphs (not table cells): line spacing 1.5, 0 pt before, 10 pt after, the same as the
+    ANB Rough Draft tab (Saad, 14 Dec 2026; TREE, fixed writing rules)."""
+    from docx.shared import Pt
+    for p in d.paragraphs:
+        pf = p.paragraph_format
+        pf.line_spacing = 1.5
+        pf.space_before = Pt(0)
+        pf.space_after = Pt(10)
 
 
 # ---------------------------------------------------------------- xlsx (XML edit, keeps the logo image and styles)
@@ -370,6 +382,9 @@ def check(docx_path, xlsx_path):
             txt += "\n" + " | ".join(c.text for c in row.cells)
         assert t._tbl.tblPr.find(qn("w:tblLayout")).get(qn("w:type")) == "autofit"
         assert t._tbl.tblPr.find(qn("w:tblW")).get(qn("w:type")) == "pct"
+    for p in d.paragraphs:
+        pf = p.paragraph_format
+        assert pf.line_spacing == 1.5 and pf.space_before.pt == 0 and pf.space_after.pt == 10, p.text[:40]
     wb = openpyxl.load_workbook(xlsx_path)
     for row in wb.active.iter_rows(values_only=True):
         txt += "\n" + " | ".join("" if v is None else str(v) for v in row)
