@@ -19,20 +19,22 @@ the finals to branch dmw-runs. The office PC only pulls the finals to its Deskto
 | PowerPoint for Mac | installed; allow Automation for the terminal the first time macOS asks |
 | Fonts | Segoe UI, Arial Nova Cond and anb Apercu in `~/Library/Fonts`. The repo's `dmw/fonts/` has the two anb Apercu files only; the other two come from the fonts folder on Saad's Google Drive |
 
-## Moving from anb-capital to anb-dmw (once, on a day with no run or after the send)
-1. Save the old clone's state first (it holds every day's data since 10 Dec):
-   `cd ~/anb-capital && git checkout -b mac-state && git add -A && git commit -m "Mac run state" && git push origin mac-state && git symbolic-ref HEAD refs/heads/main && git reset -q`
-2. Clone the new repo: `git clone https://github.com/saadxrehman0/anb-dmw ~/anb-dmw`
-3. Copy the run's data across. The reads moved from `dmw/audit/data/` to `dmw/extracts/`:
-   `cp -Rn ~/anb-capital/dmw/audit/data/ ~/anb-dmw/dmw/extracts/`
-   `cp -R ~/anb-capital/dmw/data/market/ ~/anb-dmw/dmw/data/market/`
-   `cp ~/anb-capital/dmw/data/companies*.csv ~/anb-dmw/dmw/data/`
-   `cp -Rn ~/anb-capital/dmw/news/ ~/anb-dmw/dmw/news/` and `cp -Rn ~/anb-capital/dmw/archive/ ~/anb-dmw/dmw/archive/`
-4. `cd ~/anb-dmw && zsh dmw/ops/mac/install.sh` (the launchd job now points at `~/anb-dmw`), then
-   `python3 dmw/ops/preflight.py mac`. "No uncommitted changes" will fail once because of step 3: the first run's
-   "Run data" commit clears it, or commit and push those files by hand.
-5. Office PC: clone `anb-dmw` as RUNBOOK-windows.md says and run `install.ps1` again.
-6. Keep `~/anb-capital` until the first run from `~/anb-dmw` has sent.
+## Fresh install, in this order (Saad cleared the Mac on 13 Dec 2026; nothing from the old setup is needed)
+1. Sign git in to GitHub (the repo is private): `gh auth login`, or a token when git asks.
+2. Clone: `git clone https://github.com/saadxrehman0/anb-dmw ~/anb-dmw`
+3. Packages: `cd ~/anb-dmw && python3 -m pip install --user -r requirements.txt`
+4. Fonts into `~/Library/Fonts` (table above).
+5. Claude: run `claude`, then `/login`. Open Chrome with the Claude extension connected. No MCP server is added by
+   hand (`claude mcp list` may show none; the run uses Claude in Chrome only).
+6. Check: `python3 dmw/ops/preflight.py mac` until every line says PASS.
+7. Missed market days (TREE A1b): `python3 dmw/ops/dmw_run.py --only catchup`, watched. Then
+   `tail -3 dmw/data/market/TASI.csv` must end on the last session before today's market date. ALERT lines in
+   `~/dmw-work/<edition>/log.txt` say which day or index could not be read.
+8. Watched trial edition, on a day and at a time when nothing has to be sent: `python3 dmw/ops/dmw_run.py --no-wait`.
+   Compare the Desktop decks with the team's final for the same day.
+9. Only after a good trial, the schedule: `zsh dmw/ops/mac/install.sh`, then the printed `sudo pmset` line once.
+   From then on the run starts by itself at 7:15 Sun-Thu.
+10. Office PC: RUNBOOK-windows.md, from its first step.
 
 ## Every morning (or after any setup change)
 ```
