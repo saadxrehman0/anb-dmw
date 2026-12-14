@@ -12,10 +12,15 @@ recreate the doc.
   personal drafts tab (the "Saad's Drafts" tab was deleted on 13 Oct 2026): approved text
   lives in Draft only.
   Each news section has an empty Normal paragraph under its heading: insert items into it so the
-  heading keeps its style. One blank paragraph between items.
-- Each news item is three paragraphs: English paragraph ending with its source tag, the source
-  link on its own line, the Arabic paragraph (right-to-left). The write-ups have no link line.
-- **Items are normal text** (10.5 pt EN, link underlined). Only section titles are headings.
+  heading keeps its style. Exactly one blank paragraph after each item's link (Saad, 14 Dec
+  2026: the gap makes items easier to read); no blank paragraph inside an item.
+- Each news item is three paragraphs: English paragraph ending with its source tag, the Arabic
+  paragraph (right-to-left), then the source link on its own line (Saad, 14 Dec 2026: never the
+  link between English and Arabic). The write-ups have no link line.
+- **Items are normal text** (10.5 pt EN, link underlined). **Spacing on every posted paragraph**
+  (Saad, 14 Dec 2026): line spacing 1.5, 0 pt before, 10 pt after (`updateParagraphStyle` with
+  lineSpacing 150, spaceAbove 0 PT, spaceBelow 10 PT) and justified: English left-to-right,
+  Arabic right-to-left (justified from the right); check both on the read-back. Only section titles are headings.
   Locate sections by heading text, not by style.
 - There is no **Final - Sequenced** tab now. If the team ever brings one back, it is theirs:
   never write into it; ask the user before clearing it.
