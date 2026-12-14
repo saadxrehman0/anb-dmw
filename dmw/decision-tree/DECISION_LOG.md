@@ -896,3 +896,7 @@ biggest up and down move has no rule: the bullet is TK.
 
 ## 14 Dec 2026, Argaam lists GASTAT releases a day early
 - Saad (chat): Argaam's calendar showed GASTAT's November CPI and Average Prices of Goods and Services report under 14 Dec, but both are 15 Dec releases. Added as an example under L1.3 (the official publisher wins on dates). Open: the Average Prices report has no row in the economic calendar history, so L3.2 keeps it out unless Saad adds the series.
+
+## 14 Dec 2026, API row figures and ANB Rough item order
+- Saad: follow the history for the API row: "-" as Prior and Estimate (13 of 13 API rows in the history DB). L3.3 changed; EIA unchanged (history mixed, 10 of 21 EIA rows printed a Prior).
+- Saad: in the ANB Rough Draft tab each item is English, Arabic, then the link (the 15 Dec post had the link between them and was fixed). Added to the fixed writing rules; it matches the DMW Write Up template.

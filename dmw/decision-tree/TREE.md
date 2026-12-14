@@ -1172,8 +1172,9 @@ Cut: the run does not do this.
    CPI, Trade Balance, Industrial Production, Official Reserve Assets, GDP, S&P Global PMI,
    SAMA Monthly Statistical Bulletin, Real Estate Price Index, Budget Balance, Unemployment Rate,
    Current Account Balance.
-3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays), with Prior and
-   Estimate like any other row.
+3. API crude report every Tuesday, EIA every Wednesday (moved a day by US holidays). The API row
+   always shows "-" as Prior and Estimate, whatever investing.com prints (history DB: 13 of 13 API
+   rows, all Tuesdays; Saad, 14 Dec 2026). EIA rows carry Prior and Estimate like any other row.
 4. US rows carry the US Eastern date.
 5. Saudi rows come first, then US rows in release-time order, as investing.com lists them
    (Saad, 9 Dec 2026; Saudi first: history DB, 28 of 28 editions with both).
@@ -1209,6 +1210,11 @@ like "٩- ديسمبر-٢٠٢٦" (Arabic-Indic digits, day without leading zero,
 form; source lines translated ("تداول", "الهيئة العامة للإحصاء", Investing.com = "إنفستينغ.كوم" as in every AR
 final; Saad, 10 Dec 2026 8:48 PM PKT); TASI bullet learned from the
 history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same with Arabic labels.
+
+ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each news item is
+three paragraphs in this order: English (ending with its source tag), Arabic (right-to-left),
+then the source link on its own line. One blank paragraph between items. The TASI and Global
+write-ups have no link line. Never put the link between the English and the Arabic.
 
 House style (one decimal, SAR first, tickers, bullet templates, Global and TASI sentence frames,
 Arabic rules) is a fixed format, not a choice. It stays in the style files and is checked by
