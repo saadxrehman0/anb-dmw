@@ -7,7 +7,8 @@ Rules: TREE F1-F6 (F2 Asia sentence form), dmw/lib/global_bullet.py.
    from Yahoo, as in dmw/extracts/2026-12-09/global-bullet-values.csv, and add those rows to this market date's
    global-bullet-values.csv (session = today, "live").
 3. Add the Asia row to dmw/extracts/{market}/global-bullet-ledes.csv (same columns as 2026-12-09): source,
-   url, read_at_pkt, reuters_lede, reason_clause (EN), reason_clause_ar. The reason must not repeat the US theme
+   url, read_at_pkt, reuters_lede (the Reuters sentence word for word, never a note), reason_clause (EN, words
+   from that sentence only, in its order), reason_clause_ar. The reason must not repeat the US theme
    (Saad's 8 Dec mark): if the story gives no Asia-specific reason, use the clause the story gives for Asia only.
 4. Check: python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import global_bullet" then build and read the
    Asia sentence in {out}/index.html after the run rebuilds.

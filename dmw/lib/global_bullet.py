@@ -1,4 +1,5 @@
 """Global bullet checks (TREE F2)."""
+import difflib
 import re, datetime as dt
 
 def asia_day(edition_date):
@@ -229,3 +230,29 @@ def check_asia_repeat(us_reason, asia_reason):
         return {(w[i], w[i+1]) for i in range(len(w) - 1)}
     rep = pairs(us_reason) & pairs(asia_reason)
     return [f"Asia reason repeats the US sentence: {sorted(' '.join(p) for p in rep)}"] if rep else []
+
+
+def _words(t):
+    t = t.replace('\u2019', "'").replace('\u2018', "'")
+    t = re.sub(r'^\s*[A-Z][a-z]{2} \d{1,2} \(Reuters\)\s*[-\u2013\u2014]\s*', '', t)   # dateline
+    return [w if w == 'u.s.' else w.rstrip('.') for w in re.findall(r"[a-z0-9][a-z0-9.'%$-]*", t.lower())]
+
+
+def check_reuters_clause(part, reason, lede):
+    """F2: the reason clause is Reuters wording, so every word and number in it must be in the saved
+    Reuters lede, in the same order. Words may be dropped (F2 Asia repeat rule); none may be added or
+    moved. Ported from the old run's check_lede.py (Saad, 3 Dec 2026)."""
+    c, s = _words(reason), _words(lede)
+    if not c:
+        return []
+    added = []
+    for op, _, _, j1, j2 in difflib.SequenceMatcher(a=s, b=c, autojunk=False).get_opcodes():
+        if op in ('insert', 'replace'):
+            added += c[j1:j2]
+    out = []
+    if added:
+        out.append(f"{part} reason clause has words not in the saved Reuters lede: {' '.join(added)}")
+    nums = sorted(set(re.findall(r'\d+(?:[.,]\d+)?', reason)) - set(re.findall(r'\d+(?:[.,]\d+)?', lede)))
+    if nums:
+        out.append(f"{part} reason clause has numbers not in the saved Reuters lede: {', '.join(nums)}")
+    return out

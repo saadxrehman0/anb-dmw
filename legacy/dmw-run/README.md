@@ -16,7 +16,7 @@ branch `pre-prune-2026-12`.
 | `scripts/argaam_fetch.py`, `browser/argaam_news.js`, `browser/sx_names.js` | Argaam news sweep and the Saudi Exchange company directory read. |
 | `scripts/index_quotes.py` | Quote chain Yahoo, CNBC, Google, Eastmoney with a cross-check. The live run has Yahoo only. |
 | `scripts/chrome_start.py` | Starts Chrome and checks Claude in Chrome is signed in. |
-| `scripts/newsletter_lede.py`, `check_lede.py` | Reuters lede from the newsletters, and the check that a lede only drops words. To port into `dmw/`. |
+| `scripts/newsletter_lede.py` | Reuters lede from the newsletters. To port into `dmw/`. (`check_lede.py` is ported: `check_reuters_clause()` in `dmw/lib/global_bullet.py`.) |
 | `scripts/check_ar_text.py`, `insert_ar_news.py`, `news_text.py` | Arabic text checks, Latin runs split inside Arabic text, EN/AR number parity. To port into `dmw/`. |
 | `scripts/check_house_format.py`, `global_line.py` | House-format checks for the Global and TASI bullets. |
 | `scripts/rough_map.py`, `rules/anb-rough-doc.md` | Posting to the ANB Rough Google Doc (TREE.md requires it; `dmw/` has no code for it yet). |

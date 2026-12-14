@@ -868,6 +868,9 @@ Sector:
   Example: Reuters "Wall Street ended a choppy session on Wednesday broadly flat, after ..." with
   Nasdaq and S&P 500 up, Dow down -> "U.S. stocks closed mixed on Wednesday, after ...".
   Checks: check_us_opening(), check_us_sentence(). Built by global_bullet.en().
+- The reason clause may drop words from the saved Reuters lede; it adds none, moves none, and has
+  no number the lede lacks. Check: check_reuters_clause() at every build; a miss is an ALERT to
+  Saad and the bullet still fills (ported from the old run's check, 14 Dec 2026).
 - IF the Asia reason clause repeats a fact already in the US sentence: that part is removed (only
   the new part stays; nothing new = no reason clause). Example 10 Dec: "after the US Federal Reserve
   hiked interest rates as expected and AI chipmaker Nvidia released a delayed quarterly report" ->

@@ -221,6 +221,9 @@ if not gerr and os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and
     gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
     gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
             + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
+    for _p in ('US', 'Asia'):   # F2 Reuters wording: an alert for Saad, the bullet still fills
+        for _f in gbl.check_reuters_clause(_p, GL[_p]['reason_clause'], GL[_p].get('reuters_lede', '')):
+            alert('Global bullet: ' + _f)
 if gerr:
     alert('Global bullet TK, checks failed: ' + '; '.join(map(str, gerr)))
     tk('Global bullet', 's1.news.r2c0.p0.0', 'F checks failed: ' + '; '.join(map(str, gerr)))
