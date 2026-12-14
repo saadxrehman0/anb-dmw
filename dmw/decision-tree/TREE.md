@@ -163,11 +163,19 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    for this check and alert Saad in the chat (Saad, 11 Dec 2026 12:11 AM PKT).
 4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
    refuses that step and messages Saad.
-5. Claude reads each page itself (no unattended page scripts; Saad, 10 Dec 2026 9:29 PM PKT) and
+5. Claude reads each page itself (no unattended page scripts, except the fallback in 6; Saad, 10 Dec 2026 9:29 PM PKT) and
    saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
    read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
    One exception (Saad, 13 Dec 2026): the Yahoo rows in SOURCES.csv are pulled by yfinance in
    run.sh --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
+6. Scripted fallback (Saad, 14 Dec 2026). IF a source is still failing after the 3 tries in R3.3
+   and a scripted reader exists for it: the run may read that source once with the script before
+   skipping it. The read is saved with dmw/readers/save_extract.py like any other, its source
+   says "scripted fallback", and the run alerts Saad in the chat with the source's name. A
+   scripted read is never tried first and never replaces a Chrome read that worked.
+   Not built yet: the old readers (Tadawul, calendars, Argaam, index quotes) are in
+   legacy/dmw-run/scripts for reference. Until one is moved into dmw/readers and tested, a
+   failing source is skipped as R3.3 says.
 
 ---
 
