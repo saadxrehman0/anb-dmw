@@ -13,8 +13,9 @@ recreate the doc.
   lives in Draft only.
   Each news section has an empty Normal paragraph under its heading: insert items into it so the
   heading keeps its style. One blank paragraph between items.
-- Each news item is three paragraphs: English paragraph ending with its source tag, the source
-  link on its own line, the Arabic paragraph (right-to-left). The write-ups have no link line.
+- Each news item is three paragraphs: English paragraph ending with its source tag, the Arabic
+  paragraph (right-to-left), then the source link on its own line (Saad, 14 Dec 2026: never the
+  link between English and Arabic). The write-ups have no link line.
 - **Items are normal text** (10.5 pt EN, link underlined). Only section titles are headings.
   Locate sections by heading text, not by style.
 - There is no **Final - Sequenced** tab now. If the team ever brings one back, it is theirs:
