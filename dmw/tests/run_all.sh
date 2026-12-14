@@ -9,6 +9,7 @@ step() {   # name, command...
   if "$@" > "$T/$name.log" 2>&1; then echo "PASS $name"; else echo "FAIL $name (log: $T/$name.log)"; fail=1; fi
 }
 step keep_edits python3 dmw/tests/test_keep_edits.py
+step ar_text python3 dmw/tests/test_ar_text.py
 step names python3 dmw/lib/names.py
 step reuters_clause python3 dmw/tests/test_reuters_clause.py
 for s in noresults results morning sitedown inbox; do
