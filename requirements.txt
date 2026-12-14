@@ -1,0 +1,10 @@
+# The DMW run (dmw/). preflight.py checks these on the Mac.
+openpyxl
+python-pptx
+python-docx
+lxml
+matplotlib
+yfinance
+Pillow
+# Office PC only (dmw/output/finish_decks.py, PowerPoint backup)
+pywin32; sys_platform == "win32"

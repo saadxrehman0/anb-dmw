@@ -1,0 +1,6 @@
+# Tests: dmw/tests/run_all.sh and legacy/dmw-run/tests
+-r requirements.txt
+pytest
+fonttools
+numpy
+pypdf
