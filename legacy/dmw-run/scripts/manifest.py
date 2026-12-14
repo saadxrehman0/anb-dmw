@@ -10,7 +10,8 @@ from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(REPO, "scripts", "MANIFEST.json")
-GLOBS = ("scripts/*.py", "scripts/*.ps1", "browser/*.js", "orchestrator/stages.json",
+GLOBS = ("scripts/*.py", "scripts/guard/*.py", "scripts/*.ps1", "browser/*.js", "orchestrator/stages.json",
+         "orchestrator/rule_trace.json", "orchestrator/install_task.ps1",
          "orchestrator/prompts/*.md")
 
 

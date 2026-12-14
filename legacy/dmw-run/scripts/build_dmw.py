@@ -184,8 +184,10 @@ class Names:
                 if rec[k]:
                     self.by_en.setdefault(norm_en(rec[k]), rec)
         self.code_of = {}
-        dwb = openpyxl.load_workbook(data_xlsx, read_only=True, data_only=True)
-        if "TASI All Com" in dwb.sheetnames:
+        dwb = openpyxl.load_workbook(data_xlsx, read_only=True, data_only=True) if data_xlsx else None
+        if dwb is None:
+            pass                     # run-data mode: slide 3 rows carry their Tadawul code already
+        elif "TASI All Com" in dwb.sheetnames:
             sym2code, disp2sym = {}, {}
             for row in dwb["TASI All Com"].iter_rows(min_row=3, max_col=27, values_only=True):
                 if row[0] is not None and row[1] is not None:            # A code, B symbol
@@ -607,6 +609,178 @@ def append_technicals(prs, tech, lang, report_date):
                 log("CONFLICT", f"Technicals AR date '{td[0].text_frame.text.strip()}' vs report date '{want}'.")
 
 
+# ---------------------------------------------------------------- run-data mode (no team files)
+# Tree R1, A2, A4 (8 Dec 2026): slides 1 and 3 come from the run's own data (run_data.py) and
+# slide 2's calendars from the run's own calendar store (cal_store.py). The team's data file,
+# Graphs deck and Manual File-Calendar.xlsx are never opened. A null value is a yellow TK.
+TK = "TK"
+
+
+def put_tk(cell):
+    """TK keeps the template's yellow highlight, so it shows as a TK to fill."""
+    C.set_cell(cell, TK, "keep")
+
+
+def put_rd(cell, kind, v):
+    if v is None:
+        put_tk(cell)
+    else:
+        put_value(cell, kind, v)
+
+
+def fill_cards_rd(slide, lang, cards):
+    t = shape(slide, "s1.cards").table
+    M = Mirror(lang)
+    for key, c0 in (("TASI", 1), ("NOMU", 5)):
+        d = cards.get(key) or {}
+        c = M.col(t, c0)
+        cd, vt, ytd = digit_runs(t.cell(2, c)), digit_runs(t.cell(3, c)), digit_runs(t.cell(4, c))
+        if len(cd) < 2 or not vt or not ytd:
+            raise SystemExit(f"s1.cards {key}: close/DoD, value or YTD runs not found.")
+        cd[0].text = TK if d.get("close") is None else f"{rnd(d['close'], 2):,.2f}"
+        for run, v in ((cd[-1], d.get("dod")), (ytd[-1], d.get("ytd"))):
+            run.text = TK if v is None else pct(v)
+            if v is not None:
+                C.set_run_color(run._r.get_or_add_rPr(), color_of(v, run.text))
+        unit = d.get("unit", "bn")
+        if d.get("vt") is None:
+            vt[-1].text = TK
+        elif lang == "en":
+            vt[-1].text = f"SAR {num(d['vt'], 1)} {unit}"
+        else:
+            vt[-1].text = f"{num(d['vt'], 1)} {'مليار' if unit == 'bn' else 'مليون'} ريال"
+        full = all(d.get(k) is not None for k in ("close", "dod", "vt", "ytd"))
+        for r in (2, 3, 4):
+            if full:
+                strip_highlight(t.cell(r, c))
+        log("OK" if full else "FLAG", f"Slide 1 {key} card from the run's data" + ("" if full else " (TK cells left)."))
+
+
+RD_INDEX = ("dod", "mtd", "ytd", "vt_dod", "3m", "6m", "1y", "3y", "5y")
+
+
+def fill_index_rd(slide, lang, index):
+    t = shape(slide, "s1.index").table
+    M = Mirror(lang)
+    vals = [(index.get(k) or {}).get(f) for k in ("TASI", "NOMU") for f in RD_INDEX]
+    for i, v in enumerate(vals):
+        cell = t.cell(5, M.col(t, i))
+        if v is None:
+            put_tk(cell)
+            continue
+        txt = pct(v)
+        put(cell, txt, color_of(v, txt))
+        if len(txt) > INDEX_MAX_CHARS:
+            log("FLAG", f"Index Performance: '{txt}' is {len(txt)} characters; the cell holds {INDEX_MAX_CHARS}.")
+    n = sum(v is None for v in vals)
+    log("OK" if not n else "FLAG", f"Slide 1 Index Performance from the run's data; {n} of 18 TK.")
+
+
+def chart_tk(slide, names, label):
+    """No chart builder yet: a TK box over each chart frame, so a stale template picture can never
+    pass as today's chart."""
+    from pptx.util import Pt
+    from pptx.dml.color import RGBColor
+    for n in names:
+        pic = shape(slide, n)
+        tb = slide.shapes.add_textbox(pic.left, pic.top, pic.width, pic.height)
+        tb.name = n + ".tk"
+        tb.fill.solid()
+        tb.fill.fore_color.rgb = RGBColor(0xFF, 0xFF, 0x00)
+        tb.text_frame.text = "TK: chart"
+        tb.text_frame.paragraphs[0].runs[0].font.size = Pt(14)
+    log("FLAG", f"{label}: no chart source yet; TK box over the frame.")
+
+
+def fill_slide3_rd(slide, lang, s3, names, glossary_ar=None):
+    M = Mirror(lang)
+    t = shape(slide, "s3.tasi").table
+    for key, (hdr, base) in TASI_BLOCKS.items():
+        title = t.cell(hdr, M.col(t, base, 5)).text.strip()
+        if title != TITLES[lang][key]:
+            raise SystemExit(f"Slide 3 row {hdr}: expected '{TITLES[lang][key]}', template has '{title}'.")
+        rows = s3.get(key) or []
+        for i in range(5):
+            r = hdr + 2 + i
+            lc = M.col(t, base)
+            row = rows[i] if i < len(rows) else None
+            if row is None:
+                for j in range(5):
+                    put_tk(t.cell(r, M.col(t, base + j)))
+                continue
+            if key.endswith("_co"):
+                label = company_label(lang, key, i, row["label"], row.get("code"), names, t, r, lc)
+            else:
+                label = row["label"] if lang == "en" else (row.get("label_ar") or "")
+                if not label:
+                    log("FLAG", f"Slide 3 {TITLES['en'][key]}: no Arabic name for '{row['label']}'; TK.")
+                    label = TK
+            put_label(t.cell(r, lc), label, lang)
+            for j, (kind, v) in enumerate(zip(SPECS[key], row["v"]), start=1):
+                put_rd(t.cell(r, M.col(t, base + j)), kind, v)
+    for key, (tname, hdr, n) in SIDE_BLOCKS.items():
+        tt = shape(slide, tname).table
+        rows = s3.get(key) or []
+        for i in range(n):
+            r = hdr + 2 + i
+            row = rows[i] if i < len(rows) else {"v": [None] * 4}
+            for j, (kind, v) in enumerate(zip(SPECS[key], row["v"]), start=1):
+                put_rd(tt.cell(r, M.col(tt, j)), kind, v)
+    log("OK", "Slide 3 tables filled from the run's data (TK where a value is missing).")
+
+
+def build_rundata(a):
+    """Slides 1-3 from run_data.py output and the calendar store; no team file is opened."""
+    lang = a.lang
+    rd = datetime.strptime(a.date, "%Y-%m-%d").date()
+    data = json.loads(Path(a.rundata).read_text(encoding="utf-8"))
+    if data.get("date") != a.date:
+        raise SystemExit(f"run data is for {data.get('date')}, not {a.date}.")
+    import cal_store
+    rows = cal_store.load_rows(a.cal_store, a.cal_edition or a.date)
+    events, econ, ev_ar, ec_ar = cal_store.deck_rows(rows)
+    tech = Presentation(a.technicals) if a.technicals else None
+    names = Names(a.mapping, None, a.names, a.ar_names)
+    prs = Presentation(a.template or TEMPLATES[lang])
+    if len(prs.slides) != 3:
+        raise SystemExit(f"Template v2 has 3 slides; this one has {len(prs.slides)}.")
+    s1, s2, s3 = prs.slides[0], prs.slides[1], prs.slides[2]
+    fill_date(s1, lang, rd)
+    fill_cards_rd(s1, lang, data["cards"])
+    fill_index_rd(s1, lang, data["index"])
+    chart_tk(s1, ["s1.chart1", "s1.chart2"], "Slide 1 charts")
+    tr = dmw_ar().Translator(a.glossary, a.mapping) if lang == "ar" else None
+    fill_calendars(s2, lang, events, econ, names, tr, (ev_ar, ec_ar) if lang == "ar" else (None, None))
+    fill_slide3_rd(s3, lang, data["slide3"], names)
+    chart_tk(s3, ["s3.chart1"], "Slide 3 sector YTD chart")
+    for sl in (s2, s3):
+        drop_header_rule(sl)
+    if tech is not None:
+        if len(tech.slides) != 2:
+            raise SystemExit("Expected a 2-slide Technicals deck.")
+        append_technicals(prs, tech, lang, rd)
+    for x in data.get("tk", []):
+        log("FLAG", f"TK: {x}")
+    return save_build(prs, s2, lang, rd, a.out)
+
+
+def save_build(prs, s2, lang, rd, out):
+    b = s2_bottom_in(s2)
+    log("OK" if b <= PAGE_BOTTOM else "FLAG",
+        f"Slide 2 flow ends at {b:.2f} in on row heights, before news text (limit {PAGE_BOTTOM:.2f} in).")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(out)
+    lines = [f"# DMW {lang.upper()} build checks (Template v2) - {rd:%d %b %Y}", ""]
+    for lvl in ("STALE", "CONFLICT", "FLAG", "OK"):
+        items = list(dict.fromkeys(m for l, m in checks if l == lvl))
+        if items:
+            lines += [f"## {lvl} ({len(items)})", ""] + [f"- {m}" for m in items] + [""]
+    rep = out.with_name(out.stem + "_checks.md")
+    rep.write_text("\n".join(lines), encoding="utf-8")
+    return out, rep, lines
+
+
 # ---------------------------------------------------------------- main
 _AR = None
 
@@ -689,9 +863,13 @@ def parser(default_lang="en"):
     ap = argparse.ArgumentParser(description="Build the DMW deck on Template v2.")
     ap.add_argument("--lang", choices=["en", "ar"], default=default_lang)
     ap.add_argument("--template", help="default: templates/DMW Template v2 - EN|AR.pptx in this repo")
-    ap.add_argument("--data", required=True)
-    ap.add_argument("--graphs", required=True)
-    ap.add_argument("--calendar", required=True)
+    ap.add_argument("--rundata", help="the run's own data (run_data.py). With --cal-store this is the run's way: "
+                    "no team file is opened (tree R1, A2, A4)")
+    ap.add_argument("--cal-store", help="the run's calendar store root (cal_store.py)")
+    ap.add_argument("--cal-edition", help="calendar store edition (default: --date)")
+    ap.add_argument("--data", help="LEGACY by hand only: the team's data file")
+    ap.add_argument("--graphs", help="LEGACY by hand only: the team's Graphs deck")
+    ap.add_argument("--calendar", help="LEGACY by hand only: the team's Manual File-Calendar.xlsx")
     ap.add_argument("--technicals")
     ap.add_argument("--writeup", help="EN only: the Task 4 write-up docx, cross-checked against the data")
     ap.add_argument("--date", required=True, help="report date YYYY-MM-DD")
@@ -721,7 +899,15 @@ def drop_header_rule(slide):
 
 
 def main(default_lang="en"):
-    out, rep, lines = build(parser(default_lang).parse_args())
+    a = parser(default_lang).parse_args()
+    if a.rundata or a.cal_store:
+        if not (a.rundata and a.cal_store):
+            raise SystemExit("--rundata and --cal-store go together.")
+        out, rep, lines = build_rundata(a)
+    else:
+        if not (a.data and a.graphs and a.calendar):
+            raise SystemExit("Give --rundata and --cal-store (the run's way), or all of --data, --graphs, --calendar (legacy).")
+        out, rep, lines = build(a)
     print("\n".join(lines))
     print(f"Saved {out}\nSaved {rep}")
 

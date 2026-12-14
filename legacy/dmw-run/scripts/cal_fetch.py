@@ -408,7 +408,7 @@ def word_economic(r, region, wording, pairs):
         return w["en"], w["ar"], bool(w.get("nofig")), "data/cal_wording.json"
     en = ("US " if region == "US" else "KSA ") + r["name"]
     if en in pairs:
-        return en, pairs[en], False, "previous calendar file"
+        return en, pairs[en], False, "earlier edition in the run's calendar store"
     return en, "TK", False, None
 
 
@@ -769,7 +769,10 @@ def main(argv=None):
     ap.add_argument("--raw", help="save the raw fetch here (default: next to --out)")
     ap.add_argument("--from-raw", help="rebuild from an earlier raw fetch, no browser")
     ap.add_argument("--names", help="Mapping.xlsx (state copy) for official EN and AR names")
-    ap.add_argument("--prev-cal", help="previous Manual File-Calendar.xlsx: blank marker and economic AR wording")
+    ap.add_argument("--prev-store", help="the run's own calendar store (cal_store.py): economic AR wording and the "
+                    "blank marker from earlier editions. The run uses this, never the team's calendar file")
+    ap.add_argument("--prev-cal", help="LEGACY, by hand only: a previous Manual File-Calendar.xlsx. The run never "
+                    "passes it (tree A4 cut, R1: no team files)")
     ap.add_argument("--blank", help="no-value marker (default: the previous file's, else '-')")
     ap.add_argument("--announced-before", help="replays: ignore dividends announced on or after this date")
     ap.add_argument("--browser", default=None, help="msedge or chrome (default: Edge on Windows, Chrome on Mac)")
@@ -790,7 +793,10 @@ def main(argv=None):
         json.dump(raw, open(rp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     names = load_names(a.names) if a.names else {}
     pairs, blank = {}, None
-    if a.prev_cal:
+    if a.prev_store:
+        from cal_store import prev_pairs
+        pairs, blank = prev_pairs(a.prev_store, a.edition)
+    elif a.prev_cal:
         try:
             pairs, blank = prev_cal_pairs(a.prev_cal)
         except (Exception, SystemExit) as e:  # noqa: BLE001  (a missing or re-laid-out file: go on without it)

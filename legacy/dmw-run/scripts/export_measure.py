@@ -107,6 +107,15 @@ def main(argv=None):
     ap.add_argument("--recurse", action="store_true")
     a = ap.parse_args(argv)
     folder = os.path.abspath(a.folder)
+    # PowerPoint writes the PDFs, outside Python's audit hook: check the folder here (Saad, 6 Dec
+    # 2026: nothing is saved in the team work folder, G:)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import write_guard
+    try:
+        write_guard.assert_writable(folder)
+    except PermissionError as e:
+        print(e)
+        return 4
     if os.name == "nt":
         cmd = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File",
                os.path.join(HERE, "export_measure.ps1"), "-Folder", folder] + (["-Recurse"] if a.recurse else [])

@@ -117,7 +117,15 @@ def main(argv=None):
     ap.add_argument("--folder", required=True); ap.add_argument("--edition", required=True)
     ap.add_argument("--email"); ap.add_argument("--desktop")
     a = ap.parse_args(argv)
-    return run(a.folder, a.edition, a.desktop or desktop(), a.email)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import write_guard   # the Desktop copy never lands in the team work folder (Saad, 6 Dec 2026)
+    dest = a.desktop or desktop()
+    try:
+        write_guard.assert_writable(dest)
+    except PermissionError as e:
+        print(e)
+        return 4
+    return run(a.folder, a.edition, dest, a.email)
 
 
 if __name__ == "__main__":
