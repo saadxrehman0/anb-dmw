@@ -2,12 +2,12 @@
 dates as arguments: Saad 10 Dec 2026 6:44 PM PKT; first written for the 10 Dec 2026 audit edition).
 Rulebook: dmw/decision-tree/TREE.md only. Every fill below names its TREE rule; a slot with no rule
 shows TK and its reason goes to the fill log. Numbers are formatted once by dmw/lib/fmt.py (B4.6).
-Usage: python dmw/audit/build.py <template html> <out dir> <charts dir> <edition date> <market date>
+Usage: python dmw/build/build.py <template html> <out dir> <charts dir> <edition date> <market date>
 Writes <out>/empty.html (the template with EDITION cleared),
-<out>/index.html (the fill) and dmw/audit/<edition date>/fill-log.md.
+<out>/index.html (the fill) and <out>/fill-log.md.
 Inputs: market CSVs (market date rows appended by append.py), the edition's saved reads in
-dmw/audit/data/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
-Bloomberg Excel), the previous session's Detailed Daily closes in dmw/audit/data/<previous session>/.
+dmw/extracts/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
+Bloomberg Excel), the previous session's Detailed Daily closes in dmw/extracts/<previous session>/.
 Dates: dmw/lib/edition.py (global date = last weekday before the edition; F1 US and Asia sessions)."""
 import os, sys, re, json, csv, base64, datetime as dt
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
@@ -15,9 +15,9 @@ BASE, OUT, CH = sys.argv[1:4]
 import edition as edn, subprocess
 import fmt as fmtmod
 DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M, G = DT['edition'], DT['market'], DT['glob']
-A = f'dmw/audit/data/{M}/'
+A = f'dmw/extracts/{M}/'
 ylast = lambda d: dt.date(d.year - 1, 12, 31)
-LOGDIR = f'dmw/audit/{ED}'; __import__('os').makedirs(LOGDIR, exist_ok=True)
+LOGDIR = OUT   # fill log sits beside the page it describes, not in the repo
 f = lambda s: float(s.replace(',', '').replace('%', '').strip())
 E, LOG = {}, []          # EDITION map; log rows (area, slot(s), value, rule or TK reason)
 def fill(area, slot, val, rule):
@@ -68,7 +68,7 @@ if not NOMU_OK: alert(f'Nomu CSV has no row for {M}: Nomu figures TK')
 # previous close from the previous session's Detailed Daily report. Must tie to Tadawul's printed 2 dp, else TK + message
 # Saad (B4.4).
 P = max(d for d in T if d < M)
-PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(f'dmw/audit/data/{P}/detailed-daily-close-extract.csv'))}
+PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(f'dmw/extracts/{P}/detailed-daily-close-extract.csv'))}
 _said = set()
 def full_chg(row):
     v = _full_chg(row)
@@ -207,15 +207,15 @@ else:
 import global_bullet as gbl
 gerr = []
 if os.path.exists(f'{OUT}/global-bullet-inputs.json'): os.remove(f'{OUT}/global-bullet-inputs.json')   # never a stale input for AR
-if os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
-    GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-values.csv', encoding='utf-8'))}
-    GL = {r['part']: r for r in csv.DictReader(open(f'dmw/audit/data/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
+if os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
+    GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/extracts/{M}/global-bullet-values.csv', encoding='utf-8'))}
+    GL = {r['part']: r for r in csv.DictReader(open(f'dmw/extracts/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
     _asia = gbl.asia_pick(GV, gbl.closed(DT['asia']))                  # F4.3/F4.4 exchange holiday lists (audit B-13)
     _us_miss = [n for n in ('S&P 500', 'Nasdaq', 'Dow Jones') if DT['us'] and n not in GV]
     if _asia is None or _us_miss:
         gerr = ['index figure missing on a trading day (F4.4): ' + ', '.join(_us_miss or
                 [n for n in gbl.EXCHANGE if n not in GV] + (['MSCI AC Asia Pacific'] if 'MSCI AC Asia Pacific' not in GV else []))]
-if not gerr and os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
+if not gerr and os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
     GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
               asia=_asia, asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
     gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
@@ -224,7 +224,7 @@ if not gerr and os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') a
 if gerr:
     alert('Global bullet TK, checks failed: ' + '; '.join(map(str, gerr)))
     tk('Global bullet', 's1.news.r2c0.p0.0', 'F checks failed: ' + '; '.join(map(str, gerr)))
-elif os.path.exists(f'dmw/audit/data/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/audit/data/{M}/global-bullet-ledes.csv'):
+elif os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
     json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w'), ensure_ascii=False, indent=1)
     fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
          f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
@@ -339,9 +339,9 @@ if not os.path.exists(XP) and ED.weekday() == 0:
     # Sunday edition (commodities, SOFR, International, DFM/ADX/MASI/BSX, P/E nearly always), so Friday's Excel saved for
     # the Sunday edition is reused. Not for Sunday-open rows (TASI and sectors, KSE, QE, MSM, BHBX, EGX) or SAIBOR (fixed
     # on Sunday): those stay TK until Monday's Excel.
-    prev = sorted(d for d in os.listdir('dmw/audit/data') if d < str(M) and os.path.exists(f'dmw/audit/data/{d}/dmw-data-bloomberg.xlsx'))
+    prev = sorted(d for d in os.listdir('dmw/extracts') if d < str(M) and os.path.exists(f'dmw/extracts/{d}/dmw-data-bloomberg.xlsx'))
     if prev and prev[-1] >= str(G - dt.timedelta(days=1)):
-        XP = f'dmw/audit/data/{prev[-1]}/dmw-data-bloomberg.xlsx'
+        XP = f'dmw/extracts/{prev[-1]}/dmw-data-bloomberg.xlsx'
         MON_SKIP = lambda slot: slot.startswith('s3.tasi.') or any(slot.startswith(f's3.markets.r{r}c') for r in (15, 18, 19, 20, 21, 22)) \
             or any(slot.startswith(f's3.global.r{r}c') for r in (17, 18))
         print(f'Monday edition: reusing Friday Bloomberg Excel {XP} (Sunday-open rows and SAIBOR left TK)')

@@ -1,10 +1,10 @@
 """DMW charts for one market date, TREE A2c designs (first written for the 10 Dec 2026 audit edition).
 Every input is read from the repo market CSVs (dmw/data/market) up to the market date; sector names are the
 slide 3 table names (Tadawul's names with the two H5.3 short forms; Saad, 11 Dec 2026, C5).
-Usage: python dmw/audit/charts.py <market date> <out dir> [ar]
+Usage: python dmw/build/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
-Indices Performance page in Arabic (dmw/audit/data/<date>/indices-performance-ar-names.json).
+Indices Performance page in Arabic (dmw/extracts/<date>/indices-performance-ar-names.json).
 Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
 import os, csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
 matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
@@ -74,7 +74,7 @@ FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital 
 H53 = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary', 'Consumer Staples Distribution & Retail': 'Consumer Staples'}
 SHORT = {k.lower(): H53.get(k, k) for k in FILE}
 if AR:
-    D_ = f'dmw/audit/data/{M}/'
+    D_ = f'dmw/extracts/{M}/'
     if os.path.exists(D_ + 'indices-performance-ar-names.json'):
         SA = json.load(open(D_ + 'indices-performance-ar-names.json'))
         SE = json.load(open(D_ + 'indices-performance-extract.json'))

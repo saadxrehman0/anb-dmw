@@ -1,5 +1,5 @@
 """Results table rows (TREE I1-I3) from the results filings Claude read on Tadawul and saved with save_extract.py as
-dmw/audit/data/<market date>/results-*.json, rows copied from each filing's own table cells:
+dmw/extracts/<market date>/results-*.json, rows copied from each filing's own table cells:
   {"code": "2222", "market": "Main", "period": "Q3 2026" (any form; written as 3Q26), "current_sar": 1234567000, "prior_sar": 1100000000,
    "filing_pct": 12.2, "filed": "YYYY-MM-DD HH:MM" (PKT), "url": "..."}
 Consensus (I3) from the Bloomberg Excel's consensus rows when bloomberg-extract.json carries them
@@ -14,7 +14,7 @@ import results_rules
 CO = results_rules.companies()
 
 ED, M, CUT = sys.argv[1], sys.argv[2], sys.argv[3]
-A = f'dmw/audit/data/{M}/'
+A = f'dmw/extracts/{M}/'
 bx = json.load(open(A + 'bloomberg-extract.json', encoding='utf-8'))['rows'] if os.path.exists(A + 'bloomberg-extract.json') else {}
 rows = [r for f in sorted(glob.glob(A + 'results-*.json')) for r in json.load(open(f, encoding='utf-8'))['rows']]
 

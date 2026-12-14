@@ -1,5 +1,5 @@
 """Saves the one-call Tadawul read (dmw/readers/tadawul_js/2_pull.js, run in Claude in Chrome on the Mac, TREE R3)
-as the day's extracts, in the same file names and shapes as the 10 Dec examples (dmw/audit/data/2026-12-10/).
+as the day's extracts, in the same file names and shapes as the 10 Dec examples (dmw/extracts/2026-12-10/).
 Input: the JSON that 2_pull.js prints in the page ({"hash", "err", "data"}), copied to a file as is.
 The hash is checked first: if the copy differs from what the page gave by one character, nothing is written.
 Date checks (TREE E1): Detailed Daily EN/AR, Nomu and Daily Financial Indicators must show the market date; each
@@ -14,7 +14,7 @@ ap.add_argument('market'); ap.add_argument('raw')
 ap.add_argument('--out'); ap.add_argument('--log')
 a = ap.parse_args()
 M = dt.date.fromisoformat(a.market).strftime('%Y/%m/%d')
-OUT = a.out or f'dmw/audit/data/{a.market}/'
+OUT = a.out or f'dmw/extracts/{a.market}/'
 os.makedirs(OUT, exist_ok=True)
 T = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=5)).strftime('%Y-%m-%d %H:%M')
 W = 'https://www.saudiexchange.sa'

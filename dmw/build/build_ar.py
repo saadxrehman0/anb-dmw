@@ -7,13 +7,13 @@ Arabic figure equals the English), with the AR template's own unit words where t
 shows them (SAR bn/mn -> "مليار ريال"/"مليون ريال"). Words follow TREE's Arabic deck rule ("Not branches",
 E1.4; Saad, 10 Dec 2026): names and sectors from Tadawul's Arabic pages, bullets and calendar wording from
 dmw/lib/tasi_bullet.py, global_bullet.py and ar_calendar.py. A word slot no rule covers stays TK.
-Usage: python dmw/audit/build_ar.py <EN filled index.html> <out index.html> <charts dir> <edition date> <market date>"""
+Usage: python dmw/build/build_ar.py <EN filled index.html> <out index.html> <charts dir> <edition date> <market date>"""
 import sys, re, json, csv, os
-sys.path.insert(0, 'dmw/audit'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
+sys.path.insert(0, 'dmw/build'); sys.path.insert(0, 'dmw/lib'); import pptx_to_sheet as P
 SRC, OUT, CH = sys.argv[1:4]
 import edition as edn
 DT = edn.dates(sys.argv[4], sys.argv[5]); ED, M = DT['edition'], DT['market']
-A_ = f'dmw/audit/data/{M}/'; TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
+A_ = f'dmw/extracts/{M}/'; TITLE = f'{ED.day} {ED.strftime("%b %Y")}'
 import base64
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 h = open(SRC).read()
@@ -202,7 +202,7 @@ for x in LOG: last[x[0]] = x
 LOG = list(last.values())
 L = [f'# {TITLE} edition: AR fill log', '', 'AR slot = EN twin value (K2). Words from the Arabic deck rule; TK where no rule covers the slot.', '', '| AR slot | Value | Rule |', '|---|---|---|']
 L += [f'| {a} | {v} | {r} |' for a, v, *rr in LOG for r in [rr[0] if rr else '']]
-open(f'dmw/audit/{ED}/fill-log-ar.md', 'w').write('\n'.join(L) + '\n')
+open(os.path.join(os.path.dirname(OUT) or '.', 'fill-log-ar.md'), 'w').write('\n'.join(L) + '\n')
 tk = sum(1 for k, v in A.items() if v == 'TK')
 print(f'AR slots {sum(1 for x in slots if not x.get("kind", "").startswith("Static"))} (+{sum(1 for x in slots if x.get("kind", "").startswith("Static"))} fixed-text specs); filled {len(A) - tk}; TK {tk}; unmapped {sum(1 for x in LOG if x[0] == "no AR slot")}')
 for x in LOG:

@@ -1,5 +1,5 @@
 """One news sweep (TREE B1, B2, B3.1 locked items, B5 input). Claude reads each source page in Claude in Chrome on the Mac (TREE R3) and
-saves what it read with dmw/readers/save_extract.py as dmw/audit/data/<market date>/news-<source>*.json, rows:
+saves what it read with dmw/readers/save_extract.py as dmw/extracts/<market date>/news-<source>*.json, rows:
   {"source": "Tadawul|Argaam|Zawya|Arab News", "title": "...", "url": "...",
    "page_date": "YYYY-MM-DD" or "", "page_time": "HH:MM" or "", "tz": "Riyadh|PKT|UTC",
    "locked": false, "company_code": "2222" or "", "text": "<the item as published>"}
@@ -31,7 +31,7 @@ else:
 OK = ('Tadawul', 'Argaam', 'Zawya', 'Arab News')                      # B2
 ORDER = {s: i for i, s in enumerate(OK)}
 out = []
-for f in sorted(glob.glob(f'dmw/audit/data/{a.market}/news-*.json')):
+for f in sorted(glob.glob(f'dmw/extracts/{a.market}/news-*.json')):
     for r in json.load(open(f, encoding='utf-8'))['rows']:
         why = ''
         if r['source'] not in OK:

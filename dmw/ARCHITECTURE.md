@@ -4,7 +4,7 @@ Updated 13 Dec 2026. Describes main at b351453, after PRs 41 to 52 (the 12 Dec a
 The live version with drawn diagrams, which people can edit and comment on, is the Claude Doc
 "DMW architecture": https://claude.ai/artifact/8wfSqLSBWwveYHSEzSTYyd
 This file is a copy kept next to the code. When they differ, update this file from the Doc.
-The 12 Dec code audit (dmw/audit/2026-12-12-code-audit.md, PR 41) has the full list of open findings (B, C, L, T, D IDs).
+The 12 Dec code audit (dmw/docs/2026-12-12-code-audit.md, PR 41) has the full list of open findings (B, C, L, T, D IDs).
 
 ## Summary
 
@@ -36,7 +36,7 @@ flowchart TD
   S2["Yahoo, exchange sites, Investing.com<br/>global and regional indices, Bahrain, Oman, Morocco"]
   S3["Saad's files via the project chat<br/>Bloomberg Excel, Technicals EN and AR, changes<br/>inbox_push.py to dmw-runs inbox"]
   S4["News and calendars<br/>Tadawul, Argaam, Zawya, Arab News; Reuters newsletters (Gmail); GASTAT calendar"]
-  X["Stages: claude -p with prompts read, news, asia, news_live, late<br/>Claude in Chrome on the Mac; save_extract.py writes dmw/audit/data/(date)"]
+  X["Stages: claude -p with prompts read, news, asia, news_live, late<br/>Claude in Chrome on the Mac; save_extract.py writes dmw/extracts/(date)"]
   D1["Market CSVs<br/>append.py, append_global.py, bloomberg_excel.py, yahoo_pull.py"]
   D2["companies.csv<br/>update_companies.py"]
   D3["History DB<br/>finals 15 Jul to 10 Dec; settles wording"]
@@ -60,7 +60,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-  W1["Claude in Chrome reads<br/>save_extract.py"] --> E["Source extracts<br/>dmw/audit/data/(date)"]
+  W1["Claude in Chrome reads<br/>save_extract.py"] --> E["Source extracts<br/>dmw/extracts/(date)"]
   E --> W2["append.py<br/>never overwrites a date"] --> T["TASI, Nomu, 22 sector CSVs"]
   E --> W3["append_global.py<br/>Excel, Yahoo, sites; blanks only"] --> G["Global, regional, commodities, FX, rates, TASI valuation CSVs"]
   E --> W4["update_companies.py<br/>daily"] --> CO["companies.csv + companies_history.csv"]
@@ -101,8 +101,8 @@ A results day is one where any check found a result by 10:15.
 | dmw/data/market | 31 CSVs | append.py, append_global.py | charts.py, build.py, check_slots.py | B4.4, A2c |
 | dmw/data/companies*.csv | Company master and dated changes | update_companies.py | build.py, tasi_bullet.py, writers, results | E3, R1 |
 | dmw/coverage | anb_coverage.csv | Saad | Results order | I4 |
-| dmw/audit/data/(date) | Source extracts per market date | Stages via save_extract.py | append*, build.py, archive.py | E1, L, A2 |
-| dmw/audit (scripts) | run.sh, append.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py, backtests | Claude | run.sh, dmw_run.py | A2c, B4.6, E, L |
+| dmw/extracts/(date) | Source extracts per market date | Stages via save_extract.py | append*, build.py, archive.py | E1, L, A2 |
+| dmw/build | run.sh, append.py, append_global.py, archive.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py | Claude | run.sh, dmw_run.py | A2c, B4.6, E, L |
 | dmw/lib | fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
 | dmw/readers | bloomberg_excel.py, yahoo_pull.py, save_extract.py | Claude | Stages, append_global.py | A2, R3.5 |
 | dmw/news | sweep.py, writers.py + WRITERS.md, rank.py, results.py, insert_news.py; (edition)/ items, picks, results | Stages and scripts | decks(), email_mb.py | B, C, D, H3, I, J |
@@ -194,7 +194,7 @@ The original 10 Dec findings follow, unchanged, for the record.
 | K1 | A2.4, I3, A2b step 6 | No reader for Saad's Bloomberg Excel, and its sheet and columns are OPEN. 144 global table slots and 10 sector P/E slots stay TK, plus MSCI, commodities, SAIBOR, Lebanon and consensus. |
 | K2 | A2, B4.4 | append.py adds rows to TASI, Nomu and the 22 sectors only. The Global indices, Regional, Commodities, FX, rates and TASI valuation CSVs stop at 8 Dec. |
 | K3 | B4.6 | check_slots.py checks the cards, Index Performance, sector tables and the TASI bullet opening. It does not recompute regional, commodity, rate or Global bullet figures, though B4.6 says every calculated slot. |
-| K4 | Glossary "Archive" | TREE wants CSV with source, page, time and value. dmw/audit/data holds mixed JSON, CSV and TXT extracts without that form. |
+| K4 | Glossary "Archive" | TREE wants CSV with source, page, time and value. dmw/extracts holds mixed JSON, CSV and TXT extracts without that form. |
 | K5 | R1, A2c.3, H | Mapping.xlsx and the PPTX templates sit in dmw/lessons/old-files (archive), but charts.py, build_ar.py and pptx_fill.py read them as live run files. |
 | K6 | R3.3 | No Chrome fallback script in the repo. |
 | K7 | E1.4 | No code or source keeps companies.csv current (new listings, renames). Gap 17 is still open. |

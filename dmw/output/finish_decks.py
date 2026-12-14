@@ -7,7 +7,7 @@ IF the Technicals file is missing: slides 4 and 5 are not inserted and the run l
 Windows only (PowerPoint COM via pywin32: pip install --user pywin32). Tested on the office PC
 10 Dec 2026 (Technicals slides 4-5, 5-page PDFs).
 Usage: python dmw/output/finish_decks.py <built deck.pptx> <technicals.pptx or -> <out dir> [--tech-slides 4-5]
-  e.g. python dmw/output/finish_decks.py out/en.pptx dmw/audit/data/2026-12-10/dmw-technicals-en.pptx out"""
+  e.g. python dmw/output/finish_decks.py out/en.pptx dmw/extracts/2026-12-10/dmw-technicals-en.pptx out"""
 import argparse, os, sys
 
 ap = argparse.ArgumentParser()

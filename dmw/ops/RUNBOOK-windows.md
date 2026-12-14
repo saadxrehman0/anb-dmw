@@ -20,7 +20,7 @@ finish the decks with `finish_decks.py` (backup only).
 - Check the machine: `python dmw\ops\preflight.py pc`.
 
 ## Backup finish (only if the Mac fails)
-`python dmw\output\finish_decks.py <deck>.pptx dmw\audit\data\<market>\dmw-technicals-en.pptx <out>`, the same for AR,
+`python dmw\output\finish_decks.py <deck>.pptx dmw\extracts\<market>\dmw-technicals-en.pptx <out>`, the same for AR,
 then copy to the Desktop.
 
 ## Windows-only differences

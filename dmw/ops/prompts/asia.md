@@ -4,9 +4,9 @@ Rules: TREE F1-F6 (F2 Asia sentence form), dmw/lib/global_bullet.py.
 1. With Claude in Chrome open reuters.com and find the Reuters Asia markets story updated for today's Asian
    session (the "Global markets wrapup" / Asia stocks story). Read its lede and the reason it gives.
 2. Read the Asia index values the F4 rule needs (Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific swap rule)
-   from Yahoo, as in dmw/audit/data/2026-12-09/global-bullet-values.csv, and add those rows to this market date's
+   from Yahoo, as in dmw/extracts/2026-12-09/global-bullet-values.csv, and add those rows to this market date's
    global-bullet-values.csv (session = today, "live").
-3. Add the Asia row to dmw/audit/data/{market}/global-bullet-ledes.csv (same columns as 2026-12-09): source,
+3. Add the Asia row to dmw/extracts/{market}/global-bullet-ledes.csv (same columns as 2026-12-09): source,
    url, read_at_pkt, reuters_lede, reason_clause (EN), reason_clause_ar. The reason must not repeat the US theme
    (Saad's 8 Dec mark): if the story gives no Asia-specific reason, use the clause the story gives for Asia only.
 4. Check: python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import global_bullet" then build and read the

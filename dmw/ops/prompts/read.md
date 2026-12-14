@@ -3,7 +3,7 @@ Repo: the current folder. Rules: dmw/decision-tree/TREE.md (A2, B4, E1, L, R3) a
 
 Read each page yourself with Claude in Chrome, one page at a time, and save what you read with
 dmw/readers/save_extract.py (values exactly as printed; --machine Mac). Never type a value into a CSV or deck.
-Save each extract under the SAME file name and JSON shape as the 10 Dec example in dmw/audit/data/2026-12-10/
+Save each extract under the SAME file name and JSON shape as the 10 Dec example in dmw/extracts/2026-12-10/
 (and 2026-12-09/ for the global files). Open the example first and copy its shape.
 
 1. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->

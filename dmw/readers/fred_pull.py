@@ -1,7 +1,7 @@
 """SOFR 3M / 6M averages from FRED (SOURCES.csv: SOFR90DAYAVG, SOFR180DAYAVG; equal to the CSV on all shared days).
 
 Usage (repo root): python3 dmw/readers/fred_pull.py <market date> [--out file]
-Writes dmw/audit/data/<market date>/fred-sofr-extract.json in the same shape as the 10 Dec file:
+Writes dmw/extracts/<market date>/fred-sofr-extract.json in the same shape as the 10 Dec file:
 {"source": ..., "rows": {"YYYY-MM-DD": {"SOFR 90D Avg": "x", "SOFR 180D Avg": "y"}}}, from 1 Dec of last year on.
 append_global.py reads it (fills blanks only, never overwrites). Values are FRED's text, never retyped."""
 import sys, csv, io, json, os, argparse, datetime as dt, urllib.request
@@ -25,7 +25,7 @@ def main():
             if start <= d <= str(md):
                 out['rows'].setdefault(d, {})[col] = v
     out['rows'] = dict(sorted(out['rows'].items()))
-    path = a.out or f'dmw/audit/data/{md}/fred-sofr-extract.json'
+    path = a.out or f'dmw/extracts/{md}/fred-sofr-extract.json'
     os.makedirs(os.path.dirname(path), exist_ok=True)
     json.dump(out, open(path, 'w', encoding='utf-8'), indent=1)
     last = max(out['rows']) if out['rows'] else None

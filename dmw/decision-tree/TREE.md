@@ -112,7 +112,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Never: any team file, the team drive (G:), the work drive.
 - Where the run writes: the Desktop root, Desktop\Archive, and its own archive (K3).
 - Saad's files arrive in the Claude app chat (Saad, 10 Dec 2026). The run saves them in
-  dmw/audit/data/<market date>/: dmw-data-bloomberg.xlsx (read by dmw/readers/bloomberg_excel.py,
+  dmw/extracts/<market date>/: dmw-data-bloomberg.xlsx (read by dmw/readers/bloomberg_excel.py,
   layout of 9 Dec 2026), dmw-technicals-en.pptx and dmw-technicals-ar.pptx (slides 4 and 5).
 
 ## Times
@@ -227,12 +227,12 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    On normal days Saad sends ONE Excel file (Saad, 9 Dec 2026) with International Markets, Regional
    Markets, Commodity Prices, Interest Rates and sector forward P/E. Rows SOURCES.csv gives to Yahoo or
    an exchange site take that source; the Excel is their cross-check (Saad, 10 Dec 2026 09:10 PKT).
-   Saad sends it in the Claude app chat; the run saves it as dmw/audit/data/<market date>/dmw-data-bloomberg.xlsx
+   Saad sends it in the Claude app chat; the run saves it as dmw/extracts/<market date>/dmw-data-bloomberg.xlsx
    (Saad, 10 Dec 2026 9:13 PM PKT). dmw/readers/bloomberg_excel.py reads it. IF any label differs from the
    9 Dec 2026 layout: the reader stops and names the cell; nothing from that file is used.
 6. Global history CSVs (Global indices, Regional indices, Commodities, FX, US rates, KSA rates): each column takes
    only the source dmw/data/SOURCES.csv names for it, after the source's previous close equals the CSV's last
-   value. dmw/audit/append_global.py writes them (Saad, 10 Dec 2026 9:13 PM PKT):
+   value. dmw/build/append_global.py writes them (Saad, 10 Dec 2026 9:13 PM PKT):
    - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
    - IF a filled cell differs from its source: that cell is kept as it is, the other cells are written, the run
      carries on and posts the difference in the project chat (Saad, 10 Dec 2026 11:25 PM PKT).
@@ -248,7 +248,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ### A2c. Chart designs (9 Dec 2026, redesigned to the deck theme with Saad)
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
 Deck colors: navy #002060, text #241F20, rules #D9D9D9, light blue #BDD6EE, grey labels #7F7F7F,
-green #00B050, red #FF0000. No chart borders. Script: dmw/audit/charts.py.
+green #00B050, red #FF0000. No chart borders. Script: dmw/build/charts.py.
 1. TASI Performance (slide 1, left):
    - TASI close: navy line, left axis "#,##0", from the nearest 1,000 below the low to the nearest
      1,000 above the high, a label every 1,000. Navy tag with the last close at the line's end.
@@ -481,7 +481,7 @@ Cut: the run does not do this.
      by the shared formatter dmw/lib/fmt.py (half away from zero, like Excel ROUND).
    - Never round an intermediate result. Never round a figure that was already printed rounded.
      Never type a calculated figure by hand: the code writes it into the deck.
-   - Before every publish, the tie-out check (dmw/audit/check_slots.py for the audit edition)
+   - Before every publish, the tie-out check (dmw/build/check_slots.py for the audit edition)
      recomputes every calculated slot and compares it with the deck. Any mismatch stops the
      publish. The check states what it covers and what it does not.
 7. Table rows (Saad, 9 Dec 2026, after an empty Event Calendar row was published): every table
