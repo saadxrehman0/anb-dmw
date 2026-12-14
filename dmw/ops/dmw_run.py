@@ -27,6 +27,7 @@ code, msg = run_day.check(dt.date.fromisoformat(ED), hol)
 if code == 3:
     print(msg); sys.exit(0)                                               # Fri, Sat or a holiday: no run
 M = run_day.market_date(dt.date.fromisoformat(ED), hol).isoformat()
+import edition as _edn; G = str(_edn.dates(ED, M)['glob'])   # global date: after M on a Sunday edition
 WORK = os.path.expanduser(f'~/dmw-work/{ED}'); OUT = f'{WORK}/out'
 for d in (OUT, f'{WORK}/decks', f'{WORK}/final'):
     os.makedirs(d, exist_ok=True)
@@ -295,7 +296,7 @@ SECTION_JOB = {
     'intl': lambda: 0,                                                            # Yahoo rows: run.sh --live in the build
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
-    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M),                  # SOFR from FRED; SAIBOR from the Excel
+    'rate': lambda: sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G),            # SOFR from FRED; SAIBOR from the Excel
     'xcal': lambda: claude('read_calendars', until=_until(15)),                    # one read fills both calendars
     'ecal': lambda: claude('read_calendars', until=_until(15)),
     'enews': lambda: news(),                                                       # news step (sweep, write, rank); fills both news tiles
@@ -359,7 +360,7 @@ def main():
         if step == 'read':
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end)
-            sh('python3', 'dmw/readers/fred_pull.py', M)                 # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
+            sh('python3', 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
             build()
         elif step == 'decks':
             decks(start)
