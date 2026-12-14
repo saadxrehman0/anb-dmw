@@ -1,6 +1,7 @@
 # DMW architecture
 
-Updated 13 Dec 2026. Describes main at b351453, after PRs 41 to 52 (the 12 Dec audit fixes and Saad's calls on them).
+Updated 14 Dec 2026. Describes anb-dmw main at b128d30: the repo that joins anb-capital and dmw-run (new layout, run data saved
+to main). PR numbers up to 69 in this file and in the code are anb-capital's; that repo is the archive.
 The live version with drawn diagrams, which people can edit and comment on, is the Claude Doc
 "DMW architecture": https://claude.ai/artifact/8wfSqLSBWwveYHSEzSTYyd
 This file is a copy kept next to the code. When they differ, update this file from the Doc.
@@ -12,7 +13,8 @@ The whole run is on Saad's Mac. launchd starts dmw/ops/dmw_run.py at 7:15 PKT on
 `claude -p` call (prompts in dmw/ops/prompts) that reads pages with Claude in Chrome on the Mac and saves extracts;
 scripts then append the CSVs, build EN and AR, run the tie-out, fill the decks, add news and results, add Saad's
 Technicals, make the PDFs and the sales email Word file, and copy everything to the Mac Desktop. Finals are pushed
-to branch dmw-runs (runs/<edition>/). The office PC only copies the finals to its Desktop (pull_finals.ps1, 10:15 to
+to branch dmw-runs (runs/<edition>/); the run's own data (market CSV rows, company list, the day's reads, news files,
+archive) then goes to main as one "Run data <edition>" commit (save_data in dmw_run.py). The office PC only copies the finals to its Desktop (pull_finals.ps1, 10:15 to
 10:50) and is the backup for PowerPoint. Saad's files (Bloomberg Excel, Technicals, changes) reach the run through
 the project chat: dmw/ops/inbox_push.py saves them to dmw-runs runs/<edition>/inbox/, and the Mac picks them up
 every minute.
@@ -22,7 +24,8 @@ Argaam included, are read at 7:15 (no 9 PM job). Zawya article times are read as
 is written every 5 minutes and the run restarts itself once after a crash; dmw/ops/watchdog.py (launchd, every 5
 minutes) restarts a stalled run once, then sends one ALERT. News has one path: items.csv, rank.py, insert_news.py.
 
-Still not built: HKEX, SSE and NYSE holiday lists (B-13; JPX is in), Arabic twin rewrite when Saad edits only
+Still not built: the Key Constituents read (the fast Tadawul read does not pull that table, so update_companies.py
+raises an ALERT and new listings and renames are missed), any scripted fallback reader (TREE R3.6), HKEX, SSE and NYSE holiday lists (B-13; JPX is in), Arabic twin rewrite when Saad edits only
 English (K2, an ALERT for now). Health check: 30 problems, 27 fixed, 3 partly (U1, U2, F4).
 
 ## Daily flow
@@ -103,16 +106,18 @@ A results day is one where any check found a result by 10:15.
 | dmw/coverage | anb_coverage.csv | Saad | Results order | I4 |
 | dmw/extracts/(date) | Source extracts per market date | Stages via save_extract.py | append*, build.py, archive.py | E1, L, A2 |
 | dmw/build | run.sh, append.py, append_global.py, archive.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py | Claude | run.sh, dmw_run.py | A2c, B4.6, E, L |
-| dmw/lib | fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
-| dmw/readers | bloomberg_excel.py, yahoo_pull.py, save_extract.py | Claude | Stages, append_global.py | A2, R3.5 |
+| dmw/lib | fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py, perf.py, bbg_sheet.py, results_rules.py, names.py (file names) | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
+| dmw/readers | bloomberg_excel.py, yahoo_pull.py, fred_pull.py (SOFR), save_extract.py, tadawul_js/ + tadawul_save.py (fast Tadawul read) | Claude | Stages, append_global.py | A2, R3.5 |
 | dmw/news | sweep.py, writers.py + WRITERS.md, rank.py, results.py, insert_news.py; (edition)/ items, picks, results | Stages and scripts | decks(), email_mb.py | B, C, D, H3, I, J |
-| dmw/output | finish_decks_mac.py (Mac), finish_decks.py (PC backup), insert_results.py, email_mb.py, desktop_copies.py | Claude | dmw_run.py | H3, I, K |
-| dmw/ops | dmw_run.py, timeline.py, run_day.py, prompts/, mac/ (launchd), pc/ (pull_finals), inbox_push.py, preflight.py, runbooks | Claude | launchd, Task Scheduler | A1, A2b, R2, R3 |
-| dmw/templates | EN artifact template, v2 PPTX templates, email template and samples | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
+| dmw/output | finish_decks_mac.py (Mac), finish_decks.py (PC backup), insert_results.py, email_mb.py, desktop_copies.py, keep_edits.py | Claude | dmw_run.py | H3, I, K |
+| dmw/ops | dmw_run.py (run, push to dmw-runs, save_data to main), timeline.py, run_day.py, sections.py, watchdog.py, prompts/, mac/ (launchd), pc/ (pull_finals), inbox_push.py, whatsapp_files.py, preflight.py, runbooks | Claude | launchd, Task Scheduler | A1, A2b, R2, R3 |
+| dmw/dashboard | server.py, build_dashboard.py, panel.html/css/js: the section buttons page (127.0.0.1:8765) | Claude | Saad, in Chrome | A2b |
+| dmw/templates | EN artifact template, v2 PPTX templates, Results templates, email template | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
 | dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
-| dmw/archive | archive.csv per day, past_items.py, write_edition.py, editions/ | archive.py, push step | Repeat test | B5 |
+| dmw/archive | past_items.py, write_edition.py, editions/, sweeps.csv (the per-day archive.csv is in dmw/extracts/(date)) | write_edition.py, sweep.py | Repeat test | B5 |
 | dmw/fonts | anb Apercu TTFs | One-off | Mac and PC installs | H |
-| dmw/tests | run_fictional.sh (whole-run test), fake_claude.py, results_fictional.py | Claude | Before merges | None |
+| dmw/tests | run_all.sh (everything, one result), run_fictional.sh (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py | Claude | CI on every pull request | None |
+| dmw/docs | 2026-12-12-code-audit.md | Archive | Nothing in the run | None |
 | legacy/dmw-run | The first build (dmw-run repo), kept for reference | Archive | Nothing in the run | None |
 
 ## TREE map
@@ -124,7 +129,7 @@ A results day is one where any check found a result by 10:15.
 | A2, A2c. Data and charts | Source per row, chart designs | append*, bloomberg_excel.py, yahoo_pull.py, charts.py | Built |
 | B. Collecting news | Window, sources, duplicates, number sources, repeats | sweep.py, prompts, fmt.py, past_items.py; Zawya times as UTC | Built |
 | C. Triage | Out list, exceptions, sections | prompts news.md, writers.py check | Built (Claude judges) |
-| D. Ranking | Economic by topic, Corporate by value vs market cap | rank.py | Built |
+| D. Ranking | Economic by topic; Corporate: coverage-list companies first, then largest SAR value (no market cap) | rank.py | Built |
 | E. TASI bullet | Sources, companies and sector, wording bands | build.py, tasi_bullet.py, check_slots.py | Built |
 | F. Global bullet | Coverage, Reuters lede, figures, order, holidays | global_bullet.py, prompts asia.md; holidays.csv (JPX) | Built, HKEX/SSE/NYSE lists missing |
 | G. The pick | No pick card, Saad edits in review | None needed | Rule only |
@@ -154,7 +159,7 @@ The 30 problems found on 10 Dec against main b074f3e. Status on main b351453, af
 | K1, K2, K5, K8 | Fixed (K2 Arabic rewrite still an ALERT only) | |
 | K3 | Fixed | PR 49 |
 | K4 | Fixed | PR 45 |
-| K6 | Closed by rule change (no Chrome-script fallback) | |
+| K6 | Rule changed again 14 Dec: a scripted reader may be the fallback after the R3.3 tries (TREE R3.6); none is built yet | |
 | K7 | Fixed | PR 42 |
 | U1 | Partly: P/E and DY source, consensus layout, name width. Zawya time (UTC) and Reuters copies (removed) fixed | PR 52 |
 | U2 | Partly: HKEX, SSE, NYSE holiday lists. Effort pin, heartbeat, watchdog, 7:15 calendars, Saad's-edit merge, edition archive, JPX holidays fixed | PRs 45, 47, 50, 52 |
