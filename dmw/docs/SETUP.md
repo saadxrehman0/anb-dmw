@@ -69,7 +69,13 @@ In the commands below, `python3` is the Mac spelling. On Windows type `python` i
    python3 dmw/ops/preflight.py run
    ```
 
-   The two "schedule" lines fail until step 9: that is expected at this point.
+   The two "schedule" lines fail until step 9: that is expected at this point. Then once, with `--build`:
+   it rebuilds a known edition and finishes one deck in PowerPoint (about 2 minutes). The first time, the
+   system asks for permissions (Mac: Automation for PowerPoint, access to the Desktop). Allow them.
+
+   ```bash
+   python3 dmw/ops/preflight.py run --build
+   ```
 
 7. **Catch up missed market days** (TREE A1b), watched. Needed whenever the last run was more than one
    market day ago, and always on a new machine:
@@ -84,17 +90,11 @@ In the commands below, `python3` is the Mac spelling. On Windows type `python` i
 8. **Trial edition, watched,** at a time when nothing has to be sent:
 
    ```bash
-   python3 dmw/ops/preflight.py run --build
-   ```
-
-   ```bash
    python3 dmw/ops/dmw_run.py --no-wait
    ```
 
-   The first command rebuilds a known edition and finishes one deck in PowerPoint. The second makes today's
-   edition without waiting for the clock. The first time, the system asks for permissions (Mac: Automation
-   for PowerPoint, access to the Desktop; Windows: nothing as a rule). Allow them. Compare the Desktop decks
-   with the team's final for the same day.
+   This makes today's edition without waiting for the clock. Compare the Desktop decks with the team's
+   final for the same day.
 
 9. **Schedule it** (only after a good trial, and only on the one run machine):
 
@@ -130,4 +130,4 @@ machines with `install run`.
 - Tested on a real Mac on 10 Dec 2026: the PowerPoint finish (`finish_decks_mac.py`).
 - **Not yet tested on a real laptop:** the Windows PowerPoint finish in its 14 Dec form
   (`finish_decks_windows.py`), the Windows scheduled task, Claude in Chrome driven from Windows, and the new
-  Mac installer. Step 8 is where each of these shows up; do not skip it.
+  Mac installer. Steps 6 (`--build`) and 8 are where each of these shows up; do not skip them.

@@ -9,7 +9,7 @@ After a time-zone or daylight-saving change, run install again (status and prefl
 Uses the folder this file is in as the repo and the Python that runs this command for the jobs.
 Mac: the laptop must be awake at the start time: the installer prints one sudo line (pmset) that wakes it.
 Windows: the task wakes the laptop; it runs only while you are signed in (PowerPoint and Chrome need your session)."""
-import json, os, subprocess, sys
+import json, os, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
@@ -66,7 +66,15 @@ def install_mac(job, when):
     sh('launchctl', 'bootout', f'gui/{uid}', p)
     with open(p, 'w', encoding='utf-8') as f:
         f.write(plist(job, when))
-    rc, out = sh('launchctl', 'bootstrap', f'gui/{uid}', p)
+    for _ in range(20):                                           # bootout returns before the old job is really gone
+        if sh('launchctl', 'print', f'gui/{uid}/{LABEL(job)}')[0] != 0:
+            break
+        time.sleep(0.5)
+    for _ in range(3):
+        rc, out = sh('launchctl', 'bootstrap', f'gui/{uid}', p)
+        if rc == 0:
+            break
+        time.sleep(2)
     return rc == 0, out
 
 
@@ -81,7 +89,7 @@ def install_win(job, when):
         trig = f"New-ScheduledTaskTrigger -Weekly -DaysOfWeek {','.join(DAYS[d] for d in days)} -At {q(f'{h:02d}:{m:02d}')}"
     ps = (f"$a = New-ScheduledTaskAction -Execute {q(exe)} -Argument {q(chr(34) + START + chr(34) + ' ' + job)} -WorkingDirectory {q(REPO)}; "
           f"$t = {trig}; "
-          "$s = New-ScheduledTaskSettingsSet -WakeToRun -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
+          "$s = New-ScheduledTaskSettingsSet " + ("" if job == "watchdog" else "-WakeToRun ") + "-StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
           "-MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 6); "
           f"Register-ScheduledTask -TaskName {q(NAMES[job])} -Action $a -Trigger $t -Settings $s -Force | Out-Null")
     rc, out = sh('powershell', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', ps)

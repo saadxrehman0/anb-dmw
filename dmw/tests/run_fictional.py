@@ -53,7 +53,7 @@ if SCEN == 'sitedown':
 if SCEN == 'inbox':
     FS = 'noresults'
 home = f'{T}/home'
-env = dict(os.environ, HOME=home, USERPROFILE=home, DMW_HOME=home, DMW_NO_NOTIFY='1', FAKE_SCEN=FS, FAKE_FAIL=FF, DMW_NOW=f'{ED} 10:30',
+env = dict(os.environ, HOME=home, USERPROFILE=home, DMW_HOME=home, DMW_NO_NOTIFY='1', DMW_NO_POWERPOINT='1', FAKE_SCEN=FS, FAKE_FAIL=FF, DMW_NOW=f'{ED} 10:30',
            PYTHONUTF8='1', PYTHONIOENCODING='utf-8', DMW_CLAUDE=json.dumps([sys.executable, f'{SRC}/dmw/tests/fake_claude.py']))
 with open(f'{T}/run.out', 'w', encoding='utf-8') as out:
     rc = subprocess.run([sys.executable, 'dmw/ops/dmw_run.py', '--edition', ED, '--no-wait'], cwd=R, env=env, stdout=out, stderr=subprocess.STDOUT).returncode

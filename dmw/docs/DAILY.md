@@ -33,7 +33,7 @@ copy carries slides 4 and 5. Edits made to a Desktop deck are kept when the run 
 - Work folder: `~/dmw-work/<edition>/` (`log.txt`, `out/`, `decks/`, `final/`).
 - Every problem is a line starting `ALERT` in `log.txt`, and a desktop notification. A cell the run could
   not fill shows **TK** in the deck: it is never guessed.
-- Scheduler output: `~/dmw-work/run.log`, `watchdog.log`.
+- Scheduler output: `~/dmw-work/run.log`, `watchdog.log`, `pull.log`; on a Mac also `~/dmw-work/launchd-<job>.log` (where a failed start lands).
 
 ## When something goes wrong
 
@@ -65,4 +65,4 @@ runs every step back to back, without waiting for the clock (trials only).
 python3 dmw/tests/run_all.py --quick
 ```
 
-checks the code on this laptop with made-up data (about 2 minutes; drop `--quick` for the full 12-minute set).
+checks the code on this laptop with made-up data, without touching PowerPoint (about 2 minutes; drop `--quick` for the full 12-minute set).

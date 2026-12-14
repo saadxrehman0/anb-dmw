@@ -113,7 +113,7 @@ if role == 'run':
                             ('Arial Nova Cond', 'arialnovacond', 'it ships with Office / the Windows "Pan-European Supplemental Fonts" feature; on a Mac PowerPoint downloads it as a cloud font, or copy ArialNova-Cond*.ttf')):
         check(f'font {font} installed (deck text, PDFs)', key in fl, f'install into {where}: {src_}')
     if MAC:
-        check('PowerPoint for Mac installed (slides 4-5, PDFs)', os.path.isdir('/Applications/Microsoft PowerPoint.app'), 'install Microsoft PowerPoint for Mac')
+        check('PowerPoint for Mac installed (slides 4-5, PDFs)', any(os.path.isdir(os.path.join(d, 'Microsoft PowerPoint.app')) for d in ('/Applications', os.path.expanduser('~/Applications'))), 'install Microsoft PowerPoint for Mac')
     elif WIN:
         try:
             import win32com.client
@@ -142,13 +142,18 @@ if MAC or WIN:
                   f'one machine makes the edition, another may pull: "{PY}" dmw/ops/schedule.py remove, then install {role}')
 
 if '--build' in sys.argv and role == 'run':
-    out_dir = tempfile.mkdtemp(prefix='dmw-preflight-').replace('\\', '/')
-    rc, out = run([PY, 'dmw/build/run.py', '2026-12-10', '2026-12-09', out_dir], timeout=600)
-    check('10 Dec audit edition rebuilds, tie-out 0 mismatch', rc == 0 and '0 mismatch' in out, '\n      '.join(out.splitlines()[-6:]))
-    run(['git', 'checkout', '--', 'dmw/extracts', 'dmw/data'])
-    rc, out = run([PY, 'dmw/build/pptx_fill.py', f'{out_dir}/index.html', f'{out_dir}/charts', f'{out_dir}/en.pptx'], timeout=600)
-    check('EN deck written from the page', rc == 0 and '0 TK' in out, '\n      '.join(out.splitlines()[-4:]))
-    rc, out = run([PY, 'dmw/output/finish_decks.py', f'{out_dir}/en.pptx', '-', f'{out_dir}/final'], timeout=600)
-    check('PowerPoint finishes the deck and writes the PDF', rc == 0 and glob.glob(f'{out_dir}/final/*.pdf'), '\n      '.join(out.splitlines()[-4:]))
+    rc, d = run(['git', 'status', '--porcelain', '--', 'dmw/extracts', 'dmw/data'])
+    if d.strip():                                                   # never throw away rows a run or a catch-up has not saved yet
+        check('--build skipped: dmw/data or dmw/extracts holds run data not yet saved to main', False,
+              'run --build before the catch-up, or after the run has saved its data (git status shows nothing)')
+    else:
+        out_dir = tempfile.mkdtemp(prefix='dmw-preflight-').replace('\\', '/')
+        rc, out = run([PY, 'dmw/build/run.py', '2026-12-10', '2026-12-09', out_dir], timeout=600)
+        check('10 Dec audit edition rebuilds, tie-out 0 mismatch', rc == 0 and '0 mismatch' in out, '\n      '.join(out.splitlines()[-6:]))
+        run(['git', 'checkout', '--', 'dmw/extracts', 'dmw/data'])          # safe: both were clean before the build (checked above)
+        rc, out = run([PY, 'dmw/build/pptx_fill.py', f'{out_dir}/index.html', f'{out_dir}/charts', f'{out_dir}/en.pptx'], timeout=600)
+        check('EN deck written from the page', rc == 0 and '0 TK' in out, '\n      '.join(out.splitlines()[-4:]))
+        rc, out = run([PY, 'dmw/output/finish_decks.py', f'{out_dir}/en.pptx', '-', f'{out_dir}/final'], timeout=600)
+        check('PowerPoint finishes the deck and writes the PDF', rc == 0 and glob.glob(f'{out_dir}/final/*.pdf'), '\n      '.join(out.splitlines()[-4:]))
 print(f"\n{sum(R)} of {len(R)} checks pass" + ('' if all(R) else ' -- fix the FAIL lines before the run'))
 sys.exit(0 if all(R) else 1)

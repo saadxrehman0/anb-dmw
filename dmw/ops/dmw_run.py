@@ -5,7 +5,7 @@ Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only S
   --no-wait runs the steps back to back (tests); --dry prints what would run.
   --section KEY runs one dashboard button's job (dmw/ops/sections.py) and writes the decks, then stops.
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
-import argparse, datetime as dt, glob, json, os, platform, shutil, subprocess, sys, time
+import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
@@ -49,6 +49,7 @@ def alert(s):
 
 
 STEP = {'now': 'read'}
+BEAT = {'on': True}
 
 
 def heartbeat():
@@ -56,7 +57,7 @@ def heartbeat():
     dmw/ops/watchdog.py (the scheduler, every 5 minutes) restarts a run whose heartbeat stopped, once."""
     import threading
     def beat():
-        while True:
+        while BEAT['on']:
             json.dump({'pid': os.getpid(), 'step': STEP['now'], 'time': now().isoformat()},
                       open(f'{WORK}/heartbeat.json', 'w', encoding='utf-8'))
             time.sleep(300)
@@ -292,7 +293,7 @@ def push():
         log('(dry) push finals to dmw-runs'); return 0
     tmp = f'{WORK}/dmw-runs'
     # One run machine at a time (TREE A2b, any team laptop): if another machine already pushed this edition, stop here.
-    me = platform.node() or 'unknown'
+    me = machine.host()
     subprocess.run(['git', 'fetch', '-q', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True)
     r = subprocess.run(['git', 'show', f'origin/dmw-runs:runs/{ED}/host.txt'], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
     other = r.stdout.strip() if r.returncode == 0 else ''
@@ -479,5 +480,6 @@ except Exception as e:  # noqa: BLE001
     open(f'{WORK}/restarted', 'w', encoding='utf-8').write(now().isoformat())
     again = [PY, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']]
     if machine.IS_WIN:                                  # os.execv on Windows starts a child and does not quote the path
+        BEAT['on'] = False                              # the restarted run writes the heartbeat from here on
         sys.exit(subprocess.run(again, cwd=REPO, env=machine.env()).returncode)
     os.execv(PY, again)

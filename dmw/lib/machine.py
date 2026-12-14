@@ -23,7 +23,8 @@ PKT = dt.timezone(dt.timedelta(hours=5))
 
 
 def env(**extra):
-    return dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8', **extra)
+    # git must never stop to ask for a password: nobody is at the keyboard
+    return dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8', GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never', **extra)
 
 
 def utf8_console():
@@ -59,7 +60,7 @@ def keep_awake():
             subprocess.Popen(['caffeinate', '-dimsu', '-w', str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         elif IS_WIN:
             import ctypes
-            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001 | 0x00000040)   # continuous, system, away mode
+            ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
     except Exception:  # noqa: BLE001
         pass
 
@@ -73,11 +74,16 @@ def pid_alive(pid):
         return False
     if IS_WIN:
         import ctypes
+        from ctypes import wintypes
         k = ctypes.windll.kernel32
+        k.OpenProcess.restype = wintypes.HANDLE
+        k.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+        k.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
+        k.CloseHandle.argtypes = (wintypes.HANDLE,)
         h = k.OpenProcess(0x1000, False, pid)                      # PROCESS_QUERY_LIMITED_INFORMATION
         if not h:
             return False
-        code = ctypes.c_ulong()
+        code = wintypes.DWORD()
         ok = k.GetExitCodeProcess(h, ctypes.byref(code)); k.CloseHandle(h)
         return bool(ok) and code.value == 259                      # STILL_ACTIVE
     try:
@@ -118,7 +124,8 @@ def desktop():
             fid = uuid.UUID('{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}').bytes_le      # FOLDERID_Desktop
             p = ctypes.c_wchar_p()
             if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.c_char_p(fid), 0, None, ctypes.byref(p)) == 0 and p.value:
-                path = p.value; ctypes.windll.ole32.CoTaskMemFree(p)
+                path = p.value
+                ctypes.windll.ole32.CoTaskMemFree.argtypes = (ctypes.c_void_p,); ctypes.windll.ole32.CoTaskMemFree(p)
                 if os.path.isdir(path):
                     return path
         except Exception:  # noqa: BLE001
@@ -139,6 +146,17 @@ def claude_cmd():
     if not exe:
         return None, False
     return [exe], IS_WIN and not exe.lower().endswith('.exe')
+
+
+def host():
+    """A name for this machine that does not change with the network (a Mac's node name does)."""
+    name = ''
+    if IS_MAC:
+        try:
+            name = subprocess.run(['scutil', '--get', 'LocalHostName'], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=10).stdout.strip()
+        except Exception:  # noqa: BLE001
+            pass
+    return name or platform.node() or 'unknown'
 
 
 def browser_label():
