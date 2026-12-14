@@ -10,14 +10,29 @@ the finals to branch dmw-runs. The office PC only pulls the finals to its Deskto
 | Need | How on the Mac |
 | --- | --- |
 | Python 3.10+ | python.org installer; use `python3` |
-| Packages | `python3 -m pip install --user openpyxl python-pptx python-docx lxml matplotlib yfinance` |
+| Packages | `python3 -m pip install --user -r requirements.txt` |
 | Certificates | python.org Python: run `/Applications/Python 3.15/Install Certificates.command` once (else HTTPS fails) |
 | git + push rights | `xcode-select --install`; sign git in to GitHub (gh auth login or a token) |
 | Clone and 7:15 job | `zsh dmw/ops/mac/install.sh` (clones to `~/anb-dmw`, installs the launchd job), then the printed `sudo pmset` line once |
 | Claude Code CLI | installed and `/login` done (expired logins stopped the 9 Dec run) |
 | Claude in Chrome | Chrome open with the extension connected as "Browser 1 (macOS)" |
 | PowerPoint for Mac | installed; allow Automation for the terminal the first time macOS asks |
-| Fonts | `dmw/fonts/` installed (Segoe UI, Arial Nova Cond, anb Apercu) |
+| Fonts | Segoe UI, Arial Nova Cond and anb Apercu in `~/Library/Fonts`. The repo's `dmw/fonts/` has the two anb Apercu files only; the other two come from the fonts folder on Saad's Google Drive |
+
+## Moving from anb-capital to anb-dmw (once, on a day with no run or after the send)
+1. Save the old clone's state first (it holds every day's data since 10 Dec):
+   `cd ~/anb-capital && git checkout -b mac-state && git add -A && git commit -m "Mac run state" && git push origin mac-state && git symbolic-ref HEAD refs/heads/main && git reset -q`
+2. Clone the new repo: `git clone https://github.com/saadxrehman0/anb-dmw ~/anb-dmw`
+3. Copy the run's data across. The reads moved from `dmw/audit/data/` to `dmw/extracts/`:
+   `cp -Rn ~/anb-capital/dmw/audit/data/ ~/anb-dmw/dmw/extracts/`
+   `cp -R ~/anb-capital/dmw/data/market/ ~/anb-dmw/dmw/data/market/`
+   `cp ~/anb-capital/dmw/data/companies*.csv ~/anb-dmw/dmw/data/`
+   `cp -Rn ~/anb-capital/dmw/news/ ~/anb-dmw/dmw/news/` and `cp -Rn ~/anb-capital/dmw/archive/ ~/anb-dmw/dmw/archive/`
+4. `cd ~/anb-dmw && zsh dmw/ops/mac/install.sh` (the launchd job now points at `~/anb-dmw`), then
+   `python3 dmw/ops/preflight.py mac`. "No uncommitted changes" will fail once because of step 3: the first run's
+   "Run data" commit clears it, or commit and push those files by hand.
+5. Office PC: clone `anb-dmw` as RUNBOOK-windows.md says and run `install.ps1` again.
+6. Keep `~/anb-capital` until the first run from `~/anb-dmw` has sent.
 
 ## Every morning (or after any setup change)
 ```
