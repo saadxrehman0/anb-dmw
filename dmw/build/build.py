@@ -43,8 +43,9 @@ open(f'{OUT}/empty.html', 'w').write(empty)
 def series(name):
     return {dt.date.fromisoformat(r['Date']): r for r in csv.DictReader(open(f'dmw/data/market/{name}.csv', encoding='utf-8')) if r['Close']}
 T, N = series('TASI'), series('Nomu')
-dd = json.load(open(A + 'detailed-daily-extract.json'))
-def alert(s): print('ALERT ' + s)                    # the run posts ALERT lines in the project chat (A2b)
+def alert(s): print('ALERT ' + s)
+_NOT_READ = {'date': 'not read', 'summary': [], 'gainers': [], 'losers': [], 'val': [], 'vol': []}   # K6: page not read = TK, never a crash
+dd = json.load(open(A + 'detailed-daily-extract.json')) if os.path.exists(A + 'detailed-daily-extract.json') else _NOT_READ                    # the run posts ALERT lines in the project chat (A2b)
 # A problem gives TK + an ALERT, never a crash, so the decks still go out on time (audit B-07, 13 Dec 2026; TREE B4.4,
 # E1, K1.3). E1 market date check (audit B-16): the English Detailed Daily must carry the market date.
 DD_OK = dd.get('date') == M.strftime('%Y/%m/%d')
@@ -68,7 +69,9 @@ if not NOMU_OK: alert(f'Nomu CSV has no row for {M}: Nomu figures TK')
 # previous close from the previous session's Detailed Daily report. Must tie to Tadawul's printed 2 dp, else TK + message
 # Saad (B4.4).
 P = max(d for d in T if d < M)
-PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(f'dmw/extracts/{P}/detailed-daily-close-extract.csv'))}
+_pf = f'dmw/extracts/{P}/detailed-daily-close-extract.csv'
+if not os.path.exists(_pf): alert(f'no saved Detailed Daily closes for {P} (previous session): company % changes TK')
+PREV = {r['Code']: float(r['Close']) for r in csv.DictReader(open(_pf))} if os.path.exists(_pf) else {}
 _said = set()
 def full_chg(row):
     v = _full_chg(row)
@@ -82,7 +85,8 @@ def _full_chg(row):
     if abs(round(v, 2) - f(row[3])) >= 0.0051:
         _why[row[0]] = f'{row[1]}: computed {v:.4f}% does not tie to Tadawul {row[3]}, % TK (B4.4)'; return None
     return v
-SEC = json.load(open(A + 'indices-performance-extract.json'))
+SEC = json.load(open(A + 'indices-performance-extract.json')) if os.path.exists(A + 'indices-performance-extract.json') else {}
+if not SEC: alert('Indices Performance not read: sector figures TK')
 
 # ---------- slide 1: cards + Index Performance (B4.4; dmw/lib/perf.py) ----------
 # The build's own code (dmw/lib/perf.py), not check_slots.py's, so the tie-out recomputes independently (audit B-15).

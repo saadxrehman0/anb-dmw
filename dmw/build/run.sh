@@ -12,7 +12,7 @@
 set -euo pipefail
 ED=${1:?edition date}; M=${2:?market date}; OUT=${3:?out dir}; LIVE=${4:-}; mkdir -p "$OUT/charts"
 G=$(python3 -c "import sys; sys.path.insert(0, 'dmw/lib'); import edition; print(edition.dates('$ED', '$M')['glob'])")
-D=dmw/extracts/$M
+D=dmw/extracts/$M; mkdir -p "$D"
 echo "1/6 append market date rows (never overwrites)"; python3 dmw/build/append.py $M
 if [ "$LIVE" = "--live" ]; then echo "1a yfinance pull, global date $G"; python3 dmw/readers/yahoo_pull.py $G --out $D/yahoo-extract.json \
   || echo "ALERT yfinance pull failed, Yahoo rows skipped (TREE R3.3): rows stay as the CSV has them"

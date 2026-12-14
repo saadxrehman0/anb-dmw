@@ -2,11 +2,11 @@
 # Fictional whole-run test (Saad, 11 Dec 2026: "all that needs to be tested, test using fictional scenario and data").
 # Runs dmw/ops/dmw_run.py start to finish with a stand-in for `claude` (dmw/tests/fake_claude.py) in a throwaway clone
 # whose origin is a local bare repo, with HOME in the test folder: nothing reaches GitHub, the real Desktop or ~/dmw-work.
-# Usage: bash dmw/tests/run_fictional.sh <scenario> [test dir]
+# Usage: bash dmw/tests/run_fictional.sh <scenario> [test dir] [edition date, default 2026-12-13]
 #   scenario: noresults | results (result found 10:00-10:15) | morning (result in the 8:30 check) | sitedown | inbox
 set -uo pipefail
 SCEN=${1:?scenario}; T=${2:-/tmp/dmw-e2e}/$SCEN; SRC=$(git rev-parse --show-toplevel)
-ED=2026-12-13; M=2026-12-10
+ED=${3:-2026-12-13}
 rm -rf "$T"; mkdir -p "$T/bin" "$T/home/Desktop"
 git -C "$SRC" stash create >/dev/null 2>&1
 git clone -q --bare "$SRC" "$T/origin.git"
