@@ -167,7 +167,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
    read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
    One exception (Saad, 13 Dec 2026): the Yahoo rows in SOURCES.csv are pulled by yfinance in
-   run.sh --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
+   run.py --live (A2.6), with no page read; their previous-close check (A2.6) still applies.
 6. Scripted fallback (Saad, 14 Dec 2026). IF a source is still failing after the 3 tries in R3.3
    and a scripted reader exists for it: the run may read that source once with the script before
    skipping it. The read is saved with dmw/readers/save_extract.py like any other, its source
@@ -263,7 +263,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    - A new date adds a row. An existing date gets only its empty cells filled; a filled cell is never changed.
    - IF a filled cell differs from its source: that cell is kept as it is, the other cells are written, the run
      carries on and posts the difference in the project chat (Saad, 10 Dec 2026 11:25 PM PKT).
-   - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.sh --live); the cloud
+   - yfinance (dmw/readers/yahoo_pull.py) runs only on the Mac or the office PC (run.py --live); the cloud
      cannot reach Yahoo.
 5. Slide 1 date line: the edition date written "Thursday, December 10, 2026" (weekday, month
    day, year). History DB printed dates, 100 of 100.

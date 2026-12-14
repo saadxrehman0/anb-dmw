@@ -43,7 +43,7 @@ pip3 install -r requirements-dev.txt
 ```
 
 ```bash
-bash dmw/tests/run_all.sh
+python3 dmw/tests/run_all.py
 ```
 
 This runs the whole edition five times with made-up data and a stand-in for Claude (about

@@ -2,7 +2,7 @@
 A failed check, a report dated another day (E1 market date check) or a date already holding different values
 skips that one row and prints an ALERT line for the chat; the other rows are still written and the build shows
 TK where the row is missing (audit B-07, B-16, 13 Dec 2026; TREE E1, K1.3; Saad's 10 Dec 11:25 PM card). Usage: python dmw/build/append.py <market date YYYY-MM-DD>
-Sources (saved in dmw/extracts/<market date>/, read in Claude in Chrome on the Mac (TREE R3), one page at a time):
+Sources (saved in dmw/extracts/<market date>/, read in Claude in Chrome on the run machine (TREE R3), one page at a time):
 TASI: Detailed Daily (Market Summary). Nomu: DetailedDailySme (Market Summary NomuC).
 Sectors: Indices Performance page, Key Parameters (Open, Day Range high - low, trades, volume, value).
 Checks: each Prev. Close = the CSV's previous session Close; each 31 Dec. Value = the CSV's last year-end Close;

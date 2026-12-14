@@ -1,9 +1,9 @@
 """Build the DMW control dashboard prototype (one HTML page) from an edition build.
 
 Usage: python3 dmw/dashboard/build_dashboard.py <built index.html> <final EN pptx> <final AR pptx> <out.html> [t-side (Saad's pick, 13 Dec)|t-light|t-dark]
-  <built index.html>  output of dmw/build/run.sh (EN + AR pages, slot map, EDITION values)
+  <built index.html>  output of dmw/build/run.py (EN + AR pages, slot map, EDITION values)
   <final EN/AR pptx>  the edition's final decks; only the news bullets are read from them
-                      (s1.news rows 2, 6, 10 and s2.flow row 2), since run.sh builds no news
+                      (s1.news rows 2, 6, 10 and s2.flow row 2), since run.py builds no news
 The page opens empty; each section button copies its own slots from the saved edition values.
 Prototype only: no live fetches (Saad, 13 Dec 2026)."""
 import json, sys, pathlib
@@ -34,7 +34,7 @@ def swap(h, old, new):
 
 
 def main(src, en, ar, out, theme='t-side', live=None):
-    """live: {'edition', 'mkt', 'glob'} when dmw/dashboard/server.py serves the page on the Mac (buttons run the real jobs)."""
+    """live: {'edition', 'mkt', 'glob'} when dmw/dashboard/server.py serves the page on the run machine (buttons run the real jobs)."""
     h = pathlib.Path(src).read_text(encoding='utf-8')
     nw = {**news(en, ''), **news(ar, 'ar.')}
     t0, t1 = h.index('<title>'), h.index('</head>')

@@ -45,7 +45,7 @@ flowchart TD
   D3["History DB<br/>finals 15 Jul to 10 Dec; settles wording"]
   D4["Archive<br/>archive.py per day; past_items.py for repeats, editions/"]
   N["News<br/>sweep.py, items.csv written by Claude (WRITERS.md, writers.py check), rank.py, results.py"]
-  B["Build EN and AR, slides 1 to 3<br/>run.sh: build.py, build_ar.py, charts.py, lib/fmt.py"]
+  B["Build EN and AR, slides 1 to 3<br/>run.py: build.py, build_ar.py, charts.py, lib/fmt.py"]
   C["check_slots.py tie-out<br/>artifact slots, decks and results"]
   O2["Decks<br/>pptx_fill.py, insert_news.py, insert_results.py, finish_decks_mac.py (Technicals, PDFs)"]
   O3["Sales email and Desktop<br/>email_mb.py, desktop_copies.py (Saad's edits kept)"]
@@ -81,7 +81,7 @@ flowchart LR
 
 | Step | No-results day | Results day | Code |
 | --- | --- | --- | --- |
-| Read all markets, fill slides 1 to 3 | 7:15 to 7:35 | same | stage read, run.sh |
+| Read all markets, fill slides 1 to 3 | 7:15 to 7:35 | same | stage read, run.py |
 | Decks to the Desktop | 7:45, 8:30 | same | decks(): pptx_fill, insert_news, desktop_copies |
 | News checks | 8:00, 9:00 | same | stage news, rank.py |
 | Asia sentence | 9:30 | same | stage asia |
@@ -105,7 +105,7 @@ A results day is one where any check found a result by 10:15.
 | dmw/data/companies*.csv | Company master and dated changes | update_companies.py | build.py, tasi_bullet.py, writers, results | E3, R1 |
 | dmw/coverage | anb_coverage.csv | Saad | Results order | I4 |
 | dmw/extracts/(date) | Source extracts per market date | Stages via save_extract.py | append*, build.py, archive.py | E1, L, A2 |
-| dmw/build | run.sh, append.py, append_global.py, archive.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py | Claude | run.sh, dmw_run.py | A2c, B4.6, E, L |
+| dmw/build | run.py, append.py, append_global.py, archive.py, charts.py, build.py, build_ar.py, check_slots.py, pptx_fill.py | Claude | run.py, dmw_run.py | A2c, B4.6, E, L |
 | dmw/lib | fmt.py, edition.py, tasi_bullet.py, global_bullet.py, ar_calendar.py, text_fit.py, perf.py, bbg_sheet.py, results_rules.py, names.py (file names) | Claude | build, checks, writers | B4.6, A1, E3, F, H5 |
 | dmw/readers | bloomberg_excel.py, yahoo_pull.py, fred_pull.py (SOFR), save_extract.py, tadawul_js/ + tadawul_save.py (fast Tadawul read) | Claude | Stages, append_global.py | A2, R3.5 |
 | dmw/news | sweep.py, writers.py + WRITERS.md, rank.py, results.py, insert_news.py; (edition)/ items, picks, results | Stages and scripts | decks(), email_mb.py | B, C, D, H3, I, J |
@@ -116,7 +116,7 @@ A results day is one where any check found a result by 10:15.
 | dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
 | dmw/archive | past_items.py, write_edition.py, editions/, sweeps.csv (the per-day archive.csv is in dmw/extracts/(date)) | write_edition.py, sweep.py | Repeat test | B5 |
 | dmw/fonts | anb Apercu TTFs | One-off | Mac and PC installs | H |
-| dmw/tests | run_all.sh (everything, one result), run_fictional.sh (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py | Claude | CI on every pull request | None |
+| dmw/tests | run_all.py (everything, one result), run_fictional.py (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py | Claude | CI on every pull request | None |
 | dmw/docs | 2026-12-12-code-audit.md | Archive | Nothing in the run | None |
 | legacy/dmw-run | The first build (dmw-run repo), kept for reference | Archive | Nothing in the run | None |
 
@@ -211,7 +211,7 @@ The original 10 Dec findings follow, unchanged, for the record.
 | --- | --- | --- |
 | U1 | Files, A2b, I3, K3, Times, F4, A2.2, A2c.2, H5 | 11 OPEN lines: drop folder, input and output file names, Bloomberg sheet and columns, Zawya time zone, Reuters quote pages, P/E and DY source, and the name-width test. |
 | U2 | R2, A1, A2b, B1 to B3, B5, C, D, I, J, K2, K3, K5 | Not built: scheduler and 9:10 start, model pinning, heartbeat, news sweeps, triage, ranking, results, late news, Arabic twin check, Desktop copies and archive folders, PDFs, sales email, news Doc, Saad's-edit detection, messages to Saad, and the holiday lists (Tadawul and the exchanges in F4). |
-| U3 | A2, F4 | PR 19 (Yahoo reader fix) is pending. yahoo_pull.py is not called by run.sh. |
+| U3 | A2, F4 | PR 19 (Yahoo reader fix) is pending. yahoo_pull.py is not called by run.py. |
 
 ### Flow breaks: a step whose input nothing produces
 

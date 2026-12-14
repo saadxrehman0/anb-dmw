@@ -1,8 +1,8 @@
-"""Run watchdog (TREE A2b fixed action 4; Saad, 13 Dec 2026 call 19). launchd starts it every 5 minutes, 7:15 to 10:50 PKT
-on run days (dmw/ops/mac/com.anbcapital.dmw-watchdog.plist).
+"""Run watchdog (TREE A2b fixed action 4; Saad, 13 Dec 2026 call 19). The scheduler starts it every 5 minutes, 7:15 to 10:50 PKT
+on run days (dmw/ops/schedule.py install run).
 IF today's run wrote a heartbeat, has not logged "run done", its process is gone and the heartbeat is over 6 minutes old
 (a crash, or the Mac slept): restart it once from the step it was on (~/dmw-work/<edition>/restarted marks the one restart).
-IF it already restarted once: ALERT line in the run log (the run companion posts it in the project chat) and a Mac
+IF it already restarted once: ALERT line in the run log (the run companion posts it in the project chat) and a desktop
 notification; the run is not started again.
 Usage: python3 dmw/ops/watchdog.py [--edition YYYY-MM-DD]"""
 import datetime as dt, json, os, shutil, subprocess, sys

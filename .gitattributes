@@ -1,0 +1,2 @@
+# No line-ending conversion on any machine: CSVs and decks must be byte-for-byte the same on a Mac and on Windows.
+* -text

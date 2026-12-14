@@ -1,9 +1,9 @@
-"""The DMW control dashboard on Saad's Mac (Saad, 13 Dec 2026: buttons reach the Mac through a local page).
+"""The DMW control dashboard on the run machine (Saad, 13 Dec 2026: buttons reach the run machine through a local page).
 Each section button runs that section's job: python3 dmw/ops/dmw_run.py --edition <ED> --section <key>, which reads the
 section, rebuilds the page and writes the EN/AR decks and Desktop copies the same way the 7:45 and 8:30 deck steps do.
 The 7:15 run presses the same jobs in order; this page shows their state too. One job runs at a time.
 
-Usage (on the Mac, from the repo folder):  python3 dmw/dashboard/server.py [--edition YYYY-MM-DD] [--port 8765]
+Usage (on the run machine, from the repo folder):  python3 dmw/dashboard/server.py [--edition YYYY-MM-DD] [--port 8765]
 Then open http://127.0.0.1:8765 in Chrome. Stop with Ctrl+C. Listens on this computer only (127.0.0.1).
 Reads ~/dmw-work/<edition>/ (out/index.html, decks/, state/, log.txt). Needs no Claude app and no internet itself."""
 import argparse, datetime as dt, html, json, os, subprocess, sys, threading

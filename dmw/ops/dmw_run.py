@@ -1,5 +1,5 @@
-"""The DMW run on Saad's Mac, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
-Started by launchd at 7:15 PKT Sun-Thu (dmw/ops/mac/install.sh). Steps that need page reading or writing run
+"""The DMW run on the run machine, start to finish, on the fixed clock in dmw/ops/timeline.py (TREE A2b).
+Started by the machine's scheduler at 7:15 PKT Sun-Thu (dmw/ops/schedule.py; a Mac or a Windows laptop). Steps that need page reading or writing run
 `claude -p` with a stage prompt from dmw/ops/prompts/; everything else is a script.
 Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--section KEY] [--no-wait] [--dry]
   --no-wait runs the steps back to back (tests); --dry prints what would run.
@@ -53,7 +53,7 @@ STEP = {'now': 'read'}
 
 def heartbeat():
     """A2b fixed action 4: every 5 minutes write ~/dmw-work/<edition>/heartbeat.json (pid, step, time).
-    dmw/ops/watchdog.py (launchd, every 5 minutes) restarts a run whose heartbeat stopped, once."""
+    dmw/ops/watchdog.py (the scheduler, every 5 minutes) restarts a run whose heartbeat stopped, once."""
     import threading
     def beat():
         while True:
@@ -78,7 +78,7 @@ def sh(*cmd, ok=(0,), timeout=1800):
 
 
 def claude(stage, until=None, **kw):
-    """Run one stage prompt with Claude Code on the Mac (Claude in Chrome reads the pages)."""
+    """Run one stage prompt with Claude Code on this machine (Claude in Chrome reads the pages)."""
     p = (f'Browser: Claude in Chrome on this machine, "{machine.browser_label()}". If more than one browser is connected, select '
          'that one yourself (select_browser); never ask a question, nobody is at the keyboard.\n'
          f'Python: where a stage note says python3, run "{machine.slash(PY)}" (this machine\'s Python). Paths use forward slashes.\n\n'
@@ -326,7 +326,7 @@ RUN_DATA = ('dmw/data/market', 'dmw/data/companies.csv', 'dmw/data/companies_his
 
 def save_data():
     """The run's own data to main (Saad, 14 Dec 2026): the market CSV rows, the company list, the day's reads, the
-    news files and the archive, as one commit. Until now they stayed on the Mac only. The run is the only writer of
+    news files and the archive, as one commit. Until now they stayed on the run machine only. The run is the only writer of
     these files, so the commit goes straight to main; Technicals decks and .raw pulls are not committed (.gitignore)."""
     g = lambda *c: subprocess.run(['git', *c], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip() != 'main':
@@ -340,10 +340,10 @@ def save_data():
     r = g('pull', '--rebase', '--autostash', 'origin', 'main')
     if r.returncode:
         g('rebase', '--abort')
-        alert('run data committed on the Mac but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
+        alert('run data committed on this machine but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
     r = g('push', 'origin', 'HEAD:main')
     if r.returncode:
-        alert('run data committed on the Mac but not pushed: ' + r.stderr[-300:]); return 1
+        alert('run data committed on this machine but not pushed: ' + r.stderr[-300:]); return 1
     log('run data saved to main'); return 0
 
 
@@ -359,7 +359,7 @@ def _excel():
 _until = lambda m=25: (now() + dt.timedelta(minutes=m)).strftime('%H:%M')
 SECTION_JOB = {
     'tasi': lambda: claude('read_tadawul', until=_until()),                        # 25-minute limit
-    'intl': lambda: 0,                                                            # Yahoo rows: run.sh --live in the build
+    'intl': lambda: 0,                                                            # Yahoo rows: run.py --live in the build
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
     'rate': lambda: sh(PY, 'dmw/readers/fred_pull.py', M, '--upto', G),            # SOFR from FRED; SAIBOR from the Excel

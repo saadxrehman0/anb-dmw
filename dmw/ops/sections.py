@@ -1,4 +1,4 @@
-"""Dashboard sections (Saad, 13 Dec 2026): one button = one job on the Mac. The same jobs are pressed in order by
+"""Dashboard sections (Saad, 13 Dec 2026): one button = one job on the run machine. The same jobs are pressed in order by
 the 7:15 run (dmw_run.py), and the local dashboard (dmw/dashboard/server.py) shows each tile's state.
 Slot ids are the page's own (dmw/templates/dmw-en-template.html); an Arabic id is the same id with "ar." in front.
 State per edition: ~/dmw-work/<edition>/state/sections.json and running.json (one job at a time)."""

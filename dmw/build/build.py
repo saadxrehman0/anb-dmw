@@ -303,7 +303,7 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
 
 # Bloomberg rows that have a database column (Saad 13 Dec 2026: Excel values go into the database first, the deck takes them
-# from the database). run.sh reads the Excel (bloomberg_excel.py) and append_global.py writes these columns; here each row
+# from the database). run.py reads the Excel (bloomberg_excel.py) and append_global.py writes these columns; here each row
 # needs a close dated exactly G (SAIBOR: M, a Saudi fixing), else it stays TK. %, MTD and YTD are worked from the CSV:
 # previous = prior non-empty close, MTD base = last close before the month starts, YTD base = last close of the prior year.
 def csvbase(f, col, d):

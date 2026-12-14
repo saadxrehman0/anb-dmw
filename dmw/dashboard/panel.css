@@ -94,7 +94,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .sec header h3{flex:1}
 .sec header .pill{flex:none}
 
-/* live mode (server.py on the Mac) */
+/* live mode (server.py on the run machine) */
 .pill.running{background:#dbe7ff;color:#1d4ed8}.sec.running{border-color:#93b4f5}.sec.running .bar2 i{background:#3b6fd8;animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.sec.running .bar2 i{animation:none}}
 #log li.al{color:var(--wn)}
