@@ -40,7 +40,7 @@ rc, out = run(['git', '--version'])
 check('git installed', rc == 0, 'Mac: xcode-select --install; Windows: install Git for Windows')
 if rc == 0:
     rc, top = run(['git', 'rev-parse', '--show-toplevel'])
-    check('running inside the anb-capital clone', rc == 0 and os.path.basename(top) == 'anb-capital', 'cd into the anb-capital clone first')
+    check('running inside the anb-dmw clone', rc == 0 and os.path.basename(top) == 'anb-dmw', 'cd into the anb-dmw clone first')
     rc, out = run(['git', 'fetch', '-q', 'origin', 'main'])
     check('git fetch origin main (GitHub reachable, signed in)', rc == 0, f'git says: {out[:200]}')
     rc, br = run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'])

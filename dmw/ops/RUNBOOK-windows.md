@@ -10,7 +10,7 @@ finish the decks with `finish_decks.py` (backup only).
 | Python 3.10+ | python.org installer; use `python` (not `python3`) |
 | Packages | `python -m pip install --user openpyxl python-pptx python-docx lxml pywin32` |
 | git | Git for Windows, signed in to GitHub |
-| Clone | `git clone https://github.com/saadxrehman0/anb-capital "%USERPROFILE%\Desktop\ANB Capital - DMW\anb-capital"` (the path pull_finals.ps1 uses) |
+| Clone | `git clone https://github.com/saadxrehman0/anb-dmw "%USERPROFILE%\Desktop\ANB Capital - DMW\anb-dmw"` (the path pull_finals.ps1 uses) |
 | 10:15 pull job | `powershell -File dmw\ops\pc\install.ps1` (Task Scheduler "DMW pull finals", Sun-Thu 10:15) |
 | PowerPoint and fonts | for the backup finish only: Office, and the .ttf fonts in `dmw\fonts\` |
 

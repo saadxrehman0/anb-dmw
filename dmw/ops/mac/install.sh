@@ -2,8 +2,8 @@
 # One-time Mac setup for the 7:15 run (TREE A2b). Safe to re-run.
 # Usage: zsh dmw/ops/mac/install.sh            (then run the printed sudo line once, Saad types his password)
 set -e
-REPO=$HOME/anb-capital
-[ -d $REPO/.git ] || git clone https://github.com/saadxrehman0/anb-capital $REPO
+REPO=$HOME/anb-dmw
+[ -d $REPO/.git ] || git clone https://github.com/saadxrehman0/anb-dmw $REPO
 cd $REPO && git pull -q --ff-only origin main
 P=$HOME/Library/LaunchAgents/com.anbcapital.dmw-run.plist
 mkdir -p $HOME/dmw-work; sed "s#__HOME__#$HOME#g" dmw/ops/mac/com.anbcapital.dmw-run.plist > $P

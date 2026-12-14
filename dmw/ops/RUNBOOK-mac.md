@@ -13,7 +13,7 @@ the finals to branch dmw-runs. The office PC only pulls the finals to its Deskto
 | Packages | `python3 -m pip install --user openpyxl python-pptx python-docx lxml matplotlib yfinance` |
 | Certificates | python.org Python: run `/Applications/Python 3.15/Install Certificates.command` once (else HTTPS fails) |
 | git + push rights | `xcode-select --install`; sign git in to GitHub (gh auth login or a token) |
-| Clone and 7:15 job | `zsh dmw/ops/mac/install.sh` (clones to `~/anb-capital`, installs the launchd job), then the printed `sudo pmset` line once |
+| Clone and 7:15 job | `zsh dmw/ops/mac/install.sh` (clones to `~/anb-dmw`, installs the launchd job), then the printed `sudo pmset` line once |
 | Claude Code CLI | installed and `/login` done (expired logins stopped the 9 Dec run) |
 | Claude in Chrome | Chrome open with the extension connected as "Browser 1 (macOS)" |
 | PowerPoint for Mac | installed; allow Automation for the terminal the first time macOS asks |
@@ -21,7 +21,7 @@ the finals to branch dmw-runs. The office PC only pulls the finals to its Deskto
 
 ## Every morning (or after any setup change)
 ```
-cd ~/anb-capital && git pull origin main
+cd ~/anb-dmw && git pull origin main
 python3 dmw/ops/preflight.py mac          # all PASS, else fix and re-run
 python3 dmw/ops/preflight.py mac --build  # after setup changes: full 10 Dec rebuild, 0 mismatch
 ```
@@ -49,7 +49,7 @@ python3 dmw/output/finish_decks_mac.py <deck>.pptx dmw/extracts/<market>/dmw-tec
 - yfinance needs the Mac's network; Yahoo rate limits (HTTP 429) a run that calls it too often.
 
 ## Dashboard (Saad, 13 Dec 2026)
-- Start: in Terminal, `cd ~/anb-capital && python3 dmw/dashboard/server.py`, then open http://127.0.0.1:8765 in Chrome. Ctrl+C stops it.
+- Start: in Terminal, `cd ~/anb-dmw && python3 dmw/dashboard/server.py`, then open http://127.0.0.1:8765 in Chrome. Ctrl+C stops it.
 - Each wired button runs `python3 dmw/ops/dmw_run.py --edition <today> --section <key>`: read that section, rebuild, write the EN/AR decks and the Desktop copies (your Desktop edits kept, as at 7:45 and 8:30).
 - One job at a time; a press while a job runs (the 7:15 run included) is refused. All 12 buttons are wired. After a merge: `git pull` and restart the server, or the page keeps the old buttons.
 - State: ~/dmw-work/<edition>/state/ (sections.json, running.json). Log: ~/dmw-work/<edition>/log.txt, shown under the slides.
