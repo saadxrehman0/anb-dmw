@@ -131,8 +131,15 @@ for sid, sh in png.items():
         open(f'{td}/c.html', 'w', encoding='utf-8').write(
             f'<html><body style="margin:0;overflow:hidden"><div style="width:{w}px;height:{hgt}px">{svg}</div>'
             '<style>svg{width:100%;height:100%;display:block}</style></body></html>')
-        subprocess.run([CHROME, '--headless', '--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=3',
-                        f'--window-size={w},{hgt}', f'--screenshot={td}/c.png', f'file://{td}/c.html'], check=True, capture_output=True)
+        td = td.replace('\\', '/')
+        # its own throwaway profile: never the profile of the Chrome that is open for Claude in Chrome (that Chrome
+        # would take the request over and write no picture), and no dependence on the home folder
+        cmd = [CHROME, '--headless', '--no-sandbox', '--hide-scrollbars', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+               f'--user-data-dir={td}/profile', '--force-device-scale-factor=3', f'--window-size={w},{hgt}', f'--screenshot={td}/c.png',
+               'file://' + ('' if td.startswith('/') else '/') + f'{td}/c.html']
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+        if not os.path.exists(f'{td}/c.png'):
+            sys.exit(f'pptx_fill: Chrome did not draw the chart {sid} (exit {r.returncode}): {(r.stderr or r.stdout).strip()[-600:]}')
         data = open(f'{td}/c.png', 'rb').read()
     blip = sh._element.find('.//a:blip', NS)
     ip = ImagePart.new(prs.part.package, Image.from_blob(data))
