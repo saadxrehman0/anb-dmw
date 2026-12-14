@@ -25,7 +25,9 @@ Print one short progress line after each step below (it goes to the run log Saad
    `const ONLY = ['<part>'];` in the text you paste (parts: dd_en, dd_ar, nomu, dfi, ip_en, ip_ar; for ms
    redo step 1), run steps 2 to 4 again on the same tab; 3 tries in all. Files already saved are kept.
 
-5. Company list (K7): python3 dmw/data/update_companies.py with the Key Constituents read, as its usage says.
+5. Company list (K7): run python3 dmw/data/update_companies.py {market} and print its lines.
+   The fast read above does not pull the Key Constituents table yet, so today this prints one ALERT and
+   changes nothing. Do not read that table by hand to fill the gap.
 
 Stop at {until} whatever is left. Do not build decks; the run does that.
 Finish with one line: what was saved, what is missing, and the time steps 1-4 took.
