@@ -11,6 +11,7 @@ step() {   # name, command...
 step keep_edits python3 dmw/tests/test_keep_edits.py
 step ar_text python3 dmw/tests/test_ar_text.py
 step names python3 dmw/lib/names.py
+step catch_up python3 dmw/tests/test_catch_up.py
 step reuters_clause python3 dmw/tests/test_reuters_clause.py
 for s in noresults results morning sitedown inbox; do
   bash dmw/tests/run_fictional.sh "$s" "$T/e2e" > "$T/run-$s.log" 2>&1
@@ -26,5 +27,13 @@ if grep -q '^exit 0$' "$T/run-noread.log" && ! grep -q 'Traceback' "$T/e2e-norea
    && ! grep -q 'run.sh failed' "$T/e2e-noread/noresults/run.out" && grep -q 'EN - 20261214.pptx' "$T/run-noread.log" \
    && grep -q 'AR - 20261214.pptx' "$T/run-noread.log" && grep -q '^  uncommitted: 0$' "$T/run-noread.log"; then echo "PASS run noread (Monday, nothing read)"
 else echo "FAIL run noread (log: $T/run-noread.log)"; fail=1; fi
+# Two missed market days (13 and 14 Dec, no run): the Wednesday edition catches both up, oldest first, before its own read.
+bash dmw/tests/run_fictional.sh noresults "$T/e2e-gap" 2026-12-16 > "$T/run-gap.log" 2>&1
+G="$T/e2e-gap/noresults"
+if grep -q '^exit 0$' "$T/run-gap.log" && ! grep -q 'Traceback' "$G/run.out" && grep -q '^  uncommitted: 0$' "$T/run-gap.log" \
+   && git -C "$G/origin.git" show main:dmw/data/market/TASI.csv | grep -q '^2026-12-13,' \
+   && git -C "$G/origin.git" show main:dmw/data/market/Banks.csv | grep -q '^2026-12-14,' \
+   && grep -q 'EN - 20261216.pptx' "$T/run-gap.log"; then echo "PASS run gap (two missed days caught up)"
+else echo "FAIL run gap (log: $T/run-gap.log)"; fail=1; fi
 [ $fail = 0 ] && echo "ALL PASS" || echo "FAILED"
 exit $fail

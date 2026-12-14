@@ -188,6 +188,25 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - Holiday list: kept by the run, filled from Tadawul's official holiday notices. Saad checks
   it once.
 
+### A1b. Missed market days (Saad, 14 Dec 2026)
+- A market day with no run (the Mac was off) leaves the market CSVs without that day's rows, and
+  the next read's previous-close checks (E1) then fail.
+1. Before the 7:15 read the run lists the Tadawul sessions after the last TASI row and before
+   the market date, and catches each up, oldest first (dmw/ops/dmw_run.py catchup(), also
+   `--only catchup`).
+2. Each missed day is read from Tadawul's own index history in Claude in Chrome (R3; prompt
+   dmw/ops/prompts/catch_up.md): TASI, Nomu and the 22 sectors. Nothing is estimated or carried
+   forward.
+3. dmw/build/catch_up.py adds the rows: only the next missing day, never over a saved date,
+   high/low must bracket open and close, and previous close + Tadawul's change must equal the
+   close where the page prints a change. A row that fails is skipped with an ALERT and its
+   figures stay TK. The next day's read checks the close again (its Prev. Close must match).
+4. Yahoo rows for the missed day are pulled the same way as on a run day; Bloomberg-only cells
+   for a missed day stay blank.
+5. More than 10 missed days: no catch-up, one ALERT; Saad decides how the rows are added.
+6. IF a missed day's company closes cannot be read: company % changes are TK on the next
+   edition (B4.6 needs the previous session's Detailed Daily closes).
+
 ### A2. Where slide 1 and slide 3 data come from
 - The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
   change together (Saad, 10 Dec 2026). International: S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei,

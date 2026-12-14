@@ -907,3 +907,6 @@ biggest up and down move has no rule: the bullet is TK.
 
 ## 14 Dec 2026, scripted readers allowed as a fallback
 - Saad (chat, 14 Dec): scripted fetchers may come back as a fallback. New TREE R3.6: after the 3 tries in R3.3, a source with a scripted reader may be read once by the script; the read is saved by save_extract.py, marked "scripted fallback", and alerts Saad. Never first, never in place of a Chrome read that worked. R3.5 now points to it. This replaces the 10 Dec position (no Chrome-script fallback, health check K6). Nothing is wired yet: the old Playwright readers are in legacy/dmw-run/scripts (kept from the dmw-run repo) and the Saudi Exchange site needs a visible browser on a Saudi route, so they run on the Mac only.
+
+## 14 Dec 2026, missed market days are caught up from Tadawul
+- Saad (chat, 14 Dec): the Mac was cleared on 13 Dec and no run happened; the missed days "can be fetched from the tadawul website". New TREE A1b: before the 7:15 read the run reads each missed session from Tadawul's index history (Claude in Chrome), oldest first, and dmw/build/catch_up.py adds the rows under the same checks as a normal day. Limit 10 days. Not yet proven on the live site: whether past days' sector rows carry open, high, low, volume, value and trades.

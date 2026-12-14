@@ -26,6 +26,21 @@ def market_date(ed, hol):
     while not is_session(m, hol): m -= dt.timedelta(days=1)
     return m
 
+def missed_sessions(last, m, hol):
+    """Tadawul sessions after `last` (the newest date in the market CSVs) and before the market date `m`:
+    the days a run did not happen (TREE A1 catch-up, Saad 14 Dec 2026). Oldest first."""
+    out, d = [], last + dt.timedelta(days=1)
+    while d < m:
+        if is_session(d, hol): out.append(d)
+        d += dt.timedelta(days=1)
+    return out
+
+def next_edition(d, hol):
+    """The edition that reports market date d: the next run day after it."""
+    e = d + dt.timedelta(days=1)
+    while check(e, hol)[0] == 3: e += dt.timedelta(days=1)
+    return e
+
 def check(ed, hol):
     if ed.weekday() in (4, 5): return 3, f'no-run {ed} {ed.strftime("%A")}'
     if ed in hol: return 3, f'no-run {ed} holiday: {hol[ed]}'
