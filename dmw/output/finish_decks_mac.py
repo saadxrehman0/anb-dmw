@@ -155,6 +155,10 @@ def main():
     a = ap.parse_args()
     if sys.platform != 'darwin':
         sys.exit('finish_decks_mac.py runs on the Mac only (needs PowerPoint for Mac); use finish_decks_windows.py on Windows')
+    if not any(os.path.isdir(os.path.join(d, 'Microsoft PowerPoint.app')) for d in ('/Applications', os.path.expanduser('~/Applications'))):
+        # without this, macOS shows a "Where is Microsoft PowerPoint?" window and the step hangs until its time-out
+        print(f'FAIL {os.path.basename(a.deck)}: Microsoft PowerPoint is not installed in Applications; decks stay as built, no PDF')
+        sys.exit(1)
     from pptx import Presentation
 
     deck, out = os.path.abspath(a.deck), os.path.abspath(a.out)
