@@ -82,11 +82,11 @@ if not DA_OK: print(f"ALERT Arabic Detailed Daily is dated {DA['date']}, not {M}
 if not DA_OK:                                       # missing or stale: every AR name cell TK, the rest of the page builds
     for _r in list(range(4, 9)) + list(range(12, 17)) + list(range(20, 25)) + list(range(28, 33)):
         A[f'ar.s3.tasi.r{_r}c4.0'] = 'TK'
-DE = json.load(open(A_ + 'detailed-daily-extract.json'))
+DE = json.load(open(A_ + 'detailed-daily-extract.json')) if os.path.exists(A_ + 'detailed-daily-extract.json') else {'gainers': [], 'losers': [], 'val': [], 'vol': []}   # not read: TK
 for key, ek, r0 in (('gainers', 'gainers', 4), ('losers', 'losers', 12), ('value', 'val', 20), ('volume', 'vol', 28)):
     for i, (name, close, ch) in enumerate(DA[key]):
         r = r0 + i
-        ok = DA_OK and DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
+        ok = DA_OK and i < len(DE.get(ek, [])) and DE[ek][i][2:4] == [close, ch] and E.get(f's3.tasi.r{r}c6.0') not in (None, 'TK')
         a = f'ar.s3.tasi.r{r}c4.0'
         if ok:
             A[a] = name; LOG.append((a, name, f'Arabic Detailed Daily {edn.short(M)}, {key} #{i+1}; close and % tie to EN row'))
@@ -105,7 +105,7 @@ for ek, r0 in (('gainers', 4), ('losers', 12), ('val', 20), ('vol', 28)):
 # AR sector names (Saad 10 Dec 2026 00:09 PKT): same page as EN (Indices Performance), site in Arabic;
 # names as printed, matched to the EN row by index code.
 SA = json.load(open(A_ + 'indices-performance-ar-names.json')) if os.path.exists(A_ + 'indices-performance-ar-names.json') else {}   # not read: AR sector names TK
-SE = json.load(open(A_ + 'indices-performance-extract.json'))
+SE = json.load(open(A_ + 'indices-performance-extract.json')) if os.path.exists(A_ + 'indices-performance-extract.json') else {}   # not read: TK
 code = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1): k for k, t in SE.items()}
 code.update({'Consumer Discretionary': 'TRLI', 'Consumer Staples': 'TFSI'})   # EN short names (build.py SHORT)
 for r in (4, 5, 6, 7, 8, 12, 13, 14, 15, 16):

@@ -24,13 +24,16 @@ def close_on(r, d): return next(float(x[4]) for x in r if x[0] == d)
 def prev_d(r): return max(x[0] for x in r[1:] if x[0] < D and x[4])   # previous session in the CSV (ISO dates sort)
 def fmtv(x): return ('%.2f' % x).rstrip('0').rstrip('.') if x != int(x) else str(int(x))
 new = {}
-dd = json.load(open(A + 'detailed-daily-extract.json')); S = dict(dd['summary'])
-skip = set()
-if dd.get('date') != D.replace('-', '/'):                       # E1 market date check, English Detailed Daily
-    print(f"ALERT Detailed Daily report is dated {dd.get('date')}, not {D}: TASI row not written, TASI figures TK (E1)")
-    skip.add('TASI')
-new['TASI'] = [S['Open'], S['High'], S['Low'], S['Close'], S['Volume Traded'], S['Value Traded (SAR)'], S['No. of Trades']]
-chk = [('TASI close', close_on(rows('TASI'), prev_d(rows('TASI'))) + f(S['Change']), f(S['Close']))]
+skip = set(); chk = []
+if os.path.exists(A + 'detailed-daily-extract.json'):
+    dd = json.load(open(A + 'detailed-daily-extract.json')); S = dict(dd['summary'])
+    if dd.get('date') != D.replace('-', '/'):                       # E1 market date check, English Detailed Daily
+        print(f"ALERT Detailed Daily report is dated {dd.get('date')}, not {D}: TASI row not written, TASI figures TK (E1)")
+        skip.add('TASI')
+    new['TASI'] = [S['Open'], S['High'], S['Low'], S['Close'], S['Volume Traded'], S['Value Traded (SAR)'], S['No. of Trades']]
+    chk = [('TASI close', close_on(rows('TASI'), prev_d(rows('TASI'))) + f(S['Change']), f(S['Close']))]
+else:                                               # not read (site down, K6): no TASI row today, TASI figures TK
+    print('ALERT Detailed Daily not read (detailed-daily-extract.json missing): TASI row not written, TASI figures TK')
 if os.path.exists(A + 'nomu-detailed-daily-sme.txt'):
     nm = open(A + 'nomu-detailed-daily-sme.txt').read()
     g = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', nm).group(1)
@@ -38,7 +41,9 @@ if os.path.exists(A + 'nomu-detailed-daily-sme.txt'):
     chk.append(('Nomu close', close_on(rows('Nomu'), prev_d(rows('Nomu'))) + f(g('Change')), f(g('Close'))))
 else:                                               # not read: no Nomu row today, Nomu figures stay as the CSV has them
     print('ALERT Nomu Detailed Daily not read (nomu-detailed-daily-sme.txt missing): Nomu row not written')
-for code, txt in json.load(open(A + 'indices-performance-extract.json')).items():
+if not os.path.exists(A + 'indices-performance-extract.json'):
+    print('ALERT Indices Performance not read (indices-performance-extract.json missing): sector rows not written, sector figures TK')
+for code, txt in (json.load(open(A + 'indices-performance-extract.json')) if os.path.exists(A + 'indices-performance-extract.json') else {}).items():
     p = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', txt).group(1)
     last = re.search(r' (-?[\d,]+\.\d+) -?[\d.]+% \|\|', txt).group(1)
     hi, lo = re.search(r'Day Range ([\d,.]+) - ([\d,.]+)', txt).groups()

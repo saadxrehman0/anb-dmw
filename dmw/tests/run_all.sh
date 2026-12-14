@@ -20,5 +20,11 @@ for s in noresults results morning sitedown inbox; do
      && grep -q '^  uncommitted: 0$' "$T/run-$s.log"; then echo "PASS run $s"   # build did not crash; run data on main; clone left clean
   else echo "FAIL run $s (log: $T/run-$s.log)"; fail=1; fi
 done
+# A Monday edition with no saved reads at all (every page failed, K6): the decks still go out, gaps TK, nothing crashes.
+bash dmw/tests/run_fictional.sh noresults "$T/e2e-noread" 2026-12-14 > "$T/run-noread.log" 2>&1
+if grep -q '^exit 0$' "$T/run-noread.log" && ! grep -q 'Traceback' "$T/e2e-noread/noresults/run.out" \
+   && ! grep -q 'run.sh failed' "$T/e2e-noread/noresults/run.out" && grep -q 'EN - 20261214.pptx' "$T/run-noread.log" \
+   && grep -q 'AR - 20261214.pptx' "$T/run-noread.log" && grep -q '^  uncommitted: 0$' "$T/run-noread.log"; then echo "PASS run noread (Monday, nothing read)"
+else echo "FAIL run noread (log: $T/run-noread.log)"; fail=1; fi
 [ $fail = 0 ] && echo "ALL PASS" || echo "FAILED"
 exit $fail

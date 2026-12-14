@@ -75,7 +75,7 @@ H53 = {'Consumer Discretionary Distribution & Retail': 'Consumer Discretionary',
 SHORT = {k.lower(): H53.get(k, k) for k in FILE}
 if AR:
     D_ = f'dmw/extracts/{M}/'
-    if os.path.exists(D_ + 'indices-performance-ar-names.json'):
+    if os.path.exists(D_ + 'indices-performance-ar-names.json') and os.path.exists(D_ + 'indices-performance-extract.json'):
         SA = json.load(open(D_ + 'indices-performance-ar-names.json'))
         SE = json.load(open(D_ + 'indices-performance-extract.json'))
         CODE = {re.match(r"(.+?) -?[\d,]+\.\d+ ", t).group(1).lower(): k for k, t in SE.items()}
