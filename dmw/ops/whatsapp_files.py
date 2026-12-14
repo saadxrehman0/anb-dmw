@@ -284,14 +284,27 @@ def build_docx(tpl, out, slots, ev, eco, nws):
 
 
 def write_up_spacing(d):
-    """Body paragraphs (not table cells): line spacing 1.5, 0 pt before, 10 pt after, the same as the
-    ANB Rough Draft tab (Saad, 14 Dec 2026; TREE, fixed writing rules)."""
+    """Body paragraphs (not table cells), the same as the ANB Rough Draft tab (Saad, 14 Dec 2026;
+    TREE, fixed writing rules): justified, line spacing 1.5, 0 pt before, 10 pt after. A paragraph
+    with Arabic letters is right-to-left (w:bidi) so Word justifies it from the right; any other
+    paragraph is left-to-right."""
     from docx.shared import Pt
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
     for p in d.paragraphs:
         pf = p.paragraph_format
         pf.line_spacing = 1.5
         pf.space_before = Pt(0)
         pf.space_after = Pt(10)
+        p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+        ppr = p._p.get_or_add_pPr()
+        bidi = ppr.find(qn("w:bidi"))
+        if re.search("[\u0600-\u06FF]", p.text):
+            if bidi is None:
+                bidi = OxmlElement("w:bidi")
+                ppr.insert(0, bidi)
+            bidi.set(qn("w:val"), "1")
+        elif bidi is not None:
+            ppr.remove(bidi)
 
 
 # ---------------------------------------------------------------- xlsx (XML edit, keeps the logo image and styles)
@@ -385,6 +398,7 @@ def check(docx_path, xlsx_path):
     for p in d.paragraphs:
         pf = p.paragraph_format
         assert pf.line_spacing == 1.5 and pf.space_before.pt == 0 and pf.space_after.pt == 10, p.text[:40]
+        assert p.alignment == 3, 'not justified: ' + p.text[:40]   # WD_ALIGN_PARAGRAPH.JUSTIFY
     wb = openpyxl.load_workbook(xlsx_path)
     for row in wb.active.iter_rows(values_only=True):
         txt += "\n" + " | ".join("" if v is None else str(v) for v in row)
