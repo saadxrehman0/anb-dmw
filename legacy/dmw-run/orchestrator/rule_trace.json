@@ -1,0 +1,721 @@
+{
+ "_doc": "Every rule Saad has given, traced to the line that enforces it. scripts/preflight.py checks each 'has' (regex must match) and 'not' (must not match) in the file, and each stage_tool, at every run start and in S0; a failure is a CONTRADICTION alert, and a failing 'hard' rule stops the run before any stage starts. Add a rule here in the same PR that enforces it (6 Dec 2026).",
+ "base_commit": "324d156",
+ "rules": [
+  {
+   "id": "R01",
+   "rule": "Nothing is ever saved in the team work folder (G: day folders), in any mode",
+   "said": "Saad, 6 Dec 2026",
+   "before": "contradicted: _common.md and S5 step 5 sent live finals to the day folder, S6 wrote the next calendar there, S0 tested it was writable, write_news_doc.py saved the Doc link there, rules/config.md said finals go there",
+   "enforced_by": "write_guard.py audit hook in every stage's Python (scripts/guard/sitecustomize.py on PYTHONPATH); deny rules for Edit and copy commands on G:; runner refuses a runs_root on G:; prompts and rules rewritten",
+   "hard": true,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "NEVER write, copy, move, save or delete anything in the day folder"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "not": "write finals to the day folder"
+    },
+    {
+     "file": "orchestrator/prompts/S6.md",
+     "not": "day folder \\(live"
+    },
+    {
+     "file": "orchestrator/prompts/S0.md",
+     "not": "writable in live mode"
+    },
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "not": "finished files in live mode"
+    },
+    {
+     "file": "scripts/write_news_doc.py",
+     "not": "Save frame\\.url to the day folder"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "write_guard\\.install\\(\\)"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "env\\[\\\"PYTHONPATH\\\"\\] = GUARD_DIR"
+    },
+    {
+     "file": "scripts/guard/sitecustomize.py",
+     "has": "write_guard\\.install\\(\\)"
+    },
+    {
+     "file": "rules/config.md",
+     "has": "STANDING RULE \\(Saad, 6 Dec 2026\\): nothing is ever saved in the team work"
+    },
+    {
+     "file": "scripts/export_measure.py",
+     "has": "assert_writable"
+    },
+    {
+     "file": "scripts/copy_to_desktop.py",
+     "has": "assert_writable"
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "rule": "Live mode writes only to the run folder and the Desktop",
+   "said": "Saad, 6 Dec 2026 (follows R01)",
+   "before": "contradicted: live mode was built to write finals into the day folder",
+   "enforced_by": "run_edition.out_dir(): practice -> RUN/practice, live -> RUN/final; prompts use {OUT}",
+   "hard": true,
+   "checks": [
+    {
+     "file": "scripts/run_edition.py",
+     "has": "def out_dir"
+    },
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "\\{OUT\\}"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "\\{OUT\\}"
+    },
+    {
+     "file": "orchestrator/prompts/S6.md",
+     "has": "\\{OUT\\}/next"
+    }
+   ]
+  },
+  {
+   "id": "R03",
+   "rule": "No Fable at all; every session on claude-opus-5-5 at low effort (tree R2, 6 Dec 2026)",
+   "said": "Saad, 2 Dec 2026",
+   "before": "missing in the repo: default model was None (CLI default, which was Fable on 2 Dec); only the PC's config.local.json pinned it; the email fallback session had no --model",
+   "enforced_by": "run_edition DEFAULTS model = claude-opus-5-5, every claude -p gets --model, the runner refuses a Fable model; every stage gets --effort low (medium only per stage with Saad's approval, config effort_approved), and the runner refuses any model other than claude-opus-5-5 (8 Dec 2026)",
+   "hard": true,
+   "checks": [
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\\"model\\\": OPUS"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\[\"--model\", cfg\\.get\\(\"model\"\\) or OPUS, \"--effort\", effort_for\\(stage, cfg\\)\\]"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\\"--model\\\", self\\.cfg\\.get\\(\\\"model\\\"\\) or OPUS"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "no Fable at all"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "if model != OPUS:"
+    }
+   ]
+  },
+  {
+   "id": "R04",
+   "rule": "TASI bullet from saudiexchange.sa, never TK while waiting for the team's data file",
+   "said": "Saad, 6 Dec 2026 (rules/global-tasi.md since Oct)",
+   "before": "contradicted: S1 step 3 said 'TASI figures from the data file'; S3 0c leaned on the data file",
+   "enforced_by": "scripts/tasi_fetch.py (visible Edge, Saudi route); S1 step 3 and S3 0c take TASI from it, data file only as fallback with an alert",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "tasi_fetch\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "not": "TASI figures from the data file"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "tasi_fetch\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "not": "The data file wins over the write-up"
+    },
+    {
+     "file": "rules/global-tasi.md",
+     "has": "saudiexchange\\.sa"
+    }
+   ]
+  },
+  {
+   "id": "R05",
+   "rule": "Global clause is Reuters text only; primary source = Reuters newsletters in Saad's Gmail; backup = Reuters-credited copies; never fall back silently",
+   "said": "Saad, 3 Dec 2026",
+   "before": "missing: the Gmail reader was agreed but never built; S1 went straight to web copies and fell back to TK without an alert",
+   "enforced_by": "S1 step 3 reads tradingday@ / morningbid@ via the Gmail connector (S1 and S3 tools), newsletter_lede.py picks the lede, alert before any backup route",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "newsletter_lede\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "tradingday@thomsonreuters\\.com"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "never fall back silently"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "newsletter_lede\\.py"
+    },
+    {
+     "stage_tool": [
+      "S1",
+      "mcp__claude_ai_Gmail"
+     ]
+    },
+    {
+     "stage_tool": [
+      "S3",
+      "mcp__claude_ai_Gmail"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R06",
+   "rule": "Never use AP text (not on ANB's licensed list)",
+   "said": "Saad, 3 Dec 2026",
+   "before": "enforced in the S1 prompt only",
+   "enforced_by": "prompt plus a WebFetch deny rule for apnews.com",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "Never use AP text"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\\"apnews\\.com\\\""
+    }
+   ]
+  },
+  {
+   "id": "R07",
+   "rule": "Never fetch reuters.com from the run (bot block on the PC's IP)",
+   "said": "Saad, 3 Dec 2026",
+   "before": "enforced in prompts only",
+   "enforced_by": "prompts plus a WebFetch deny rule for reuters.com",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "Do not fetch\\s+reuters\\.com"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\\"reuters\\.com\\\""
+    }
+   ]
+  },
+  {
+   "id": "R08",
+   "rule": "Fidelity check on every Global clause (minimal edits, no change of meaning)",
+   "said": "Saad, 3 Dec 2026",
+   "before": "enforced",
+   "enforced_by": "check_lede.py in S1 step 3 and S3 0/0b",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "check_lede\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "check_lede\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R09",
+   "rule": "Global index moves from live quotes, never from story figures",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "index_quotes.py in S1 step 3",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "index_quotes\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R10",
+   "rule": "Re-read the Asia quotes at fill time (~9:30)",
+   "said": "Saad, 1 Dec 2026",
+   "before": "enforced",
+   "enforced_by": "S3 step 0",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "quotes\\.s3\\.json"
+    }
+   ]
+  },
+  {
+   "id": "R11",
+   "rule": "Copy latest EN/AR pptx, PDFs and EMAIL MB to the Desktop root, previous set to Desktop\\Archive, in both modes",
+   "said": "Saad, 30 Nov, 1 Dec, 3 Dec 2026",
+   "before": "enforced (PR #21)",
+   "enforced_by": "S5 step 5b, copy_to_desktop.py",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "copy_to_desktop\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "--email"
+    },
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "real\\s+Desktop\\s+in\\s+both\\s+modes"
+    }
+   ]
+  },
+  {
+   "id": "R12",
+   "rule": "Slide 2 has no fixed item cap; on overflow cut the lowest-ranked bullets",
+   "said": "Saad, 26 Nov 2026",
+   "before": "enforced (PR #10)",
+   "enforced_by": "fill_commentary.py, S5 step 0",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "drop the lowest-ranked Corporate item"
+    }
+   ]
+  },
+  {
+   "id": "R13",
+   "rule": "Slide 1 has no 1-item Corporate cap; fill while it fits, then spill to slide 2",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "fill_commentary.py",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/fill_commentary.py",
+     "has": "the old one-item cap"
+    }
+   ]
+  },
+  {
+   "id": "R14",
+   "rule": "Economic section holds at most 2 items",
+   "said": "house rule",
+   "before": "enforced (a third explicit 'In' in the Doc is FLAGged at fill time)",
+   "enforced_by": "news_doc.py ECON_MAX, fill_commentary.py FLAG",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/news_doc.py",
+     "has": "ECON_MAX = 2"
+    },
+    {
+     "file": "scripts/fill_commentary.py",
+     "has": "the house runs 2"
+    }
+   ]
+  },
+  {
+   "id": "R15",
+   "rule": "Our deck is separate from the team's; never copy the ANB Rough",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S1 header",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "ANB Rough no longer apply"
+    }
+   ]
+  },
+  {
+   "id": "R16",
+   "rule": "Flag every unverified figure loudly; never guess a number",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "_common.md rules",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "Never guess a number"
+    }
+   ]
+  },
+  {
+   "id": "R17",
+   "rule": "Figures from the primary filing (Tadawul over Argaam), computed and rounded in code from the exact figure",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "_common.md, S1 step 1, S4 step 1",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "Compute every figure in code"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "the filing's figures and time govern"
+    },
+    {
+     "file": "orchestrator/prompts/S4.md",
+     "has": "filing's own table cells"
+    }
+   ]
+  },
+  {
+   "id": "R18",
+   "rule": "The article's own page date decides the window, never its ID",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S1 step 1",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "The date on the article's own page decides the window"
+    }
+   ]
+  },
+  {
+   "id": "R19",
+   "rule": "Recall first: sweep the Economic list and Arabic-only items",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S1 step 1 sweep",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "argaam_fetch\\.py sweep"
+    }
+   ]
+  },
+  {
+   "id": "R20",
+   "rule": "Don't fetch article text when the headline rules the item out",
+   "said": "Saad, 2 Dec 2026",
+   "before": "enforced",
+   "enforced_by": "S1 step 1",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "for the headlines that\\s+survive triage"
+    }
+   ]
+  },
+  {
+   "id": "R21",
+   "rule": "Every Saudi ticker from Mapping.xlsx",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "check_tickers.py in S1 step 3",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "check_tickers\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R22",
+   "rule": "Rank column renumbered 1..n on every add",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S3 step 4",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "renumber"
+    }
+   ]
+  },
+  {
+   "id": "R23",
+   "rule": "Late news (9:00 to 10:15) ranks normally, no gate",
+   "said": "Saad, 26 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S4 step 3",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S4.md",
+     "has": "ranks normally"
+    }
+   ]
+  },
+  {
+   "id": "R24",
+   "rule": "Last look after the final round; alert Saad on an Include-tier filing",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "S5 step 1b",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "lastlook\\.json"
+    }
+   ]
+  },
+  {
+   "id": "R25",
+   "rule": "Accept renamed Technicals ('Daily Market Insights'); alert on any unknown tagged file",
+   "said": "Saad, 3 Dec 2026",
+   "before": "enforced",
+   "enforced_by": "find_inputs.py, S0 step 1, S2 step 4",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/find_inputs.py",
+     "has": "Daily Market Insights"
+    },
+    {
+     "file": "orchestrator/prompts/S0.md",
+     "has": "unknown"
+    }
+   ]
+  },
+  {
+   "id": "R26",
+   "rule": "Schedule: S4 rounds 10:05 and 10:15, S5 10:15 with a 10:30 cut-off, S6 10:30",
+   "said": "Saad, 30 Nov 2026",
+   "before": "enforced",
+   "enforced_by": "stages.json",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/stages.json",
+     "has": "\\\"at\\\": \\[\\\"10:05\\\", \\\"10:15\\\"\\]"
+    },
+    {
+     "file": "orchestrator/stages.json",
+     "has": "\\\"cutoff\\\": \\\"10:30\\\""
+    }
+   ]
+  },
+  {
+   "id": "R27",
+   "rule": "The run starts itself at 8:55 AM PKT, Sunday to Thursday",
+   "said": "Saad, 30 Nov 2026",
+   "before": "failing: one weekly trigger, 'only while logged on', no retry; out\\run_edition.log has no 6 Dec entry, so the task never fired today",
+   "enforced_by": "install_task.ps1 adds a logon trigger and a 5-minute repeat until 10:00; the runner exits if another runner is live, the run already ended, or it is past 10:00 with no run begun",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/install_task.ps1",
+     "has": "AtLogOn"
+    },
+    {
+     "file": "orchestrator/install_task.ps1",
+     "has": "RepetitionInterval"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "def other_runner"
+    },
+    {
+     "file": "scripts/run_edition.py",
+     "has": "\\\"latest_start\\\": \\\"10:00\\\""
+    }
+   ]
+  },
+  {
+   "id": "R28",
+   "rule": "Claude owns Arabic quality (independent back-translation check); never ask Saad to review Arabic",
+   "said": "Saad, 30 Nov 2026",
+   "before": "partly missing: check_ar_text.py ran, but no back-translation step existed",
+   "enforced_by": "S5 step 4 back-translation check, FLAGs in the Done ping",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "back-translate every AR"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "check_ar_text\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R29",
+   "rule": "Mode change must not be silent (mode is fixed when run_state.json is created)",
+   "said": "6 Dec 2026 (mode.json still said practice)",
+   "before": "missing",
+   "enforced_by": "runner alerts when mode.json and the running mode differ",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/run_edition.py",
+     "has": "mode-mismatch"
+    }
+   ]
+  },
+  {
+   "id": "R30",
+   "rule": "EMAIL MB drops EGMs",
+   "said": "Saad, 12 Oct 2026",
+   "before": "enforced",
+   "enforced_by": "build_email_mb.py DROP_EVENT",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/build_email_mb.py",
+     "has": "DROP_EVENT"
+    }
+   ]
+  },
+  {
+   "id": "R31",
+   "rule": "US English, no em-dashes",
+   "said": "Saad (standing)",
+   "before": "enforced",
+   "enforced_by": "_common.md; check_ar_text.py",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/_common.md",
+     "has": "no\\s+em-dashes"
+    },
+    {
+     "file": "scripts/check_ar_text.py",
+     "has": "em-dash"
+    }
+   ]
+  },
+  {
+   "id": "R32",
+   "rule": "Relay alerts if the heartbeat is over 10 minutes old",
+   "said": "project instructions",
+   "before": "enforced",
+   "enforced_by": "rules/dmw-ops-relay.md Watch",
+   "hard": false,
+   "checks": [
+    {
+     "file": "rules/dmw-ops-relay.md",
+     "has": "more than 10 minutes old"
+    }
+   ]
+  },
+  {
+   "id": "R33",
+   "rule": "Global bullet house format: U.S. sentence opens 'U.S. stocks', Asia 'Asian stocks'; index line 'The A fell x%, followed by the B and C, which fell y% and z%, respectively' (never the 'A, B and C ... respectively' list); Sunday 'on Friday' no 'morning'",
+   "said": "Saad, 6 Dec 2026 (task-05 step 3 and every published deck since Sep)",
+   "before": "missing: the format lived only in the skill and global-tasi.md examples; check_lede.py (3 Dec) checked fidelity, nothing checked format, so the run sent 'Nvidia led Wall Street...' and the list form",
+   "enforced_by": "global_line.py writes the index sentences and --check-bullet in S1/S3 (PR #24); check_house_format.py on NEWS.json in S3 1b and S5 1a, alert if still flagged",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "global_line\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S1.md",
+     "has": "--check-bullet"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "check_house_format\\.py"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_house_format\\.py"
+    },
+    {
+     "file": "rules/global-tasi.md",
+     "has": "Index line, HARD RULE"
+    },
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "LIST_FORM"
+    }
+   ]
+  },
+  {
+   "id": "R34",
+   "rule": "TASI bullet frame: 'TASI closed x% higher (p points)' / 'TASI fell x% (-p points)', trading value vs previous session, three companies with tickers, 'followed by', largest first, (Tadawul)",
+   "said": "Saad, 13 Oct 2026 (global-tasi.md)",
+   "before": "missing: written only as examples in global-tasi.md, no check",
+   "enforced_by": "check_house_format.py check_tasi, S3 1b and S5 1a",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "def check_tasi"
+    },
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_house_format\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R35",
+   "rule": "Core style for Economic and Corporate bullets: '%' not 'percent', currency code first, lowercase mn/bn, allowed source tag, at most 4 sentences, no em-dash",
+   "said": "Saad, Oct 2026 (core-style.md)",
+   "before": "missing: no mechanical check; only the drafting instructions",
+   "enforced_by": "check_house_format.py check_item, S3 1b and S5 1a",
+   "hard": false,
+   "checks": [
+    {
+     "file": "scripts/check_house_format.py",
+     "has": "def check_item"
+    },
+    {
+     "file": "orchestrator/prompts/S3.md",
+     "has": "check_house_format\\.py"
+    }
+   ]
+  },
+  {
+   "id": "R36",
+   "rule": "Calendar rows and Results tables match their source files",
+   "said": "Saad (check_final, Oct to Nov 2026)",
+   "before": "enforced",
+   "enforced_by": "check_final.py in S5 step 1",
+   "hard": false,
+   "checks": [
+    {
+     "file": "orchestrator/prompts/S5.md",
+     "has": "check_final\\.py"
+    },
+    {
+     "file": "scripts/check_final.py",
+     "has": "Economic calendar"
+    }
+   ]
+  }
+ ],
+ "pending_not_rules": [
+  "P/E <= 0 prints N/A + FLAG (3 Dec review, awaiting Saad's OK)",
+  "Long company names when they fit, 0.05 in buffer (3 Dec review, awaiting OK)",
+  "Keep every Contract Value figure and the related-party relationship in bullets (3 Dec review, awaiting OK)",
+  "Add the monthly PMI release (S&P/Riyad Bank) to the sweep (3 Dec review, proposed)",
+  "Pick-card deadlines shift with a late start (26 Nov, open)"
+ ]
+}
