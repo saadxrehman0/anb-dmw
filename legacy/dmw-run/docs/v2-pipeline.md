@@ -17,6 +17,26 @@ as `scripts/legacy_*` for the old decks only.
 Technicals are appended as slides 4-5 by step 1; `dmw_patch.py tech` is no longer needed for a
 fresh build. Step 3 exit code 1 means a FLAG to read before the PDFs.
 
+## Run-data build: no team files (8 Dec 2026, tree R1, A2, A4)
+
+The run never opens the team's data file, Graphs deck or Manual File-Calendar.xlsx. S2 builds
+slides 1-3 from its own data; --data, --graphs and --calendar stay only for builds by hand.
+
+| Step | Command |
+|---|---|
+| Tadawul pages (archived under STORE/tadawul/<market date>/) | `sx_reports.py --store STORE --out RUN/data/sx.json` |
+| Run data (Tadawul + Saad's Bloomberg file) | `run_data.py --date D --sx RUN/data/sx.json --store STORE [--bloomberg FILE] --out RUN/data/rundata.json` |
+| Calendar rows (S6 the day before) | `cal_fetch.py ... --prev-store STORE`, then `cal_store.py save --store STORE --edition D --rows rows.json --cal cal.json` |
+| Build EN / AR | `build_dmw.py --lang en --date D --rundata RUN/data/rundata.json --cal-store STORE --out ...` (AR: build_dmw_ar.py) |
+| TASI bullet figures | `tasi_fetch.py --out ... --store STORE --expect-date <previous session>` |
+| Chrome for Reuters | the orchestrator starts Chrome before S1; `chrome_start.py go` checks the extension by hand |
+
+A value no source gives is a yellow TK cell, listed under "tk" in rundata.json and as FLAG lines
+in the build checks. Still TK by design until their sources are built: TASI MTD and 3M-5Y, Nomu
+value traded and YTD, sector Fwd P/E (unless the Bloomberg file has a sector P/E sheet) and
+sector YTD, and the three charts (a yellow "TK: chart" box covers each frame). Tests:
+`python3 -m pytest tests/run_data -q`.
+
 ## News input (NEWS.json)
 
 ```json
