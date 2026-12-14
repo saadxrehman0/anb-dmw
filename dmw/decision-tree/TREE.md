@@ -757,7 +757,7 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
 
 - "TASI figures" means everything read from the Detailed Daily report and the market summary
   page: the TASI bullet, sectors, top gainers and losers, and the Tadawul parts of slide 1.
-  When they are TK, D2 ranks with the latest saved market caps.
+  (D2 does not use market caps, so a TK day does not affect the news order.)
 
 Market date check (both Tadawul reports, items 1 and 2):
 1. IF either report's market date is not the previous session: TASI figures stay TK and the
