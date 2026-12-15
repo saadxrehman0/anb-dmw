@@ -53,11 +53,18 @@ for f in sorted(glob.glob(f'dmw/extracts/{a.market}/news-*.json')):
                     'file': os.path.basename(f), **{k: r.get(k, '') for k in ('source', 'company_code', 'page_date', 'page_time', 'tz', 'title', 'url', 'text')}})
 # The same item read again in a later sweep (a refreshed extract, -2, -3 ...) is listed once, from its first read
 # (audit B-17). Same item = same source and URL, or same source and title when there is no URL.
-_seen, _out = set(), []
+# A read that has the time replaces one that has only the date (the Argaam feeds against its page list), so B1 tests the time.
+_seen, _out = {}, []
 for r in out:
     k = (r['source'], r['url'] or r['title'])
     if k not in _seen:
-        _seen.add(k); _out.append(r)
+        _seen[k] = len(_out); _out.append(r)
+        continue
+    o = _out[_seen[k]]; keep = r if r['page_time'] and not o['page_time'] else o
+    keep = {**keep, 'company_code': o['company_code'] or r['company_code'], 'text': keep['text'] or o['text'] or r['text']}
+    if 'locked' in (o['reason'], r['reason']):                               # locked on either read stays locked
+        keep.update(status='left out', reason='locked')
+    _out[_seen[k]] = keep
 out = _out
 out.sort(key=lambda r: (r['status'] != 'in', r['order'], r['page_date'], r['page_time']))
 d = f'dmw/news/{a.edition}'; os.makedirs(d, exist_ok=True)

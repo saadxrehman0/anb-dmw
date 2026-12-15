@@ -85,7 +85,8 @@ def _full_chg(row):
     if abs(round(v, 2) - f(row[3])) >= 0.0051:
         _why[row[0]] = f'{row[1]}: computed {v:.4f}% does not tie to Tadawul {row[3]}, % TK (B4.4)'; return None
     return v
-SEC = json.load(open(A + 'indices-performance-extract.json', encoding='utf-8')) if os.path.exists(A + 'indices-performance-extract.json') else {}
+import sectors as _sectors
+SEC = _sectors.load(A + 'indices-performance-extract.json', say=lambda s: alert(s.split('ALERT ', 1)[1]))
 if not SEC: alert('Indices Performance not read: sector figures TK')
 
 # ---------- slide 1: cards + Index Performance (B4.4; dmw/lib/perf.py) ----------
@@ -137,6 +138,7 @@ SFILE = {'energy': 'Energy', 'materials': 'Materials', 'capital goods': 'Capital
          'utilities': 'Utilities', 'reits': 'REITs', "real estate mgmt & dev't": 'Real Estate Mgmt and Dev'}
 lb = g['last_before']
 secs, sec_bad = [], []
+if SEC and len(SEC) < len(json.load(open(A + 'indices-performance-extract.json', encoding='utf-8'))): sec_bad.append('a sector line could not be read')
 for code, txt in SEC.items():
     m = re.match(r"(.+?) (-?[\d,]+\.\d+) (-?[\d.]+)% \|\|", txt)
     S = g['series'](SFILE[m.group(1).lower()])

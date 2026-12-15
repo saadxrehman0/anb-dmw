@@ -439,7 +439,10 @@ Cut: the run does not do this.
   News. SPA, GASTAT and SAMA are not news sources (Saad, 12 Dec 2026). GASTAT stays a source
   for the economic calendar only (L3.2).
 1. Tadawul company announcements first.
-2. Argaam next. Skip any item with a lock icon or a bar-chart icon.
+2. Argaam next. Skip any item with a lock icon or a bar-chart icon. Read at every news check (Saad, 15 Dec 2026):
+   its two live RSS feeds, "Latest news" and "Disclosures" (full text and time), then its page list, which reaches
+   further back. The feeds' times are labelled GMT but are Riyadh time, Disclosures one hour ahead; argaam_save.py
+   corrects and checks them. The Companies and Crowdfunding feeds stopped in 2024 and are not read.
 3. Zawya and Arab News: use an article only IF the thing it reports (the deal, the data
    release, the announcement) happened after the previous edition's last sweep.
    Example: Zawya writes today about a contract Company X announced on Tadawul before the

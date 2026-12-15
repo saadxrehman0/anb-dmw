@@ -8,6 +8,14 @@ Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md.
    "2026-12-11", "05:25") and set tz "UTC" (TREE "Every time in this file is PKT"). Then run
    python3 dmw/news/sweep.py {edition} {market} "{now}" --window-start "{window_start}" (add --last if last = yes;
    --window-start is used only when no earlier last sweep is saved, TREE B1).
+   Argaam is read twice, and both reads are saved (TREE B2.2):
+   a. The feeds: open https://www.argaam.com/en/rss, run dmw/readers/argaam_js/feeds.js with javascript_tool (paste the
+      file's text exactly; set SINCE to the window start in Riyadh time, PKT minus 2 hours), read the page with
+      get_page_text, write it exactly as returned to {work}/argaam-feeds.json, then run
+      python3 dmw/readers/argaam_save.py {market} {work}/argaam-feeds.json. Print its ALERT lines. A refused copy: copy again.
+   b. The page list, as before: the feeds hold only about 15 items each, so older ones drop off them. Open page 2 as well
+      when page 1 does not reach back to the window start.
+   Write an Argaam item from its full text: the feed's, or the opened article when the item is only on the page list.
 2. Triage, section, group and value for every new candidate, then write it in EN and AR, exactly as WRITERS.md says.
    Add new rows to items.csv in source page order, top first (D1.3 tiebreak when no time is shown).
    Leave out paid press releases (Argaam "Ads - PR", sponsored), reason 'paid press release' (TREE C1.16),

@@ -10,6 +10,7 @@ TASI/Nomu close = previous session close + Tadawul's change.
 (One set of scripts for every edition, dates as arguments: Saad 10 Dec 2026 6:44 PM PKT.)"""
 import os, csv, json, re, sys
 import datetime as _dt
+sys.path.insert(0, 'dmw/lib'); import sectors
 D = _dt.date.fromisoformat(sys.argv[1]).isoformat(); M = 'dmw/data/market/'; A = f'dmw/extracts/{D}/'
 f = lambda s: float(s.replace(',', ''))
 FILE = {'TENI': 'Energy', 'TMTI': 'Materials', 'TCGI': 'Capital Goods', 'TCPI': 'Commercial and Prof Svc',
@@ -43,7 +44,7 @@ else:                                               # not read: no Nomu row toda
     print('ALERT Nomu Detailed Daily not read (nomu-detailed-daily-sme.txt missing): Nomu row not written')
 if not os.path.exists(A + 'indices-performance-extract.json'):
     print('ALERT Indices Performance not read (indices-performance-extract.json missing): sector rows not written, sector figures TK')
-for code, txt in (json.load(open(A + 'indices-performance-extract.json', encoding='utf-8')) if os.path.exists(A + 'indices-performance-extract.json') else {}).items():
+for code, txt in sectors.load(A + 'indices-performance-extract.json').items():
     p = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', txt).group(1)
     last = re.search(r' (-?[\d,]+\.\d+) -?[\d.]+% \|\|', txt).group(1)
     hi, lo = re.search(r'Day Range ([\d,.]+) - ([\d,.]+)', txt).groups()

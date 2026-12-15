@@ -1,7 +1,8 @@
 DMW run, edition {edition}, market date {market}. Stage: news every minute until {until} PKT (results day = {results}).
 Results: on every check also look for results filings on Tadawul. Save each one found up to {until} as results-<code>.json; any result found by 10:15 makes it a results day (Saad, 10 Dec). A result filed after the end goes to the next edition.
 Read dmw/news/WRITERS.md first. Loop until {until}:
-1. Each minute: re-read the B2 source lists (Tadawul announcements first) and, on a results day, Tadawul results
+1. Each minute: re-read the B2 source lists (Tadawul announcements first; for Argaam the feeds,
+   as in news.md step 1a) and, on a results day, Tadawul results
    filings. Any new item: save the read, run dmw/news/sweep.py for this minute, then triage and write it in EN and
    AR at once (WRITERS.md), then python3 dmw/news/rank.py {edition} {market}.
 2. Each minute also run python3 dmw/ops/dmw_run.py --edition {edition} --only inbox and read {work}/changes.txt.

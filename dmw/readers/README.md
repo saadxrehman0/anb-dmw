@@ -8,6 +8,8 @@ extract has the same form and nothing is typed by hand.
 | `save_extract.py` | Saves one page read as an extract file in `dmw/extracts/<market date>/` |
 | `tadawul_js/1_start.js`, `2_pull.js` | Run inside the Tadawul page by Claude in Chrome: one call returns the day's tables |
 | `tadawul_save.py` | Saves that one-call Tadawul read in the usual extract files |
+| `argaam_js/feeds.js` | Run inside Argaam's RSS page by Claude in Chrome: reads the two live news feeds |
+| `argaam_save.py` | Saves that feeds read for the news check, with the times put right |
 | `yahoo_pull.py` | Pulls the slide 3 rows Yahoo covers (no page read) and checks them |
 | `fred_pull.py` | Pulls SOFR from FRED |
 | `bloomberg_excel.py` | Reads the analyst's Bloomberg Excel into an extract; stops if its layout changed |
