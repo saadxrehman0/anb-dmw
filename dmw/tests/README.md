@@ -18,3 +18,4 @@ Works on macOS, Windows and Linux. Nothing reaches GitHub, the real Desktop or `
 | `test_ar_text.py` | Arabic text checks |
 | `test_reuters_clause.py` | Reuters wording check |
 | `test_machine.py` | The Mac/Windows helpers |
+| `test_deck_faults.py` | No sector read, source-line commas, news room on slides 1 and 2 |

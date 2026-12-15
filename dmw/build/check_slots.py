@@ -18,7 +18,7 @@ Slots showing "TK" are skipped and listed.
 (10 Dec 2026: generalised from the 9 Dec version, which hard-coded 8 Dec inputs; same results on the
 9 Dec artifact.)"""
 import sys, re, json, csv, calendar, datetime as dt, statistics as st
-sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
+sys.path.insert(0, 'dmw/lib'); from fmt import num, pct, rnd
 D = dt.date
 _opt = lambda k: [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == k]
 PPTX, RESULTS = _opt('--pptx'), (_opt('--results') or [None])[0]
@@ -86,9 +86,10 @@ b = E.get('s1.news.r2c0.p1.0', '')
 if b and not b.startswith('TK') and pt:
     pts = T[M][0] - last_before(T, M)
     want = [pct(abs(pt[0]))[:-1], num(pts, 1), num(T[M][0], 2), pct(abs(pt[3]))[:-1]]
-    got = re.match(r'TASI \w+ \w+ ([\d.]+)% \((-?[\d.,]+) points\) to close at ([\d,.]+)\. Trading value \w+ by ([\d.]+)%', b)
+    from tasi_bullet import read_opening
+    got = read_opening(b)
     exp['bullet: %, points, close, value %'] = ' | '.join(want)
-    E['bullet: %, points, close, value %'] = ' | '.join(got.groups()) if got else '(opening not in E3 form)'
+    E['bullet: %, points, close, value %'] = ' | '.join(got) if got else '(opening not in E3 form)'
 
 # --- Slide 3 global tables (K3, B4.6): every shown close and change recomputed from the market CSVs (the master
 # store, filled by append_global.py) on the row's own close date = the CSV's last date on or before the global date.
@@ -171,7 +172,7 @@ if RESULTS and _os.path.exists(RESULTS):
         if _r['status'] != 'in': continue
         x = _raw.get(_r['code']); k = f"Results {_r['code']}"
         if not x: exp[k] = 'filing saved'; E[k] = 'no saved filing'; continue
-        cur, pri = round(x['current_sar'] / 1e6, 1), round(x['prior_sar'] / 1e6, 1)
+        cur, pri = rnd(x['current_sar'] / 1e6, 1), rnd(x['prior_sar'] / 1e6, 1)
         want = [num(cur, 1), num(pri, 1), num(cur - pri, 1)]
         c = _bx.get(f"Consensus|{_r['code']}", {}).get('close')
         if c: want.append(num((x['current_sar'] - c) / abs(c) * 100, 1) + '%')
@@ -221,7 +222,7 @@ for deck in PPTX:
         except IndexError:
             deck_bad.append(f'{deck}: {sid} cell missing'); continue
         runs = [(t.text or '').strip().strip('\u200f\u200e ') for t in tc.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t')]
-        txt = ''.join(runs).strip()
+        txt = re.sub(r'^(Source|المصدر):\s*', '', ''.join(runs).strip())   # fixed label; PowerPoint joins it to the value's run on save
         want = str(exp.get(sid, E[sid]) if E.get(sid) != 'TK' else 'TK').strip()
         if want and want not in runs and txt != want: deck_bad.append(f'{deck}: {sid} shows {txt!r}, should be {want!r}')
         else: n_ok += 1

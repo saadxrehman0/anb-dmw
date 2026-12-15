@@ -150,9 +150,9 @@ for code, txt in SEC.items():
 secs.sort(key=lambda z: -z[2])
 top, bot = secs[:5], sorted(secs, key=lambda z: z[2])[:5]
 ties = [a for a in secs if sum(1 for b in secs if b[2] == a[2]) > 1]
-SEC_OK = DD_OK and not sec_bad              # the top and bottom 5 need every sector (E1 "TASI figures")
+SEC_OK = DD_OK and bool(secs) and not sec_bad   # nothing read (K6) or the top and bottom 5 need every sector (E1 "TASI figures")
 if not SEC_OK:
-    alert('sector tables TK: ' + ('; '.join(sec_bad) if sec_bad else 'Detailed Daily date check failed'))
+    alert('sector tables TK: ' + ('; '.join(sec_bad) if sec_bad else 'Detailed Daily date check failed' if not DD_OK else 'Indices Performance not read'))
     top = bot = []
     for r in list(range(4, 9)) + list(range(12, 17)):
         for k in range(5): tk('Slide 3 sectors', f's3.tasi.r{r}c{k}.0', 'sector rows not checked for ' + str(M))

@@ -53,12 +53,15 @@ def fill_cell(tc, cid, done):
     paras = tc.findall('.//a:p', NS)
     multi = '.page.' not in cid and sum(1 for p in paras if any(SAMPLE.match((r.findtext('a:t', '', NS) or '').strip()) for r in p.findall('a:r', NS))) > 1
     for pi, p in enumerate(paras):
-        k = 0
+        k = 0; prev = None
         for r in p.findall('a:r', NS):
             t = r.findtext('a:t', '', NS)
             if SAMPLE.match(t.strip()) and '.page.' not in cid:
                 sid = f'{cid}.p{pi}.{k}' if multi else f'{cid}.{k}'; k += 1
                 set_run(r, E.get(sid), '%' in t or 'bps' in t); done.add(sid)
+                if E.get(sid) in (None, '') and prev is not None and (prev.findtext('a:t', '', NS) or '').strip() in (',', '،'):
+                    prev.find('a:t', NS).text = ''       # "Source: [1], [2]" with one value: no comma left hanging
+            prev = r
 
 prs = Presentation(TPL)
 done, png = set(), {}

@@ -10,7 +10,7 @@ AR wording: the most used frame in the history DB's Arabic TASI bullets (101 fin
 dmw/audit/backtest_ar_bullet.py (on branch pre-prune-2026-12). Arabic figures = English figures (K2). Names: companies.csv
 Long Name - Arabic + Bloomberg ticker (EN uses Long Name - English); sector: Tadawul Arabic name.
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fmt import num, pct
 
@@ -61,6 +61,17 @@ def en(t):
     else:
         comp = f'{nm[0]} and {nm[1]} {FIRST[b[0]][dn]} {shown(cp[0])} and {shown(cp[1])}, respectively, followed by {nm[2]}, which {WHICH[b[2]][dn]} {shown(cp[2])}.'
     return f'{open_s} {val_s} {sec_s} {who}{comp} (Tadawul)'
+
+def read_opening(b):
+    """The figures shown in an English bullet's opening, every E3 form: (%, points, close, value change %), or None.
+    Unsigned % as shown; a flat or unchanged day reads as 0.0. Used by check_slots.py."""
+    val = r' Trading value \w+ by ([\d.]+)%'
+    m = re.match(r'TASI \w+(?: \w+)? ([\d.]+)% \((-?[\d.,]+) points\) to close at ([\d,.]+)\.' + val, b)
+    if m: return m.groups()
+    m = re.match(r'TASI closed flat at ([\d,.]+) \((-?[\d.,]+) points\)\.' + val, b)
+    if m: return '0.0', m.group(2), m.group(1), m.group(3)
+    m = re.match(r'TASI closed unchanged at ([\d,.]+)\.' + val, b)
+    return ('0.0', '0.0', m.group(1), m.group(2)) if m else None
 
 # ---------------- Arabic (history mode per part) ----------------
 AR_FRAMES_EVIDENCE = {   # history DB, 101 Arabic TASI bullets (counts by backtest_ar_bullet.py --frames)
@@ -125,4 +136,7 @@ if __name__ == '__main__':   # self-test on the 6 Dec 2026 final's figures and t
     assert en(t3).startswith('TASI closed flat at 10,779.96 (-1.7 points).') and 'top decliners' in en(t3)
     t4 = dict(t, pct=0.0, pts=0.0)
     assert en(t4).startswith('TASI closed unchanged at 10,223.76.') and 'top gainers' in en(t4)
+    for p_, pts_, want in ((0.4, 40.0, '0.4'), (-0.4, -40.0, '0.4'), (1.2, 117.65, '1.2'), (-1.2, -117.65, '1.2'), (6.0, 600.0, '6.0'),
+                           (-6.0, -600.0, '6.0'), (9.9, 990.0, '9.9'), (-9.9, -990.0, '9.9'), (0.03, 1.7, '0.0'), (0.0, 0.0, '0.0')):
+        assert read_opening(en(dict(t, pct=p_, pts=pts_))) == (want, num(pts_, 1), '10,223.76', '9.1'), en(dict(t, pct=p_, pts=pts_))
     print(e); print(ar(t)); print('tasi_bullet self-test ok')

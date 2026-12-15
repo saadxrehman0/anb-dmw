@@ -9,7 +9,7 @@ high to low, so profits largest first then smallest loss first; another period a
 Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYYY-MM-DD HH:MM>"
 (the run passes the last sweep: 10:15, or 10:30 on a results day; I1.3)"""
 import csv, glob, json, os, sys
-sys.path.insert(0, 'dmw/lib'); from fmt import num
+sys.path.insert(0, 'dmw/lib'); from fmt import num, rnd
 import results_rules
 CO = results_rules.companies()
 
@@ -44,7 +44,7 @@ for r in rows:
         out.append({**r, 'status': 'left out', 'note': why}); continue
     if r['filed'] > CUT:
         out.append({**r, 'status': 'next edition', 'note': 'filed after the last sweep (I1.3)'}); continue
-    cur, pri = round(r['current_sar'] / 1e6, 1), round(r['prior_sar'] / 1e6, 1)                 # I2.2 house format
+    cur, pri = rnd(r['current_sar'] / 1e6, 1), rnd(r['prior_sar'] / 1e6, 1)                 # I2.2 house format
     chg = num(cur - pri, 1)                                                                     # I2.3 from rounded figures
     flip = (cur < 0) != (pri < 0)
     pct = '' if flip else r.get('filing_pct', '')                                              # I2.5
