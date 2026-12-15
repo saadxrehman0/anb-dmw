@@ -15,13 +15,14 @@ CREATE TABLE news (                                    -- one row = one story, i
   edition_date TEXT NOT NULL REFERENCES editions,
   section      TEXT NOT NULL CHECK (section IN ('Global','TASI','Economic','Corporate')),
   position     INTEGER NOT NULL CHECK (position > 0),
-  type_code    TEXT,                                   -- NULL = not agreed yet: dmw/history/fixes/type-suggestions.csv
+  type_code    TEXT,                                   -- Economic and Corporate only
   company_code TEXT,                                   -- Bloomberg ticker without " AB"
   source       TEXT NOT NULL,                          -- Argaam, Tadawul, ...
   text_en      TEXT NOT NULL CHECK (trim(text_en) <> ''),
   text_ar      TEXT NOT NULL CHECK (trim(text_ar) <> ''),
   example      INTEGER NOT NULL CHECK (example IN (0,1)), -- 0 = it ran, but nothing is written like it (old wording, or the run's own translation)
   UNIQUE (edition_date, section, position),
+  CHECK ((section IN ('Economic','Corporate')) = (type_code IS NOT NULL)),
   FOREIGN KEY (section, type_code) REFERENCES types (section, code)
 );
 CREATE TABLE results (                                 -- one row = one company's results line; net profit, SAR mn

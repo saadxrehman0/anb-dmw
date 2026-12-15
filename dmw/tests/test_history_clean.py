@@ -54,7 +54,7 @@ for r in h.register():
     assert not (r['outcome'] == 'removed' and k in now), r
 n = 0
 for (i, f), v in last.items():
-    if f == 'type_code' or f not in now[i]:                                 # a results row corrected as printed text; types are settled by their own list
+    if f not in now[i]:                                                     # a results row corrected as printed text
         continue
     assert ('' if now[i][f] is None else str(now[i][f])) == v, (i, f, now[i][f], v); n += 1
 assert n > 250

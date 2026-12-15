@@ -15,7 +15,7 @@ The layout, with its rules, is `schema.sql`. A row with a missing language, an u
 - **One way in.** Scripts read it only through `dmw/lib/history.py`. A test fails if one opens the file itself.
 - **A mistake is corrected, never flagged.** `python3 dmw/lib/history.py correct ...` changes the value and writes the line in `fixes/register.csv`: what it said, what it says now, why, and the source. `check` lists anything wrong and not settled.
 - **`example` = 0**: it ran, but nothing is written like it: wording the team has since changed, or a translation the run made.
-- **`type_code` empty**: the type is not agreed yet. `fixes/type-suggestions.csv` is the list for Saad's approval.
+- **Types**: every Economic and Corporate item has one. The last 77 were approved by Saad on 15 Dec 2026.
 
 **The uncorrected originals** are in the GitHub history only, so no script can read them by accident: version `7903c04` of this repository has the database, the import and label scripts, and the labels as they were. Show one with `git show 7903c04:dmw/history/README.md`.
 
