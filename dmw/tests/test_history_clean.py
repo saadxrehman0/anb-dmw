@@ -97,6 +97,7 @@ D = '2027-01-04'; broken = AR.replace(' (SARCO AB) ', ' ( (SARCO AB'); wrong = E
 r = add(D, [(EN, broken)]); assert r.returncode == 0 and 'ALERT' not in r.stdout and get(D)[0]['text_ar'] == AR, r
 r = add(D, [(wrong, AR)]); assert 'figures differ' in r.stdout and tool('check').returncode == 1, r
 assert tool('correct', D, 'Corporate', '1', 'text_en', EN).returncode != 0, 'a correction without a source went through'
+assert tool('correct', D, 'Corporate', '1', 'text_en', ' ', '--source', 'the PDF', '--reason', 'misprint').returncode != 0, 'a text was blanked'
 assert tool('correct', D, 'Corporate', '1', 'text_en', EN, '--source', 'the PDF', '--reason', 'misprint').returncode == 0
 assert get(D)[0]['text_en'] == EN and tool('check').returncode == 0
 r = add(D, [(wrong, AR)]); assert 'ALERT' not in r.stdout and get(D)[0]['text_en'] == EN, r

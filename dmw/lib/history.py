@@ -186,6 +186,8 @@ def unsettled():
 
 # ---------------------------------------------------------------- correcting
 def correct(a, source, reason):
+    if not a[-1].strip():
+        sys.exit('the corrected value is blank: nothing changed')
     if len(a) == 3:
         item, col, new = a; con = sqlite3.connect(DB); con.execute('pragma foreign_keys=on')
         for t in ('news', 'results', 'calendar'):
