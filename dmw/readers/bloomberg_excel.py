@@ -17,7 +17,7 @@ Sector P/E and the TASI P/E stay with build.py (no CSV column holds them). Write
 import sys, json, argparse, os
 import openpyxl
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
-import bbg_sheet
+import bbg_sheet, readings
 
 # label cell -> exact text the 9 Dec 2026 layout carries there
 LABELS = {
