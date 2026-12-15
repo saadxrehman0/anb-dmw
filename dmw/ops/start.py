@@ -22,7 +22,7 @@ with open(os.path.join(work, f'{job}.log'), 'a', encoding='utf-8') as log:
     if job in ('run', 'pull'):
         try:                                                          # never wait for a password: nobody is at the keyboard
             subprocess.run(['git', 'pull', '-q', '--ff-only', 'origin', 'main'], cwd=REPO, stdout=log, stderr=log, stdin=subprocess.DEVNULL,
-                           timeout=300, env=machine.env(GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never'), **quiet)
+                           timeout=300, env=machine.env(), **quiet)
         except subprocess.TimeoutExpired:
             log.write('git pull timed out; starting with the clone as it is\n'); log.flush()
     rc = subprocess.run([py, os.path.join(REPO, 'dmw', 'ops', JOBS[job]), *sys.argv[2:]], cwd=REPO, stdout=log, stderr=log,
