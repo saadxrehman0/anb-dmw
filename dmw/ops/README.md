@@ -5,6 +5,7 @@
 | `dmw_run.py` | **The run.** Every step of the morning on the fixed clock; `--from`, `--only`, `--section`, `--no-wait`, `--dry` |
 | `timeline.py` | The clock: which step starts when (TREE A2b) |
 | `run_day.py` | Is today a run day, which market date, which market days were missed (TREE A1, A1b) |
+| `close_gaps.py` | Before every run: fills any missing past edition from the team's published finals and names any hole in the market data (TREE B5) |
 | `sections.py` | The jobs behind the dashboard buttons; the run presses the same jobs in order |
 | `schedule.py` | Installs or removes the 7:15 start and the watchdog on this laptop (launchd or Task Scheduler) |
 | `start.py` | What the scheduler actually starts: `git pull`, then the job, output to `~/dmw-work/<job>.log` |

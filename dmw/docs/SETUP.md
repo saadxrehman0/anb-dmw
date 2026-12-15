@@ -63,6 +63,10 @@ In the commands below, `python3` is the Mac spelling. On Windows type `python` i
 5. **Claude in Chrome.** Open Chrome, sign in to the Claude extension, and leave Chrome open. In Claude Code
    the browser shows as "Browser 1 (macOS)" or "Browser 1 (Windows)". No MCP server is added by hand.
 
+   **Team finals folder.** The run reads the team's published decks so it knows what already ran (TREE B5).
+   Connect the team drive, then save the path of the folder that holds `2026\03. Submission\...` as one line
+   in `~/dmw-work/finals-dir.txt`. The run only reads there.
+
 6. **Check the machine** until every line says PASS. Each FAIL line prints its own fix.
 
    ```bash

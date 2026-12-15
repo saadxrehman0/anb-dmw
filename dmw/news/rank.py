@@ -75,6 +75,18 @@ def key(r):
 
 
 corp.sort(key=key)
+# History check (B5, C8): every item, best-ranked first, against the past editions; the ones that fail go to Left out
+sys.path.insert(0, 'dmw/news'); import history_check                        # noqa: E402
+failed, alerts = history_check.run(eco[:2] + corp, ED)
+while any(r['id'] in failed for r in eco[:2]):                              # an Economic slot freed: the next candidate takes it
+    eco = [r for r in eco if r['id'] not in failed]
+    corp = sorted([r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]], key=key)
+    more, _ = history_check.run(eco[:2] + corp, ED); failed.update(more)
+picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
+corp = [r for r in corp if r['id'] not in failed]
+checked = [dict(r, triage='left out', reason=failed[r['id']]) for r in run if r['id'] in failed]
+for a_ in alerts:
+    print(a_)
 # H3: fill slide 1, then slide 2, in D2 order. Once an item moves to slide 2, no later item goes back to slide 1; once an
 # item does not fit slide 2, it and every lower-ranked item go to Left out (H3.3: the lowest-ranked go). Audit B-12.
 used1 = used2 = 0
@@ -94,7 +106,9 @@ with open(f'{D}/picks.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, cols, extrasaction='ignore', lineterminator='\r\n'); w.writeheader(); w.writerows(picks)
 with open(f'{D}/left-out.csv', 'w', newline='', encoding='utf-8') as fh:
     w = csv.DictWriter(fh, ['id', 'source', 'title', 'reason'], extrasaction='ignore', lineterminator='\r\n'); w.writeheader()
-    w.writerows([r for r in items if r['triage'] != 'in'] + left)
+    w.writerows([r for r in items if r['triage'] != 'in'] + checked + left)
+for r in checked:
+    print(f"history check: {r['id']} left out, {r['reason']}: {r['title'][:80]}")
 near = used2 > 0.9 * ROOM2
 print(f"Economic {len(picks) - len(corp) + len(left) if False else min(2, len(eco))}, Corporate {len(corp) - len(left)} "
       f"(slide 1 {used1}/{ROOM1} chars, slide 2 {used2}/{ROOM2}), no room {len(left)}"

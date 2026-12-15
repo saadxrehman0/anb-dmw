@@ -239,6 +239,7 @@ def decks(tag):
 
 
 def news(last=False):
+    sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                       # again before each news check: a final saved late still counts
     rc = claude('news', last='yes' if last else 'no')
     sh(PY, 'dmw/news/rank.py', ED, M)
     return rc
@@ -263,6 +264,7 @@ def results_day():
 
 
 def finals(results):
+    sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))
     claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
     sh(PY, 'dmw/news/rank.py', ED, M)
     if results:
@@ -414,9 +416,10 @@ def main():
         sh('git', 'pull', '--ff-only', 'origin', 'main')
     if a.section:                                                        # a dashboard button (dmw/dashboard/server.py)
         return run_section(a.section)
-    if a.only in ('decks_now', 'inbox', 'push', 'catchup'):                       # helpers the stage prompts call
+    if a.only in ('decks_now', 'inbox', 'push', 'catchup', 'gaps'):                       # helpers the stage prompts call
         try:
-            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup}[a.only]()
+            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup,
+                    'gaps': lambda: sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))}[a.only]()
         finally:
             if a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build':
                 sections.unlock(WORK)                                      # the dashboard's "Build from saved reads" lock
@@ -435,6 +438,7 @@ def main():
         wait_until(start)
         log(f'step {step} ({start}{"-" + end if end else ""})')
         if step == 'read':
+            sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                # past editions and market days: no gaps (B5, A1b)
             catchup()                                                    # missed market days first, oldest first
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
             claude('read', until=end)

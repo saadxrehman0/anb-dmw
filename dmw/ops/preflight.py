@@ -50,6 +50,11 @@ for m, pkg in mods.items():
         ok = False
     check(f'Python package {pkg}', ok, f'"{PY}" -m pip install -r requirements.txt')
 
+if role == 'run':                                                 # the published finals feed the repeat check (TREE B5)
+    sys.path.insert(0, os.path.join(REPO, 'dmw', 'news')); import close_gaps  # noqa: E402
+    fd = close_gaps.finals_dir()
+    check('team finals folder set and open (read only)', fd, 'write the folder that holds the yyyy folders into ~/dmw-work/finals-dir.txt, one line, and check the team drive is connected')
+
 # repo: git present, on main, up to date with origin, nothing uncommitted
 rc, out = run(['git', '--version'])
 check('git installed', rc == 0, 'Mac: xcode-select --install; Windows: install Git for Windows (git-scm.com)')

@@ -63,6 +63,7 @@ step('machine', 'dmw/tests/test_machine.py')
 step('fmt', 'dmw/lib/fmt.py')
 step('tasi_bullet', 'dmw/lib/tasi_bullet.py')
 step('deck_faults', 'dmw/tests/test_deck_faults.py')
+step('history', 'dmw/tests/test_history.py')
 for s in (['noresults'] if QUICK else ['noresults', 'results', 'morning', 'sitedown', 'inbox']):
     summary, out, _ = run(s, s, 'e2e')
     ok = (clean_run(summary, out) and any(l.startswith('  Run data ') for l in summary.splitlines())    # run data on main

@@ -49,9 +49,10 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   (Files the run may open).
 - Pick card: a list of candidate news sent to Saad to choose from. The run does not send one
   (G1).
-- Team file: any file made by the research or data team. The run never opens one (R1).
-- Team drive (G:) and work drive: the team's shared drives. The run never reads or writes
-  them. Saad saves the finals to the work drive himself.
+- Team file: any file made by the research or data team. The run never opens one (R1),
+  except the published finals (B5.2).
+- Team drive (G:) and work drive: the team's shared drives. The run never writes to them, and
+  reads one thing there: the published finals (B5.2). Saad saves the finals himself.
 - Tadawul, Saudi Exchange: the same thing, the Saudi stock exchange and its website,
   saudiexchange.sa.
 - Main Market: Tadawul's main market. TASI (Tadawul All Share Index) is its index.
@@ -109,7 +110,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   H5.3; Saad, 11 Dec 2026). The old file is in archive/dmw-run-v1/data (archive).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
-- Never: any team file, the team drive (G:), the work drive.
+- The published finals (EN and AR PPTX) in the finals folder, read only (B5.2; Saad, 15 Dec 2026).
+- Never: any other team file, or anything else on the team drive (G:) or the work drive.
 - Where the run writes: the Desktop root, Desktop\Archive, and its own archive (K3).
 - Saad's files arrive in the Claude app chat (Saad, 10 Dec 2026). The run saves them in
   dmw/extracts/<market date>/: dmw-data-bloomberg.xlsx (read by dmw/readers/bloomberg_excel.py,
@@ -534,11 +536,26 @@ Cut: the run does not do this.
      (results.py).
 
 ### B5. News that already ran
-- At launch the archive is seeded from the history database's last edition.
-1. IF the same event ran in one of the run's own past editions (its own archive only): it goes
-   to the Left out list, reason "ran on dd/mm".
+- What "ran" means: what the team published, not what the run proposed (Saad, 15 Dec 2026).
+1. IF the same event ran in a past edition: it goes to the Left out list, reason "ran on dd/mm".
    Example: Company X's SAR 120 mn contract ran in an earlier edition. Argaam writes a
    follow-up with the same contract and no new facts. It is left out.
+2. No gaps (Saad, 15 Dec 2026). Before the 7:15 read, before each news check and before the finals,
+   dmw/ops/close_gaps.py makes sure every past edition is in dmw/past-editions/editions/. A missing
+   one is read from the team's published finals; the previous edition is read again each time, in
+   case the final changed. An edition it can't find is an ALERT on every run until it is added.
+   Until then the run's own copy of that edition stands in.
+   - The finals folder is each laptop's own setting (dmw/docs/SETUP.md); preflight fails without it.
+   - dmw/past-editions/changes/<edition>.csv lists what the team added to and took out of the run's news.
+   - The same step names any hole in the market data: a Tadawul session with no row in the last 30,
+     or a blank cell the day before in the other tables (change on the day needs it).
+3. Every item is checked against the past editions in code (dmw/news/history_check.py, run by rank.py).
+   Nothing is ranked without it. It leaves out, with the reason:
+   - the same company with the same money figure in one of the last 5 editions: "ran on dd/mm";
+   - a second item on one deal in the same edition: "same deal as <id>", the higher-ranked one runs;
+   - a Corporate item with no Saudi-listed company, no state body or state company, and a company the
+     team has never run: "no past item on this company".
+   Test on the history, 15 Dec 2026: of 979 published items it would have left out 39 (4.0%).
 
 ---
 
