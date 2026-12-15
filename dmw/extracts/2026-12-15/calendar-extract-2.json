@@ -1,0 +1,38 @@
+{
+ "source": "Tadawul issuer calendars (Dividends, General Assembly, Corporate Actions; Main and Nomu; EN), Argaam calendar marketid 3 (EN) with details, GASTAT statistical release calendar, IMF DSBB SAU ARC; Claude in Chrome, Browser 1 (Windows). Adds to calendar-extract.json (rows there not repeated).",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en",
+ "time_read": "2026-12-15 19:36 PKT",
+ "machine": "Mac",
+ "rows": {
+  "source": "Read 15 Dec 2026 ~19:32-19:37 PKT, one page at a time. Tadawul Dividends (Main, Nomu), GA meetings (Main, Nomu), Corporate Actions (Main, Nomu); Argaam calendar marketid 3 Tomorrow list + details of SACO, MAYAR, 2P; GASTAT release calendar; IMF DSBB SAU ARC (last update Oct 13, 2026). L1.2: no 16 Dec event item qualifies, so the event calendar shows Thu 17 Dec. Values as printed; nothing computed.",
+  "event": [
+   {
+    "date": "2026-12-17",
+    "code": "4194",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.75/sh)",
+    "sar_per_share": "0.75",
+    "company_en": "Marketing Home Group for Trading Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): announced 2026-11-30, eligibility 2026-12-06, distribution 2026-12-17, 0.75; Arabic name not read"
+   },
+   {
+    "date": "2026-12-17",
+    "code": "4161",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.04/sh)",
+    "sar_per_share": "0.04",
+    "company_en": "BinDawood Holding Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): announced 2026-11-10, eligibility 2026-12-03, distribution 2026-12-17, 0.04; Arabic name not read"
+   }
+  ],
+  "economic_saudi_16_dec": "none: GASTAT lists nothing on 16 Dec (15 Dec: CPI, Average Prices, WPI, PPI; next 20 Dec Short-Term Business Indicators); IMF ARC Dec column has no 16 (CPI/PPI 15, Central Bank Survey 14, Merchandise Trade 24); Argaam Tomorrow list has no Saudi data release (only EIA report).",
+  "left_out": "16 Dec: SACO (4008) OGM, related-party contracts only (Argaam detail; Tadawul GA Main 2026-12-16 20:30); 2P / Perfect Presentation (7204) OGM, board election and sukuk issuance authority (Argaam detail; Tadawul GA Main 2026-12-16 19:00), sukuk is not a calendar corporate action (L2.1-2.2); MAYAR (9568, Nomu) EGM, articles 19 and 28 amendments only (Argaam detail; Tadawul GA Nomu 2026-12-16 19:30). Tadawul dividends Main and Nomu and corporate actions Main and Nomu: nothing dated 2026-12-16. 17 Dec: National Industrialization (2060) OGM and Edarat (9557, Nomu) OGM agendas NOT read, so not judged; Argaam 17 Dec list not cross-checked for the two distributions.",
+  "sources_used": {
+   "event": "Tadawul"
+  }
+ }
+}

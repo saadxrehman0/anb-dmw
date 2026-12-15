@@ -1,0 +1,26 @@
+{
+ "source": "Argaam calendar, 17 Dec 2026",
+ "page": "https://www.argaam.com/en/company/calendar/details/marketid/3/12-17-2026/home",
+ "time_read": "2026-12-15 19:43 PKT",
+ "machine": "Windows laptop",
+ "rows": {
+  "source": "Argaam calendar marketid 3 (EN), 17 December 2026, detail of MESC",
+  "event": [
+   {
+    "date": "2026-12-17",
+    "code": "2370",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.60/sh)",
+    "sar_per_share": "0.60",
+    "company_en": "",
+    "company_ar": "",
+    "source": "Argaam calendar detail: 6% cash dividend for H2 2026, at SAR 0.60 per share; not on the Tadawul dividends calendar when read"
+   }
+  ],
+  "left_out": "17 Dec: TASNEE (2060) OGM competition standards policy, Edarat (9557) OGM remuneration policy (Argaam details): no corporate action (L2.2)",
+  "sources_used": {
+   "event": "Argaam"
+  }
+ }
+}

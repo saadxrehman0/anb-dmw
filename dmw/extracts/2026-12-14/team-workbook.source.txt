@@ -8,3 +8,4 @@ Checks: for the filled columns, 1 Sep-10 Dec 2026, every earlier close in the CS
 except BHBX 9 Dec (1,791.22 vs 1,790.48; exchange value kept) and the known 3 Dec P/E 1Y/2Y swap.
 KSE, QE, EGX 13 Dec = Yahoo's previous close for 14 Dec (0.06). MSM and BHBX 14 Dec = msx.om and bahrainbourse.com, read
 15 Dec before the open (MSM stored at the exchange's 3 decimals: 7,410.764). MSM and BHBX 13 Dec: team file only.
+KSE 14 Dec (9,097.67) added after the trial; equals Yahoo's previous close on 15 Dec.
