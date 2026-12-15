@@ -15,7 +15,7 @@ The machine's scheduler (dmw/ops/schedule.py) starts dmw/ops/dmw_run.py at 7:15 
 scripts then append the CSVs, build EN and AR, run the tie-out, fill the decks, add news and results, add Saad's
 Technicals, make the PDFs and the sales email Word file, and copy everything to the Desktop. Finals are pushed
 to branch dmw-runs (runs/<edition>/); the run's own data (market CSV rows, company list, the day's reads, news files,
-archive) then goes to main as one "Run data <edition>" commit (save_data in dmw_run.py). A second machine may copy the finals to its Desktop (pull_finals.py, 10:15 to
+archive) then goes to main as one "Run data <edition>" commit (save_data in dmw_run.py); a section button, a single step, a catch-up or a run that stopped saves the same way when it ends (save_after). A second machine may copy the finals to its Desktop (pull_finals.py, 10:15 to
 10:50) and is the backup for PowerPoint. Saad's files (Bloomberg Excel, Technicals, changes) reach the run through
 the project chat: dmw/ops/inbox_push.py saves them to dmw-runs runs/<edition>/inbox/, and the run picks them up
 every minute.

@@ -366,6 +366,17 @@ def save_data():
     log('run data saved to main'); return 0
 
 
+def save_after(what):
+    """Work done outside a full run (a section button, one step, a catch-up, a run that stopped) goes to main as well
+    (Saad, 15 Dec 2026): until now only the finals step saved, so it stayed on this laptop. Never stops the job."""
+    if a.dry:
+        return
+    try:
+        log(f'saving the data of {what}'); save_data()
+    except Exception as e:  # noqa: BLE001
+        alert(f'run data not saved to main after {what}: {e!r}')
+
+
 # ---------------------------------------------------------------- dashboard sections
 def _excel():
     """Commodity Prices (and the Bloomberg cells of every table): Saad's Excel saved as data/<market>/dmw-data-bloomberg.xlsx.
@@ -408,6 +419,8 @@ def run_section(key, make_decks=True, by='button'):
         rc = (decks(f'section {key}') if make_decks else build()) or rc
     finally:
         if not a.dry:
+            if by == 'button':                                             # inside the 7:15 run the finals step saves it all
+                save_after(f'section {key}')
             st = sections.load(WORK)
             st[key] = {'last': t0.strftime('%H:%M'), 'secs': int((now() - t0).total_seconds()), 'rc': rc, 'by': by}
             sections.save(WORK, st); sections.unlock(WORK)
@@ -427,7 +440,10 @@ def main():
             return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup,
                     'gaps': lambda: sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))}[a.only]()
         finally:
-            if a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build':
+            button = a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build'
+            if button or a.only in ('catchup', 'gaps'):                    # the live news step also calls decks_now: saved by finals
+                save_after(a.only)
+            if button:
                 sections.unlock(WORK)                                      # the dashboard's "Build from saved reads" lock
     results = results_day() if a.frm in ('news_live', 'finals') else False
     plan = timeline.steps(results)
@@ -474,6 +490,8 @@ def main():
         elif step == 'finals':
             if finals(results):
                 alert('finals step had errors: check the log')
+    if a.only and a.only != 'finals':                                      # one step on its own: finals() saves its own
+        save_after(f'step {a.only}')
     log('run done')
 
 
@@ -484,7 +502,10 @@ try:
     sys.exit(main() or 0)
 except Exception as e:  # noqa: BLE001
     if os.environ.get('DMW_RESTARTED') or a.dry or a.only or a.section:               # A2b fixed action 4: one restart only
-        alert(f'run stopped again at step {STEP["now"]}: {e!r}; no more restarts, other sections need you'); raise
+        alert(f'run stopped again at step {STEP["now"]}: {e!r}; no more restarts, other sections need you')
+        if not a.section:                                  # a section saved its data before this
+            save_after('the stopped run')
+        raise
     log(f'run stopped at step {STEP["now"]}: {e!r}; restarting once from that step')
     os.environ['DMW_RESTARTED'] = '1'
     open(f'{WORK}/restarted', 'w', encoding='utf-8').write(now().isoformat())
