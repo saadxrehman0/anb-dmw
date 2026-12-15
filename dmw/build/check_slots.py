@@ -115,7 +115,7 @@ if ED:
         for i, c in enumerate(cols):
             slot = f's3.{tab}.r{r0 + i}'
             if all(E.get(f'{slot}c{k}.0') in (None, 'TK') for k in (1, 2, 4)): continue
-            S = col(f, c); d = max(k for k in S if k <= (max(G, M) if kind == 'idx' else G)); v = S[d]   # same as build.py: Monday shows Sunday Gulf closes
+            S = col(f, c); d = max(k for k in S if k <= (max(G, M) if kind == 'idx' else M if f == 'KSA rates' else G)); v = S[d]   # same as build.py: Monday shows Sunday Gulf closes and SAIBOR
             prev = S[max(k for k in S if k < d)]
             mb = S[max(k for k in S if k < d.replace(day=1))]; yb = S[max(k for k in S if k < D(d.year, 1, 1))]
             if kind == 'rate':
