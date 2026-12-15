@@ -39,6 +39,10 @@ def econ_ar(en, db=DB, before=None):
     if suf:
         d, a = max(suf); m = re.search(rf'^(.*) – ({CTRY_RE})$', a)
         return f'{m.group(2)} – {m.group(1)}', f'history row {d} with the country moved to the front'
+    mid = [(d, a, m) for d, a in rows for m in [re.search(rf' في ({CTRY_RE})(?= \(|$)', a)] if m]
+    if mid:                                                   # "name in <country> (period)"
+        d, a, m = max(mid, key=lambda x: x[0])
+        return f'{m.group(1)} – {a[:m.start()]}{a[m.end():]}', f'history row {d} with the country moved to the front'
     return None, f'"{en}" not in the history: translate'
 
 N = r'\d[\d,]*(?:\.\d+)?'

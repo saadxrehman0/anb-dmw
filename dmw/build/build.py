@@ -405,12 +405,9 @@ for lab, cells in (XMAP if XW else []):
             XDIFF.append((xv(lab), slot, E[slot], x, xv(cell)))
 LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept value | Excel shown | Excel raw: ' + '; '.join(f'{a} {b}: {c} | {d} | {e}' for a, b, c, d, e in XDIFF)))
 
-# ---------- calendars (L1, L2, L3): rows as read, saved in calendar-extract.json ----------
-CX_OK = os.path.exists(A + 'calendar-extract.json')   # not read yet (e.g. only the Tadawul Data button has run): rows stay TK
-if not CX_OK:
-    alert('calendars not read yet (calendar-extract.json missing): Event and Economic calendar rows stay TK')
-CX = json.load(open(A + 'calendar-extract.json', encoding='utf-8')) if CX_OK else {'source': '', 'event': [], 'economic': [], 'left_out': '',
-                                                                 'sources_used': {'event': 'TK', 'economic': 'TK'}}
+# ---------- calendars (L1, L2, L3): every read the run saved (calendar-extract.json, -2, -3 ...), joined by dmw/lib/calendars.py ----------
+import calendars as cals
+CX = cals.load(A, alert)                              # a calendar not read yet (e.g. only the Tadawul Data button has run): rows stay TK
 CAL = CX['source']
 EN_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 cal_date = lambda iso: f"{iso[8:10]}-{EN_MON[int(iso[5:7]) - 1]}-{iso[2:4]}"          # History DB: dd-Mmm-yy (652 of 654)
@@ -444,8 +441,9 @@ def resize(ids_used, base_ids, cols):
             for c in cols:
                 sp = dict(specs[f's2.flow.{last}{c}.0']); sp['id'] = f's2.flow.{x}{c}.0'; D['slots'].append(sp)
 tr = lambda rid: re.search(r'<tr[^>]*>(?:(?!<tr).)*?data-id="s2\.flow\.' + rid + r'c0\.0".*?</tr>', s2, re.S).group(0)
-if CX_OK:                                         # B4.7 row trim only once the calendars are read
+if CX['read']['event']:                           # B4.7 row trim only once that calendar is read
     resize(ev_ids[:len(CX['event'])], ['r6', 'r7', 'r8'], ('c0', 'c1', 'c2'))
+if CX['read']['economic']:
     resize(ec_ids[:len(CX['economic'])], ['r13', 'r14', 'r15'], ('c0', 'c1', 'c3', 'c4'))
 # news: not filled here. The run's own path fills the news in the decks (items.csv, rank.py, insert_news.py;
 # Saad, 13 Dec 2026, audit C-05: the old news-items.csv path is removed).

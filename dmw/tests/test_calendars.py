@@ -1,0 +1,53 @@
+"""dmw/lib/calendars.py: the calendars come from every file the run saved, in the history's wording. Invented rows."""
+import json, os, sys, tempfile
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.chdir(REPO)
+sys.path.insert(0, 'dmw/lib'); import calendars as c, ar_calendar as ac
+fails = 0
+
+
+def ok(name, got, want):
+    global fails
+    fails += got != want; print(('PASS ' if got == want else 'FAIL ') + name + ('' if got == want else f'\n  got  {got}\n  want {want}'))
+
+
+def load(*reads):
+    d = tempfile.mkdtemp(prefix='dmw-cal-'); said = []
+    for i, r in enumerate(reads):
+        json.dump(r, open(f"{d}/calendar-extract{f'-{i + 1}' if i else ''}.json", 'w', encoding='utf-8'), ensure_ascii=False)
+    return c.load(d, said.append), said
+
+
+wrap = lambda **rows: {'source': 'page', 'page': 'u', 'time_read': 't', 'machine': 'm', 'rows': rows}
+eco = lambda n, p='0.2%', e='0.1%', d='2030-01-02': dict(date=d, name_en=n, time='', prior=p, estimate=e, rule='')
+ev = lambda code='2222', d='2030-01-03', **k: dict(dict(date=d, code=code, market='Main', type='Cash Dividend Distribution', sar_per_share='0.5', source='Tadawul'), **k)
+
+# 15 Dec 2026: US rows in file 1, events in file 2, "No Events Scheduled" in file 3
+x, said = load(wrap(economic=[eco('US Retail Sales (MoM) (Nov)')], sources_used={'economic': 'Investing.com'}),
+               wrap(event=[ev()], sources_used={'event': 'Tadawul'}), wrap(printed='No Events Scheduled'))
+ok('reads split over three files are joined', ([r['name_en'] for r in x['economic']], len(x['event']), x['sources_used'], said),
+   (['US Retail Sales (MoM)'], 1, {'event': 'Tadawul', 'economic': 'Investing.com'}, []))
+ok('company names come from companies.csv, SAR at two decimals', [x['event'][0][k] for k in ('company_en', 'company_ar', 'event_en')],
+   ['Saudi Arabian Oil Co.', 'شركة الزيت العربية السعودية', 'Cash Dividend Distribution (SAR 0.50/sh)'])
+x, _ = load({'source': 's', 'event': [ev()], 'economic': [eco('US CPI (YoY)')], 'left_out': '', 'sources_used': {'event': 'Tadawul, Argaam', 'economic': 'GASTAT, Investing.com'}})
+ok('a single flat file reads as before', (len(x['event']), len(x['economic']), x['sources_used']['event'], x['sources_used']['economic']), (1, 1, 'Tadawul, Argaam', 'GASTAT, Investing.com'))
+x, said = load(wrap(economic=[eco('US CPI (YoY)')]))
+ok('a calendar no file holds is "not read", with an alert', (x['read'], x['sources_used']['event'], len(said)), ({'event': False, 'economic': True}, 'TK', 1))
+x, said = load({'source': '', 'event': [], 'economic': [eco('US CPI (YoY)')], 'sources_used': {'event': 'TK', 'economic': 'Investing.com'}})
+ok('an empty list marked TK is "not read" too', (x['read']['event'], len(said)), (False, 1))
+x, said = load(); ok('no file at all: both not read, no crash', (x['event'], x['economic'], len(said)), ([], [], 2))
+x, said = load(wrap(economic=[eco('US CPI (YoY)', e='0.1%')]), wrap(economic=[eco('US CPI (YoY) (Dec)', e='0.3%')]))
+ok('read twice: kept once, the first figure, and the change is an alert', ([r['estimate'] for r in x['economic']], sum('different estimate' in s for s in said)), (['0.1%'], 1))
+x, _ = load(wrap(event=[ev(d='2030-01-05'), ev(d='2030-01-03'), ev('1180', d='2030-01-03')], economic=[]))
+ok('one day per calendar, the earliest', ([r['date'] for r in x['event']], x['read']['economic'], x['economic']), (['2030-01-03'] * 2, True, []))
+x, said = load(wrap(event=[ev('0000')], economic=[])); ok('a name nobody has is TK with an alert, never blank', (x['event'][0]['company_ar'], len(said)), ('TK', 2))
+x, _ = load(wrap(event=[], economic=[eco('US CPI (YoY)'), eco('KSA CPI YoY'), eco('US API Weekly Crude Oil Stock', '2.231M', '-0.7M'), eco('US 30-Year Bond Auction', '5.441%', '')]))
+ok('Saudi first; API always "-"; no forecast is "-"', [(r['name_en'], r['prior'], r['estimate']) for r in x['economic']],
+   [('KSA CPI YoY', '0.2%', '0.1%'), ('US CPI (YoY)', '0.2%', '0.1%'), ('US API Weekly Report on Crude Oil Inventories', '-', '-'), ('US 30-Year Bond Auction', '5.4%', '-')])
+ok('names lose their period only', [c.release(n) for n in ('US S&P Global Services PMI (Dec) P', 'US GDP (QoQ) (Q3)', 'US Crude Oil Inventories', 'US CPI (YoY)', 'KSA CPI YoY')],
+   ['US S&P Global Services PMI', 'US GDP (QoQ)', 'US EIA Crude Oil Inventories', 'US CPI (YoY)', 'KSA CPI YoY'])
+ok('figures at one decimal, half up', [c.figure(v) for v in ('2.360M', '-0.700M', '181K', '2.250M', '15,598.1M', '53.8', '-10.9%', '-', '')],
+   ['2.4M', '-0.7M', '181.0K', '2.3M', '15,598.1M', '53.8', '-10.9%', '-', ''])
+ok('Arabic source lines: the finals\' forms, and any other mix', [c.source_ar(s) for s in ('Tadawul, Argaam', 'GASTAT, Investing.com', 'Argaam', 'GASTAT')],
+   ['تداول، أرقام', 'الهيئة العامة للإحصاء، وإنفستينغ.كوم', 'أرقام', 'الهيئة العامة للإحصاء'])
+ok('Arabic release name written "in the US" in the history', ac.econ_ar('US Core Retail Sales (MoM)')[0], 'الولايات المتحدة – مبيعات التجزئة الأساسية (على أساس شهري)')
+print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(bool(fails))

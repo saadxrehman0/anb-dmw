@@ -19,5 +19,7 @@ Works on macOS, Windows and Linux. Nothing reaches GitHub, the real Desktop or `
 | `test_reuters_clause.py` | Reuters wording check |
 | `test_machine.py` | The Mac/Windows helpers |
 | `test_deck_faults.py` | No sector read, source-line commas, news room on slides 1 and 2 |
+| `test_calendars.py` | Calendar reads split over files are joined; names, figures and Arabic as in the history |
+| `test_whatsapp_rows.py` | Every calendar row of the deck page reaches both WhatsApp files, however many |
 | `test_history.py` | A week of runs: the published finals reach the repeat check, with no gaps |
 | `test_argaam_feeds.py` | The Argaam feeds: times put right, a changed clock caught, the timed copy used; an unchanged sector is read |

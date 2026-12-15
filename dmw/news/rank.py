@@ -28,10 +28,9 @@ def ts(r):
 # ROOM, from the history DB (approved by Saad 13 Dec 2026, audit T-02; rechecked on 106 finals, 15 Jul-10 Dec 2026, same peaks): slide 2 Corporate held up to 5,334 characters with
 # 4 calendar rows and 4,652 with 10, about 115 characters per calendar row; slide 1 Corporate up to 1,304.
 CAL = 0
-cp = f'dmw/extracts/{M}/calendar-extract.json'
-if os.path.exists(cp):
-    import json
-    c = json.load(open(cp, encoding='utf-8')); CAL = len(c.get('event', [])) + len(c.get('economic', []))
+sys.path.insert(0, 'dmw/lib'); import calendars
+if calendars.files(f'dmw/extracts/{M}'):
+    c = calendars.load(f'dmw/extracts/{M}', lambda m: None); CAL = len(c['event']) + len(c['economic'])
 RES = 0
 if os.path.exists(f'{D}/results.csv'):
     RES = sum(r['status'] == 'in' for r in csv.DictReader(open(f'{D}/results.csv', encoding='utf-8')))

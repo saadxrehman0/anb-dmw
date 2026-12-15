@@ -61,10 +61,18 @@ def ar_date(d):
     return f"{d.day} {AR_MONTHS[d.month - 1]} {d.year}م".translate(AR_DIGITS)
 
 
+def row_ids(sl, *base):
+    """The calendar's rows on deck slide 2, top to bottom: the template's three and every row the build
+    added after the last one (r8b, r8c ... and r15b, r15c ...). No limit on their number."""
+    pat = re.compile(rf"s2\.flow\.r(({'|'.join(map(str, base))})(\D*?))c0\.0")
+    found = [m for m in map(pat.fullmatch, sl) if m]
+    return [m.group(1) for m in sorted(found, key=lambda m: (int(m.group(2)), len(m.group(3)), m.group(3)))]
+
+
 def calendars(sl):
-    """Event rows r6..r8 and economic rows r13..r15 of deck slide 2."""
+    """Every event row (r6 on) and economic row (r13 on) of deck slide 2."""
     ev, eco = [], []
-    for r in range(6, 9):
+    for r in row_ids(sl, 6, 7, 8):
         en = [sl.get(f"s2.flow.r{r}c{c}.0") for c in (0, 1, 2)]
         ar = [sl.get(f"ar.s2.flow.r{r}c{c}.0") for c in (0, 3)]  # event, company
         if all(is_tk(x) for x in en):
@@ -74,7 +82,7 @@ def calendars(sl):
             continue
         d = dt.datetime.strptime(en[0], "%d-%b-%y").date()
         ev.append(dict(date=d, company=en[1], event=en[2], event_ar=ar[0], company_ar=ar[1]))
-    for r in range(13, 16):
+    for r in row_ids(sl, 13, 14, 15):
         en = [sl.get(f"s2.flow.r{r}c{c}.0") for c in (0, 1, 3, 4)]
         ar = [sl.get(f"ar.s2.flow.r{r}c{c}.0") for c in (2,)]
         if all(is_tk(x) for x in en):
@@ -97,7 +105,8 @@ def news(picks_path, edition):
         for row in csv.DictReader(open(items, encoding="utf-8")):
             urls[row["id"]] = row.get("url", "")
     for row in csv.DictReader(open(picks_path, encoding="utf-8")):
-        sec = (row.get("section") or "").strip()
+        # the deck's own place: a third Economic item runs under Corporate (D1.4)
+        sec = ((row.get("slot") or row.get("section") or "").split() or [""])[0]
         if sec not in out:
             continue
         en, ar = row.get("text_en", ""), row.get("text_ar", "")
@@ -318,13 +327,20 @@ def col_idx(c):
     return n
 
 
-def set_cell(row_xml, ref, value, formula=None):
-    """Replace cell `ref` in a <row> keeping its style; value None clears it."""
+def cell_style(sheet, ref):
+    m = re.search(rf'<c r="{ref}"[^>]*?\ss="(\d+)"', sheet)
+    return m.group(1) if m else None
+
+
+def set_cell(row_xml, ref, value, formula=None, style=None):
+    """Replace cell `ref` in a <row> keeping its style (or taking `style`); value None clears it."""
     m = re.search(rf'<c r="{ref}"(?P<a>[^>]*?)(?:/>|>.*?</c>)', row_xml, re.S)
     s = ""
     if m:
         sm = re.search(r'\ss="(\d+)"', m.group("a"))
         s = f' s="{sm.group(1)}"' if sm else ""
+    if style is not None:
+        s = f' s="{style}"'
     if value is None:
         new = f'<c r="{ref}"{s}/>'
     elif formula:
@@ -351,33 +367,40 @@ def build_xlsx(tpl, out, ev, eco):
     zin = zipfile.ZipFile(tpl)
     sheet = zin.read("xl/worksheets/sheet1.xml").decode("utf-8")
     ev_cols, eco_cols = "B C D G H I".split(), "N O P Q S T U V".split()
-    # how many data rows the template used (rows 4.. with a date in B or N)
-    used = 0
+    # how many data rows the template used (rows 4.. with a date in B or N), and the last one of each calendar:
+    # a row below it takes that row's styles, else its date shows as a bare number
+    used, last = 0, {"B": 4, "N": 4}
     for r in range(4, 60):
         m = re.search(rf'<row r="{r}"[^>]*>.*?</row>', sheet, re.S)
         if not m or not re.search(rf'<c r="[BN]{r}"[^>]*><v>', m.group()):
             break
         used = r - 3
+        last.update({c: r for c in last if re.search(rf'<c r="{c}{r}"[^>]*><v>', m.group())})
+    styles = {c: cell_style(sheet, f"{c}{last[b]}") for b, cols in (("B", ev_cols), ("N", eco_cols)) for c in cols}
     for i in range(max(used, len(ev), len(eco))):
         r = 4 + i
         m = re.search(rf'<row r="{r}"[^>]*>.*?</row>|<row r="{r}"[^>]*/>', sheet, re.S)
-        if not m:
-            sys.exit(f"template has no row {r}")
+        if not m:                              # the template's sheet ends above: add the row
+            nxt = next((x for x in re.finditer(r'<row r="(\d+)"', sheet) if int(x.group(1)) > r), None)
+            at = nxt.start() if nxt else sheet.index("</sheetData>")
+            sheet = sheet[:at] + f'<row r="{r}"></row>' + sheet[at:]
+            m = re.search(rf'<row r="{r}"></row>', sheet)
         row = m.group()
         if row.endswith("/>"):
             row = row[:-2] + "></row>"
         e = ev[i] if i < len(ev) else None
         vals = dict(zip(ev_cols, [serial(e["date"]), e["company"], e["event"], e["event_ar"],
                                   e["company_ar"], ar_date(e["date"])] if e else [None] * 6))
+        new = lambda c, b: styles[c] if r > last[b] else None
         for c in ev_cols:
-            row = set_cell(row, f"{c}{r}", vals[c])
+            row = set_cell(row, f"{c}{r}", vals[c], style=new(c, "B") if e else None)
         k = eco[i] if i < len(eco) else None
         if k:
             for c, v in zip("N O P Q U V".split(), [serial(k["date"]), k["event"], k["prior"], k["est"],
                                                      k["event_ar"], ar_date(k["date"])]):
-                row = set_cell(row, f"{c}{r}", v)
-            row = set_cell(row, f"S{r}", k["est"], formula=f"Q{r}")
-            row = set_cell(row, f"T{r}", k["prior"], formula=f"P{r}")
+                row = set_cell(row, f"{c}{r}", v, style=new(c, "N"))
+            row = set_cell(row, f"S{r}", k["est"], formula=f"Q{r}", style=new("S", "N"))
+            row = set_cell(row, f"T{r}", k["prior"], formula=f"P{r}", style=new("T", "N"))
         else:
             for c in eco_cols:
                 row = set_cell(row, f"{c}{r}", None)
@@ -389,6 +412,26 @@ def build_xlsx(tpl, out, ev, eco):
 
 
 # ---------------------------------------------------------------- checks
+def check_rows(docx_path, xlsx_path, sl):
+    """Every calendar row on the deck page is in both files, or named in the "left out" list. Else stop."""
+    import openpyxl
+    t = docx.Document(docx_path).tables
+    ws = openpyxl.load_workbook(xlsx_path, data_only=True).active
+    for name, base, tbl, cols in (("Event", (6, 7, 8), 0, "BCD"), ("Economic", (13, 14, 15), 2, "NOPQ")):
+        cells = ("c0", "c1", "c2") if tbl == 0 else ("c0", "c1", "c3", "c4")
+        want = []
+        for r in row_ids(sl, *base):
+            v = [sl.get(f"s2.flow.r{r}{c}.0") for c in cells]
+            if not all(is_tk(x) for x in v) and not any(f"{name} calendar row r{r} " in x for x in left_out):
+                want.append(v)
+        day = lambda v: v.strftime("%d-%b-%y") if hasattr(v, "strftime") else str(v)
+        sheet = [[day(ws[f"{c}{4 + i}"].value) for c in cols] for i in range(len(want))]
+        for where, got in (("Write Up", [[c.text for c in r.cells] for r in t[tbl].rows[2:]]),
+                           ("Write Up Arabic", [len(t[tbl + 1].rows) - 2]), ("calendar file", sheet)):
+            if got != ([len(want)] if where == "Write Up Arabic" else want):
+                sys.exit(f"{name} calendar in the {where} does not match the deck page ({len(want)} rows): {got}")
+
+
 def check(docx_path, xlsx_path):
     import openpyxl
     d = docx.Document(docx_path)
@@ -440,6 +483,7 @@ def main():
     build_docx(tpl_docx, out_docx, slots, ev, eco, nws)
     build_xlsx(tpl_xlsx, out_xlsx, ev, eco)
     check(out_docx, out_xlsx)
+    check_rows(out_docx, out_xlsx, slots)
 
     print(f"templates: {tpl_docx}\n           {tpl_xlsx}")
     print(f"deck page: {html}\nnews picks: {picks}")

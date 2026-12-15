@@ -57,6 +57,8 @@ def clean_run(summary, out):
 step('keep_edits', 'dmw/tests/test_keep_edits.py')
 step('ar_text', 'dmw/tests/test_ar_text.py')
 step('names', 'dmw/lib/names.py')
+step('calendars', 'dmw/tests/test_calendars.py')
+step('whatsapp_rows', 'dmw/tests/test_whatsapp_rows.py')
 step('catch_up', 'dmw/tests/test_catch_up.py')
 step('reuters_clause', 'dmw/tests/test_reuters_clause.py')
 step('machine', 'dmw/tests/test_machine.py')
