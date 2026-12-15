@@ -2,3 +2,26 @@ logged_pkt,date,series,old_value,new_value,source,reason
 2026-12-13 10:01,2026-12-03,TASI valuation / TASI Fwd P/E 1Y,13.0611,13.6548,git commit 4dce4c6,"Saad's audit calls, 13 Dec: the 1Y and 2Y figures were swapped"
 2026-12-13 10:01,2026-12-03,TASI valuation / TASI Fwd P/E 2Y,13.6548,13.0611,git commit 4dce4c6,"Saad's audit calls, 13 Dec: the 1Y and 2Y figures were swapped"
 2026-12-15 13:56,2026-12-14,Regional indices / KSE,,9097.67,Yahoo's previous close on 15 Dec (dmw/extracts/2026-12-14/team-workbook.source.txt),blank after the 15 Dec trial run; filled by hand
+2026-12-15 21:39,2025-04-18,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-06-19,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-07-04,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-09-01,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-04-03,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-06-19,Commodities / Wheat,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2024-05-27,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2024-06-19,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2024-07-04,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2024-09-02,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2024-11-28,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-01-20,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-02-17,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-05-26,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-06-19,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-07-04,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-09-01,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2025-11-27,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-01-19,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-02-16,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-04-03,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
+2026-12-15 21:39,2026-10-08,TASI valuation / TASI Fwd P/E 2Y,,12.88,"the team's DMW - Data.xlsx of 12 Oct 2026, sheet Best PE: its 9 Oct row repeats the 8 Oct 1Y figure","the 8 Oct figure was filed under Friday 9 Oct, when Tadawul is closed"
+2026-12-15 21:39,2026-10-09,TASI valuation / TASI Fwd P/E 2Y,12.88,,"the team's DMW - Data.xlsx of 12 Oct 2026, sheet Best PE: its 9 Oct row repeats the 8 Oct 1Y figure",Friday: no session; moved to 8 Oct

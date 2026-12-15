@@ -127,26 +127,29 @@ def log(date, series, old, new, source, reason):
 
 
 def correct(name, date, col, new, source, reason):
-    """Change one cell on purpose, or fill a blank one by hand. Logged first, then written."""
+    """Change one cell on purpose, or fill a blank one by hand. Logged first, then written. new = blank clears a false figure."""
     if not source.strip() or not reason.strip():
         raise SystemExit('a correction needs a source and a reason: nothing changed')
-    if number(new) is None:
+    clear = str(new).strip().lower() == 'blank'
+    if number(new) is None and not clear:
         raise SystemExit(f'{new!r} is not a number: nothing changed')
     hdr, body = load(name)
     row = next((r for r in body if r[0] == date), None)
     if col not in hdr[1:]:
         raise SystemExit(f'{name} has no column {col}: {", ".join(hdr[1:])}')
+    if row is None and clear:
+        raise SystemExit(f'{name} has no row for {date}: nothing to clear')
     if row is None:                                                          # a day no reader could fill
         why = check(hdr, body, col, date, new, level=True)
         if 'Close' in hdr or why.startswith('wrong date'):
             raise SystemExit(f'{name} has no row for {date}, and one cell cannot make it: use catch_up.py' if 'Close' in hdr else why)
         row = [date] + [''] * (len(hdr) - 1); body.append(row)
-    i = hdr.index(col); old, new = row[i], str(new).replace(',', '')
+    i = hdr.index(col); old, new = row[i], '' if clear else str(new).replace(',', '')
     if old == new:
-        raise SystemExit(f'{name} {date} {col} already holds {new}: nothing changed')
+        raise SystemExit(f'{name} {date} {col} already holds {new or 'nothing'}: nothing changed')
     log(date, f'{name} / {col}', old, new, source, reason)
     row[i] = new; save(name, hdr, body)
-    print(f'corrected {name} {date} {col}: {old or "blank"} -> {new}')
+    print(f'corrected {name} {date} {col}: {old or "blank"} -> {new or "blank"}')
 
 
 def _git(*c):
