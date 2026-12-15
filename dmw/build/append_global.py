@@ -158,6 +158,15 @@ def main():
             row = [date] + [''] * (len(hdr) - 1); tables[fn].append(row); tables[fn][1:] = sorted(tables[fn][1:], key=lambda r: r[0])
         row[ci] = val; n += 1; wrote.setdefault(fn, {}).setdefault(date, {})[col] = val
         print(f'  {fn}/{col} {date} = {val}  ({note})')
+    for base in ('yahoo-extract.json', 'yahoo-extract-market.json'):           # refused by the reader itself (wrong date, previous close)
+        y = load(readings.latest(A + base)) or {'rows': {}}; day = y.get('market_date') or gd
+        for col, r in y['rows'].items():
+            fn, st = r['csv'], r.get('status', '')
+            if SOURCE.get(fn, {}).get(col) != 'yahoo' or not st.startswith(('TK: Yahoo prev', 'TK: wrong date')) or (base != 'yahoo-extract.json' and fn != 'Regional indices'):
+                continue
+            ci = tables[fn][0].index(col)
+            if dt.date.fromisoformat(day).weekday() not in market_csv.REST.get(col, (5, 6)) and not any(t[0] == day and t[ci].strip() for t in tables[fn][1:]):
+                failed.append(f'{fn}/{col} {day} not written: {st[4:]} (yahoo: {r["ticker"]})')
     for s in skipped: print('  not written:', s)
     for s in failed: print('  ALERT', s)
     # Saad, 10 Dec 2026 11:25 PM PKT (card): a filled cell is kept, never overwritten; the rest is

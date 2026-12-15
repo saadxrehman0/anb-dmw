@@ -103,6 +103,12 @@ Y = f'{D}/yahoo-made-up.json'; am = {'market_date': '2026-12-14', 'rows': {'DAX'
 assert yahoo_pull.store(Y, am) == Y; first = text(Y)
 assert yahoo_pull.store(Y, {'market_date': '2026-12-14', 'rows': {'DAX': row(11.0), 'ADX': row(6.0, 'TK: Yahoo prev')}}) == Y and text(Y) == first and len(readings.versions(Y)) == 1
 assert yahoo_pull.store(Y, {'market_date': '2026-12-14', 'rows': {'DAX': row(11.0), 'ADX': row(6.0)}}).endswith('-2.json') and text(Y) == first
+# a row the reader refused is an ALERT too, while its cell is empty
+h, b = m.load('Global indices'); m.save('Global indices', h, [x for x in b if x[0] < '2026-12-14'])
+Z = 'dmw/extracts/2026-12-14/yahoo-extract.json'; s = text(Z); j = json.loads(s); j['rows']['Hang Seng'].update(close=1.0, yahoo_prev=5.0, status='TK: Yahoo prev 5.0 != CSV 22227.41 (2026-12-11)')
+open(Z, 'w', encoding='utf-8', newline='').write(json.dumps(j)); o = py('dmw/build/append_global.py', '2026-12-14', '2026-12-14')
+assert 'ALERT Global indices/Hang Seng 2026-12-14 not written: Yahoo prev 5.0' in o, o
+open(Z, 'w', encoding='utf-8', newline='').write(s); open(m.MARKET + 'Global indices.csv', 'w', encoding='utf-8', newline='').write(was['Global indices'])
 # a day a run missed is filled before the new one
 got = list(append_global.yahoo(row(13.0, missed={'2026-12-11': 11.5, '2026-12-10': 11.0}), '2026-12-14'))
 assert [(g[3], g[4], g[5]) for g in got] == [('2026-12-10', 11.0, 10.0), ('2026-12-11', 11.5, 11.0), ('2026-12-14', 13.0, 11.5)], got
