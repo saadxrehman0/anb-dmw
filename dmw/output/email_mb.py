@@ -9,7 +9,7 @@ Sections, in this order, with text exactly as in the deck:
 Usage: python3 dmw/output/email_mb.py <final EN deck.pptx> <edition date YYYY-MM-DD> <out dir> [--results results.csv]
        python3 dmw/output/email_mb.py --history <edition date> <out dir>   (backtest: text from the history DB)
 Writes <out dir>/EMAIL MB - YYYYMMDD.docx (dmw/lib/names.py); never overwrites (stops)."""
-import copy, csv, os, re, sqlite3, sys
+import copy, csv, datetime as dt, os, re, sys
 from lxml import etree
 import docx
 
@@ -41,10 +41,10 @@ def from_deck(path):
 
 
 def from_history(ed):
-    db = sqlite3.connect(os.path.join(ROOT, 'dmw/history/dmw_history.sqlite'))
-    q = lambda s: [r[0] for r in db.execute('select text_en from items where edition_date=? and section=? order by position', (ed, s))]
+    sys.path.insert(0, os.path.join(ROOT, 'dmw', 'lib')); import history
+    q = lambda s: [r['text_en'] for r in history.news((s,), edition=ed)]
     sec = {HEADS[0]: q('Global') + q('TASI'), HEADS[1]: q('Economic'), HEADS[2]: q('Corporate')}
-    cal = [tuple(x.strip() for x in t.split('|'))[:3] for t in q('Event calendar')]
+    cal = [(dt.date.fromisoformat(r['event_date']).strftime('%d-%b-%y'), r['company_en'], r['event_en']) for r in history.calendar('event', edition=ed)]
     return sec, cal
 
 
@@ -113,8 +113,8 @@ def build(sec, cal, ed, out_dir, results=None):
     for h in HEADS:
         add('head', h)
         if h == HEADS[3]:
-            for dt, co, ev in cal:
-                if not EGM.search(ev): add('cal', f'{dt}: {co}, {ev}')
+            for day, co, ev in cal:
+                if not EGM.search(ev): add('cal', f'{day}: {co}, {ev}')
         else:
             for t in sec[h]: add('corp' if h == HEADS[2] else 'bullet', t)
     sect.addprevious(copy.deepcopy(tail))

@@ -16,7 +16,7 @@ Everything the daily edition needs. The order below is the order the work flows 
 | `data/` | Reference data the run reads and appends to |
 | `extracts/` | The run's saved reads, one folder per market date |
 | `past-editions/` | Past editions' news, for the repeat test (TREE B5) |
-| `history/` | Database of published editions; where the wording rules were learned from |
+| `history/` | Database of published editions, corrected (`history/README.md`); where the wording rules were learned from |
 | `templates/`, `fonts/` | Deck, page and email templates; the two brand fonts |
 | `tests/` | `run_all.py` runs everything |
 

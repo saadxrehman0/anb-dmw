@@ -69,7 +69,7 @@ flowchart LR
   E --> W3["append_global.py<br/>Excel, Yahoo, sites; blanks only"] --> G["Global, regional, commodities, FX, rates, TASI valuation CSVs"]
   E --> W4["update_companies.py<br/>daily"] --> CO["companies.csv + companies_history.csv"]
   W5["Saad"] --> CV["data/coverage.csv"]
-  W6["import_finals.py + labels, flags"] --> H["dmw_history.sqlite"]
+  W6["lib/history.py correct<br/>every change in fixes/register.csv"] --> H["dmw_history.sqlite<br/>read only through lib/history.py"]
   E --> W7["archive.py"] --> AR["archive.csv per day"]
   N1["sweep.py + Claude"] --> IT["dmw/news/(edition)/items.csv, picks.csv, results.csv"]
   T & G & CO & E --> R1["build.py, build_ar.py, charts.py, check_slots.py"]
@@ -114,7 +114,7 @@ A results day is one where any check found a result by 10:15.
 | dmw/ops | dmw_run.py (run, push to dmw-runs, save_data to main), timeline.py, run_day.py, sections.py, watchdog.py, prompts/, schedule.py + start.py (launchd or Task Scheduler), pull_finals.py, inbox_push.py, whatsapp_files.py, preflight.py | Claude | The machine's scheduler | A1, A2b, R2, R3 |
 | dmw/dashboard | server.py, build_dashboard.py, panel.html/css/js: the section buttons page (127.0.0.1:8765) | Claude | Saad, in Chrome | A2b |
 | dmw/templates | EN artifact template, v2 PPTX templates, Results templates, email template | Claude | build.py, pptx_fill.py, email_mb.py | H, K |
-| dmw/history | dmw_history.sqlite, import and label scripts | Claude, Saad's calls | Rules from history, writers, backtests | L3, L4, AR rule |
+| dmw/history | dmw_history.sqlite (106 corrected editions), schema.sql, fixes/ (register of corrections, type suggestions) | lib/history.py correct | Only through lib/history.py: repeat check, writers, Arabic calendar, backtests | B5, L3, L4, AR rule |
 | dmw/past-editions | past_items.py, write_edition.py, editions/, sweeps.csv (the per-day archive.csv is in dmw/extracts/(date)) | write_edition.py, sweep.py | Repeat test | B5 |
 | dmw/fonts | anb Apercu TTFs | One-off | Every run machine | H |
 | dmw/tests | run_all.py (everything, one result), run_fictional.py (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py, test_catch_up.py, test_ar_text.py, test_reuters_clause.py, test_machine.py | Claude | CI on every pull request | None |

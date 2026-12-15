@@ -7,7 +7,7 @@ reaches a deck without it. Three tests, against the history database and the pub
 Before the tests: the last 5 sessions' editions must be in the archive; a missing one is an ALERT, since its items
 can't be caught as repeats.
 Usage: python3 dmw/news/history_check.py backtest      each test on every past item, using only earlier editions"""
-import datetime as dt, os, re, sqlite3, sys
+import datetime as dt, os, re, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'past-editions')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops'))
@@ -98,12 +98,6 @@ def precedent(text, names):
         return True
     n = lead(text)
     return bool(n) and any(n == x or x.startswith(n + ' ') or n.startswith(x + ' ') for x in names if x)
-
-
-def db_items():
-    con = sqlite3.connect(f"file:{os.path.join(REPO, 'dmw', 'history', 'dmw_history.sqlite')}?mode=ro", uri=True)
-    return con.execute("select edition_date, section, text_en from items where section in ('Economic','Corporate') and text_en is not null "
-                       'order by edition_date, position').fetchall()
 
 
 def history(before):

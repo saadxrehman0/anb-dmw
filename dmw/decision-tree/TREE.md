@@ -569,6 +569,9 @@ Cut: the run does not do this.
    - dmw/past-editions/changes/<edition>.csv lists what the team added to and took out of the run's news.
    - The same step names any hole in the market data: a Tadawul session with no row in the last 30,
      or a blank cell the day before in the other tables (change on the day needs it).
+   - Every final is checked as it is read (Saad, 15 Dec 2026): both languages there, same company, same figures, known
+     ticker, a source, closed brackets. A mistake is an ALERT and is corrected with its source in
+     dmw/history/fixes/register.csv, never flagged and left. A deck saved over with another day's is refused.
 3. Every item is checked against the past editions in code (dmw/news/history_check.py, run by rank.py).
    Nothing is ranked without it. It leaves out, with the reason:
    - the same company with the same money figure in one of the last 5 editions: "ran on dd/mm";

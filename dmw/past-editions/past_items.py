@@ -6,9 +6,11 @@ Sources, the published final winning for a date found in both (what the team sen
   2. dmw/past-editions/editions/<edition>.csv after that (the team's finals, add_final.py);
   3. runs/<edition>/edition.csv on the dmw-runs branch (written by every live run's push step, K3.4).
 Usage: python3 dmw/past-editions/past_items.py [<company code>]      no code: the last 10 editions; a code: every edition"""
-import csv, glob, io, os, sqlite3, subprocess, sys
+import csv, glob, io, os, subprocess, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
+import history                                                              # noqa: E402
 
 
 def run_editions():
@@ -24,12 +26,13 @@ def run_editions():
 
 def db_editions():
     """{edition date: [item rows]} of the history database, in the columns of the edition files."""
-    con = sqlite3.connect(f"file:{os.path.join(REPO, 'dmw', 'history', 'dmw_history.sqlite')}?mode=ro", uri=True); con.row_factory = sqlite3.Row
     eds = {}
-    for r in con.execute("select edition_date, section, position, company_code, type, source, text_en, text_ar from items where text_en is not null and "
-                         "section in ('Economic','Corporate','Results') order by edition_date, case section when 'Economic' then 1 when 'Corporate' then 2 else 3 end, position"):
-        eds.setdefault(r['edition_date'], []).append({k: str(r[k]) if r[k] is not None else '' for k in r.keys() if k != 'edition_date'})
-    con.close()
+    for r in history.news():
+        eds.setdefault(r['edition_date'], []).append({'section': r['section'], 'position': str(r['position']), 'company_code': r['company_code'] or '',
+                                                     'type': r['type_code'] or '', 'source': r['source'], 'text_en': r['text_en'], 'text_ar': r['text_ar']})
+    for r in history.results():
+        eds[r['edition_date']].append({'section': 'Results', 'position': str(r['position']), 'company_code': (r['ticker'] or '').replace(' AB', ''), 'type': '',
+                                       'source': '', 'text_en': history.results_line(r), 'text_ar': ''})
     return eds
 
 

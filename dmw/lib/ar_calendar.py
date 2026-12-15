@@ -9,9 +9,12 @@ event_ar(en)  event wording. Eligibility and Distribution use the TREE forms; an
 Spelling is normalised the same way for every row: dash "–", tanween on the letter before alef
 ("عامًا", not "عاماً").
 """
-import re, sqlite3, collections
+import collections, os, re, sys
 
-DB = 'dmw/history/dmw_history.sqlite'
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import history                                                              # noqa: E402
+
+DB = history.DB
 COUNTRY = ['الولايات المتحدة', 'السعودية', 'المملكة العربية السعودية', 'الصين', 'منطقة اليورو', 'اليابان', 'المملكة المتحدة', 'ألمانيا']
 CTRY_RE = '|'.join(sorted(map(re.escape, COUNTRY), key=len, reverse=True))
 
@@ -20,11 +23,7 @@ def tidy(s):
     return re.sub(r'\s+', ' ', s)
 
 def _rows(kind, db=DB):
-    # rows flagged in the history (dmw/history/apply_calendar_flags.py) never teach a form
-    return sqlite3.connect(db).execute("select edition_date, event_en, event_ar from calendar where kind=? and event_ar is not null "
-                                       "and item_id not in (select item_id from item_flags where flag in ('ar_bonus_am','ar_event_bad','ar_form_old')) "
-                                       "and edition_date not in (select edition_date from edition_flags where decision like 'exclude%') "
-                                       "order by edition_date", (kind,)).fetchall()
+    return [(r['edition_date'], r['event_en'], r['event_ar']) for r in history.calendar(kind, examples=True, db=db)]     # old wording never teaches a form
 
 _E = None
 def econ_ar(en, db=DB, before=None):

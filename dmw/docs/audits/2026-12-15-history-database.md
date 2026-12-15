@@ -41,3 +41,5 @@ Only in the database: forward P/E by sector and market as printed, the top compa
 2. News: the database is the master to 10 Dec 2026, past-editions from 13 Dec. The 5 editions held in both lose one copy (the CSVs of 6 to 10 Dec).
 3. Drop the 3 empty tables.
 4. Leave the 672 repeated labels, the 12 repeated news items and the calendar repeats: they are what the decks printed.
+
+Superseded the same night: the database was corrected and rebuilt with 5 tables (dmw/history/README.md, decision log 15 Dec 2026).

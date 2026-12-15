@@ -24,7 +24,7 @@ CHG = os.path.join(REPO, 'dmw', 'past-editions', 'changes')
 
 def run_days(before):
     """The edition dates before a date, newest first, back to where the history database ends."""
-    hol = run_day.holidays(); d = dt.date.fromisoformat(before); out = []; end = hc.db_items()[-1][0]
+    hol = run_day.holidays(); d = dt.date.fromisoformat(before); out = []; end = hc.past_items.history.last()
     while (d := d - dt.timedelta(days=1)).isoformat() > end:
         if run_day.check(d, hol)[0] != 3:
             out.append(d.isoformat())

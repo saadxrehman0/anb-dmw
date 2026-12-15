@@ -1,103 +1,48 @@
--- DMW history database. UTF-8 SQLite. EN and AR side by side.
-PRAGMA foreign_keys = ON;
-
+-- dmw_history.sqlite: the 106 published editions, 15 Jul to 10 Dec 2026, corrected (Saad, 15 Dec 2026).
+-- Later editions are dmw/past-editions/editions/<date>.csv. Read only through dmw/lib/history.py.
 CREATE TABLE editions (
-  edition_date      TEXT PRIMARY KEY,      -- folder date, YYYY-MM-DD
-  printed_date_en   TEXT,                  -- date printed on EN slide 1, YYYY-MM-DD
-  printed_date_ar   TEXT,                  -- date printed on AR slide 1, YYYY-MM-DD
-  file_en           TEXT, file_ar TEXT,    -- source file names (finals only)
-  template          TEXT NOT NULL DEFAULT 'v1',
-  imported_at       TEXT NOT NULL
+  edition_date TEXT PRIMARY KEY,                       -- YYYY-MM-DD
+  read_from    TEXT NOT NULL                           -- 'decks', or what stood in for a deck that was saved over
 );
-
--- One row per bullet / table row a reader would see.
-CREATE TABLE items (
-  item_id       INTEGER PRIMARY KEY,
-  edition_date  TEXT NOT NULL REFERENCES editions(edition_date),
-  section       TEXT NOT NULL CHECK (section IN ('TASI','Global','Economic','Corporate','Results','Event calendar','Economic calendar')),
-  position      INTEGER NOT NULL,          -- order inside the section, from 1
-  slide         INTEGER,                   -- slide the EN text sits on
-  type          TEXT,                      -- fixed keyword rule result; NULL = untagged
-  text_en       TEXT, text_ar TEXT,
-  company_code  TEXT,                      -- Bloomberg code, e.g. JARIR (without " AB")
-  source        TEXT,                      -- trailing (Argaam) / (Tadawul) etc.
-  pair_status   TEXT NOT NULL,             -- 'paired', 'en_only', 'ar_only', 'different_story' (EN and AR decks differ; pair_fixes.json)
-  src_ref       TEXT                       -- where in the deck: e.g. s1.box2.p1 or s2.results.r4
+CREATE TABLE types (                                   -- the news types a writer may look up
+  section TEXT NOT NULL CHECK (section IN ('Economic','Corporate')),
+  code TEXT NOT NULL, name TEXT NOT NULL, family TEXT NOT NULL,
+  rule TEXT,                                           -- what belongs to it (Corporate); Economic names say it themselves
+  PRIMARY KEY (section, code)
 );
-CREATE INDEX ix_items_section_date ON items(section, edition_date);
-
--- Each number inside a bullet.
-CREATE TABLE figures (
-  figure_id   INTEGER PRIMARY KEY,
-  item_id     INTEGER NOT NULL REFERENCES items(item_id),
-  ord         INTEGER NOT NULL,
-  raw         TEXT NOT NULL,               -- exact text as printed, e.g. "SAR 46.7 mn"
-  value       REAL,                        -- numeric value as printed (no unit scaling)
-  unit        TEXT,                        -- '%','SAR mn','SAR bn','USD bn','points','bps',...
-  period      TEXT,                        -- nearest period token, e.g. 3Q26, 9M26, October 2026
-  is_change   INTEGER NOT NULL DEFAULT 0   -- 1 if the number is a % change (YoY/QoQ/rose x%)
+CREATE TABLE news (                                    -- one row = one story, in both languages
+  item_id      INTEGER PRIMARY KEY,
+  edition_date TEXT NOT NULL REFERENCES editions,
+  section      TEXT NOT NULL CHECK (section IN ('Global','TASI','Economic','Corporate')),
+  position     INTEGER NOT NULL CHECK (position > 0),
+  type_code    TEXT,                                   -- NULL = not agreed yet: dmw/history/fixes/type-suggestions.csv
+  company_code TEXT,                                   -- Bloomberg ticker without " AB"
+  source       TEXT NOT NULL,                          -- Argaam, Tadawul, ...
+  text_en      TEXT NOT NULL CHECK (trim(text_en) <> ''),
+  text_ar      TEXT NOT NULL CHECK (trim(text_ar) <> ''),
+  example      INTEGER NOT NULL CHECK (example IN (0,1)), -- 0 = it ran, but nothing is written like it (old wording, or the run's own translation)
+  UNIQUE (edition_date, section, position),
+  FOREIGN KEY (section, type_code) REFERENCES types (section, code)
 );
-CREATE INDEX ix_fig_item ON figures(item_id);
-
--- Slide 1 numbers, one row per day, number columns.
-CREATE TABLE market_daily (
-  edition_date TEXT PRIMARY KEY REFERENCES editions(edition_date),
-  tasi_close REAL, tasi_value_sar_bn REAL,
-  tasi_dod_pct REAL, tasi_mtd_pct REAL, tasi_ytd_pct REAL,
-  tasi_value_dod_pct REAL, tasi_value_3m_pct REAL, tasi_value_6m_pct REAL,
-  tasi_1y_pct REAL, tasi_3y_pct REAL, tasi_5y_pct REAL,
-  nomu_close REAL, nomu_value_sar_mn REAL,
-  nomu_dod_pct REAL, nomu_mtd_pct REAL, nomu_ytd_pct REAL,
-  nomu_value_dod_pct REAL, nomu_value_3m_pct REAL, nomu_value_6m_pct REAL,
-  nomu_1y_pct REAL, nomu_3y_pct REAL, nomu_5y_pct REAL
+CREATE TABLE results (                                 -- one row = one company's results line; net profit, SAR mn
+  item_id      INTEGER PRIMARY KEY,
+  edition_date TEXT NOT NULL REFERENCES editions,
+  position     INTEGER NOT NULL CHECK (position > 0),
+  short_name   TEXT NOT NULL, code TEXT NOT NULL, ticker TEXT, name_ar TEXT NOT NULL,
+  period       TEXT NOT NULL,                               -- as printed, e.g. 2Q26
+  profit REAL NOT NULL, prior REAL NOT NULL, change REAL NOT NULL, pct REAL, consensus REAL, variance REAL,
+  UNIQUE (edition_date, position)
 );
-
--- Slide 3 tables (and the Results table), one row per cell value, numbers as REAL.
-CREATE TABLE market_data (
-  edition_date TEXT NOT NULL REFERENCES editions(edition_date),
-  block        TEXT NOT NULL,              -- e.g. 'TOP PERFORMERS — SECTORS', 'COMMODITY PRICES'
-  row_ord      INTEGER NOT NULL,
-  row_label    TEXT NOT NULL,              -- e.g. 'Brent (USD/bbl)'
-  metric       TEXT NOT NULL,              -- column header, e.g. 'Last Close', '%∆', 'YTD ∆'
-  value        REAL,                       -- NULL when printed as N/A or '-'
-  raw          TEXT,
-  row_label_ar TEXT,
-  PRIMARY KEY (edition_date, block, row_ord, metric)
-);
-
--- Event and economic calendars, one row per event.
-CREATE TABLE calendar (
-  cal_id       INTEGER PRIMARY KEY,
-  edition_date TEXT NOT NULL REFERENCES editions(edition_date),
+CREATE TABLE calendar (                                -- one row = one event or economic release, in both languages
+  item_id      INTEGER PRIMARY KEY,
+  edition_date TEXT NOT NULL REFERENCES editions,
   kind         TEXT NOT NULL CHECK (kind IN ('event','economic')),
-  position     INTEGER NOT NULL,
-  event_date   TEXT,                       -- YYYY-MM-DD parsed from the EN cell
-  event_date_raw TEXT,
-  company_en   TEXT, company_ar TEXT,      -- event calendar only
-  event_en     TEXT, event_ar TEXT,
-  prior        TEXT, estimate TEXT,        -- economic calendar only, as printed
-  item_id      INTEGER REFERENCES items(item_id)
-);
-
--- Import checks.
-CREATE TABLE date_mismatches (
-  edition_date TEXT NOT NULL, lang TEXT NOT NULL, printed_date TEXT, note TEXT
-);
-CREATE TABLE import_issues (
-  edition_date TEXT, section TEXT, issue TEXT NOT NULL
-);
-
--- Section-scoped read-only views: each specialist agent gets only its own view.
-CREATE VIEW v_tasi        AS SELECT edition_date, position, type, text_en, text_ar FROM items WHERE section='TASI';
-CREATE VIEW v_global      AS SELECT edition_date, position, type, text_en, text_ar FROM items WHERE section='Global';
-CREATE VIEW v_economic    AS SELECT edition_date, position, type, text_en, text_ar, source FROM items WHERE section='Economic';
-CREATE VIEW v_corporate   AS SELECT edition_date, position, type, text_en, text_ar, company_code, source FROM items WHERE section IN ('Corporate','Results');
-CREATE VIEW v_calendars   AS SELECT * FROM calendar;
-CREATE VIEW v_market      AS SELECT * FROM market_daily;
-
--- Printed table titles/column headers and slide-1 card text, verbatim, so the
--- round-trip check can rebuild every printed string.
-CREATE TABLE printed_labels (
-  edition_date TEXT NOT NULL, lang TEXT NOT NULL, slide INTEGER NOT NULL,
-  ref TEXT NOT NULL, text TEXT NOT NULL
+  position     INTEGER NOT NULL CHECK (position > 0),
+  event_date   TEXT NOT NULL,
+  company_en TEXT, company_ar TEXT,                    -- event rows
+  event_en TEXT NOT NULL, event_ar TEXT NOT NULL,
+  prior TEXT, estimate TEXT,                           -- economic rows, as printed
+  example INTEGER NOT NULL CHECK (example IN (0,1)),
+  UNIQUE (edition_date, kind, position),
+  CHECK (kind = 'economic' OR (company_en IS NOT NULL AND company_ar IS NOT NULL))
 );

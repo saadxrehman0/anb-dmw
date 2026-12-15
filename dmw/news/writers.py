@@ -9,9 +9,11 @@ The writing itself is Claude's (dmw/news/WRITERS.md); this file gives it past fi
 items.csv (one row per candidate, written by Claude, read by rank.py and insert_news.py):
   id, found_pkt, source, url, title, company_code, triage (in | left out), reason, section (Economic | Corporate),
   type_code, group (D2 1-6), topic (C5 1-5), value_sar, published_pkt, text_en, text_ar"""
-import csv, os, re, sqlite3, statistics as st, sys
+import csv, os, re, statistics as st, sys
 
-DB = os.path.join(os.path.dirname(__file__), '..', 'history', 'dmw_history.sqlite')
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import history                                                              # noqa: E402
+
 COMP = os.path.join(os.path.dirname(__file__), '..', 'data', 'companies.csv')
 SRC_AR = {'Tadawul': 'تداول', 'Argaam': 'أرقام', 'Zawya': 'زاوية', 'Arab News': 'عرب نيوز',
           'GASTAT': 'الهيئة العامة للإحصاء', 'SAMA': 'ساما'}
@@ -19,15 +21,10 @@ COLS = ['id', 'found_pkt', 'source', 'url', 'title', 'company_code', 'triage', '
         'topic', 'value_sar', 'published_pkt', 'text_en', 'text_ar']
 
 
-def db():
-    return sqlite3.connect(DB)
-
-
 def finals():
-    q = """select i.edition_date, i.section, coalesce(t.type_code, i.type, ''), i.text_en, i.text_ar, i.source, i.company_code
-           from items i left join item_types t using(item_id) where i.section in ('Corporate', 'Economic') and i.text_en is not null
-           and i.edition_date not in (select edition_date from edition_flags where decision like 'exclude%')"""
-    return db().execute(q).fetchall()
+    """The published items a draft may be written like (dmw/lib/history.py)."""
+    return [(r['edition_date'], r['section'], r['type_code'] or '', r['text_en'], r['text_ar'], r['source'], r['company_code'])
+            for r in history.news(examples=True)]
 
 
 def words(s):

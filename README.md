@@ -54,7 +54,7 @@ dmw/                   the live run
   data/                reference data: market CSVs, company list, holidays, coverage list, source list
   extracts/            what the run read, one folder per market date
   past-editions/       the news of past editions, for the "did this already run" test
-  history/             a database of 106 published editions and the tools that label it
+  history/             a database of 106 published editions, corrected, with a register of every correction
   templates/           the deck, page and email templates
   fonts/               the two brand fonts
   tests/               the tests

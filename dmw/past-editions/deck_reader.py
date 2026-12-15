@@ -118,3 +118,48 @@ def printed_date(deck):
             if m and m.group(2) in AR_MONTHS:
                 return f'{int(m.group(3)):04d}-{AR_MONTHS[m.group(2)]:02d}-{int(m.group(1)):02d}', s
     return None, None
+
+
+# ---------------------------------------------------------------- pairing
+CODE = re.compile(r'\(([A-Z0-9][A-Z0-9&.\-]*)\s+AB\)')
+SOURCE = re.compile(r'\(([^()]{2,60})\)\s*\.?\s*$')
+
+
+def first_code(t):
+    m = CODE.search(t or '')
+    return m.group(1) if m else None
+
+
+def source_of(t):
+    m = SOURCE.search(t or '')
+    if m and not m.group(1).endswith(' AB'):
+        return m.group(1).strip()
+    return None
+
+
+def pair_by_code(en_list, ar_list):
+    """Pair EN and AR bullets. Same Bloomberg code -> pair (even if order differs).
+    Bullets without a code pair by position among the leftovers. Fixed rule, no judgment."""
+    ar_left = list(range(len(ar_list)))
+    match = {}
+    for i, e in enumerate(en_list):
+        c = first_code(e[2])
+        if not c:
+            continue
+        for j in ar_left:
+            if first_code(ar_list[j][2]) == c:
+                match[i] = j; ar_left.remove(j); break
+    out = []
+    for i, e in enumerate(en_list):
+        if i in match:
+            out.append((e, ar_list[match[i]], 'code' if match[i] == i else 'code_moved'))
+        else:
+            out.append((e, None, None))
+    # fill unmatched EN with leftover AR in order
+    for k, (e, a, how) in enumerate(out):
+        if a is None and ar_left:
+            j = ar_left.pop(0)
+            out[k] = (e, ar_list[j], 'position')
+    for j in ar_left:
+        out.append((None, ar_list[j], 'ar_only'))
+    return out
