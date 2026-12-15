@@ -921,3 +921,5 @@ biggest up and down move has no rule: the bullet is TK.
 
 ## 15 Dec 2026, calendar faults of the 16 Dec edition
 - Saad (chat): fix every fault found that evening. The WhatsApp files carry every calendar row of the deck page (they stopped at three) and the maker stops if one is missing. The build, the Arabic page and rank.py read all the saved calendar files through dmw/lib/calendars.py (they opened only the first). A calendar that was not read stays TK with an alert, never an empty day. A third Economic item sits under Corporate in the Write Up, as on the deck (D1.4). The calendar read cross-checks the day shown on Argaam.
+- Saad (chat): the run data is pushed to main after every section and rerun, not only by the finals step.
+- Saad (chat): whether a news type gets a leave-out rule is settled by what the team's sent decks contain (dmw/past-editions/changes/), not by the run's own view. Open case: a filing on how rights issue money was used (Naseej, 16 Dec edition) runs, with no rule.
