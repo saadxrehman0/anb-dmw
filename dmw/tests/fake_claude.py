@@ -78,17 +78,18 @@ elif stage.startswith('news check'):
     if cnt <= 3:
         add([eco(cnt, '1'), corp(1, codes[10 + cnt], 250e6 * cnt), corp(2, codes[20 + cnt], 90e6, group='3'),
              corp(3, codes[30 + cnt], 40e6, paid=True)])
-    if SCEN == 'morning' and cnt == 2:
+    if SCEN == 'morning' and not os.path.exists(f'{D}/results-{codes[0]}.json'):      # the first news check
         result(codes[0], 1250.4, 1100.0, f'{ED} 08:40')
     subprocess.run([sys.executable, 'dmw/news/rank.py', ED, M], check=False)
     print(f'news check {cnt}: 4 items, 3 written, 1 left out')
 elif stage.startswith('news every minute'):
-    until = p.split('until ', 1)[1].split()[0]
+    until = p.split('until ', 1)[1].split()[0]                        # moves with --no-wait, so the results flag decides
+    res_day = 'results day = yes' in p
     add([corp(9, codes[50 + cnt], 600e6, group='1')])
-    if SCEN == 'results' and until == '10:15':
+    if SCEN == 'results' and not res_day:
         result(codes[1], -12.3, 40.5, f'{ED} 10:07')
         result(codes[2], 88.8, 88.8, f'{ED} 10:12')
-    if until == '10:30' and SCEN in ('results', 'morning'):
+    if res_day and SCEN in ('results', 'morning'):
         result(codes[3], 30.2, -14.1, f'{ED} 10:22')
     subprocess.run([sys.executable, 'dmw/ops/dmw_run.py', '--edition', ED, '--only', 'inbox'], check=False)
     work = os.path.expanduser(f'~/dmw-work/{ED}')

@@ -71,6 +71,12 @@ for s in (['noresults'] if QUICK else ['noresults', 'results', 'morning', 'sited
     ok = (clean_run(summary, out) and any(l.startswith('  Run data ') for l in summary.splitlines())    # run data on main
           and has(summary, '  branch: main'))
     result(ok, f'run {s}', f'{T}/run-{s}.log')
+    # --no-wait, started at 10:30 (DMW_NOW): timed steps get their usual length from now, not a clock time already past.
+    want = ['stage read: model claude-opus-5-5, effort medium, until 10:50', 'stage news_live: model claude-opus-5-5, effort medium, until ' + ('11:00' if s == 'morning' else '10:45')]   # results known by 10:00: live news runs 30 min
+    result(all(w in out for w in want), f'run {s}: time limits with --no-wait', f'{T}/run-{s}.log')
+    if s in ('results', 'morning'):                                # the made-up filing must really switch the run to a results day
+        line = {'results': 'result found by 10:15: results day', 'morning': 'results found in the morning checks: results day'}[s]
+        result(line in out, f'run {s}: results day', f'{T}/run-{s}.log')
 # Results day in depth: made-up filings through results.py and insert_results.py, on the decks the first run made.
 _d = f'{T}/e2e/noresults/home/dmw-work/2026-12-13/decks'
 step('results_table', 'dmw/tests/results_fictional.py', f'{_d}/en.pptx', f'{_d}/ar.pptx', f'{T}/results-table')

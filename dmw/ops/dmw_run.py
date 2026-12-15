@@ -2,7 +2,7 @@
 Started by the machine's scheduler at 7:15 PKT Sun-Thu (dmw/ops/schedule.py; a Mac or a Windows laptop). Steps that need page reading or writing run
 `claude -p` with a stage prompt from dmw/ops/prompts/; everything else is a script.
 Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only STEP] [--section KEY] [--no-wait] [--dry]
-  --no-wait runs the steps back to back (tests); --dry prints what would run.
+  --no-wait runs the steps back to back, each timed step for its usual length from now (trial, tests); --dry prints what would run.
   --section KEY runs one dashboard button's job (dmw/ops/sections.py) and writes the decks, then stops.
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
 import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
@@ -95,7 +95,7 @@ def claude(stage, until=None, **kw):
     if (MODEL, EFFORT) not in APPROVED:                                    # R2.5
         alert(f'stage {stage} refused: {MODEL} at {EFFORT} effort is not the approved model and effort (TREE R2); its section stays TK')
         return 1
-    log(f'stage {stage}: model {MODEL}, effort {EFFORT}')                  # R2.4
+    log(f'stage {stage}: model {MODEL}, effort {EFFORT}' + (f', until {until}' if until else ''))   # R2.4
     exe, on_stdin = machine.claude_cmd()
     flags = ['--model', MODEL, '--effort', EFFORT, '--chrome', '--permission-mode', 'acceptEdits',
              '--allowedTools', 'Bash,Read,Write,Edit,Glob,Grep,mcp__claude-in-chrome', '--output-format', 'stream-json', '--verbose']
@@ -171,6 +171,12 @@ def stream_claude(cmd, timeout, label, prompt=None):
 
 def hm(s):
     h, m = map(int, s.split(':')); return now().replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def deadline(start, end):
+    """When a timed step must end: its clock time, or with --no-wait its usual length from now. The clock time may be
+    long past when a trial starts late, which left the stage 60 seconds (15 Dec 2026)."""
+    return (now() + (hm(end) - hm(start))).strftime('%H:%M') if a.no_wait else end
 
 
 def wait_until(s):
@@ -441,7 +447,7 @@ def main():
             sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                # past editions and market days: no gaps (B5, A1b)
             catchup()                                                    # missed market days first, oldest first
             run_section('tasi', make_decks=False, by='7:15 run')         # same job as the Tadawul Data button
-            claude('read', until=end)
+            claude('read', until=deadline(start, end))
             sh(PY, 'dmw/readers/fred_pull.py', M, '--upto', G)              # SOFR: same job as the Interest Rates button; a failed pull alerts, rows stay TK
             build()
         elif step == 'decks':
@@ -457,13 +463,13 @@ def main():
                 log('results found in the morning checks: results day, finish 10:45')
             decks('with Saad files')
         elif step == 'news_live':
-            claude('news_live', until=end, results='yes' if results else 'no')
+            claude('news_live', until=deadline(start, end), results='yes' if results else 'no')
             sh(PY, 'dmw/news/rank.py', ED, M)
             if not results and results_day():                              # a result came in by 10:15
                 results = True; plan = timeline.steps(True)
                 i = [n for _, _, n in plan].index('news_live') + 1
                 log('result found by 10:15: results day, news checks to 10:30, finish 10:45')
-                claude('news_live', until='10:30', results='yes')
+                claude('news_live', until=deadline(end, '10:30'), results='yes')
                 sh(PY, 'dmw/news/rank.py', ED, M)
         elif step == 'finals':
             if finals(results):
@@ -482,7 +488,7 @@ except Exception as e:  # noqa: BLE001
     log(f'run stopped at step {STEP["now"]}: {e!r}; restarting once from that step')
     os.environ['DMW_RESTARTED'] = '1'
     open(f'{WORK}/restarted', 'w', encoding='utf-8').write(now().isoformat())
-    again = [PY, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']]
+    again = [PY, os.path.abspath(__file__), '--edition', ED, '--from', STEP['now']] + (['--no-wait'] if a.no_wait else [])
     if machine.IS_WIN:                                  # os.execv on Windows starts a child and does not quote the path
         BEAT['on'] = False                              # the restarted run writes the heartbeat from here on
         sys.exit(subprocess.run(again, cwd=REPO, env=machine.env()).returncode)
