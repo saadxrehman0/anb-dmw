@@ -1,0 +1,18 @@
+{
+ "source": "Reuters Asia markets story (Global markets wrapup), reuters.com via Claude in Chrome",
+ "page": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-15/",
+ "time_read": "2026-12-15 11:17 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "part": "Asia",
+   "headline": "Asia stocks hit 3-week low, Oracle fails to soothe AI worries",
+   "byline": "Jiaxing Li",
+   "published_utc": "2026-12-15T04:17Z",
+   "updated": "Updated 1 hour ago (read 06:17 UTC)",
+   "dateline": "HONG KONG, Dec 15 (Reuters)",
+   "lede": "Asian shares slipped on Tuesday as Oracle's earnings failed to ease concerns about the sustainability of the AI boom, which knocked Nvidia and Wall Street overnight, while the dollar and US Treasuries gained as investors sought safety.",
+   "story_index_lines": "Japan's Nikkei last traded down 0.7%; CSI 300 weakening 0.4%; Hang Seng declining 1.4%"
+  }
+ ]
+}

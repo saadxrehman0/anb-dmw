@@ -1,0 +1,20 @@
+Final check, edition 2026-12-15 (market date 2026-12-14). Last sweep started 2026-12-15 11:58 PKT.
+
+Held for the next edition (TREE J2)
+- None. No item on Argaam, Zawya or Arab News was filed after 11:58. The two new Arab News items in the last sweep
+  (filed 23:07 on 14 Dec and 11:57 on 15 Dec) were inside the window and are left out: 2026-12-15-70 Houthi analysis
+  (C7.2), 2026-12-15-71 oil prices (C1.1). Picks are unchanged.
+
+Sources (R3.3, fixed action 3)
+- ALERT Tadawul would not open, skipped: issuer announcements page returned "Access Denied" on 3 tries a minute apart
+  (11:58 to 12:01 PKT). No Tadawul list was read in this edition's sweeps (none saved for 11:33 or 11:52 either), so a
+  filing that only Tadawul carried is not in the news.
+
+Arabic check (K2)
+- writers.py check 2026-12-15: all 24 EN/AR pairs PASS. No rewrites, nothing failing.
+
+Layout note from rank.py
+- Slide 2 is 5043 of 5055 characters, inside the 10% room estimate: check slide 2 fit.
+
+Changes from Saad
+- None received at this stage.

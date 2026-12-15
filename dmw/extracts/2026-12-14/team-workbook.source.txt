@@ -1,0 +1,10 @@
+Team file DMW - Data.xlsx, team submission folder 20261215 (file saved 15 Dec 2026 08:59 PKT), used at Saad's request, 15 Dec 2026.
+1. dmw-data-bloomberg.xlsx here = values of its PPT-ENG sheet only, same cells (the full workbook is 8 MB).
+2. Empty market CSV cells filled from its history sheets, nothing overwritten:
+   MSCI World, MSCI EM, 12 commodities, 6 FX: 10 and 11 Dec. SAIBOR 3M/6M: 10 and 13 Dec. BSX: 10 Dec.
+   KSE, QE, MSM, BHBX, EGX: 13 Dec. MSM, BHBX: 14 Dec. TASI Fwd P/E: 1Y and 2Y 13 Dec, 1Y 14 Dec.
+   The workbook repeats the last value on days a market is shut; those repeats were not used.
+Checks: for the filled columns, 1 Sep-10 Dec 2026, every earlier close in the CSVs equals the workbook (0.011 or 1 part in 100,000)
+except BHBX 9 Dec (1,791.22 vs 1,790.48; exchange value kept) and the known 3 Dec P/E 1Y/2Y swap.
+KSE, QE, EGX 13 Dec = Yahoo's previous close for 14 Dec (0.06). MSM and BHBX 14 Dec = msx.om and bahrainbourse.com, read
+15 Dec before the open (MSM stored at the exchange's 3 decimals: 7,410.764). MSM and BHBX 13 Dec: team file only.

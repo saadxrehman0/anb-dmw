@@ -1,0 +1,15 @@
+{
+ "source": "Reuters Trading Day (Gmail)",
+ "page": "gmail tradingday@thomsonreuters.com 14 Dec",
+ "time_read": "2026-12-15 11:15 PKT",
+ "machine": "Windows",
+ "rows": {
+  "subject": "AI gloom thickens",
+  "sender": "tradingday@thomsonreuters.com",
+  "sent_pkt": "2026-12-15 03:08",
+  "lede_words": 46,
+  "lede_saved": false,
+  "note": "ALERT US lede clause cut, Saad must paste it",
+  "key_moves_stocks": "Dow -1%, S&P 500 and Nasdaq -1.2%."
+ }
+}

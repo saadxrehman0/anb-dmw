@@ -1,0 +1,15 @@
+{
+ "source": "Investing.com economic calendar, Tomorrow tab, display time GMT+5:00 (02:30 PKT 16 Dec = 16:30 ET 15 Dec)",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-15 11:13 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "time_gmt5": "02:30 (Wednesday, December 16, 2026)",
+   "cur": "US",
+   "event": "API Weekly Crude Oil Stock",
+   "forecast": "-0.700M",
+   "previous": "2.231M"
+  }
+ ]
+}

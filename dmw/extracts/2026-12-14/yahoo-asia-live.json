@@ -1,0 +1,50 @@
+{
+ "source": "Yahoo Finance quote pages ^N225 ^HSI 000300.SS ^302000-USD-STRD (page text + chart meta), Claude in Chrome; CSI 300 prev cross-checked on reuters.com/markets/quote/.CSI300/",
+ "page": "https://finance.yahoo.com/quote/%5EN225/",
+ "time_read": "2026-12-15 11:20 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "index": "Nikkei 225",
+   "yahoo_symbol": "^N225",
+   "page_price": "58,375.87",
+   "page_change": "-307.69",
+   "page_pct": "(-0.52%)",
+   "meta_price": 58363.4,
+   "meta_prev": 58683.56,
+   "meta_time_utc": "2026-12-15T06:03:00Z"
+  },
+  {
+   "index": "Hang Seng",
+   "yahoo_symbol": "^HSI",
+   "page_price": "22,144.52",
+   "page_change": "-187.85",
+   "page_pct": "(-0.84%)",
+   "meta_price": 22141.44,
+   "meta_prev": 22227.4,
+   "meta_time_utc": "2026-12-15T06:03:02Z",
+   "note": "Yahoo meta/page Previous Close 22,227.40 is the 11 Dec close; page change is vs 14 Dec close 22,332.37 (Yahoo daily bar 14 Dec = Global indices.csv 2026-12-14), used as prev"
+  },
+  {
+   "index": "CSI 300",
+   "yahoo_symbol": "000300.SS",
+   "page_price": "3,998.04",
+   "page_change": "-0.22",
+   "page_pct": "(-0.01%)",
+   "meta_price": 3994.293,
+   "meta_prev": 3998.255,
+   "meta_time_utc": "2026-12-15T06:03:00Z",
+   "note": "prev confirmed on Reuters .CSI300 quote page: Previous Close 3,998.25, 3,994.01 -0.11% as of 06:03 UTC"
+  },
+  {
+   "index": "MSCI AC Asia Pacific",
+   "yahoo_symbol": "^302000-USD-STRD",
+   "page_price": "234.78",
+   "page_change": "-3.79",
+   "page_pct": "(-1.59%)",
+   "meta_price": 234.8,
+   "meta_prev": 238.57,
+   "meta_time_utc": "2026-12-15T06:17:43Z"
+  }
+ ]
+}

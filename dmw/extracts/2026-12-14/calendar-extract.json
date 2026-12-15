@@ -1,0 +1,35 @@
+{
+ "source": "Reads 15 Dec 2026 11:10-11:20 AM PKT, Claude in Chrome (Browser 1, Windows), one page each: GASTAT statistical calendar (cal-gastat.json), investing.com economic calendar Today and Tomorrow, GMT+5 (cal-investing-us.json, cal-investing-us-tomorrow.json). Tadawul issuer calendars: Access Denied after reload; Argaam calendar: bot check after reload; IMF ARC and investing.com KSA not read before the cut-off (MISSING in log). Edition day 15 Dec has items (L1.1).",
+ "event": [],
+ "economic": [
+  {
+   "date": "2026-12-15",
+   "name_en": "KSA CPI YoY",
+   "time": "GASTAT 9:00 am Riyadh",
+   "prior": "",
+   "estimate": "-",
+   "rule": "L3.2 GASTAT calendar '15 Dec 2026: Consumer Price Index, November 2026'; series in history (KSA CPI YoY); Prior TK: GASTAT October first print not read (L3.6)"
+  },
+  {
+   "date": "2026-12-15",
+   "name_en": "US PPI (MoM)",
+   "time": "08:30 ET (18:30 GMT+5), 3 stars",
+   "prior": "0.3%",
+   "estimate": "-0.1%",
+   "rule": "L3.1 only 3-star US release on 15 Dec ET: PPI (MoM) (Nov); series in history (US PPI (MoM), 15 Oct)"
+  },
+  {
+   "date": "2026-12-15",
+   "name_en": "US API Weekly Report on Crude Oil Inventories",
+   "time": "16:30 ET (02:30 GMT+5 16 Dec)",
+   "prior": "-",
+   "estimate": "-",
+   "rule": "L3.3 Tuesday API row, '-' as Prior and Estimate whatever investing.com prints (API Weekly Crude Oil Stock: forecast -0.700M, previous 2.231M)"
+  }
+ ],
+ "left_out": "Event calendar: no rows, Tadawul (Access Denied) and Argaam (bot check) could not be read; Event calendar stays TK. GASTAT 15 Dec: Average Prices of Goods and Services, Wholesale Price Index, Producer Price Index (series not in L3.2 list). US 15 Dec 2-star and 1-star rows (a 3-star exists, L3.1).",
+ "sources_used": {
+  "event": "TK",
+  "economic": "GASTAT, Investing.com"
+ }
+}

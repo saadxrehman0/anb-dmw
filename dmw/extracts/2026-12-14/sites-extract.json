@@ -1,0 +1,14 @@
+{
+ "source": "Investing.com World Indices page, Moroccan All Shares row (dated 14/12; change +185.63; prev = last - change)",
+ "page": "https://www.investing.com/indices/world-indices",
+ "time_read": "2026-12-15 11:08 PKT",
+ "machine": "Mac",
+ "rows": {
+  "MASI": {
+   "symbol": "investing.com world indices (MASI)",
+   "close": 16371.58,
+   "prev": 16185.95,
+   "date": "2026-12-14"
+  }
+ }
+}

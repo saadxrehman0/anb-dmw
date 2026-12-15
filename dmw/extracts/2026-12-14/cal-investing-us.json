@@ -1,0 +1,104 @@
+{
+ "source": "Investing.com economic calendar, Today (Tuesday, December 15, 2026), display time GMT+5:00; US rows",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-15 11:11 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "time_gmt5": "17:00",
+   "cur": "US",
+   "event": "FOMC Member Bowman Speaks",
+   "stars": 2,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "time_gmt5": "18:15",
+   "cur": "US",
+   "event": "ADP Employment Change Weekly",
+   "stars": 2,
+   "forecast": "",
+   "previous": "9.00K"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "PPI (MoM) (Nov)",
+   "stars": 3,
+   "forecast": "-0.1%",
+   "previous": "0.3%"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "Core PPI (MoM) (Nov)",
+   "stars": 2,
+   "forecast": "0.2%",
+   "previous": "0.3%"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "NY Empire State Manufacturing Index (Dec)",
+   "stars": 2,
+   "forecast": "10.40",
+   "previous": "7.80"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "Core PPI (YoY) (Nov)",
+   "stars": 1,
+   "forecast": "5.1%",
+   "previous": "5.0%"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "PPI (YoY) (Nov)",
+   "stars": 1,
+   "forecast": "5.9%",
+   "previous": "6.5%"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "PPI ex. Food/Energy/Transport (MoM) (Nov)",
+   "stars": 1,
+   "forecast": "",
+   "previous": "0.5%"
+  },
+  {
+   "time_gmt5": "18:30",
+   "cur": "US",
+   "event": "PPI ex. Food/Energy/Transport (YoY) (Nov)",
+   "stars": 1,
+   "forecast": "",
+   "previous": "4.9%"
+  },
+  {
+   "time_gmt5": "18:55",
+   "cur": "US",
+   "event": "Redbook (YoY)",
+   "stars": 1,
+   "forecast": "",
+   "previous": "9.6%"
+  },
+  {
+   "time_gmt5": "20:00",
+   "cur": "US",
+   "event": "FOMC Member Bowman Speaks",
+   "stars": 2,
+   "forecast": "",
+   "previous": ""
+  },
+  {
+   "time_gmt5": "23:15",
+   "cur": "US",
+   "event": "FOMC Member Williams Speaks",
+   "stars": 2,
+   "forecast": "",
+   "previous": ""
+  }
+ ]
+}
