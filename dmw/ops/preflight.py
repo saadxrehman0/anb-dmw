@@ -122,9 +122,9 @@ if role == 'run':
         except Exception as e:  # noqa: BLE001
             check('PowerPoint opens by script', False, f'install Microsoft PowerPoint (desktop version) and pywin32; {e}')
     try:
-        import urllib.request
-        u = urllib.request.urlopen('https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=5d&interval=1d', timeout=20)
-        check('Yahoo chart API reachable (global rows)', u.status == 200, 'check the network / VPN')
+        import yfinance as yf                                       # the same library the run's reader uses (dmw/readers/yahoo_pull.py)
+        bars = yf.Ticker('^GSPC').history(period='5d', interval='1d', auto_adjust=False)
+        check('Yahoo chart API reachable (global rows)', len(bars) > 0, 'Yahoo gave no data: check the network / VPN, then try again in a few minutes')
     except Exception as e:  # noqa: BLE001
         fix = ('python.org Python on a Mac has no root certificates: run "/Applications/Python '
                f'{sys.version_info.major}.{sys.version_info.minor}/Install Certificates.command"') if 'CERTIFICATE_VERIFY_FAILED' in str(e) else str(e)
