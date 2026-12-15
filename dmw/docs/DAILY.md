@@ -45,6 +45,8 @@ copy carries slides 4 and 5. Edits made to a Desktop deck are kept when the run 
 | "claude ... failed" or "timed out" | Run `claude` in a terminal: is it signed in (`/login`)? Is Chrome open with the extension? Then re-run the step |
 | PowerPoint finish failed | The decks as built are still on the Desktop without slides 4 and 5 and without PDFs. Close PowerPoint dialogs, then `python3 dmw/ops/dmw_run.py --from finals` |
 | "run data not saved to main" | Someone pushed to `main` during the run. `git pull --rebase origin main`, then `git push origin main` |
+| "... not written: gap", "wrong date" or "previous close" | The figure stayed out on purpose (TREE A1c). If it is right, add it by hand: `python3 dmw/lib/market_csv.py correct <table> <date> <column> <value> --source "..." --reason "..."` |
+| "... not pushed: ..." | A figure was changed without the correction log. Undo it, or make the change with the `correct` command above |
 | A market day was missed | `python3 dmw/ops/dmw_run.py --only catchup` (the 7:15 run does this itself) |
 
 ## Useful commands

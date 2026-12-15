@@ -4,6 +4,8 @@ Usage: python3 dmw/past-editions/add_final.py <edition date> <EN deck.pptx> <AR 
 import csv, os, sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'history'))
+sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
+import market_csv                                                           # noqa: E402
 from reader import read_deck, printed_date                                  # noqa: E402
 from import_finals import pair_by_code, first_code, source_of               # noqa: E402
 
@@ -22,6 +24,14 @@ for box, sec in (('ECO', 'Economic'), ('CORP', 'Corporate')):
 if not any(r[0] == 'Corporate' for r in rows):
     sys.exit('no Corporate items found in the decks: nothing written')
 out = os.path.join(REPO, 'dmw', 'past-editions', 'editions', f'{ed}.csv')
+if os.path.exists(out):                                                    # the team changed its deck: what it said before is logged
+    with open(out, encoding='utf-8', newline='') as f:
+        was = {(r['section'], int(r['position'])): r['text_en'] for r in csv.DictReader(f)}
+    is_ = {(r[0], r[1]): r[5] for r in rows}
+    os.chdir(REPO)
+    for k in sorted(was.keys() | is_.keys()):
+        if was.get(k, '') != is_.get(k, ''):
+            market_csv.log(ed, f'published edition / {k[0]} {k[1]}', was.get(k, ''), is_.get(k, ''), os.path.basename(en_p), 'the final deck changed after it was read')
 with open(out, 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f, lineterminator='\r\n')
     w.writerow(('section', 'position', 'company_code', 'type', 'source', 'text_en', 'text_ar')); w.writerows(rows)

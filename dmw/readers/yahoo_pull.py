@@ -12,11 +12,17 @@ Rules (TREE A2, F4; Saad 9 Dec 2026):
 - A row is used only if its session for the market date has ended (CLOSE_UTC below) and Yahoo's
   previous close equals the CSV's last close before the market date (within 0.06). Otherwise the
   row is TK, with the reason. No row is ever filled or forward-filled.
+- Right date and no gap (Saad, 15 Dec 2026): a close Yahoo dates after the day asked for is not that day's, so it is TK. Days
+  Yahoo shows between the CSV's last close and this one are listed in "missed" and filled first (append_global.py); a
+  Regional row uses the chart meta then, as its daily bars can be a day off.
+- A later pull never replaces an earlier one: it is saved as -2, -3 when it holds a usable figure the others lack.
 - Writes a JSON extract (close, previous close, check result per row). It does not touch the CSVs:
   appending stays a separate, reviewed step (never overwrite a date).
 """
-import sys, csv, json, argparse, datetime as dt
+import sys, csv, json, argparse, os, datetime as dt
 import yfinance as yf
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import readings                                                             # noqa: E402
 
 # csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM)
 ROWS = [
@@ -54,6 +60,17 @@ def last_csv_close(name, col, before):
     return best
 
 
+def store(path, out):
+    """Save the pull beside the earlier ones, or not at all when it adds no usable figure."""
+    good = lambda x: {(c, r.get('close_date'), r['close']) for c, r in x['rows'].items() if r['status'] == 'OK'}
+    old = readings.versions(path); seen = set()
+    for p in old:
+        seen |= good(json.loads(readings.read(p)))
+    if old and good(out) <= seen:
+        print(f'no new figure: {len(old)} earlier pull(s) kept, nothing saved'); return old[-1]
+    return readings.save(path, json.dumps(out, indent=1, default=str))[0]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('market_date')
@@ -83,7 +100,9 @@ def main():
         # (9 Dec test: ADX's bar before 9 Dec was 7 Dec), so a missing bar falls back to fast_info.
         prev_y = float(s[csv_prev[0]]) if s is not None and csv_prev and csv_prev[0] in s.index else None
         bar_ok = prev_y is not None and csv_prev and abs(prev_y - csv_prev[1]) <= TOL
-        if not bar_ok or close is None:
+        missed = {str(d): float(v) for d, v in s.items() if csv_prev and csv_prev[0] < d < md} if bar_ok else {}
+        if not bar_ok or close is None or (missed and name == 'Regional indices'):
+            missed = {}
             # Yahoo's daily bars for Gulf and MSCI rows are shifted a day (9 Dec test: ADX bar dated 8 Dec
             # = the 7 Dec close), and fast_info previousClose is wrong for ADX and KSE (None, 9123.46).
             # The chart API's meta (one-day range) was right in the 9 Dec browser read: regularMarketPrice
@@ -104,15 +123,17 @@ def main():
             rec['status'] = f'TK: session not ended (ends {end} UTC)'
         elif close is None or prev_y is None or csv_prev is None:
             rec['status'] = 'TK: no data'
+        elif rec.get('close_date', str(md)) > str(md):
+            rec['status'] = f"TK: wrong date, Yahoo dates this close {rec['close_date']}, after {md}"
         elif abs(prev_y - csv_prev[1]) > TOL:
             rec['status'] = f'TK: Yahoo prev {prev_y} != CSV {csv_prev[1]} ({csv_prev[0]})'
         else:
             rec['status'] = 'OK'
+            if missed: rec['missed'] = missed
         out['rows'][col] = rec
 
     path = a.out or f'dmw/extracts/{md}/yahoo-extract.json'
-    import os; os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, default=str)
+    path = store(path, out)
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())
     for c, r in out['rows'].items():
         print(f"{c:14} {r['ticker']:18} close={r['close']} prev={r['yahoo_prev']} csv={r['csv_prev']}  {r['status']}")

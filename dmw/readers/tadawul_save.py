@@ -4,10 +4,12 @@ Input: the JSON that 2_pull.js prints in the page ({"hash", "err", "data"}), cop
 The hash is checked first: if the copy differs from what the page gave by one character, nothing is written.
 Date checks (TREE E1): Detailed Daily EN/AR, Nomu and Daily Financial Indicators must show the market date; each
 sector page's TASI header must equal the Detailed Daily close (the sector pages print no date). A part that fails
-is skipped with an ALERT line (and a MISSING line in --log); the slot stays TK. An existing file that differs is
-never overwritten (ALERT), so a re-read of one part can be saved into the same folder.
+is skipped with an ALERT line (and a MISSING line in --log); the slot stays TK. A saved read is never overwritten
+(dmw/lib/readings.py): the same figures again save nothing, other figures are saved beside the first with an ALERT.
 Usage: python3 dmw/readers/tadawul_save.py <market date YYYY-MM-DD> <raw.json> [--out DIR] [--log FILE]"""
 import argparse, csv, datetime as dt, io, json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import readings                                                             # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument('market'); ap.add_argument('raw')
@@ -30,8 +32,7 @@ for b in json.dumps(data, ensure_ascii=False, separators=(',', ':')).encode('utf
     h = ((h ^ b) * 0x01000193) & 0xffffffff
 if h != raw['hash']:
     sys.exit(f'ALERT hash {h} != page hash {raw["hash"]}: the copy is not exact; nothing written, copy it again')
-with open(os.path.join(OUT, 'tadawul-pull.raw'), 'w', encoding='utf-8') as f:   # .raw: kept for audit, not archived
-    json.dump(raw, f, ensure_ascii=False)
+readings.save(os.path.join(OUT, 'tadawul-pull.raw'), json.dumps(raw, ensure_ascii=False))   # .raw: kept for audit, not archived
 
 bad = 0
 def alert(msg):
@@ -43,11 +44,12 @@ def alert(msg):
             f.write(f'{dt.datetime.now():%H:%M:%S} MISSING {msg}\n')
 
 def put(name, text, note=''):
-    p = os.path.join(OUT, name)
-    if os.path.exists(p) and open(p, encoding='utf-8', newline='').read() != text:
-        return alert(f'{name}: {p} exists with other values; not overwritten')
-    with open(p, 'w', encoding='utf-8', newline='') as f:
-        f.write(text)
+    p, state = readings.save(os.path.join(OUT, name), text)
+    if state == 'differs':
+        return alert(f'{name}: Tadawul shows other figures than the first read. The first is kept and used; the new one is {os.path.basename(p)}. '
+                     f'To use it: python3 dmw/lib/readings.py use "{p}" --reason "..."')
+    if state == 'same':
+        return print(f'{dt.datetime.now():%H:%M:%S} {name}: same figures as the saved read {note}')
     print(f'{dt.datetime.now():%H:%M:%S} saved {name} {note}')
 
 J = lambda o: json.dumps(o, ensure_ascii=False, indent=1)

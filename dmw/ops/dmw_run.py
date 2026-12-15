@@ -9,7 +9,8 @@ import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day, results_rules, sections, machine                          # noqa: E402
+import timeline, run_day, results_rules, sections, machine, market_csv, readings   # noqa: E402
+os.chdir(REPO)                                                             # the data paths are relative to the repo
 PY = machine.PY; machine.utf8_console()
 PKT = dt.timezone(dt.timedelta(hours=5))
 MODEL, EFFORT = 'claude-opus-5-5', 'medium'                              # TREE R2.1 (Saad, 13 Dec 2026: every stage medium)
@@ -258,7 +259,15 @@ def inbox():
                      ('changes.txt', WORK)]:
         r = subprocess.run(['git', 'show', f'origin/dmw-runs:runs/{ED}/inbox/{name}'], cwd=REPO, capture_output=True)
         if r.returncode == 0:
-            open(f'{to}/{name}', 'wb').write(r.stdout); log(f'inbox: {name}')
+            p = f'{to}/{name}'
+            if name.endswith('.xlsx') and os.path.exists(p):                # a corrected Excel takes the name, the old one is kept and logged
+                with open(p, 'rb') as fh:
+                    if fh.read() == r.stdout:
+                        continue
+                old = readings.keep_old(p)
+                market_csv.log(M, f'reading dmw/extracts/{M}/{name}', os.path.basename(old), name, 'the inbox, dmw-runs', 'a new Excel was sent for this day')
+                alert(f'a second {name} was sent for {M}: it is used from now on, the first is kept as {os.path.basename(old)}')
+            open(p, 'wb').write(r.stdout); log(f'inbox: {name}')
 
 
 def results_day():
@@ -339,7 +348,7 @@ def push():
     log('finals pushed to dmw-runs'); return save_data()
 
 
-RUN_DATA = ('dmw/data/market', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
+RUN_DATA = ('dmw/data/market', 'dmw/data/corrections.csv', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
             'dmw/news', 'dmw/past-editions')
 
 
@@ -350,7 +359,12 @@ def save_data():
     g = lambda *c: subprocess.run(['git', *c], cwd=REPO, capture_output=True, text=True, encoding='utf-8', errors='replace')
     if g('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip() != 'main':
         alert('run data not saved to main: the clone is not on branch main'); return 1
-    g('add', '-A', '--', *RUN_DATA)
+    held = market_csv.guard()                              # a figure changed without the correction log does not go out
+    for p, why in held:
+        alert(f'{p} not pushed: {why}')
+    g('add', '-A', '--', *[p for p in RUN_DATA if os.path.exists(f'{REPO}/{p}')])
+    if held:
+        g('reset', '-q', '--', *{p for p, _ in held})
     if g('diff', '--cached', '--quiet').returncode == 0:
         log('run data: nothing new to save'); return 0
     r = g('commit', '-m', f'Run data {ED} (market {M})')

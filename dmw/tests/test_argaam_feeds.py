@@ -51,6 +51,7 @@ assert 'outside the window' in c['2']['reason'] and c['3']['status'] == 'in' and
 
 # an unchanged sector: Tadawul prints "-" for the change; append.py writes its row
 shutil.copytree(f'{REPO}/dmw/data', f'{T}/dmw/data'); shutil.copytree(f'{REPO}/dmw/lib', f'{T}/dmw/lib')
+os.makedirs(f'{T}/dmw/ops', exist_ok=True); shutil.copy(f'{REPO}/dmw/ops/run_day.py', f'{T}/dmw/ops/')
 D = '2026-12-10'; shutil.copytree(f'{REPO}/dmw/extracts/{D}', f'{T}/dmw/extracts/{D}')
 f = f'{T}/dmw/extracts/{D}/indices-performance-extract.json'; s = json.load(open(f, encoding='utf-8'))
 t = s['THPI']; head, rest = t.split(' || ', 1); name, last, _ = head.rsplit(' ', 2)

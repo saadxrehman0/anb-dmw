@@ -12,7 +12,7 @@ assert run_day.next_edition(d(2026, 12, 10), hol) == d(2026, 12, 13) and run_day
 
 T = tempfile.mkdtemp()
 try:
-    for p in ('dmw/data/market', 'dmw/data/holidays.csv', 'dmw/build/catch_up.py', 'dmw/ops/run_day.py'):
+    for p in ('dmw/data/market', 'dmw/data/holidays.csv', 'dmw/build/catch_up.py', 'dmw/ops/run_day.py', 'dmw/lib/market_csv.py'):
         s, t = os.path.join(ROOT, p), os.path.join(T, p); os.makedirs(os.path.dirname(t), exist_ok=True)
         shutil.copytree(s, t) if os.path.isdir(s) else shutil.copy(s, t)
     last = lambda n: [r for r in csv.reader(open(f'{T}/dmw/data/market/{n}.csv', encoding='utf-8')) if r][-1]
@@ -32,10 +32,10 @@ try:
     row = lambda n, c0, ch, close=None: [n, f'{c0:,.2f}', f'{c0 + 5:,.2f}', f'{c0 - 5:,.2f}', f'{(close if close is not None else c0 + ch):,.2f}', '1,000', '2,000.5', '30', ch, 'test']
     # a day that is not the next missing one is refused
     rc, out = run('2026-12-14', [row('TASI', c, 1.0)])
-    assert rc == 1 and 'not the next missing day' in out and last('TASI')[0] == '2026-12-10', out
+    assert rc == 1 and 'gap: no row for 2026-12-13' in out and last('TASI')[0] == '2026-12-10', out
     # a close that does not tie to the previous close + change is refused; a good row beside it is written
     rc, out = run('2026-12-13', [row('TASI', c, 1.0, close=c + 3), row('Banks', b, -2.0)])
-    assert rc == 1 and 'is not close' in out and last('TASI')[0] == '2026-12-10' and last('Banks')[0] == '2026-12-13', out
+    assert rc == 1 and 'does not match the table' in out and last('TASI')[0] == '2026-12-10' and last('Banks')[0] == '2026-12-13', out
     assert last('Banks')[1:] == [f'{b:.2f}', f'{b + 5:.2f}', f'{b - 5:.2f}', f'{b - 2:.2f}', '1000', '2000.5', '30'], last('Banks')
     # the corrected TASI row goes in; the Banks row already there is left alone; a second run changes nothing
     rc, out = run('2026-12-13', [row('TASI', c, 1.0), row('Banks', b, -2.0)])
@@ -45,6 +45,9 @@ try:
     # a different figure for a date already saved is never overwritten
     rc, out = run('2026-12-13', [row('TASI', c, 2.0)])
     assert rc == 1 and 'not overwritten' in out and len(open(f'{T}/dmw/data/market/TASI.csv', encoding='utf-8').read()) == n, out
+    # neither the change nor the previous close printed: refused; the previous close alone is enough
+    rc, out = run('2026-12-14', [row('TASI', c + 1, '', close=c + 3)])
+    assert rc == 1 and 'cannot be tested' in out and last('TASI')[0] == '2026-12-13', out
     # high below the close is refused; a Friday is not a session
     rc, out = run('2026-12-14', [['TASI', '100', '101', '99', '150', '1', '1', '1', '', 'test']])
     assert rc == 1 and 'outside low' in out, out

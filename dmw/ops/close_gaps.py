@@ -104,6 +104,11 @@ def market(ed):
     block = src[src.index('SECTORS = ['):src.index('NAMES =')]
     ns = {}; exec(block, ns)                                                # the one list of sector names
     dates = lambda n: {r['Date'] for r in csv.DictReader(open(os.path.join(REPO, 'dmw', 'data', 'market', n + '.csv'), encoding='utf-8')) if r['Close']}
+    for p in sorted(glob.glob(os.path.join(REPO, 'dmw', 'data', 'market', '*.csv'))):       # one row a date, in date order
+        with open(p, encoding='utf-8') as fh:
+            ds = [r['Date'] for r in csv.DictReader(fh)]
+        if ds != sorted(set(ds)):
+            left += 1; print(f"ALERT {os.path.basename(p)[:-4]} has a date twice or out of order: {', '.join(sorted({x for x in ds if ds.count(x) > 1})) or 'order'}")
     end = max(dates('TASI')); d = dt.date.fromisoformat(ed); want = []
     while len(want) < 30:
         d -= dt.timedelta(days=1)

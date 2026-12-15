@@ -30,6 +30,9 @@ def main():
     if os.path.exists(path):                       # saved days win; the pull only adds
         old = json.load(open(path, encoding='utf-8'))
         for d, r in old.get('rows', {}).items():
+            for k, v in r.items():
+                if out['rows'].get(d, {}).get(k, v) != v:
+                    print(f"ALERT FRED now gives {k} {d} as {out['rows'][d][k]}, saved as {v}: the saved figure is kept")
             out['rows'][d] = {**out['rows'].get(d, {}), **r}
         out['source'] = old.get('source', '') + ' | ' + out['source'] if old.get('source') else out['source']
     out['rows'] = dict(sorted(out['rows'].items()))

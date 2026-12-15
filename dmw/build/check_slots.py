@@ -167,7 +167,8 @@ if RESULTS and _os.path.exists(RESULTS):
     _raw = {}
     for _f in __import__('glob').glob(_A + 'results-*.json'):
         for _r in json.load(open(_f, encoding='utf-8'))['rows']: _raw[str(_r['code'])] = _r
-    _bx = json.load(open(_A + 'bloomberg-extract.json', encoding='utf-8'))['rows'] if _os.path.exists(_A + 'bloomberg-extract.json') else {}
+    import readings as _rd
+    _bx = json.load(open(_rd.latest(_A + 'bloomberg-extract.json'), encoding='utf-8'))['rows'] if _os.path.exists(_A + 'bloomberg-extract.json') else {}
     for _r in csv.DictReader(open(RESULTS, encoding='utf-8')):
         if _r['status'] != 'in': continue
         x = _raw.get(_r['code']); k = f"Results {_r['code']}"

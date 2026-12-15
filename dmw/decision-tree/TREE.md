@@ -200,14 +200,28 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    dmw/ops/prompts/catch_up.md): TASI, Nomu and the 22 sectors. Nothing is estimated or carried
    forward.
 3. dmw/build/catch_up.py adds the rows: only the next missing day, never over a saved date,
-   high/low must bracket open and close, and previous close + Tadawul's change must equal the
-   close where the page prints a change. A row that fails is skipped with an ALERT and its
+   high/low must bracket open and close, and the row passes the one check of A1c (the page must
+   show the day's change or the close before it). A row that fails is skipped with an ALERT and its
    figures stay TK. The next day's read checks the close again (its Prev. Close must match).
 4. Yahoo rows for the missed day are pulled the same way as on a run day; Bloomberg-only cells
    for a missed day stay blank.
 5. More than 10 missed days: no catch-up, one ALERT; Saad decides how the rows are added.
 6. IF a missed day's company closes cannot be read: company % changes are TK on the next
    edition (B4.6 needs the previous session's Detailed Daily closes).
+
+### A1c. Data habits (Saad, 15 Dec 2026)
+1. One check before any row or cell goes into a market CSV (dmw/lib/market_csv.py, used by append.py,
+   append_global.py and catch_up.py): right date, no duplicate, no gap, previous close matches. A row
+   that fails stays out, its figures are TK, and it is one ALERT.
+   - Gap: Tadawul tables follow holidays.csv. For the other series the source proves it: its previous
+     close is our last close and it shows no session in between. A day a run missed is filled first,
+     from Yahoo's daily bars or FRED's list. A missed Bloomberg day needs the correction command below.
+2. A saved reading is never overwritten (dmw/lib/readings.py). The same figures again save nothing; other
+   figures are saved beside the first as -2, -3. Tadawul: the first read is used until
+   `readings.py use <file> --reason "..."` says otherwise. Bloomberg Excel: the newest one sent is used.
+3. Every correction is one line in dmw/data/corrections.csv: date, series, old value, new value, source,
+   reason. Made with `python3 dmw/lib/market_csv.py correct <table> <date> <column> <value> --source "..."
+   --reason "..."`. A figure changed any other way is an ALERT and its file is left out of the push.
 
 ### A2. Where slide 1 and slide 3 data come from
 - The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file

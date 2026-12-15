@@ -117,8 +117,9 @@ def main():
     a = ap.parse_args()
     out = read(a.xlsx, a.date, a.market)
     path = a.out or f'dmw/extracts/{a.date}/bloomberg-extract.json'
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(out, open(path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+    path, state = readings.save(path, json.dumps(out, indent=1, ensure_ascii=False), against='latest')
+    if state == 'differs':
+        print(f'ALERT the Bloomberg Excel has other figures than the one read before: the new read is saved as {os.path.basename(path)} and used; the first is kept')
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())
     print(f'layout OK; {ok} of {len(out["rows"])} rows read -> {path}')
 

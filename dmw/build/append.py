@@ -6,11 +6,12 @@ Sources (saved in dmw/extracts/<market date>/, read in Claude in Chrome on the r
 TASI: Detailed Daily (Market Summary). Nomu: DetailedDailySme (Market Summary NomuC).
 Sectors: Indices Performance page, Key Parameters (Open, Day Range high - low, trades, volume, value).
 Checks: each Prev. Close = the CSV's previous session Close; each 31 Dec. Value = the CSV's last year-end Close;
-TASI/Nomu close = previous session close + Tadawul's change.
+TASI/Nomu close = previous session close + Tadawul's change. Every row then passes the one check in dmw/lib/market_csv.py
+(right date, no duplicate, no gap, previous close matches).
 (One set of scripts for every edition, dates as arguments: Saad 10 Dec 2026 6:44 PM PKT.)"""
 import os, csv, json, re, sys
 import datetime as _dt
-sys.path.insert(0, 'dmw/lib'); import sectors
+sys.path.insert(0, 'dmw/lib'); import sectors, market_csv
 D = _dt.date.fromisoformat(sys.argv[1]).isoformat(); M = 'dmw/data/market/'; A = f'dmw/extracts/{D}/'
 f = lambda s: float(s.replace(',', ''))
 FILE = {'TENI': 'Energy', 'TMTI': 'Materials', 'TCGI': 'Capital Goods', 'TCPI': 'Commercial and Prof Svc',
@@ -20,11 +21,11 @@ FILE = {'TENI': 'Energy', 'TMTI': 'Materials', 'TCGI': 'Capital Goods', 'TCPI': 
         'TPBI': 'Pharma Biotech and Life Sci', 'TBNI': 'Banks', 'TDFI': 'Financial Services', 'TISI': 'Insurance',
         'TSSI': 'Software and Services', 'TTSI': 'Telecom Services', 'TUTI': 'Utilities', 'TRTI': 'REITs',
         'TRMI': 'Real Estate Mgmt and Dev'}
-def rows(name): return list(csv.reader(open(M + name + '.csv', encoding='utf-8')))
+def rows(name): h, b = market_csv.load(name); return [h] + b
 def close_on(r, d): return next(float(x[4]) for x in r if x[0] == d)
 def prev_d(r): return max(x[0] for x in r[1:] if x[0] < D and x[4])   # previous session in the CSV (ISO dates sort)
 def fmtv(x): return ('%.2f' % x).rstrip('0').rstrip('.') if x != int(x) else str(int(x))
-new = {}
+new = {}; tie = {}                                 # tie: the source's change or previous close, for the one check
 skip = set(); chk = []
 if os.path.exists(A + 'detailed-daily-extract.json'):
     dd = json.load(open(A + 'detailed-daily-extract.json', encoding='utf-8')); S = dict(dd['summary'])
@@ -32,14 +33,14 @@ if os.path.exists(A + 'detailed-daily-extract.json'):
         print(f"ALERT Detailed Daily report is dated {dd.get('date')}, not {D}: TASI row not written, TASI figures TK (E1)")
         skip.add('TASI')
     new['TASI'] = [S['Open'], S['High'], S['Low'], S['Close'], S['Volume Traded'], S['Value Traded (SAR)'], S['No. of Trades']]
-    chk = [('TASI close', close_on(rows('TASI'), prev_d(rows('TASI'))) + f(S['Change']), f(S['Close']))]
+    tie['TASI'] = {'change': S['Change']}
 else:                                               # not read (site down, K6): no TASI row today, TASI figures TK
     print('ALERT Detailed Daily not read (detailed-daily-extract.json missing): TASI row not written, TASI figures TK')
 if os.path.exists(A + 'nomu-detailed-daily-sme.txt'):
     nm = open(A + 'nomu-detailed-daily-sme.txt', encoding='utf-8').read()
     g = lambda k: re.search(re.escape(k) + r' (-?[\d,.]+)', nm).group(1)
     new['Nomu'] = [g('Open'), g('High'), g('Low'), g('Close'), g('Volume Traded'), g('Value Traded (SAR)'), g('No. of Trades')]
-    chk.append(('Nomu close', close_on(rows('Nomu'), prev_d(rows('Nomu'))) + f(g('Change')), f(g('Close'))))
+    tie['Nomu'] = {'change': g('Change')}
 else:                                               # not read: no Nomu row today, Nomu figures stay as the CSV has them
     print('ALERT Nomu Detailed Daily not read (nomu-detailed-daily-sme.txt missing): Nomu row not written')
 if not os.path.exists(A + 'indices-performance-extract.json'):
@@ -49,25 +50,24 @@ for code, txt in sectors.load(A + 'indices-performance-extract.json').items():
     last = re.search(r' (-?[\d,]+\.\d+) -?[\d.]+% \|\|', txt).group(1)
     hi, lo = re.search(r'Day Range ([\d,.]+) - ([\d,.]+)', txt).groups()
     r = rows(FILE[code])
-    chk.append((FILE[code] + ' prev close', close_on(r, prev_d(r)), f(p('Prev. Close'))))
+    tie[FILE[code]] = {'prev': p('Prev. Close')}
     chk.append((FILE[code] + ' 31 Dec', close_on(r, f'{int(D[:4]) - 1}-12-31'), f(p('31 Dec. Value'))))
     new[FILE[code]] = [p('Open'), hi, lo, last, p('Volume Traded'), p('Value Traded'), p('No. of Trades')]
 bad = [c for c in chk if abs(c[1] - c[2]) > 0.005]
-print(f'{len(chk)} checks, {len(bad)} fail')
-NAME = {'TASI close': 'TASI', 'Nomu close': 'Nomu'}
+print(f'{len(chk)} year-end checks, {len(bad)} fail')
 for c in bad:
-    n = NAME.get(c[0]) or next(v for v in FILE.values() if c[0].startswith(v + ' '))
+    n = next(v for v in FILE.values() if c[0].startswith(v + ' '))
     skip.add(n); print(f'ALERT {c[0]} check failed (CSV {c[1]} vs Tadawul {c[2]}): {n} row not written, its figures TK')
 same = wrote = 0
 for name, vals in new.items():
     if name in skip: continue
-    r = rows(name)
-    have = [x for x in r if x[0] == D]
-    if have:                                     # re-run of a full sweep: never overwrite; identical row = already done
-        want = [D] + [v.replace(',', '') for v in vals]
-        if have[0] == want: same += 1; continue
-        print(f'ALERT {name} already has {D} with different values {have[0]} vs {want}: kept, not overwritten (message Saad)')
-        continue
-    with open(M + name + '.csv', 'a', encoding='utf-8', newline='') as fh:
-        csv.writer(fh, lineterminator='\r\n').writerow([D] + [v.replace(',', '') for v in vals]); wrote += 1
+    hdr, body = market_csv.load(name); row = [v.replace(',', '') for v in vals]
+    have = next((x for x in body if x[0] == D), None)
+    if have and have[1:] != row:                     # re-run of a full sweep: never overwrite; identical row = already done
+        print(f'ALERT {name} already has {D} with different values {have} vs {[D] + row}: kept, not overwritten (message Saad)'); skip.add(name); continue
+    why = market_csv.check(hdr, body, 'Close', D, row[3], **tie[name])
+    if why == 'same': same += 1; continue
+    if why:
+        print(f'ALERT {name} row for {D} not written, its figures TK: {why}'); skip.add(name); continue
+    market_csv.add(name, D, dict(zip(hdr[1:], row))); wrote += 1
 print(f'appended {D} to {wrote} CSVs; {same} already had the identical row; {len(skip)} skipped')

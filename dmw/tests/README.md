@@ -20,6 +20,7 @@ Works on macOS, Windows and Linux. Nothing reaches GitHub, the real Desktop or `
 | `test_machine.py` | The Mac/Windows helpers |
 | `test_deck_faults.py` | No sector read, source-line commas, news room on slides 1 and 2 |
 | `test_calendars.py` | Calendar reads split over files are joined; names, figures and Arabic as in the history |
+| `test_data_habits.py` | The one check before any row (every 2026 figure replayed, real days removed and added again), readings never overwritten, corrections logged, the guard |
 | `test_save_after.py` | A section button, one step and a catch-up each push the run data to main; a dry run, the live deck refresh and code being edited do not |
 | `test_whatsapp_rows.py` | Every calendar row of the deck page reaches both WhatsApp files, however many |
 | `test_history.py` | A week of runs: the published finals reach the repeat check, with no gaps |

@@ -47,6 +47,12 @@ for name, args in (('section', ('--section', 'comm')), ('gaps', ('--only', 'gaps
 # the live news step rebuilds the decks every few minutes: no commit each time, the finals step saves it
 out, moved = job('refresh', '--only', 'decks_now')
 assert not moved, out[-2000:]
+# a figure changed by hand, not in the correction log: an ALERT, and that table does not go out; the rest does
+f = f'{R}/dmw/data/market/FX.csv'; t = open(f, encoding='utf-8', newline='').read()
+open(f, 'w', encoding='utf-8', newline='').write(t.replace('2026-12-14,3.7537', '2026-12-14,3.9999'))
+out, moved = job('handedit', '--section', 'comm')
+assert moved and 'FX.csv not pushed' in out and 'dmw/data/market/FX.csv' not in files(), (out[-2500:], files())
+open(f, 'w', encoding='utf-8', newline='').write(t)
 # GitHub cannot be reached: an ALERT, and the section still ends and gives its lock back
 git('remote', 'set-url', 'origin', f'{T}/nowhere.git', cwd=R)
 out, moved = job('offline', '--section', 'comm')

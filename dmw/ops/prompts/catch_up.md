@@ -8,9 +8,10 @@ figure forward; a figure the site does not show stays out.
 1. For TASI, Nomu (NomuC, the parallel market index) and each of the 22 sector indices, open the index's page on
    https://www.saudiexchange.sa (Our Markets > Main Market Watch > Indices Performance; pick the index, then its
    historical data / performance table) and find the row dated {day}. Read as printed: open, high, low, close,
-   volume traded, value traded (SAR), number of trades, and the day's change in points if the row prints it.
+   volume traded, value traded (SAR), number of trades, the day's change in points if the row prints it, and the close
+   on the row before it (the previous session). Without the change or that previous close the row is refused.
 2. Write dmw/extracts/{day}/catch-up.csv with this header and one row per index you could read:
-   name,open,high,low,close,volume,value,trades,change,source
+   name,open,high,low,close,volume,value,trades,change,prev_close,source
    name is exactly one of: TASI, Nomu, Energy, Materials, Capital Goods, Commercial and Prof Svc, Transportation,
    Consumer Durables and Apparel, Consumer Services, Media and Entertainment, Cons Disc Dist and Retail,
    Cons Staples Dist and Retail, Food and Beverages, Household and Personal Products, Health Care Equip and Svc,

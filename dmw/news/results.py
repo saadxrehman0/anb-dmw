@@ -10,12 +10,12 @@ Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYY
 (the run passes the last sweep: 10:15, or 10:30 on a results day; I1.3)"""
 import csv, glob, json, os, sys
 sys.path.insert(0, 'dmw/lib'); from fmt import num, rnd
-import results_rules
+import results_rules, readings
 CO = results_rules.companies()
 
 ED, M, CUT = sys.argv[1], sys.argv[2], sys.argv[3]
 A = f'dmw/extracts/{M}/'
-bx = json.load(open(A + 'bloomberg-extract.json', encoding='utf-8'))['rows'] if os.path.exists(A + 'bloomberg-extract.json') else {}
+bx = json.load(open(readings.latest(A + 'bloomberg-extract.json'), encoding='utf-8'))['rows'] if os.path.exists(A + 'bloomberg-extract.json') else {}
 rows = [r for f in sorted(glob.glob(A + 'results-*.json')) for r in json.load(open(f, encoding='utf-8'))['rows']]
 
 

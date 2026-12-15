@@ -1,0 +1,4 @@
+logged_pkt,date,series,old_value,new_value,source,reason
+2026-12-13 10:01,2026-12-03,TASI valuation / TASI Fwd P/E 1Y,13.0611,13.6548,git commit 4dce4c6,"Saad's audit calls, 13 Dec: the 1Y and 2Y figures were swapped"
+2026-12-13 10:01,2026-12-03,TASI valuation / TASI Fwd P/E 2Y,13.6548,13.0611,git commit 4dce4c6,"Saad's audit calls, 13 Dec: the 1Y and 2Y figures were swapped"
+2026-12-15 13:56,2026-12-14,Regional indices / KSE,,9097.67,Yahoo's previous close on 15 Dec (dmw/extracts/2026-12-14/team-workbook.source.txt),blank after the 15 Dec trial run; filled by hand

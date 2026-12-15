@@ -68,6 +68,7 @@ step('deck_faults', 'dmw/tests/test_deck_faults.py')
 step('history', 'dmw/tests/test_history.py')
 step('argaam_feeds', 'dmw/tests/test_argaam_feeds.py')
 step('sectors', 'dmw/lib/sectors.py')
+step('data_habits', 'dmw/tests/test_data_habits.py')
 step('save_after', 'dmw/tests/test_save_after.py')
 for s in (['noresults'] if QUICK else ['noresults', 'results', 'morning', 'sitedown', 'inbox']):
     summary, out, _ = run(s, s, 'e2e')
