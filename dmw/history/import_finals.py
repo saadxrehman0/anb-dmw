@@ -3,7 +3,7 @@
 Usage: python import_finals.py <folder_with_YYYYMMDD_subfolders> <out.sqlite>
 The folder layout is <any>/<YYYYMMDD>/ANB Daily Market Watch - EN.pptx (and - AR.pptx).
 """
-import pair_fixes
+import pair_fixes, tidy
 import glob, os, re, sqlite3, sys, datetime
 from itertools import zip_longest
 from reader import read_deck, printed_date, norm
@@ -203,11 +203,11 @@ def main(src, dbpath):
             con.execute('INSERT INTO import_issues VALUES (?,?,?)', (ed, section, msg))
 
         def add_item(section, pos, slide, ten, tar, ref, extra_type=None, code=None, tag_text=None):
-            ty, rule = tag(section, tag_text if tag_text is not None else ten, extra_type)
+            ty, _ = tag(section, tag_text if tag_text is not None else ten, extra_type)
             status = 'paired' if (ten and tar) else ('en_only' if ten else 'ar_only')
-            cur = con.execute('INSERT INTO items (edition_date,section,position,slide,type,type_rule,text_en,text_ar,company_code,source,pair_status,src_ref) '
-                              'VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
-                              (ed, section, pos, slide, ty, rule, ten, tar, code or first_code(ten) or first_code(tar),
+            cur = con.execute('INSERT INTO items (edition_date,section,position,slide,type,text_en,text_ar,company_code,source,pair_status,src_ref) '
+                              'VALUES (?,?,?,?,?,?,?,?,?,?,?)',
+                              (ed, section, pos, slide, ty, ten, tar, code or first_code(ten) or first_code(tar),
                                source_of(ten), status, ref))
             iid = cur.lastrowid
             if section not in ('Results', 'Event calendar', 'Economic calendar'):
@@ -425,6 +425,7 @@ def main(src, dbpath):
             if j not in ar_used:
                 con.execute('INSERT INTO printed_labels VALUES (?,?,?,?,?)', (ed, 'AR', 3, 'slide3.ar_row_differs_from_en', ' | '.join(ra)))
     pair_fixes.apply(con)
+    tidy.apply(con)
     con.commit()
     con.close()
 

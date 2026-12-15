@@ -6,7 +6,7 @@ For the repeat test (TREE B5): before a news item runs, it is checked against wh
 
 | File | Purpose |
 |---|---|
-| `editions/<date>.csv` | The news of each past edition, as published |
+| `editions/<date>.csv` | The news of each past edition, as published, from 13 Dec 2026. Earlier ones are in `dmw/history/dmw_history.sqlite` (one copy, Saad 15 Dec 2026) |
 | `changes/<date>.csv` | What the team added to and took out of the run's news |
 | `add_final.py` | Reads one edition's published EN and AR decks into `editions/` |
 | `past_items.py` | Lists every past item, newest first, optionally for one company |

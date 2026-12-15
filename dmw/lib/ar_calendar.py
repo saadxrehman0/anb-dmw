@@ -23,6 +23,7 @@ def _rows(kind, db=DB):
     # rows flagged in the history (dmw/history/apply_calendar_flags.py) never teach a form
     return sqlite3.connect(db).execute("select edition_date, event_en, event_ar from calendar where kind=? and event_ar is not null "
                                        "and item_id not in (select item_id from item_flags where flag in ('ar_bonus_am','ar_event_bad','ar_form_old')) "
+                                       "and edition_date not in (select edition_date from edition_flags where decision like 'exclude%') "
                                        "order by edition_date", (kind,)).fetchall()
 
 _E = None

@@ -25,7 +25,8 @@ def db():
 
 def finals():
     q = """select i.edition_date, i.section, coalesce(t.type_code, i.type, ''), i.text_en, i.text_ar, i.source, i.company_code
-           from items i left join item_types t using(item_id) where i.section in ('Corporate', 'Economic') and i.text_en is not null"""
+           from items i left join item_types t using(item_id) where i.section in ('Corporate', 'Economic') and i.text_en is not null
+           and i.edition_date not in (select edition_date from edition_flags where decision like 'exclude%')"""
     return db().execute(q).fetchall()
 
 

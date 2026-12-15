@@ -108,9 +108,7 @@ def db_items():
 
 def history(before):
     """Every published Economic and Corporate item of the editions before a date: [(edition, section, text)]."""
-    have = past_items.editions()
-    rows = [r for r in db_items() if r[0] not in have]
-    rows += [(ed, r['section'], r['text_en']) for ed, rs in have.items() for r in rs if r['section'] in ('Economic', 'Corporate')]
+    rows = [(ed, r['section'], r['text_en']) for ed, rs in past_items.editions().items() for r in rs if r['section'] in ('Economic', 'Corporate')]
     return sorted((r for r in rows if r[0] < before), key=lambda r: r[0])
 
 

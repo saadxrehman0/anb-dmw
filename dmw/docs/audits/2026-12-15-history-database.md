@@ -35,7 +35,7 @@ Only in the database: forward P/E by sector and market as printed, the top compa
 - Read by the daily run: `items`, `item_types`, `item_flags`, `calendar` (history check, writers, Arabic names, sales email).
 - Read only by the history import, label and check scripts: every other table. No daily script takes a market figure from the database.
 
-## Proposal (not done)
+## Proposal (1 to 3 approved and done the same evening; the checksum above is the file before that)
 
 1. Market closes: the market CSVs are the master. The database stays a record of what the decks printed and is never a source for a figure.
 2. News: the database is the master to 10 Dec 2026, past-editions from 13 Dec. The 5 editions held in both lose one copy (the CSVs of 6 to 10 Dec).

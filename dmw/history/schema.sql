@@ -18,7 +18,6 @@ CREATE TABLE items (
   position      INTEGER NOT NULL,          -- order inside the section, from 1
   slide         INTEGER,                   -- slide the EN text sits on
   type          TEXT,                      -- fixed keyword rule result; NULL = untagged
-  type_rule     TEXT,                      -- which rule fired
   text_en       TEXT, text_ar TEXT,
   company_code  TEXT,                      -- Bloomberg code, e.g. JARIR (without " AB")
   source        TEXT,                      -- trailing (Argaam) / (Tadawul) etc.
@@ -78,34 +77,6 @@ CREATE TABLE calendar (
   event_en     TEXT, event_ar TEXT,
   prior        TEXT, estimate TEXT,        -- economic calendar only, as printed
   item_id      INTEGER REFERENCES items(item_id)
-);
-
--- Approved templates (left EMPTY until Saad approves them).
-CREATE TABLE templates (
-  template_id  INTEGER PRIMARY KEY,
-  section      TEXT NOT NULL,
-  type         TEXT NOT NULL,
-  body_en      TEXT, body_ar TEXT,
-  approved_by  TEXT, approved_at TEXT
-);
-
--- Rules: one active rule per slot (left EMPTY). Old versions move to rules_history,
--- which section agents are never given.
-CREATE TABLE rules (
-  slot_id      TEXT PRIMARY KEY,
-  section      TEXT NOT NULL,
-  rule_text    TEXT NOT NULL,
-  version      INTEGER NOT NULL,
-  approved_by  TEXT NOT NULL,
-  approved_at  TEXT NOT NULL
-);
-CREATE TABLE rules_history (
-  slot_id      TEXT NOT NULL,
-  version      INTEGER NOT NULL,
-  rule_text    TEXT NOT NULL,
-  approved_by  TEXT, approved_at TEXT,
-  replaced_at  TEXT NOT NULL,
-  PRIMARY KEY (slot_id, version)
 );
 
 -- Import checks.

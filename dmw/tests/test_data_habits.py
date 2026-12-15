@@ -151,4 +151,15 @@ open(m.LOG, 'w', encoding='utf-8', newline='').write(m.LOG); assert 'only added 
 py('dmw/lib/readings.py', 'use', f'{D}/made-up-2.json', '--reason', 'the page was corrected')
 assert json.loads(text(y))['rows'] == {'A': 2} and text(f'{D}/made-up-replaced-1.json') == J(1, '07:15') and 'every change is logged' in guard()
 print('5. corrections are logged; a hand edit, a removed row, an overwritten reading and a changed log are each caught')
+# 6. one master copy: the database is clean, holds no second copy of an edition, and no daily script takes a market figure from it
+import sqlite3, re, glob
+c = sqlite3.connect('file:dmw/history/dmw_history.sqlite?mode=ro', uri=True); names = {r[0] for r in c.execute("select name from sqlite_master where type='table'")}
+assert not names & {'templates', 'rules', 'rules_history'}
+assert not c.execute("select count(*) from items where instr(text_en,char(8204))>0 or company_code='-' or source in ('ZAWYA','ArabNews')").fetchone()[0]
+in_db = {r[0] for r in c.execute('select edition_date from editions')}; c.close()
+assert not in_db & {os.path.basename(f)[:-4] for f in glob.glob('dmw/past-editions/editions/*.csv')}
+for f in glob.glob('dmw/**/*.py', recursive=True):
+    if 'history' not in f.replace(os.sep, '/').split('/')[1] and 'tests' not in f:
+        assert not re.search(r'(from|join) market_(data|daily)', text(f)), f
+print('6. one master copy: clean database, each edition held once, no daily script reads a price from it')
 print('ALL PASS')

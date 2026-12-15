@@ -222,6 +222,9 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 3. Every correction is one line in dmw/data/corrections.csv: date, series, old value, new value, source,
    reason. Made with `python3 dmw/lib/market_csv.py correct <table> <date> <column> <value> --source "..."
    --reason "..."`. A figure changed any other way is an ALERT and its file is left out of the push.
+4. One master copy (Saad, 15 Dec 2026). Market figures: the market CSVs; the history database is the record of
+   what the decks printed and is never a source for a figure. Past news: the database to 10 Dec 2026, then
+   dmw/past-editions/editions/.
 
 ### A2. Where slide 1 and slide 3 data come from
 - The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
