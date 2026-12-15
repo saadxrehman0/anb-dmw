@@ -1,0 +1,3 @@
+DetailedDailySme_en.html, Market Date 2026/12/14, Market Summary NomuC (read 2026-12-15 13:52 PKT, Claude in Chrome, Mac, tadawul_js)
+Open 21,439.85 High 21,700.86 Low 21,363.76 Close 21,545.22 Change 93.51 % Change 0.44 %
+Companies Traded 92 Volume Traded 2,548,649 Value Traded (SAR) 14,250,237.41 No. of Trades 3,656 Market Cap (SAR) 33,524,411,513.43

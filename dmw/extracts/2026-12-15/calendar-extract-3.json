@@ -1,0 +1,12 @@
+{
+ "source": "investing.com economic calendar, KSA option (country filter Saudi Arabia only), Tomorrow tab; Claude in Chrome, Browser 1 (Windows). Adds to calendar-extract.json and -2: no Saudi row for 16 Dec.",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-15 19:37 PKT",
+ "machine": "Mac",
+ "rows": {
+  "date": "2026-12-16",
+  "country_filter": "Countries (1): Saudi Arabia",
+  "tab": "Tomorrow",
+  "printed": "No Events Scheduled"
+ }
+}

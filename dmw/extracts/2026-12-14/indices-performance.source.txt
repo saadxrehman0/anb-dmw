@@ -1,0 +1,6 @@
+indices-performance-extract.json for 14 Dec 2026 was NOT read from the Indices Performance page (it showed live 15 Dec prices).
+Open, high, low, close, volume, value, trades and Prev. Close (the 13 Dec close) = rows dated 2026/12/14 and 2026/12/13 on Tadawul's
+Historical Reports page, read in Chrome on 15 Dec 2026 about 13:55 PKT. That table prints no % change or 31 Dec value: the %
+is computed from the two closes, and the 31 Dec. Value is copied from our sector CSV, so append.py's year-end check proves nothing here.
+Checks: 22 of 22 closes = team workbook sheet "Sector Index New"; sector volume, value and trades add up to TASI's totals.
+market-summary-extract.json was taken out of this folder: it held a live 15 Dec price (9,921.60), not the 14 Dec close.
