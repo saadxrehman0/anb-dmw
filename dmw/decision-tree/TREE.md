@@ -222,8 +222,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 3. Every correction is one line in dmw/data/corrections.csv: date, series, old value, new value, source,
    reason. Made with `python3 dmw/lib/market_csv.py correct <table> <date> <column> <value> --source "..."
    --reason "..."`. A figure changed any other way is an ALERT and its file is left out of the push.
-4. One master copy (Saad, 15 Dec 2026). Market figures: the market CSVs; the history database is the record of
-   what the decks printed and is never a source for a figure. Past news: the database to 10 Dec 2026, then
+4. One master copy (Saad, 15 Dec 2026). Market figures: the market CSVs; the history database
+   holds none. Past news: the database to 10 Dec 2026 (corrected, read only through dmw/lib/history.py), then
    dmw/past-editions/editions/.
 
 ### A2. Where slide 1 and slide 3 data come from
@@ -578,7 +578,7 @@ Cut: the run does not do this.
    - a second item on one deal in the same edition: "same deal as <id>", the higher-ranked one runs;
    - a Corporate item with no Saudi-listed company, no state body or state company, and a company the
      team has never run: "no past item on this company".
-   Test on the history, 15 Dec 2026: of 979 published items it would have left out 39 (4.0%).
+   Test on the history, 15 Dec 2026: of 980 published items it would have left out 35 (3.6%).
 
 ---
 
