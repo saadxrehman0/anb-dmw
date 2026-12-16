@@ -37,7 +37,7 @@ def leaves(x, path=''):
 rows = []
 for f in sorted(os.listdir(D)):
     p = f'{D}/{f}'
-    if f == 'archive.csv' or not os.path.isfile(p) or f.endswith('.xlsx'):
+    if f == 'archive.csv' or not os.path.isfile(p) or f.endswith(('.xlsx', '.pptx')):
         continue
     if f.endswith('.json'):
         d = json.load(open(p, encoding='utf-8'))
