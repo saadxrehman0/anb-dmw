@@ -1,0 +1,26 @@
+{
+ "source": "Team workbook DMW - Data.xlsx, sheet PPT-ENG (Bloomberg), instead of the exchange sites: one-day exception, Saad, 16 Dec 2026; prev = close / (1 + change)",
+ "page": "team finals folder 20261216",
+ "time_read": "2026-12-16 09:37 PKT",
+ "machine": "Mac",
+ "rows": {
+  "MSM": {
+   "symbol": "team DMW - Data.xlsx, Oman (MSM)",
+   "close": 7453.83,
+   "prev": 7410.76,
+   "date": "2026-12-15"
+  },
+  "BHBX": {
+   "symbol": "team DMW - Data.xlsx, Bahrain (BHBX)",
+   "close": 1791.08,
+   "prev": 1789.27,
+   "date": "2026-12-15"
+  },
+  "MASI": {
+   "symbol": "team DMW - Data.xlsx, Morocco (MASI)",
+   "close": 16224.99,
+   "prev": 16371.58,
+   "date": "2026-12-15"
+  }
+ }
+}

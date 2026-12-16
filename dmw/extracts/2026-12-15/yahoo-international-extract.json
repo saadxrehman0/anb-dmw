@@ -1,0 +1,19 @@
+{
+ "source": "Team workbook DMW - Data.xlsx, sheet PPT-ENG (Bloomberg), not Yahoo: Yahoo has no 15 Dec bar for these; one-day exception, Saad, 16 Dec 2026",
+ "time_read": "2026-12-16 09:37 PKT",
+ "machine": "Mac",
+ "rows": {
+  "Nikkei 225": {
+   "symbol": "team DMW - Data.xlsx, JAP (NIKKEI 225)",
+   "close": 58198.21
+  },
+  "Shanghai Comp": {
+   "symbol": "team DMW - Data.xlsx, CHN (SHCOMP)",
+   "close": 3627.564
+  },
+  "Hang Seng": {
+   "symbol": "team DMW - Data.xlsx, Hong Kong (HSI)",
+   "close": 22126.36
+  }
+ }
+}
