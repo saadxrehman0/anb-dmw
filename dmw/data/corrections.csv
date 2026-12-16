@@ -25,3 +25,4 @@ logged_pkt,date,series,old_value,new_value,source,reason
 2026-12-15 21:39,2026-04-03,Commodities / Cotton,0,,Exchange closed that day; the closes before and after are normal,a holiday was saved as a price of 0 in the first import
 2026-12-15 21:39,2026-10-08,TASI valuation / TASI Fwd P/E 2Y,,12.88,"the team's DMW - Data.xlsx of 12 Oct 2026, sheet Best PE: its 9 Oct row repeats the 8 Oct 1Y figure","the 8 Oct figure was filed under Friday 9 Oct, when Tadawul is closed"
 2026-12-15 21:39,2026-10-09,TASI valuation / TASI Fwd P/E 2Y,12.88,,"the team's DMW - Data.xlsx of 12 Oct 2026, sheet Best PE: its 9 Oct row repeats the 8 Oct 1Y figure",Friday: no session; moved to 8 Oct
+2026-12-16 09:41,2026-12-15,reading dmw/extracts/2026-12-15/global-bullet-ledes.csv,global-bullet-ledes-replaced-1.csv,global-bullet-ledes.csv,"Saad, in the chat, 16 Dec 2026","reason clauses cut: US oil and energy stocks, Asia durability of the AI trade; the Reuters sentences are unchanged"
