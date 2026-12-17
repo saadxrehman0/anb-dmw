@@ -1,4 +1,5 @@
 id,source,title,reason
+2026-12-17-03,Tadawul,The Power and Water Utility Company for Jubail and Yanbu Announces an update on Power and Water Utility Company for Jubail and Yanbu (Marafiq) Announces Being Selected as Preferred Bidder of Arana Independent Sewage Treatment Plant (ISTP) Project.,"same story as 2026-12-17-05 (TREE C9 twin: one item per story, the lead party Miahona)"
 2026-12-17-04,Tadawul,"Supplementary announcement by Almasane Alkobra Mining Co. (AMAK) regarding the invitation to its shareholders to attend the Extraordinary General Assembly Meeting, which includes a capital increase (first meeting) by means of modern technology","routine invitation to shareholder meeting (C1.13): supplementary EGM notice, rights issue prospectus published, no figure"
 2026-12-17-06,Tadawul,United Cooperative Assurance Company Announces the Latest Developments Regarding Its Appeal Against the Judgment Opening Liquidation Proceedings,"court case: hearing date update, no ruling and no SAR amount (C1.15)"
 2026-12-17-10,Tadawul,Yanbu Cement Company announces the Board of Directors' resolution to distribute cash dividends to shareholders for the second half of the financial year 2026,dividend announcement (C1.6)
@@ -39,6 +40,7 @@ id,source,title,reason
 2026-12-17-53,Argaam,CMA approves public offering of BSF Ithraa Debt Instruments Fund,fund filing: CMA approval of a fund offering (C1.2)
 2026-12-17-54,Argaam,GCCIA CEO: $4 B in investments planned over next 10 years,ran on 16/12
 2026-12-17-55,Argaam,"NCLE clarifies impact of education allowance halt, annual estimates for higher utility tariffs",locked
+2026-12-17-58,Argaam,"RCRC allocates 10,400 land plots to beneficiaries of 2nd batch of Real Estate Balance Program","already in the ANB Rough Draft tab (16 Dec drafts); no repeats (Saad, 17 Dec 2026)"
 2026-12-17-60,Argaam,Saudi cement: Different routes to higher earnings,analysis piece (C1.13): Argaam calculations on November cement deliveries
 2026-12-17-61,Argaam,"Rawasi: Legal action taken to protect shareholders, sukuk holders",sukuk missed-payment notice (C1.7)
 2026-12-17-62,Argaam,Naseej reclassifies SAR15.45 M of capital hike proceeds,ran on 16/12
@@ -65,6 +67,7 @@ id,source,title,reason
 2026-12-17-84,Zawya,Saudi Arabia to host G20 summit in 2030,same event on Argaam (B3)
 2026-12-17-85,Zawya,Saudi-listed Bidaya Finance sells $32.9mln mortgage portfolios to SRC,ran on 15/12
 2026-12-17-86,Zawya,Saudi Arabia’s annual inflation rate remains stable at 1.7% in November,ran on 16/12
+2026-12-17-87,Zawya,Saudi wholesale prices rise 5.9% in November as basic chemical prices surge 34.8%,"already in the ANB Rough Draft tab (16 Dec drafts); no repeats (Saad, 17 Dec 2026)"
 2026-12-17-88,Zawya,"OPEC+ to set output quotas when security issues resolved, Saudi Arabia says",interview with no new figure (C1.9)
 2026-12-17-89,Zawya,Saudi stock exchange set for ‘major rebound’ in 2027: SNB Capital,analyst view: fund manager survey (C1.13)
 2026-12-17-90,Zawya,Saudi Arabia’s Al Kathiri signs $28mln villa construction contract in Oman,ran on 14/12
@@ -87,9 +90,5 @@ id,source,title,reason
 2026-12-17-108,Arab News,Closing Bell: TASI ends Tuesday below 10k threshold as trading activity reaches $758m,market wrap-up (C1.1)
 2026-12-17-109,Arab News,OPEC says meeting future oil demand will require $17.7tn investment by 2050,"OPEC forecast, never Economic (C5)"
 2026-12-17-110,Arab News,Reactions: Saudi Arabia welcomes G20 presidency and 2030 summit announcement,same event on Argaam (B3)
-2026-12-17-56,Argaam,Fitch affirms Saudi Aramco’s credit rating at ‘A+’; outlook stable,no room
-2026-12-17-58,Argaam,"RCRC allocates 10,400 land plots to beneficiaries of 2nd batch of Real Estate Balance Program",no room
-2026-12-17-38,Argaam,AviLease doubles revolving credit facility to SAR11.3B,no room
-2026-12-17-02,Tadawul,Modern Mills Company Announces Obtaining Shari'ah-Compliant Credit Facilities,no room
-2026-12-17-26,Argaam,"PIF launches Savvy Entertainment, names Andrew Wilson as CEO",no room
-2026-12-17-01,Tadawul,Addendum announcement from Saudi Enaya Cooperative Insurance Company regarding the Insurance Authority's approval to extend the compliance deadline for the minimum legal capital,no room
+2026-12-17-111,Argaam,Will Saudi margins hold and trading costs rise?,"analysis piece (C1.13): Argaam Intelligence Q&A on power-tariff margins and trading costs, no new release"
+2026-12-17-76,Zawya,Emirati-Saudi consortium sign agreements for $240mln wastewater PPP in Saudi Arabia,no past item on this company

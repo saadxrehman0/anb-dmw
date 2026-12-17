@@ -1,0 +1,46 @@
+{
+ "market_date": "2026-12-16",
+ "read_utc": "2026-12-17 03:51",
+ "rows": {
+  "Aluminium": {
+   "status": "OK",
+   "date": "2026-12-16",
+   "close": 2643.5,
+   "prev": 2677.0,
+   "source": "cnyes",
+   "note": "cnyes AD3M close"
+  },
+  "Gold": {
+   "status": "OK",
+   "date": "2026-12-16",
+   "close": 3657.4471,
+   "prev": null,
+   "source": "cnbc",
+   "note": "CNBC XAU= daily bar (not Bloomberg: approximate)"
+  },
+  "Silver": {
+   "status": "OK",
+   "date": "2026-12-16",
+   "close": 42.3538,
+   "prev": null,
+   "source": "cnbc",
+   "note": "CNBC XAG= daily bar (not Bloomberg: approximate)"
+  },
+  "Ethylene": {
+   "status": "OK",
+   "date": "2026-12-16",
+   "close": 1105.0,
+   "prev": null,
+   "source": "polymerupdate",
+   "note": "Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end"
+  },
+  "Urea": {
+   "status": "OK",
+   "date": "2026-12-16",
+   "close": 393.9,
+   "prev": null,
+   "source": "commodityscope",
+   "note": "CommodityScope Granular Urea Middle East Non-US weekly 2026-12-10, read in the browser (not Bloomberg: approximate)"
+  }
+ }
+}

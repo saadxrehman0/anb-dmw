@@ -1,0 +1,205 @@
+{
+ "source": "investing.com economic calendar Today, US, every release whatever its stars (TREE L3.1, Saad 17 Dec 2026), Claude in Chrome (Mac), display GMT+5:00",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-17 06:57 PKT",
+ "machine": "Mac",
+ "rows": {
+  "economic": [
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philadelphia Fed Manufacturing Index (Dec)",
+    "time": "18:30 PKT, 3 stars (not used)",
+    "prior": "6.3",
+    "estimate": "12.3",
+    "rule": "As printed: Cons 12.3 Prev 6.3"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Initial Jobless Claims",
+    "time": "18:30 PKT, 3 stars (not used)",
+    "prior": "193K",
+    "estimate": "195K",
+    "rule": "As printed: Cons 195K Prev 193K"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Housing Starts (MoM) (Nov)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "9.9%",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 9.9%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Export Price Index (MoM) (Nov)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "1.1%",
+    "estimate": "-0.8%",
+    "rule": "As printed: Cons -0.8% Prev 1.1%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Import Price Index (MoM) (Nov)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "1.1%",
+    "estimate": "-0.4%",
+    "rule": "As printed: Cons -0.4% Prev 1.1%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Housing Starts (Nov)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "1.309M",
+    "estimate": "1.260M",
+    "rule": "As printed: Cons 1.260M Prev 1.309M"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Building Permits (Nov)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "1.297M",
+    "estimate": "1.310M",
+    "rule": "As printed: Cons 1.310M Prev 1.297M"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philly Fed Employment (Dec)",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "11.6",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 11.6"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Continuing Jobless Claims",
+    "time": "18:30 PKT, 2 stars (not used)",
+    "prior": "1,661K",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 1,661K"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philly Fed Business Conditions (Dec)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "33.6",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 33.6"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philly Fed New Orders (Dec)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "-0.4",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev -0.4"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Building Permits (MoM) (Nov)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "-7.2%",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev -7.2%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philly Fed Prices Paid (Dec)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "58.20",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 58.20"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philly Fed CAPEX Index (Dec)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "18.90",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 18.90"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Jobless Claims 4-Week Avg.",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "191.75K",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 191.75K"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Import Price Index (YoY) (Nov)",
+    "time": "18:30 PKT, 1 star (not used)",
+    "prior": "8.1%",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 8.1%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Atlanta Fed GDPNow (Q4)",
+    "time": "20:00 PKT, 2 stars (not used)",
+    "prior": "",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev -"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Pending Home Sales (MoM) (Nov)",
+    "time": "20:00 PKT, 2 stars (not used)",
+    "prior": "-4.7%",
+    "estimate": "0.2%",
+    "rule": "As printed: Cons 0.2% Prev -4.7%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Pending Home Sales Index (Nov)",
+    "time": "20:00 PKT, 1 star (not used)",
+    "prior": "63.0",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 63.0"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Natural Gas Storage",
+    "time": "20:30 PKT, 1 star (not used)",
+    "prior": "-23B",
+    "estimate": "-43B",
+    "rule": "As printed: Cons -43B Prev -23B"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US KC Fed Manufacturing Index (Dec)",
+    "time": "21:00 PKT, 1 star (not used)",
+    "prior": "23",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 23"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US KC Fed Composite Index (Dec)",
+    "time": "21:00 PKT, 1 star (not used)",
+    "prior": "18",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 18"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US 4-Week Bill Auction",
+    "time": "21:30 PKT, 1 star (not used)",
+    "prior": "4.105%",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 4.105%"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US 8-Week Bill Auction",
+    "time": "21:30 PKT, 1 star (not used)",
+    "prior": "4.200%",
+    "estimate": "",
+    "rule": "As printed: Cons - Prev 4.200%"
+   }
+  ],
+  "sources_used": {
+   "economic": "Investing.com"
+  }
+ }
+}

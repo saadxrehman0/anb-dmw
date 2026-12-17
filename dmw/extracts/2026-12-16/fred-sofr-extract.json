@@ -1,5 +1,5 @@
 {
- "source": "FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-17 05:48 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-17 06:02 by dmw/readers/fred_pull.py",
+ "source": "FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-17 05:48 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-17 06:02 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-17 07:35 by dmw/readers/fred_pull.py",
  "rows": {
   "2025-12-01": {
    "SOFR 90D Avg": "4.182800000000000296",
