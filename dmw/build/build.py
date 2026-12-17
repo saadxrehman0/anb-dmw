@@ -403,6 +403,12 @@ for lab, cells in (XMAP if XW else []):
             fill('Slide 3 Bloomberg Excel', slot, x, f'A2.4 Saad\'s Bloomberg Excel, {cell} ({xv(lab)}) = {xv(cell)}; shown once by fmt.py')
         elif E.get(slot) is not None and E[slot] != x:
             XDIFF.append((xv(lab), slot, E[slot], x, xv(cell)))
+# Cells Saad sends as his final slide (screenshot) when there is no Excel: slide3-from-saad.csv (slot, value, source),
+# typed from the picture. Fills only slots still TK, like the Excel (Saad, 17 Dec 2026: "Add the ? data").
+if os.path.exists(A + 'slide3-from-saad.csv'):
+    for r in csv.DictReader(open(A + 'slide3-from-saad.csv', encoding='utf-8')):
+        if E.get(r['slot']) == 'TK':
+            fill("Slide 3 Saad's final slide", r['slot'], r['value'], r['source'])
 LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept value | Excel shown | Excel raw: ' + '; '.join(f'{a} {b}: {c} | {d} | {e}' for a, b, c, d, e in XDIFF)))
 
 # ---------- calendars (L1, L2, L3): every read the run saved (calendar-extract.json, -2, -3 ...), joined by dmw/lib/calendars.py ----------
