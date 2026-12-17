@@ -1519,13 +1519,62 @@ global-bullet-ledes-us.json,"Reuters Trading Day (Gmail tradingday@thomsonreuter
 global-bullet-ledes-us.json,"Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 'Stocks bounce back, dollar surges', received Thu 17 Dec 2026 3:00 AM PKT, read in Claude in Chrome (Gmail web)",https://mail.google.com/mail/u/0/#search/from%3Atradingday%40thomsonreuters.com,2026-12-17 05:56 PKT,rows[0].reason_clause_ar,مع إعادة شراء المستثمرين لأسهم التكنولوجيا والذكاء الاصطناعي التي تراجعت أسعارها
 global-bullet-ledes-us.json,"Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 'Stocks bounce back, dollar surges', received Thu 17 Dec 2026 3:00 AM PKT, read in Claude in Chrome (Gmail web)",https://mail.google.com/mail/u/0/#search/from%3Atradingday%40thomsonreuters.com,2026-12-17 05:56 PKT,rows[0].ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
 global-bullet-ledes-us.json,"Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 'Stocks bounce back, dollar surges', received Thu 17 Dec 2026 3:00 AM PKT, read in Claude in Chrome (Gmail web)",https://mail.google.com/mail/u/0/#search/from%3Atradingday%40thomsonreuters.com,2026-12-17 05:56 PKT,rows[0].key_market_moves_as_printed,"STOCKS: Dow +0.4%, S&P 500 +1.2%, Nasdaq +1.5%."
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 16 Dec, 'Stocks bounce back, dollar surges'"
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,"gmail search from:tradingday@thomsonreuters.com, message of Thu 17 Dec 2026 3:00 AM PKT"
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-17 05:55
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"The dollar's turbo-charged rally went up a gear on Wednesday, on growing bets that the gap between US and other countries' interest rates will widen, while Wall Street finally put the brakes on its recent slide as investors bought back cheapened tech and AI stocks."
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,as investors bought back cheapened tech and AI stocks
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع إعادة شراء المستثمرين لأسهم التكنولوجيا والذكاء الاصطناعي التي تراجعت أسعارها
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters US close story, extract pasted by Saad in chat 17 Dec"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-17 09:25
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"US stocks closed higher on Wednesday, rallying after a choppy start to trading as semiconductor stocks strengthened, while the latest economic data kept expectations intact for an interest-rate hike from the Federal Reserve next month"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,"rallying after a choppy start to trading as semiconductor stocks strengthened, while the latest economic data kept expectations intact for an interest-rate hike from the Federal Reserve next month"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,متعافيةً من بداية متذبذبة للتداولات مع صعود أسهم أشباه الموصلات، فيما أبقت أحدث البيانات الاقتصادية على توقعات رفع مجلس الاحتياطي الفيدرالي أسعار الفائدة الشهر المقبل
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.source,"Reuters Asia story, extract pasted by Saad in chat 17 Dec"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.url,
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.read_at_pkt,2026-12-17 09:25
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reuters_lede,"Stocks rose at the start of trading in Asia on Thursday as a rally in US equities overnight lifted regional shares, as traders counted down to several expected interest rate hikes from global central banks."
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause,as traders counted down to several expected interest rate hikes from global central banks
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause_ar,مع ترقب المتداولين عدة قرارات متوقعة برفع أسعار الفائدة من البنوك المركزية العالمية
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.ar_note,"Claude translation; ""a rally in US equities overnight lifted regional shares"" removed: repeats the US sentence (F2)"
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.yahoo_symbol,^GSPC
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.session,2026-12-16
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.price,6974.08
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.prev_close,6893.46
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.pct_full,1.169514
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.quote_time_utc,2026-12-16T21:00:00Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.yahoo_symbol,^IXIC
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.session,2026-12-16
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.price,23448.498
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.prev_close,23106.428
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.pct_full,1.480411
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.quote_time_utc,2026-12-16T22:15:59Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.yahoo_symbol,^DJI
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.session,2026-12-16
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.price,47916.4
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.prev_close,47713.51
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.pct_full,0.425225
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.quote_time_utc,2026-12-16T21:00:00Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.yahoo_symbol,^N225
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.session,2026-12-17 live
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.price,59606.44
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.prev_close,58033.109
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.pct_full,2.711092
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.quote_time_utc,2026-12-17T04:05:05Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.yahoo_symbol,^HSI
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.session,2026-12-17 live
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.price,21916.82
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.prev_close,21956.811
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.pct_full,-0.182135
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Hang Seng.quote_time_utc,2026-12-17T04:05:00Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.yahoo_symbol,000300.SS
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.session,2026-12-17 live
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.price,3995.6223
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.prev_close,3995.2034
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.pct_full,0.010485
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,CSI 300.quote_time_utc,2026-12-17T03:30:24Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.yahoo_symbol,^302000-USD-STRD
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.session,2026-12-17 live
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.price,237.44
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.prev_close,234.06
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.pct_full,1.444074
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,MSCI AC Asia Pacific.quote_time_utc,2026-12-17T04:19:59Z
 indices-performance-ar-names.json,"https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar, #newSectorsSelect options (read 2026-12-17 05:51 PKT, Claude in Chrome, Mac, tadawul_js)",https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar,05:51 PKT,TENI,الطاقة
 indices-performance-ar-names.json,"https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar, #newSectorsSelect options (read 2026-12-17 05:51 PKT, Claude in Chrome, Mac, tadawul_js)",https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar,05:51 PKT,TMTI,المواد الأساسية
 indices-performance-ar-names.json,"https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar, #newSectorsSelect options (read 2026-12-17 05:51 PKT, Claude in Chrome, Mac, tadawul_js)",https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/indices-performance?locale=ar,05:51 PKT,TCGI,السلع الرأسمالية
