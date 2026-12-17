@@ -1637,6 +1637,11 @@ yahoo-extract-4.json,yahoo-extract-4.json,,,rows.Nikkei 225.close,58960.23
 yahoo-extract-4.json,yahoo-extract-4.json,,,rows.WTI.close,78.73999786376953
 yahoo-extract-4.json,yahoo-extract-4.json,,,rows.Brent.close,84.80999755859375
 yahoo-extract-4.json,yahoo-extract-4.json,,,rows.Nat Gas.close,3.9260001182556152
+yahoo-extract-5.json,yahoo-extract-5.json,,,read_utc,2026-12-17T01:03:30+00:00
+yahoo-extract-5.json,yahoo-extract-5.json,,,rows.MSCI World.close,4484.259765625
+yahoo-extract-5.json,yahoo-extract-5.json,,,rows.MSCI EM.close,1444.22
+yahoo-extract-5.json,yahoo-extract-5.json,,,rows.Nikkei 225.close,58973.27
+yahoo-extract-5.json,yahoo-extract-5.json,,,rows.Nat Gas.close,3.928999900817871
 yahoo-extract.json,yahoo-extract.json,,,read_utc,2026-12-17T00:45:19+00:00
 yahoo-extract.json,yahoo-extract.json,,,rows.MSCI World.close,4483.39990234375
 yahoo-extract.json,yahoo-extract.json,,,rows.MSCI EM.close,1432.43
