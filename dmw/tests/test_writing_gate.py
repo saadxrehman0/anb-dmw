@@ -46,6 +46,9 @@ bf = dict(d, type_code='bank_facility', url='https://x/2', text_en=d['text_en'].
 F.rows += [fin(20 + i, EN.format(v=i, i=i, x='').replace('contract', 'facility'), AR.format(v=i, i=i), 'bank_facility') for i in range(1, 9)]
 ok('a bank facility without the value its source states: keep', 'keep' in rules(bf, dict(CTX, src_text={'https://x/2': 'Facility value | SAR 500,000,000 |'})), True)
 ok('... and no keep failure when the source has no value', 'keep' in rules(bf, dict(CTX, src_text={'https://x/2': 'a facility agreement'})), False)
+ok('a listed counterparty without its ticker: cp_ticker', rules(dict(d, text_en=d['text_en'].replace('a client', 'Meyar Co.'))), ['cp_ticker'])
+ok('... with its ticker: passes', rules(dict(d, text_en=d['text_en'].replace('a client', 'Meyar Co. (MEYAR AB)'))), [])
+ok('the Riyad Bank PMI series name: no cp_ticker', 'cp_ticker' in rules(dict(d, text_en=d['text_en'].replace('a client', 'a client cited in the Riyad Bank Saudi Arabia PMI'))), False)
 
 # hold-out: the learned rules (cut, keep) on the finals paired with their filings from 22 Oct 2026, which they were
 # not learned from; each must fail at most 5% (TREE C9.7)

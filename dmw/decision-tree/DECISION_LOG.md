@@ -1050,3 +1050,11 @@ Excel.
 - Saad: "I want "?" instead of "TK" for missing values" / "make this rule". pptx_fill.py prints every TK on the slides
   as "?" (yellow highlight kept); charts.py's empty chart shows "?". Rule written in TREE.md under TK. 17 Dec decks:
   46 "?" each, 0 "TK" left.
+
+## 17 Dec 2026, writing gate: listed counterparty ticker; strategy line measured, not a rule (TREE C9.9)
+
+Saad: "Add the strategy line and counterparty ticker gaps to the gate". cp_ticker added to dmw/news/writing_gate.py: a
+listed company (companies.csv) named without its ticker on first mention fails; finals tag 101 of 113 such mentions,
+the rule fails 0.5% of all finals and 0.4% since 15 Nov; tests added; 17 Dec drafts 19 of 19 pass. The strategy line
+was measured on the 340 pairs: kept in 20-26% of finals whose filing has one, so it is not made a rule (it would fail
+about 75% of finals).

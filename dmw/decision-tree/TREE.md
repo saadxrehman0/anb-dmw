@@ -782,6 +782,13 @@ trying it until fixed".
    in the draft median 81% (15 Dec run drafts: about 55%); drafts 17% longer. Gaps: finals keep the company's stated
    reason or strategy line (MoU, tariff/tax items: 54-64% word overlap), tag a listed counterparty's ticker, and write
    tariff/tax items as "X announced the expected impact ..."; drafts add duration or VAT the final cut.
+9. The two drafting gaps, measured (17 Dec 2026, Saad: "Add the strategy line and counterparty ticker gaps to the gate"):
+   - cp_ticker (rule): a listed company named as the other party is tagged with its ticker on first mention in 101 of 113
+     mentions in the finals; the rule fails 6 of 1,113 finals (0.5%) and 1 of 248 since 15 Nov. It catches the Meyar
+     redraft above. "Riyad Bank Saudi Arabia PMI" (a series name) is exempt.
+   - Strategy line (not a rule): when the filing states a strategy or reason ("as part of its strategy", "aims to", "in
+     line with"), the final keeps it in 19 of 74 pairs to 21 Oct and 15 of 74 from 22 Oct (20-26%). Requiring it would
+     fail about three in four finals; the three redrafts that missed it were the exception.
 
 ## D. Ranking
 

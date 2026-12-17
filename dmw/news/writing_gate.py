@@ -28,6 +28,12 @@ Rules (each one measured on the finals; `backtest` prints how often a published 
              there (items.csv url -> candidates.csv text). Other "kept in 90%" facts failed the hold-out (contract
              duration 17%, counterparty 8%, impact timing 21%) and are not rules.
 
+  cp_ticker  a listed company named as the other party (companies.csv long name) without its Bloomberg ticker on first
+             mention: "Meyar Co." -> "Meyar Co. (MEYAR AB)". Finals tag 101 of 113 such mentions; 11 of 1,113 finals
+             (1.0%) would fail, 2 of the 248 since 15 Nov. The series name "Riyad Bank Saudi Arabia PMI" is exempt.
+             (The company's own stated strategy line was measured too and is not a rule: finals keep it in 20-26% of
+             the pairs whose filing has one.)
+
 Usage: python3 dmw/news/writing_gate.py <edition>       exit 0 = every item passes; 1 = report in writing-gate.txt
        python3 dmw/news/writing_gate.py backtest        each rule on the finals and on the 15 Dec drafts"""
 import collections, csv, math, os, re, sys
@@ -56,10 +62,36 @@ FIX = {
     'problems': 'fix as stated',
     'cut': 'cut it, as the finals do (they keep the act, value, counterparty and impact; not Hijri dates, related-party lines or the date)',
     'keep': 'add it from the source, as every past final of the type does',
+    'cp_ticker': 'add the listed company\'s Bloomberg ticker after its first mention, as the finals do: "Meyar Co. (MEYAR AB)"',
 }
 CUT = {'hijri': 'a Hijri date', 'no_related_parties': 'a "no related parties" line', 'related_party': 'a related-party line',
        'date_of_act': 'the date of the act'}
 KEEP = {('Corporate', 'bank_facility'): {'value': 'the facility value'}, ('Corporate', 'contract_award'): {'impact_when': 'when the financial impact is expected'}}
+_LISTED = []
+
+
+def listed():
+    """[(name form, Bloomberg ticker)] for every company in dmw/data/companies.csv, longest names first."""
+    if not _LISTED:
+        for r in csv.DictReader(open(os.path.join(REPO, 'dmw', 'data', 'companies.csv'), encoding='utf-8')):
+            n = r['Long Name - English'].strip()
+            for f in {n, re.sub(r'\bCompany\b', 'Co.', n), re.sub(r'\bCompany\b', 'Co', n)}:
+                if len(f) >= 8 and r['Bloomberg Ticker']:
+                    _LISTED.append((f, r['Bloomberg Ticker']))
+        _LISTED.sort(key=lambda x: -len(x[0]))
+    return _LISTED
+
+
+def untagged(en):
+    """Listed companies other than the subject named in EN without their ticker on first mention: [(name, ticker)]."""
+    subj = set(re.findall(r'\(([A-Z0-9]+ AB)\)', en)[:1]); out, seen = [], set()
+    for f, tk in listed():
+        if tk in subj or tk in seen or f'({tk})' in en:
+            continue
+        m = re.search(r'(?<![\w])' + re.escape(f) + r'(?![\w])', en, re.I)
+        if m and not re.match(r'\.?,?\s*\([A-Z0-9]+ AB\)|\s+Saudi Arabia PMI|\s+PMI', en[m.end():m.end() + 25]):
+            out.append((f, tk)); seen.add(tk)
+    return out
 
 
 
@@ -153,6 +185,8 @@ def check(item, F, ctx=None):
     for k, what in CUT.items():
         if k in fin and not (k == 'date_of_act' and any(r == 'date' for r, _, _ in out)):
             out.append(('cut', f'{what}: the finals cut it from the filing (see header)', ''))
+    for f, tk in untagged(en):
+        out.append(('cp_ticker', f'"{f}" is listed: write "{f} ({tk})"', ''))
     stext = (ctx.get('src_text') or {}).get(item.get('url') or '')
     if stext:
         import learn_pairs
