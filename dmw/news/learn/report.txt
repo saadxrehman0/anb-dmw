@@ -1,0 +1,33 @@
+340 pairs. Fact in the filing -> kept in the final (all types):
+   date_of_act          in  339 filings, kept in   14 (4%)
+   hijri                in  339 filings, kept in    2 (1%)
+   counterparty         in  264 filings, kept in  148 (56%)
+   impact               in  242 filings, kept in  182 (75%)
+   duration             in  228 filings, kept in  117 (51%)
+   value                in  216 filings, kept in  185 (86%)
+   no_related_parties   in  179 filings, kept in    0 (0%)
+   impact_when          in  122 filings, kept in  105 (86%)
+   vat                  in   90 filings, kept in   74 (82%)
+   related_party        in   88 filings, kept in    4 (5%)
+   subsidiary           in   57 filings, kept in   44 (77%)
+   board_approval       in   44 filings, kept in    5 (11%)
+   pct_revenue          in   16 filings, kept in   14 (88%)
+   self_report          in    1 filings, kept in    0 (0%)
+By type (facts in at least 10 filings of the type):
+   contract_signed: counterparty 84/90 (93%), date_of_act 1/90 (1%), hijri 2/90 (2%), impact 68/88 (77%), value 68/79 (86%), duration 65/74 (88%), no_related_parties 0/64 (0%), impact_when 46/53 (87%), vat 39/43 (91%), related_party 3/41 (7%), subsidiary 8/10 (80%)
+   contract_award: date_of_act 8/42 (19%), hijri 0/42 (0%), counterparty 5/37 (14%), value 30/37 (81%), no_related_parties 0/35 (0%), vat 24/29 (83%), impact 17/18 (94%), impact_when 16/16 (100%), duration 11/13 (85%), related_party 0/12 (0%)
+   real_estate_deal: date_of_act 0/31 (0%), hijri 0/31 (0%), impact 21/29 (72%), value 24/28 (86%), counterparty 12/26 (46%), no_related_parties 0/24 (0%), duration 8/24 (33%), vat 8/11 (73%), impact_when 7/10 (70%)
+   bank_facility: date_of_act 0/32 (0%), hijri 0/32 (0%), value 31/31 (100%), duration 20/28 (71%), counterparty 17/27 (63%), no_related_parties 0/25 (0%), related_party 1/11 (9%)
+   tax_tariff_impact: date_of_act 0/27 (0%), hijri 0/27 (0%), impact 25/27 (93%), duration 0/19 (0%), impact_when 11/14 (79%), counterparty 4/10 (40%)
+   acquisition: date_of_act 1/20 (5%), hijri 0/20 (0%), counterparty 1/14 (7%), duration 0/14 (0%), value 10/10 (100%), impact 6/10 (60%)
+   mou: date_of_act 0/16 (0%), hijri 0/16 (0%), counterparty 13/14 (93%), impact 6/14 (43%), no_related_parties 0/12 (0%), duration 6/10 (60%)
+   project_operations: date_of_act 2/12 (17%), hijri 0/12 (0%), impact 9/11 (82%)
+   expansion: date_of_act 0/13 (0%), hijri 0/13 (0%), impact 10/11 (91%)
+   financial_impact: date_of_act 0/11 (0%), hijri 0/11 (0%)
+Figures: a final keeps a median 9% of its filing's figures; 90 of 340 finals carry a figure not in the filing.
+Length: a final is a median 12% of its filing's words.
+Unmatched finals: 4 of 344 (item, edition, code, best score, filings in window):
+   (139, '2026-07-26', None, 0, 0)
+   (927, '2026-08-31', None, 0, 0)
+   (1313, '2026-09-22', None, 0, 0)
+   (1682, '2026-10-21', '2281', 0, 0)

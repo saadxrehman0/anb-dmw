@@ -11,7 +11,9 @@ rows = []
 if os.path.exists(f'{D}/picks.csv'):
     n = {}
     for r in csv.DictReader(open(f'{D}/picks.csv', encoding='utf-8')):
-        sec = 'Economic' if r['slot'].startswith('Economic') else 'Corporate'
+        if r.get('slide') == 'draft':                  # extra Economic items were in the drafts only, not the final (D1.4)
+            continue
+        sec ='Economic' if r['slot'].startswith('Economic') else 'Corporate'
         n[sec] = n.get(sec, 0) + 1
         rows.append((sec, n[sec], r.get('company_code', ''), r.get('type_code', ''), r.get('source', ''), r['text_en'], r.get('text_ar', '')))
 if os.path.exists(f'{D}/results.csv'):

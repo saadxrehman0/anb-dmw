@@ -45,6 +45,68 @@ def files(folder):
                    if re.search(r'calendar-extract(-\d+)?\.json$', p)), key=n)
 
 
+NOT_SERIES = {'fomc statement'}                     # TREE L3.1: ran once (29 Jul 2026), an error, not a series
+
+
+def series_key(name):
+    """One key per release series, whatever wording a past edition or investing.com used: 'US EIA Weekly Report on Crude
+    Oil Inventories', 'US Crude Oil Inventories' -> 'eia crude oil inventories'; 'US Atlanta Fed GDPNow (Q4)',
+    '(3Q26)' -> 'atlanta fed gdpnow'. MoM and YoY stay apart (Import Price Index (MoM) is not (YoY))."""
+    n = re.sub(r'\s*\((?:\dQ\d{2}|Q[1-4])\)\s*$', '', release(name)).lower()
+    n = re.sub(r'^(us|ksa)\s+', '', n)
+    if 'crude' in n:
+        return ('api' if 'api' in n else 'eia') + ' crude oil inventories'
+    n = re.sub(r'\b(weekly|report|on)\b', ' ', n)
+    return re.sub(r'\s+', ' ', n).strip()
+
+
+def history_series(db=None):
+    """{series key: (editions, last edition, the name it ran under last)} for every US release in the calendar history."""
+    import history
+    out = {}
+    for r in history.calendar('economic', db=db):
+        k = series_key(r['event_en'])
+        if r['event_en'].startswith('KSA') or k in NOT_SERIES: continue
+        n, _, _ = out.get(k, (0, '', ''))
+        out[k] = (n + 1, r['edition_date'], r['event_en'])
+    return out
+
+
+def dividends(path=None):
+    """The Tadawul dividend register (dmw/data/dividends.csv, saved by dmw/readers/tadawul_dividends_save.py)."""
+    path = path or os.path.join(HERE, 'data', 'dividends.csv')
+    return list(csv.DictReader(open(path, encoding='utf-8'))) if os.path.exists(path) else []
+
+
+def confirm_dividends(events, register=None, say=print):
+    """TREE L2.5 (Saad, 17 Dec 2026): a cash dividend row read from Argaam only is checked against Tadawul's own dividend
+    announcement in the register, by company code and the row's date (eligibility or distribution, by its type).
+    Found: the row is confirmed, its source names the announcement, and Tadawul's dividend per share wins (L2.4).
+    Not found: the row stays, with an ALERT to check it on Tadawul. Returns True when a row was confirmed this way."""
+    reg = dividends() if register is None else register
+    hit = False
+    for e in events:
+        t = e['type'].lower()
+        if 'dividend' not in t or 'cash' not in t or re.match(r'\s*Tadawul', e['source']):
+            continue                                                   # not a cash dividend, or read from Tadawul already
+        col = 'distribution' if 'distribut' in t else 'eligibility' if 'eligib' in t else ''
+        found = [r for r in reg if col and r['code'] == e['code'] and r[col] == e['date']]
+        if not found:
+            say(f"Event calendar: {e['company_en']} ({e['code']}) {e['type']} on {e['date']} is not in the Tadawul dividend "
+                f"register (dmw/data/dividends.csv): check it on Tadawul before it runs")
+            continue
+        r = next((r for r in found if r['dps'] and e['sar_per_share'] and float(r['dps']) == float(e['sar_per_share'])), found[0])
+        if r['dps'] and e['sar_per_share'] and float(r['dps']) != float(e['sar_per_share']):
+            say(f"Event calendar: {e['company_en']} ({e['code']}) SAR {e['sar_per_share']}/sh as read, Tadawul announcement "
+                f"{r['an_id']} says SAR {r['dps']}/sh: Tadawul's figure is used (L2.4)")
+            e['event_en'] = e['event_en'].replace(f"(SAR {fmt.num(float(e['sar_per_share']), 2)}/sh)", f"(SAR {fmt.num(float(r['dps']), 2)}/sh)")
+            e['sar_per_share'] = r['dps']
+        e['source'] += (f"; confirmed by Tadawul announcement {r['an_id']} ({r['listed']}): SAR {r['dps']}/sh, eligibility "
+                        f"{r['eligibility'] or '-'}, distribution {r['distribution'] or '-'} {r['url']}")
+        hit = True
+    return hit
+
+
 def load(folder, say=print):
     cx = {'source': '', 'event': [], 'economic': [], 'left_out': '', 'sources_used': {}, 'read': {'event': False, 'economic': False}}
     used, text, left = {'event': set(), 'economic': set()}, [], []
@@ -72,10 +134,22 @@ def load(folder, say=print):
                 if e[k] == 'TK': say(f"Event calendar: no {'Arabic' if k.endswith('ar') else 'English'} name for code {e['code'] or '(none)'} ({e['type']}); it stays TK")
         if not e.get('event_en'): e['event_en'] = e['type'] + (f" (SAR {e['sar_per_share']}/sh)" if e['sar_per_share'] else '')
         e['event_en'] = re.sub(r'\(SAR ([\d,]*\.?\d+)/sh\)', lambda m: f"(SAR {fmt.num(float(m[1].replace(',', '')), 2)}/sh)", e['event_en'])
+    if confirm_dividends(cx['event'], say=say):
+        used['event'].add('Tadawul')
     for r in cx['economic']:
         r['name_en'] = release(r['name_en']); r.setdefault('time', ''); r.setdefault('rule', '')
         api = r['name_en'].startswith('US API Weekly')                         # L3.3: always "-"
-        r['prior'] = '-' if api else figure(r.get('prior')); r['estimate'] = '-' if api else figure(r.get('estimate')) or '-'   # L3.7
+        r['prior'] = '-' if api else figure(r.get('prior')) or '-'; r['estimate'] = '-' if api else figure(r.get('estimate')) or '-'   # L3.7
+    hist, kept = history_series(), []
+    for r in cx['economic']:                                                   # L3.1: a US release goes in only if its
+        if r['name_en'].startswith('KSA'):                                     # series ran before; stars are not used
+            kept.append(r); continue
+        h = hist.get(series_key(r['name_en']))
+        if not h:
+            left.append(f"{r['name_en']} ({r['date']}): not in the calendar history (L3.1)"); continue
+        r['rule'] = f"L3.1 in the calendar history: {h[0]} editions, last {h[1]} as {h[2]}" + (f"; {r['rule']}" if r['rule'] else '')
+        kept.append(r)
+    cx['economic'] = kept
     for kind, key, show in (('event', lambda r: (r['date'], r['code'] or r['company_en'], r['event_en']), ()),
                             ('economic', lambda r: (r['date'], r['name_en'].lower()), ('prior', 'estimate'))):
         kept = {}

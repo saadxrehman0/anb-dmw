@@ -24,7 +24,14 @@ import yfinance as yf
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 import readings                                                             # noqa: E402
 
-# csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM)
+# csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM); '+1 HH:MM' = the next day.
+# Commodities take the CLOSING price, never the live one (Saad, 17 Dec 2026). A futures bar holds the last trade until
+# Yahoo replaces it with the exchange settlement, hours after the pit closes: on 17 Dec WTI's 16 Dec bar read 79.68 at
+# 02:57 UTC, 79.55 by 03:15 and 79.51 at 03:06: the bar keeps trading until the next day's bar opens. So a commodity
+# bar counts only once Yahoo shows a later bar ('final' in the extract), and only the bar dated the market date
+# (never regularMarketPrice, never a bar dated today). Settled bars equalled the CSV
+# (Bloomberg) on 11, 14 and 15 Dec for all five rows; Investing.com's did not (WTI 75.69 vs 76.08 on 15 Dec) and its
+# row dated today is the live price.
 ROWS = [
     ('Global indices', 'MSCI World', '^990100-USD-STRD', '23:00'),
     ('Global indices', 'MSCI EM', '^891800-USD-STRD', '23:00'),
@@ -42,10 +49,10 @@ ROWS = [
     ('Regional indices', 'KSE', '^BKP.KW', '10:15'),
     ('Regional indices', 'QE', '^GNRI.QA', '10:15'),
     ('Regional indices', 'EGX', '^EGX100EWI.CA', '12:30'),
-    ('Commodities', 'WTI', 'CL=F', '22:00'),
-    ('Commodities', 'Brent', 'BZ=F', '22:00'),
-    ('Commodities', 'Nat Gas', 'NG=F', '22:00'),
-    ('Commodities', 'Sugar', 'SB=F', '22:00'),
+    ('Commodities', 'WTI', 'CL=F', '+1 03:30'),
+    ('Commodities', 'Brent', 'BZ=F', '+1 03:30'),
+    ('Commodities', 'Nat Gas', 'NG=F', '+1 03:30'),
+    ('Commodities', 'Sugar', 'SB=F', '+1 03:30'),
 ]
 TOL = 0.06
 
@@ -58,6 +65,45 @@ def last_csv_close(name, col, before):
         if d < before and r.get(col):
             best = (d, float(r[col]))
     return best
+
+
+# Wheat (Saad, 17 Dec 2026): Bloomberg's wheat is not the front month. History since 15 Jul 2026 equals one CBOT
+# contract at a time and moves to the next one in the month before the old contract's delivery month: Sep to Dec on
+# 6 Aug, Dec to Mar on 11 Nov (not by volume: the old contract still traded more both times). The exact roll day is
+# not known, so the reader follows the contract whose close equals the CSV's last close, and in a roll month
+# (Feb, Apr, Jun, Aug, Nov) the row is TK for the Bloomberg Excel to fill.
+WHEAT_MONTHS = {3: 'H', 5: 'K', 7: 'N', 9: 'U', 12: 'Z'}
+# Cotton (Saad, 17 Dec 2026): Bloomberg CTA is the "active" contract, not Yahoo's front month CT=F. History: on Dec 2026
+# from July to 4 Nov (it skipped Jul and Oct, which CT=F sat on), Mar 2027 from 5 Nov; CT=F moved to Mar only on 9 Dec.
+# Same rule as wheat: the ICE contract whose close equals the CSV's last close; TK in the month before a delivery month.
+COTTON_MONTHS = {3: 'H', 5: 'K', 7: 'N', 10: 'V', 12: 'Z'}
+CONTRACTS = {'Wheat': ('ZW', WHEAT_MONTHS, 'CBT'), 'Cotton': ('CT', COTTON_MONTHS, 'NYB')}
+
+
+def contract(col, md):
+    """(ticker, roll month?) for the contract Bloomberg is on: the one whose bar on the CSV's last date equals the
+    CSV's last close, from the next four contracts not yet in delivery."""
+    root, months, ex = CONTRACTS[col]
+    csv_prev = last_csv_close('Commodities', col, md)
+    cands = []
+    y, m = md.year, md.month
+    while len(cands) < 4:
+        m += 1
+        if m > 12: y, m = y + 1, 1
+        if m in months: cands.append((f'{root}{months[m]}{y % 100:02d}.{ex}', m))
+    if csv_prev:
+        for t, dm in cands:
+            try:
+                h = yf.Ticker(t).history(start=str(csv_prev[0]), end=str(csv_prev[0] + dt.timedelta(days=1)), auto_adjust=False)['Close']
+            except Exception:
+                continue
+            if len(h) and abs(float(h.iloc[0]) - csv_prev[1]) <= TOL:
+                return t, md.month == (dm - 1 if dm > 1 else 12)
+    return cands[0][0], True
+
+
+def wheat_contract(md):
+    return contract('Wheat', md)
 
 
 def store(path, out):
@@ -78,17 +124,20 @@ def main():
     a = ap.parse_args()
     md = dt.date.fromisoformat(a.market_date)
     now = dt.datetime.now(dt.timezone.utc)
-    tickers = [t for _, _, t, _ in ROWS]
+    picked = {c: contract(c, md) for c in CONTRACTS}            # Wheat, Cotton: the contract Bloomberg is on
+    rows = ROWS + [('Commodities', c, t, '+1 03:30') for c, (t, _) in picked.items()]
+    tickers = [t for _, _, t, _ in rows]
 
     # the one step: daily bars for all tickers in a single call
     df = yf.download(tickers, period='1mo', interval='1d', auto_adjust=False,
                      group_by='ticker', progress=False, threads=False)  # threads: yfinance cache 'database is locked'
 
     out = {'market_date': str(md), 'read_utc': now.isoformat(timespec='seconds'), 'rows': {}}
-    for name, col, t, end in ROWS:
+    for name, col, t, end in rows:
         rec = {'csv': name, 'column': col, 'ticker': t}
-        h, m = map(int, end.split(':'))
-        ended = now >= dt.datetime(md.year, md.month, md.day, h, m, tzinfo=dt.timezone.utc)
+        plus = end.startswith('+1 ')
+        h, m = map(int, end[3:].split(':') if plus else end.split(':'))
+        ended = now >= dt.datetime(md.year, md.month, md.day, h, m, tzinfo=dt.timezone.utc) + dt.timedelta(days=plus)
         try:
             s = df[t]['Close'].dropna()
             s.index = [i.date() for i in s.index]
@@ -119,6 +168,26 @@ def main():
             rec['note'] = 'chart meta (one-day range): daily bar did not tie'
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
+        if name == 'Commodities':
+            # the closing price Yahoo states (previous close), saved with each pull so it can be checked against the
+            # CSV on the next day (Saad, 17 Dec 2026: "match them to the 15 close and if they match, add them").
+            # Yahoo states only its latest close, so the check needs a saved read.
+            try:
+                inf = yf.Ticker(t).info
+                rec['stated_prev'] = inf.get('regularMarketPreviousClose')
+                rt = inf.get('regularMarketTime')
+                rec['stated_read_utc'] = now.isoformat(timespec='seconds')
+                rec['market_time_utc'] = dt.datetime.fromtimestamp(rt, dt.timezone.utc).isoformat(timespec='minutes') if rt else None
+            except Exception as e:
+                rec['stated_prev'] = None
+            # closing price, never the live one (Saad, 17 Dec 2026): Yahoo keeps trading into the market date's bar
+            # until the next day's bar opens (WTI's 16 Dec bar read 79.68, 79.55 and 79.51 between 02:57 and 03:06
+            # UTC on 17 Dec). Settled bars equal the CSV, so the bar is the close only once a later bar exists.
+            rec['final'] = bool(s is not None and any(d > md for d in s.index))
+            if not rec['final']:
+                ended = False
+                rec['status'] = 'TK: not the close yet (no bar after the market date, so the bar is still live)'
+                out['rows'][col] = rec; continue
         if not ended:
             rec['status'] = f'TK: session not ended (ends {end} UTC)'
         elif close is None or prev_y is None or csv_prev is None:
@@ -130,6 +199,8 @@ def main():
         else:
             rec['status'] = 'OK'
             if missed: rec['missed'] = missed
+        if col in picked and picked[col][1] and rec['status'] == 'OK':
+            rec['status'] = f'TK: {col.lower()} roll month, Bloomberg may have moved to the next contract (Excel fills it)'
         out['rows'][col] = rec
 
     path = a.out or f'dmw/extracts/{md}/yahoo-extract.json'
@@ -137,7 +208,7 @@ def main():
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())
     for c, r in out['rows'].items():
         print(f"{c:14} {r['ticker']:18} close={r['close']} prev={r['yahoo_prev']} csv={r['csv_prev']}  {r['status']}")
-    print(f'{ok} of {len(ROWS)} OK -> {path}')
+    print(f'{ok} of {len(rows)} OK -> {path}')
 
 
 if __name__ == '__main__':

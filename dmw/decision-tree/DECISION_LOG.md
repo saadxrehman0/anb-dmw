@@ -940,3 +940,113 @@ biggest up and down move has no rule: the bullet is TK.
 - The database went from 16 tables and 7 views to 5 tables. Gone: printed labels, figures and prices (the market CSVs are the master), import notes, flags, sub-types: no daily script read them.
 - 77 news types were not agreed. Saad approved the suggested list the same night ("approved"), with the Edarat purchase order (17 Sep, item 1245) kept as Contract signing: the company is the buyer. Each is a line in the register; the database no longer accepts an item without a type.
 - Market CSVs: 21 false zeros blanked, the 8 Oct forward P/E moved to its day. Not proven wrong and left: WTI and Brent 1 Apr 2026, Hang Seng 25 Aug 2023, STOXX 600 3 Apr 2025, DAX 16 Feb 2022, forward P/E dated Friday 13 Nov 2026. On S&P 500 and Nasdaq the second source (FRED) agreed with our figures, not Yahoo's.
+
+## 17 Dec 2026, extra Economic items stay Economic (TREE C5.1, C5.3, D1.4, D2 group 5)
+- Saad (chat), on the 17 Dec drafts: "fix the rule which puts economic items in corporate when more than 2 have already done in the economic section. In the draft, economics news go in the economic section, and in the final we choose the top two out of them based on historical."
+- Now: every Economic item is in the Economic section of the drafts (ANB Rough Draft tab, DMW Write Up), in D1 order. The deck runs the top two (D1); the rest are left out of the final and never run in Corporate. D2 group 5 no longer takes "sector stats that did not fit in Economic".
+- Code: rank.py writes the extra items as Economic 3, 4 ... with slide "draft"; insert_news.py puts only the top two in the deck; write_edition.py records only what ran; whatsapp_files.py puts all of them under Economic.
+
+## 17 Dec 2026, Argaam dividends confirmed against Tadawul announcements (TREE L2.5)
+
+Saad (comment on the 17 Dec drafts, MESC row): "we need a better mechanism to confirm argaam div calendar; the item is
+available on tadawul but it takes more steps; see if you can streamline this process", then "Build it".
+MESC's SAR 0.60/sh distribution on 17 Dec was on Argaam's calendar but not on Tadawul's dividends calendar; Tadawul's
+announcement 98958 (3 Nov 2026) carries it. Tadawul refuses plain downloads (HTTP 403), so the read runs inside the
+announcements page: its own search for "dividend" plus each notice's table, one call. The register
+(dmw/data/dividends.csv) keeps every notice read; dmw/lib/calendars.py confirms Argaam-only cash dividend rows from it.
+
+## 17 Dec 2026, US calendar rows by history only, no star filter (TREE L3.1)
+
+Saad, on the 17 Dec backtest: "this is a bad rule, leading to failure" (the 3-star-first filter). Backtest of 17 Dec
+against the history DB (106 editions, 15 Jul to 10 Dec 2026): of 25 US items on investing.com, Philadelphia Fed
+Manufacturing (4 editions) and Initial Jobless Claims (22) ran; Export Price Index (MoM) (2), Import Price Index (MoM)
+(1), Pending Home Sales (MoM) (3) and Atlanta Fed GDPNow (5) were in the history but left out by stars; the other 19
+never ran. Now every US release whose series is in the history goes in, checked by the build.
+
+## 17 Dec 2026, writing gate on every drafted item, the run stops until it passes (TREE C9)
+
+Saad: "The drafts is pretty much useless as of now, deviates too much from historical based on how it was drafted",
+then "this need to be done for any item drafted; mandatory rule; if this rule fails, stop the entire dmw run and keeping
+trying it until fixed". The first check built that day (dmw/news/check_writing.py, removed) passed 15 of the 18 15 Dec
+drafts while 7 of those did not run and 5 lost about half their words in Saad's edit: it measured form, not his edits.
+dmw/news/writing_gate.py replaces it with rules taken from the 15 Dec draft/final pairs and the finals, wired into
+rank.py (refuses) and dmw_run.py (stops, rewrites, retries without limit). writers.py check stays as the house-form
+part of the gate; its "keep the text and list it on final-check.txt" exit is gone.
+
+## 17 Dec 2026, writing gate: a percentage keeps the source's decimals (TREE C9.6)
+
+Saad, on the 17 Dec drafts: C4 had "35.0%" where the Miahona filing says "35%", and the wholesale price index item
+"11.0%" where Zawya says "11 percent". Cause: WRITERS.md step 5's "one decimal" was applied to percentages; it is for
+money and volumes only (WRITERS.md now says so). New gate rule pct_decimals in dmw/news/writing_gate.py: a whole
+percentage written N.0% fails when the item's source text (candidates.csv, by url) prints N% / N percent / N per cent;
+no source text, no check. Tests in dmw/tests/test_writing_gate.py (fail against "35%" and "35 percent", pass against
+"35.0%", skipped without source). Replaying both 17 Dec errors fails the rule; the fixed 17 Dec drafts pass (19 of 19).
+
+## 17 Dec 2026, writing gate learns from the filings behind the finals (TREE C9.7-8)
+
+Saad: "I have provided literally a database since July 15th to learn from and test against", then "Go ahead" on
+pairing the finals with their Tadawul filings. 476 filings read in the Tadawul page (one script run,
+dmw/readers/tadawul_js/filings_for_finals.js; saved with Saad's yes); 340 of 344 Tadawul finals paired. Learned on the
+pairs to 21 Oct, held out on 22 Oct-10 Dec: two new gate rules, cut (Hijri dates, related-party lines, the date of the
+act: 1.2% held-out fails) and keep (bank facility value, contract award impact timing: 0%). Candidates kept in 90% of
+the learning half but failing over 5% of the held-out half (counterparty, duration, impact timing) were not made rules.
+Blind redraft of 30 held-out filings: 30 of 30 pass the gate, median 81% of the final's words, fact sets equal in 21.
+
+## 17 Dec 2026, writing gate: pct_decimals withdrawn (TREE C9.6)
+
+Saad: "does my correction conflict with historical? if so, then discard this comment". It does: the finals wrote whole
+percentages as N.0% in 56 of 81 cases in November and 30 of 31 in December, and in 29 of 30 pairs where the filing printed
+N%. pct_decimals removed from dmw/news/writing_gate.py and its tests; the WRITERS.md note removed; 17 Dec drafts back to
+"35.0%" (Miahona) and "11.0%" (WPI).
+
+## 17 Dec 2026, commodity closes from Yahoo, closing price only (TREE A2.1 commodity table)
+
+Saad: "I want a pull of the commodity data from yfinance and/or investing.com; make a note to fetch the closing price,
+not the live price". Checked against the CSV (Bloomberg) on 11, 14 and 15 Dec: Yahoo's settled daily bars equal it for
+WTI, Brent, Nat Gas, Sugar and Cotton; Investing.com's do not (WTI 75.69 vs 76.08, Cotton 90.18 vs 90.27 on 15 Dec) and
+its row dated today is the live price. Gold, Silver, Wheat and Aluminium match on neither (spot vs futures, contract
+roll, LME vs COMEX). Yahoo's 16 Dec WTI bar read 79.68 at 02:57 UTC and 79.55 (the settle) by 03:15 UTC, so yahoo_pull
+reads commodity bars only from 03:30 UTC the next day. append_global.py: these five columns now take Yahoo.
+Correction, same day: the 03:30 UTC cutoff was wrong (the 16 Dec bar read 79.51 at 03:06 UTC, still moving). A commodity
+bar now counts only once Yahoo shows a later bar ('final' in the extract); append_global.py ignores commodity rows
+without it, which also keeps out the live prices that this morning's earlier pulls had marked OK.
+
+## 17 Dec 2026, Wheat from Yahoo on Bloomberg's contract month
+
+Saad: "yes" to switching Wheat to Yahoo's contract after working out Bloomberg's roll from the history CSV. Since
+15 Jul 2026 the CSV equals one CBOT contract at a time: Sep 2026 to 5 Aug, Dec 2026 from 6 Aug, Mar 2027 from 11 Nov
+(Yahoo's front month ZW=F only changes at expiry, hence the 25-28 point gaps on 11 and 14 Dec). The roll is not by
+volume (the old contract traded more on both roll days). yahoo_pull.py picks the contract whose close equals the CSV's
+last close and makes the row TK in the roll month; append_global.py takes Wheat from Yahoo. Backtest on the 109 days
+15 Jul-15 Dec: 81 right, 0 wrong, 28 TK (roll months, holidays, and August, when Yahoo no longer has the Sep contract).
+
+## 17 Dec 2026, Yahoo's stated close: test pending
+
+Saad: "match them to the 15 close and if they match, add them". Yahoo states only its latest close (every chart window
+returned the 16 Dec figure, e.g. WTI 78.34), and no read from 16 Dec saved it, so the 15 Dec test cannot be run. From now
+yahoo_pull.py saves the stated close with each commodity row (stated_prev; first saved in
+dmw/extracts/2026-12-16/yahoo-stated-close.json, 03:07 UTC). The test runs on the 16 Dec values once Bloomberg's
+16 Dec closes are in; nothing is added until it passes.
+Saad: "Add these values, run the match when I send over the data later". append_global.py now takes Yahoo's stated
+close for the six Yahoo commodity rows when read the day after the market date before 18:00 UTC; 16 Dec written:
+WTI 78.34, Brent 84.6, Nat Gas 3.897, Sugar 17.55, Cotton 89.38, Wheat 546.25. When the Bloomberg Excel is read, each
+of these rows prints MATCH or ALERT NO MATCH (Excel close against the CSV); a row that does not match goes back to the
+Excel.
+
+
+## 2026-12-17: Brent off the stated close; free sources for five commodity rows; Arab Light discontinued
+- Brent: Yahoo's stated previous close gave 84.60 for 16 Dec; ICE settled at 86.18 (Newsquawk crude wrap; Investing.com
+  86.18). Corrected in Commodities.csv (corrections.csv). Saad: "sure" to never using the stated close for Brent;
+  append_global.py now takes Brent from the settled bar only.
+- Saad: "add" for Aluminium, Gold, Silver, Ethylene, Urea. New reader dmw/readers/commod_free.py (run.py step 1a):
+  cnyes AD3M (119/119 equal), CNBC XAU=/XAG= (approximate), Polymerupdate weekly SE Asia high (9/9 weeks),
+  CommodityScope ME Non-US weekly urea (approximate, browser read). 16 Dec written: Aluminium 2643.5, Gold 3657.4471,
+  Silver 42.3538, Ethylene 1105, Urea 393.9. The Bloomberg Excel, when read, prints MATCH / ALERT NO MATCH for each.
+- Saad: "discontinue series" for Arab Light (PGCRARLT): no free source, not on a slide. Column and old values kept.
+- Wheat/Cotton note: Bloomberg CTA (cotton) rolls weeks before Yahoo CT=F; now equal only because both are on Mar 2027.
+- Saad: "add the contract-following rule for cotton". yahoo_pull.py contract() now serves Wheat (ZW, CBT) and
+  Cotton (CT, NYB: Mar, May, Jul, Oct, Dec). Backtest 2 Jul-15 Dec: 26 right, 0 wrong; the rest TK because expired
+  contracts (CTV26, CTZ26) are no longer on Yahoo.
+- Saad: "I want "?" instead of "TK" for missing values" / "make this rule". pptx_fill.py prints every TK on the slides
+  as "?" (yellow highlight kept); charts.py's empty chart shows "?". Rule written in TREE.md under TK. 17 Dec decks:
+  46 "?" each, 0 "TK" left.

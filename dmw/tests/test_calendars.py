@@ -50,4 +50,28 @@ ok('figures at one decimal, half up', [c.figure(v) for v in ('2.360M', '-0.700M'
 ok('Arabic source lines: the finals\' forms, and any other mix', [c.source_ar(s) for s in ('Tadawul, Argaam', 'GASTAT, Investing.com', 'Argaam', 'GASTAT')],
    ['تداول، أرقام', 'الهيئة العامة للإحصاء، وإنفستينغ.كوم', 'أرقام', 'الهيئة العامة للإحصاء'])
 ok('Arabic release name written "in the US" in the history', ac.econ_ar('US Core Retail Sales (MoM)')[0], 'الولايات المتحدة – مبيعات التجزئة الأساسية (على أساس شهري)')
+# 17 Dec 2026 (TREE L3.1, Saad): US rows by the DMW calendar history, never by investing.com stars
+x, _ = load(wrap(event=[], economic=[eco('US Philadelphia Fed Manufacturing Index (Dec)'), eco('US Housing Starts (Nov)'),
+                                     eco('US Export Price Index (MoM) (Nov)'), eco('US Import Price Index (YoY) (Nov)'),
+                                     eco('US Atlanta Fed GDPNow (Q4)', '', ''), eco('US 4-Week Bill Auction'), eco('KSA CPI YoY')]))
+ok('US releases kept only when the series ran before; Saudi rows untouched', [r['name_en'] for r in x['economic']],
+   ['KSA CPI YoY', 'US Philadelphia Fed Manufacturing Index', 'US Export Price Index (MoM)', 'US Atlanta Fed GDPNow'])
+ok('the rest are listed as left out, not in the history', [s.split(' (')[0] for s in x['left_out'].split(' | ') if 'not in the calendar history' in s],
+   ['US Housing Starts', 'US Import Price Index', 'US 4-Week Bill Auction'])
+ok('one series whatever the wording; MoM and YoY apart', [c.series_key(n) for n in ('US EIA Weekly Report on Crude Oil Inventories', 'US Crude Oil Inventories', 'US Atlanta Fed GDPNow (3Q26)', 'US Import Price Index (YoY) (Nov)')],
+   ['eia crude oil inventories', 'eia crude oil inventories', 'atlanta fed gdpnow', 'import price index (yoy)'])
+ok('no prior printed is "-"', x['economic'][3][('prior')], '-')
+
+# 17 Dec 2026 (TREE L2.5): a cash dividend on Argaam only is confirmed against Tadawul's announcement register
+REG = [dict(an_id='98958', code='2370', listed='Nov 3, 2026', dps='0.60', eligibility='2026-12-06', distribution='2026-12-17', url='u')]
+argaam = lambda sar='0.6', d='2026-12-17': dict(code='2370', company_en='MESC', date=d, type='Cash Dividend Distribution', sar_per_share=sar,
+                                               event_en=f'Cash Dividend Distribution (SAR {float(sar):.2f}/sh)', source='Argaam')
+e = argaam(); said = []
+ok('found: confirmed, source names the announcement', (c.confirm_dividends([e], REG, said.append), 'announcement 98958' in e['source'], said), (True, True, []))
+e = argaam(d='2026-12-18'); said = []
+ok('not found: kept, with an alert to check Tadawul', (c.confirm_dividends([e], REG, said.append), e['source'], len(said)), (False, 'Argaam', 1))
+e = argaam('0.5'); said = []
+ok("a different SAR: Tadawul's figure wins, with an alert", (c.confirm_dividends([e], REG, said.append), e['sar_per_share'], e['event_en'], len(said)),
+   (True, '0.60', 'Cash Dividend Distribution (SAR 0.60/sh)', 1))
+e = dict(argaam(), source='Tadawul'); ok('a row read from Tadawul is not checked again', c.confirm_dividends([e], [], print), False)
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(bool(fails))

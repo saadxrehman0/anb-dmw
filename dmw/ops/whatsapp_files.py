@@ -105,7 +105,7 @@ def news(picks_path, edition):
         for row in csv.DictReader(open(items, encoding="utf-8")):
             urls[row["id"]] = row.get("url", "")
     for row in csv.DictReader(open(picks_path, encoding="utf-8")):
-        # the deck's own place: a third Economic item runs under Corporate (D1.4)
+        # every Economic item, the draft-only ones included, sits under Economic (D1.4, Saad 17 Dec 2026)
         sec = ((row.get("slot") or row.get("section") or "").split() or [""])[0]
         if sec not in out:
             continue

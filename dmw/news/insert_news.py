@@ -45,7 +45,7 @@ def put(c, texts):
         body.append(p)
 
 
-eco = [r[col] for r in picks if r['section'] == 'Economic' and r['slot'].startswith('Economic')]
+eco = [r[col] for r in picks if r['section'] == 'Economic' and r['slot'].startswith('Economic') and r['slide'] != 'draft']   # top two only (D1.4)
 on = lambda n: [r for r in picks if r['slot'].startswith('Corporate') and r['slide'] == n]
 
 

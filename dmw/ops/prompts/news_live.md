@@ -4,7 +4,8 @@ Read dmw/news/WRITERS.md first. Loop until {until}:
 1. Each minute: re-read the B2 source lists (Tadawul announcements first; for Argaam the feeds,
    as in news.md step 1a) and, on a results day, Tadawul results
    filings. Any new item: save the read, run dmw/news/sweep.py for this minute, then triage and write it in EN and
-   AR at once (WRITERS.md), then python3 dmw/news/rank.py {edition} {market}.
+   AR at once (WRITERS.md), then the writing gate, python3 dmw/news/writing_gate.py {edition}, fixed until it prints
+   "all pass" (TREE C9, mandatory), then python3 dmw/news/rank.py {edition} {market}.
 2. Each minute also run python3 dmw/ops/dmw_run.py --edition {edition} --only inbox and read {work}/changes.txt.
    Each line of changes.txt not yet in dmw/news/{edition}/changes-done.txt is a change from Saad: make it (TREE G3:
    his wording wins; change only what he asks), then copy that line to changes-done.txt with " -- done HH:MM".

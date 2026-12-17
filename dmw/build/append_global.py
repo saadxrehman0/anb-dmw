@@ -39,14 +39,18 @@ SOURCE = {
                        'Nikkei 225': 'yahoo', 'Shanghai Comp': 'yahoo', 'Hang Seng': 'yahoo'},
     'Regional indices': {'DFM': 'yahoo', 'ADX': 'yahoo', 'KSE': 'yahoo', 'QE': 'yahoo', 'EGX': 'yahoo',
                          'MSM': 'site', 'BHBX': 'site', 'MASI': 'site', 'BSX': 'bloomberg'},
-    'Commodities': {c: 'bloomberg' for c in ('WTI', 'Brent', 'Nat Gas', 'Gold', 'Silver', 'Naphtha', 'Ethylene',
-                                              'Urea', 'Sugar', 'Wheat', 'Cotton', 'Aluminium')},
+    # WTI, Brent, Nat Gas, Sugar, Cotton: Yahoo's settled daily bar (Saad, 17 Dec 2026: the closing price, never the live one)
+    'Commodities': {**{c: 'yahoo' for c in ('WTI', 'Brent', 'Nat Gas', 'Sugar', 'Cotton', 'Wheat')},
+                    # Saad, 17 Dec 2026 ("add"): free sources, commod_free.py; Naphtha stays Bloomberg; Arab Light discontinued
+                    'Aluminium': 'cnyes', 'Gold': 'cnbc', 'Silver': 'cnbc', 'Ethylene': 'polymerupdate',
+                    'Urea': 'commodityscope', 'Naphtha': 'bloomberg'},
     'FX': {c: 'bloomberg' for c in ('USDSAR', 'USDGBP', 'USDEUR', 'USDJPY', 'USDCHF', 'USDCNY')},
     'US rates': {'SOFR 90D Avg': 'fred', 'SOFR 180D Avg': 'fred'},
     'KSA rates': {'SAIBOR 3M': 'bloomberg', 'SAIBOR 6M': 'bloomberg'},
     'TASI valuation': {'TASI Fwd P/E 2Y': 'bloomberg'},   # Excel J35, a level: no previous-close test (Saad, 10 Dec 2026)
 }
 LEVELS = {('TASI valuation', 'TASI Fwd P/E 2Y')}
+FREE_LEVEL = ('cnbc', 'polymerupdate', 'commodityscope')   # no previous close a script can test: written as levels
 REGIONAL = set(SOURCE['Regional indices'])
 YAHOO_SERIES = {'^GSPC': ('Global indices', 'S&P 500'), '^IXIC': ('Global indices', 'Nasdaq')}
 
@@ -85,13 +89,30 @@ def candidates(A, md):
     for p in readings.versions(A + 'yahoo-extract.json'):
         y = load(p)
         for col, r in y.get('rows', {}).items():
-            if r.get('status') == 'OK':
+            if r.get('status') == 'OK' and (r['csv'] != 'Commodities' or r.get('final')):   # commodities: the settled close only
                 yield from yahoo(r, y.get('market_date') or md)
+    # Commodities: the closing price Yahoo states (previous close), when read on the day after the market date, before
+    # that day's settlements (18:00 UTC). Saad, 17 Dec 2026: "Add these values"; the Bloomberg Excel is the match.
+    for p in readings.versions(A + 'yahoo-stated-close.json') + readings.versions(A + 'yahoo-extract.json'):
+        y = load(p); day = y.get('market_date') or md
+        for col, r in y.get('rows', {}).items():
+            # Brent: never the stated close (Saad, 17 Dec 2026: it gave 84.60 against ICE's 86.18 settlement); settled bar only
+            if r.get('csv') != 'Commodities' or col == 'Brent' or r.get('stated_prev') is None or not r.get('stated_read_utc'):
+                continue
+            rd = dt.datetime.fromisoformat(r['stated_read_utc'])
+            nxt = dt.date.fromisoformat(day) + dt.timedelta(days=1)
+            if rd.date() != nxt or rd.hour >= 18 or r.get('status', '').startswith(('TK: wheat roll', 'TK: cotton roll')):
+                continue
+            yield 'yahoo', 'Commodities', col, day, r['stated_prev'], r['yahoo_prev'], f"Yahoo stated close {r['ticker']} read {r['stated_read_utc']}", day
     for p in readings.versions(A + 'yahoo-extract-market.json'):   # Monday: Gulf rows that trade on Sunday (run.py pulls the market date too)
         y = load(p)
         for col, r in y.get('rows', {}).items():
             if r.get('status') == 'OK' and r['csv'] == 'Regional indices':
                 yield from yahoo(r, y['market_date'])
+    fr = load(A + 'commod-free-extract.json')                     # commod_free.py: cnyes, CNBC, Polymerupdate, CommodityScope
+    for col, r in (fr or {}).get('rows', {}).items():
+        if r.get('status') == 'OK':
+            yield r['source'], 'Commodities', col, r['date'], r['close'], r['prev'], r['note'], r['date']
     b = load(readings.latest(A + 'bloomberg-extract.json'))          # a corrected Excel replaces the first
     for r in (b or {}).get('rows', {}).values():
         if r.get('status') == 'OK':
@@ -131,7 +152,13 @@ def main():
     for src, fn, col, date, close, prev, note, day in cands:
         want = SOURCE.get(fn, {}).get(col)
         if want != src:
-            if src == 'bloomberg' and want == 'yahoo': continue      # Excel row read as a cross-check only
+            if src == 'bloomberg' and (want == 'yahoo' or fn == 'Commodities'):   # Excel row read as a cross-check only
+                if fn == 'Commodities':   # Saad, 17 Dec 2026: Yahoo's stated close is kept only where it matches Bloomberg
+                    ci = tables[fn][0].index(col); have = next((r[ci] for r in tables[fn][1:] if r[0] == str(date) and r[ci].strip()), None)
+                    if have is not None:
+                        ok = abs(float(have) - float(close)) <= 0.006
+                        print(f"  {'MATCH' if ok else 'ALERT NO MATCH'} Commodities/{col} {date}: {want} {have}, Bloomberg {close}")
+                continue
             skipped.append(f'{fn}/{col} {date}: from {src}, but SOURCES.csv names {want or "no source"} ({note})'); continue
         hdr, body = tables[fn][0], tables[fn][1:]
         ci = hdr.index(col); date = str(date)
@@ -146,7 +173,7 @@ def main():
             note += f' (= Excel close {xl[fn, col, date][0]})'   # previous close then tests the session date
         val = show(close)
         why = market_csv.check(hdr, body, col, date, val, prev=prev, tol=tol(src, last), latest=str(day) if day else max(md, gd),
-                               level=(fn, col) in LEVELS)
+                               level=(fn, col) in LEVELS or src in FREE_LEVEL)
         if why == 'same':
             same += 1; continue
         if why.startswith('duplicate'):

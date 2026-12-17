@@ -24,7 +24,7 @@ def rows(n):
 # --- A2c.1 TASI Performance
 TKSVG = ('<svg xmlns="http://www.w3.org/2000/svg" width="360" height="211" viewBox="0 0 360 211">'
          '<rect x="160" y="93" width="40" height="24" fill="#FFFF00"/><text x="180" y="110" font-family="Segoe UI,sans-serif" '
-         'font-size="16" text-anchor="middle">TK</text></svg>')
+         'font-size="16" text-anchor="middle">?</text></svg>')
 def tk_chart(name, why):
     # B-07 (audit 12 Dec 2026): a missing row makes the chart TK and an ALERT for the chat, never a crash (TREE B4.4, E1, K1.3).
     open(f'{OUT}/{name}{SFX}.svg', 'w', encoding='utf-8').write(TKSVG); print(f'ALERT {name} chart is TK: {why}')

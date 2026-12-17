@@ -34,6 +34,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
   edition's last sweep.
 - TK: a placeholder for a figure or text the run does not have. It is shown in yellow on the
   slide and listed on the TK list. "Flagged" in this file means the same.
+  RULE (Saad, 17 Dec 2026): on the slides a TK prints as "?" (still highlighted yellow), never the
+  letters TK; empty charts show "?" too. The run, the page and the TK list keep calling it TK.
 - TK list: the list of every TK in a Desktop copy. It goes with each set of decks on the Desktop.
 - News Doc (also "the Doc"): the run's working document for each edition. It holds every
   candidate item, what ran, the Left out list, and every note a branch asks for.
@@ -253,10 +255,16 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
    | Row | Source |
    |---|---|
-   | WTI, Brent, US Natural Gas, Sugar | Saad's Bloomberg Excel (settlement; FT previous close agrees; Yahoo's last bar is not the settle, Saad 10 Dec 2026) |
-   | Gold, Silver, Wheat, Aluminum | Saad's Bloomberg Excel (free sources differ: 30-day check 9 Nov-8 Dec) |
-   | Naphtha, Ethylene, Urea | Saad's Bloomberg Excel (always) |
-   | Cotton | Saad's Bloomberg Excel (Saad, 10 Dec 2026) |
+   | WTI, Brent, US Natural Gas, Sugar | Yahoo daily bar, the settlement (Saad, 17 Dec 2026). Closing price, never the live price: only the bar dated the market date, and only once Yahoo shows a later bar: until then the bar keeps trading (WTI 16 Dec read 79.68, 79.55 and 79.51 between 02:57 and 03:06 UTC on 17 Dec). Equal to the CSV on 11, 14 and 15 Dec. Investing.com is not used: its closes differ from the CSV and its row dated today is live. |
+   | Wheat | Yahoo, the CBOT contract Bloomberg is on, not the front month (Saad, 17 Dec 2026): the contract whose close equals the CSV's last close (ZWH27.CBT on 16 Dec), same closing-price rule. Bloomberg moves to the next contract in the month before delivery (6 Aug Sep to Dec, 11 Nov Dec to Mar; not by volume), on a day not known in advance, so in Feb, Apr, Jun, Aug and Nov the row is TK for the Excel. Backtest 15 Jul-15 Dec: 81 right, 0 wrong, 28 TK. |
+   | Cotton | Yahoo, on the ICE contract Bloomberg CTA is on (the one whose close equals the CSV's last close), not CT=F; TK in the month before a delivery month. Backtest 5 Nov-15 Dec: 26 right, 0 wrong (Saad, 17 Dec 2026) |
+   | Brent | Yahoo settled daily bar only, never Yahoo's stated previous close (16 Dec: 84.60 against ICE's 86.18 settlement; Saad, 17 Dec 2026) |
+   | Aluminum | cnyes "Aluminum 3 Month" (AD3M) close, dmw/readers/commod_free.py: equal to Bloomberg on 119 of 119 days (Saad, 17 Dec 2026) |
+   | Gold, Silver | CNBC XAU= / XAG= daily bar, commod_free.py. Approximate (gold median gap $0.99, largest $10.97); the Excel is compared when it comes (Saad, 17 Dec 2026) |
+   | Ethylene | Polymerupdate weekly "Asian ethylene" report, high end of the CFR Southeast Asia range, held until the next weekly report: 9 of 9 weeks equal (Saad, 17 Dec 2026) |
+   | Urea | CommodityScope Granular Urea Middle East Non-US weekly, read in the browser (the site refuses scripts). Approximate; the Excel is compared when it comes (Saad, 17 Dec 2026) |
+   | Naphtha | Saad's Bloomberg Excel (no free source equal) |
+   | Arab Light | Discontinued (Saad, 17 Dec 2026): not read, not on a slide; old values kept |
    Interest Rates: SOFR 3M = FRED SOFR90DAYAVG, SOFR 6M = FRED SOFR180DAYAVG (the NY Fed SOFR
    averages; equal to the CSV on all 1,731 shared days). SAIBOR 3M/6M: Saad's Bloomberg Excel.
    Format as history: Last Close 2 decimals; DoD, MTD, YTD in whole bps, negatives in brackets,
@@ -708,10 +716,12 @@ Order inside each section is set in D, not here.
   4. Banking and money.
   5. Sector statistics.
 1. IF unsure whether a national-level statement is Economic: treat it as Economic. It competes
-   for the 2 slots by the topic order; IF it loses: it runs in Corporate.
+   for the 2 slots by the topic order; IF it loses: it stays in Economic in the drafts only (rule 3).
 2. Economic holds exactly 2 items. IF there are fewer than 2 candidates: run only what exists;
    the news Doc notes it.
-3. Once Economic has 2: any further sector statistic or regulator statement runs in Corporate.
+3. Every Economic item goes in the Economic section of the drafts (ANB Rough Draft tab, DMW Write
+   Up), in D1 order. The final (the deck) runs only the top two; the rest are left out of the final.
+   An Economic item never runs in Corporate (Saad, 17 Dec 2026).
 4. Which 2 win: the topic order above. Same topic: the newer release wins.
    Example: GDP and a housing index beat a banking statistic; the banking statistic runs in
    Corporate.
@@ -736,6 +746,43 @@ Order inside each section is set in D, not here.
 
 ---
 
+### C9. Writing gate: every drafted item, mandatory (Saad, 17 Dec 2026)
+
+"this need to be done for any item drafted; mandatory rule; if this rule fails, stop the entire dmw run and keeping
+trying it until fixed".
+1. Every item marked "in" in items.csv is checked by dmw/news/writing_gate.py against the published finals (history DB,
+   example=1) and Saad's own edits to past drafts. Rules and their measured rates are in the script's header; run
+   `python3 dmw/news/writing_gate.py backtest` for the numbers.
+2. One failing item stops the run. dmw_run.py writing_gate(): rank.py is not run (and refuses to run, exit 3), the
+   rewrite stage (dmw/ops/prompts/rewrite.md) fixes the items in writing-gate.txt, the gate runs again; no limit on
+   attempts, an alert on each one. No item passes by going to final-check.txt.
+3. Why (backtest, 17 Dec 2026): the 15 Dec drafts kept a median of about 55% of their words after Saad's edit; 9 of 18
+   ran. His edits: date of the act cut (4 of 5), Argaam replaced by the company's Tadawul filing (4 of 9; no Tadawul
+   announcement had been read that day), figures to one decimal, background cut. The gate fails 18 of the 24 items
+   drafted that day and 4 of 20 on 17 Dec (two twins on the Arana signing, two act dates).
+4. Measured cost: 10.5% of the finals published since 15 Nov 2026 would fail it (length 4.0%, house form 3.2%,
+   opening 2.8%, date 1.2%); those finals broke the house form or the type's range. A rule whose rate on recent
+   finals rises above 5% is reviewed with Saad, not loosened by the run.
+5. Every draft/final pair Saad sends adds to the rules: a new edit he makes twice is proposed as a rule.
+6. Percentages: no rule against N.0%. Saad asked for "35%" (17 Dec 2026), then withdrew it because the finals write N.0%
+   (56 of 81 whole percentages in November, 30 of 31 in December); WRITERS.md step 5 "one decimal" applies to percentages.
+7. Learned from the filings (dmw/news/learn_pairs.py, 17 Dec 2026): 476 Tadawul filings read for the 344 Tadawul-sourced
+   finals since 15 Jul 2026; 340 paired (checked by hand), 4 unpaired (3 without a company code). Rules learned on the
+   pairs to 21 Oct and held out on the 171 from 22 Oct; a rule stays only if it fails at most 5% of the held-out finals.
+   - cut (filing had it, finals cut it): Hijri dates (339 filings, kept 2), "no related parties" (179, kept 0), a
+     related party (88, kept 4), the date of the act (339, kept 14). Held out: 2 of 171 fail (1.2%).
+   - keep (when the source has it): bank_facility value (31 of 31), contract_award impact timing (16 of 16). Held out: 0.
+   - Not rules (failed the hold-out): contract_signed counterparty (93% kept, 8% held-out fails), duration (17%),
+     impact timing (21%); contract_award value (29%).
+   - What a final keeps of its filing: a median 12% of its words and 9% of its figures; 90 of 340 finals carry a figure
+     not in the filing (sums, conversions, rounding).
+8. Drafting backtest (17 Dec 2026): 30 held-out filings across 9 Corporate types redrafted blind (filing, WRITERS.md and 4
+   pre-22 Oct finals of the type only), scored against the published finals: gate 30 of 30 pass; facts agreement median
+   1.00 (21 of 30 identical fact sets); the final's figures kept median 100% (22 of 28 all); the final's content words
+   in the draft median 81% (15 Dec run drafts: about 55%); drafts 17% longer. Gaps: finals keep the company's stated
+   reason or strategy line (MoU, tariff/tax items: 54-64% word overlap), tag a listed counterparty's ticker, and write
+   tariff/tax items as "X announced the expected impact ..."; drafts add duration or VAT the final cut.
+
 ## D. Ranking
 
 ### D1. Economic: which two run and in what order
@@ -747,7 +794,8 @@ Order inside each section is set in D, not here.
    money; 5 sector statistics.
 3. Same topic: the newer release goes first. IF the source shows no publish time (date only), the
    one higher on the source page goes first (Saad, 11 Dec 2026 12:04 AM PKT). Same in D2.
-4. Extra macro items run in Corporate (C5, D2 group 5).
+4. Economic items after the top two stay in Economic in the drafts and are left out of the final
+   deck; they never move to Corporate (C5.3; Saad, 17 Dec 2026).
 - Example: a construction PMI and GASTAT crude output are both topic 1 (crude output is
   energy), so the newer release goes first.
 
@@ -765,8 +813,7 @@ Groups, top to bottom:
 4. Capital events: own capital changes, rating upgrades, downgrades and new ratings, sukuk, IPO
    plans, Nomu moves.
 5. Slow news: projects, JVs and partnerships, MoUs, strategy plans, business expansion and
-   openings, licenses and approvals, ratings affirmed, sector stats that did not fit in
-   Economic.
+   openings, licenses and approvals, ratings affirmed.
 6. Routine: updates on earlier news, name changes, other events, then financing last.
 
 Within a group:
@@ -1241,14 +1288,25 @@ Cut: the run does not do this.
 3. Out: conferences, board meetings and other non-actions.
 4. IF Argaam and Tadawul disagree on an event: Tadawul wins (B2), and the news Doc notes it. No
    question.
+5. Cash dividends on Argaam only (Saad, 17 Dec 2026): Tadawul's dividends calendar can miss a dividend that
+   Tadawul's own announcements carry (17 Dec 2026: MESC, SAR 0.60/sh, distributed 17 Dec, announcement 98958, not on
+   the dividends calendar). The calendar read saves Tadawul's dividend announcements of the last 3 months in one call
+   into the register dmw/data/dividends.csv (dmw/readers/tadawul_js/dividends.js, tadawul_dividends_save.py). The build
+   checks every cash dividend row read from Argaam only against the register by company code and date (distribution or
+   eligibility, by the row's type): found, the row is confirmed and its source names the announcement, and Tadawul's
+   dividend per share wins (rule 4); not found, the row stays with an ALERT to check it on Tadawul.
 
 ### L3. Which economic releases go in
-1. US from investing.com: the day's 3-star releases. IF none: 2-star. IF none: 1-star.
-   Each release is judged on its own against the history: it goes in only if its series appears
-   in the economic calendar history (dmw/history/dmw_history.sqlite, table calendar). Example,
-   9 Dec 2026 Fed day: Existing Home Sales, EIA Crude Oil Inventories and Fed Interest Rate
-   Decision go in; FOMC Statement (once, 29 Jul, an error), Economic Projections and Press
-   Conference stay out.
+1. US from investing.com: every US release of the day goes in if its series appears in the economic
+   calendar history (dmw/history/dmw_history.sqlite, table calendar); stars are not used (Saad, 17 Dec
+   2026: "this is a bad rule, leading to failure"; the 3-star filter left out Export and Import Price,
+   Pending Home Sales and GDPNow on 17 Dec although the history has them, 1 to 5 editions each).
+   The reader saves every US release of the day; the build keeps those whose series ran before
+   (dmw/lib/calendars.py series_key: wording variants count as one series, MoM and YoY stay apart)
+   and lists the rest as left out, "not in the calendar history". Each kept row's spec names its
+   history count. FOMC Statement ran once (29 Jul, an error) and does not count as a series.
+   Example, 9 Dec 2026 Fed day: Existing Home Sales, EIA Crude Oil Inventories and Fed Interest Rate
+   Decision go in; FOMC Statement, Economic Projections and Press Conference stay out.
 2. Saudi from GASTAT's statistical release calendar (stats.gov.sa/en/statistical-calendar-releases),
    Saudi Arabia's IMF advance release calendar
    (dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base), the Argaam calendar, and the

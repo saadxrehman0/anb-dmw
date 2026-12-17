@@ -18,7 +18,7 @@ against the history, and a backtest.
 5. Write EN, then AR as its twin:
    - EN opens with the Long Name - English from dmw/data/companies.csv and its Bloomberg ticker in brackets.
    - Every figure exactly as the source prints it, house format only (SAR first, mn or bn, one decimal; B4).
-   - Length: as the finals of that type (Corporate 5th-95th percentile 36-93 words, median 59). No padding:
+      - Length: as the finals of that type (Corporate 5th-95th percentile 36-93 words, median 59). No padding:
      use the source's own facts (counterparty, scope, duration, financial impact, timing).
    - Ends with the source tag: EN "(Tadawul)", AR "(تداول)"; Argaam "(أرقام)"; Zawya "(زاوية)"; Arab News "(عرب نيوز)".
    - AR: company names from the Arabic source page or companies.csv Long Name - Arabic; same figures (K2).
@@ -27,6 +27,16 @@ against the history, and a backtest.
    with triage "left out" and the TREE reason; no text needed. Paid press releases (Argaam "Ads - PR") are left
    out, reason "paid press release" (C1.16). Add rows in source page order, top first: rank.py uses that order
    when no publish time is shown (D1.3).
-7. `python3 dmw/news/writers.py check <edition>`. Fix every failing row and check again. A row that still fails
-   after one rewrite keeps its text and goes on final-check.txt with the problem.
+7. Writing gate, MANDATORY (TREE C9, Saad 17 Dec 2026): `python3 dmw/news/writing_gate.py <edition>`. It checks every
+   drafted item against the published finals and Saad's own edits to past drafts (rules in the script's header). Fix
+   every failing item as its "fix:" line says, in items.csv, and run it again until it prints "all pass". There is no
+   exception and no final-check.txt way out: rank.py refuses to rank, and the run stops, while any item fails.
+   What Saad edited out of the 15 Dec drafts, so write it that way first time:
+   - no date of the act ("signed ... on Dec. 14"): cut it;
+   - a listed company's own news is written from its Tadawul filing and ends "(Tadawul)"; Argaam only when the company
+     filed nothing on Tadawul;
+   - money and bpd figures to one decimal (9.53 mn bpd -> 9.5 mn bpd);
+   - open with the act ("X signed a ...", AR "وقعت ..."), not "X said it ..." / "أعلنت ... أنها";
+   - key facts only (counterparty, value, term, impact); background the filing adds goes;
+   - one item per story: two companies on the same deal is one item, from the lead party.
 8. `python3 dmw/news/rank.py <edition> <market date>` (order and room; writes picks.csv).

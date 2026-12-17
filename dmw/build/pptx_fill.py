@@ -4,7 +4,7 @@ Template: dmw/templates/DMW Template v2 - EN.pptx (or - AR.pptx).
 Slot ids are found exactly as pptx_to_sheet.convert() makes them (table name + r/c + p + run index), so each
 value goes into the run that holds the template sample and keeps that run's font, size and weight.
   - sign slots (%, bps): up green #00B050, down red #FF0000, zero ink #241F20, as on the page;
-  - TK: text TK with a yellow highlight, as on the page;
+  - TK: printed as "?" with a yellow highlight (Saad, 17 Dec 2026; the page itself still says TK);
   - rows: the page decides which calendar rows exist (B4.7). A template row the page dropped is deleted;
     a row the page added (r8b, r15b, ...) is cloned from the row it follows;
   - charts: the page's SVG charts, rasterised with the preinstalled Chromium at 3x, replace the template pictures."""
@@ -34,7 +34,8 @@ def sign_color(v):
     return '241F20' if not n or float(n) == 0 else '00B050'
 
 def set_run(r, v, sign):
-    r.find('a:t', NS).text = '' if v is None else str(v)
+    # Saad, 17 Dec 2026: a missing value prints "?" on the slide, not "TK" (still highlighted yellow); the page keeps TK
+    r.find('a:t', NS).text = '' if v is None else re.sub(r'\bTK\b', '?', str(v))
     rp = r.find('a:rPr', NS)
     if rp is None: rp = etree.SubElement(r, A + 'rPr'); r.insert(0, rp)
     for old in rp.findall('a:highlight', NS): rp.remove(old)
@@ -42,7 +43,7 @@ def set_run(r, v, sign):
         for old in rp.findall('a:solidFill', NS): rp.remove(old)
         sf = etree.Element(A + 'solidFill'); etree.SubElement(sf, A + 'srgbClr', val=sign_color(v))
         rp.insert(0, sf)
-    if str(v) == 'TK':
+    if re.search(r'\bTK\b', str(v)):
         hl = etree.Element(A + 'highlight'); etree.SubElement(hl, A + 'srgbClr', val='FFFF00')
         ln = rp.find('a:ln', NS); pos = 0
         for k, ch in enumerate(rp):     # schema order: ln, fill, effect, highlight, ...

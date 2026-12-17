@@ -245,10 +245,33 @@ def decks(tag):
     return 0
 
 
+def writing_gate(why):
+    """TREE C9 (Saad, 17 Dec 2026: "mandatory rule; if this rule fails, stop the entire dmw run and keep trying it until
+    fixed"). Every drafted item must pass dmw/news/writing_gate.py before anything is ranked. On a failure the run goes
+    no further: the rewrite stage fixes the items named in writing-gate.txt and the gate runs again, with no limit on
+    attempts; each failed attempt is an alert. Returns only when every item passes."""
+    n = 0
+    while True:
+        STEP['now'] = f'writing gate ({why})'
+        if sh(PY, 'dmw/news/writing_gate.py', ED, ok=(0, 1)) == 0:
+            if n: log(f'writing gate passed after {n} rewrite(s)')
+            return
+        n += 1
+        alert(f'writing gate failed ({why}), attempt {n}: run stopped until every drafted item passes; rewriting '
+              f'(dmw/news/{ED}/writing-gate.txt)')
+        if claude('rewrite', attempt=str(n)) != 0:
+            time.sleep(120)                                                # the stage itself failed: wait, then try again
+
+
+def rank():
+    writing_gate('before ranking')
+    sh(PY, 'dmw/news/rank.py', ED, M)
+
+
 def news(last=False):
     sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                       # again before each news check: a final saved late still counts
     rc = claude('news', last='yes' if last else 'no')
-    sh(PY, 'dmw/news/rank.py', ED, M)
+    rank()
     return rc
 
 
@@ -281,7 +304,7 @@ def results_day():
 def finals(results):
     sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))
     claude('late', results='yes' if results else 'no')                   # last headline check + late items (J)
-    sh(PY, 'dmw/news/rank.py', ED, M)
+    rank()
     if results:
         last = [e for _, e, n in timeline.steps(True) if n == 'news_live'][0]          # I1.3: cut-off = the last sweep
         sh(PY, 'dmw/news/results.py', ED, M, f'{ED} {last}')
@@ -494,13 +517,13 @@ def main():
             decks('with Saad files')
         elif step == 'news_live':
             claude('news_live', until=deadline(start, end), results='yes' if results else 'no')
-            sh(PY, 'dmw/news/rank.py', ED, M)
+            rank()
             if not results and results_day():                              # a result came in by 10:15
                 results = True; plan = timeline.steps(True)
                 i = [n for _, _, n in plan].index('news_live') + 1
                 log('result found by 10:15: results day, news checks to 10:30, finish 10:45')
                 claude('news_live', until=deadline(end, '10:30'), results='yes')
-                sh(PY, 'dmw/news/rank.py', ED, M)
+                rank()
         elif step == 'finals':
             if finals(results):
                 alert('finals step had errors: check the log')

@@ -1,0 +1,4228 @@
+{
+ "Corporate/contract_signed": {
+  "section": "Corporate",
+  "type": "contract_signed",
+  "finals": 165,
+  "share": {
+   "value": 0.782,
+   "pct_revenue": 0.097,
+   "duration": 0.758,
+   "counterparty": 0.903,
+   "impact": 0.703,
+   "impact_when": 0.533,
+   "vat": 0.442,
+   "related_party": 0.024,
+   "date_of_act": 0.012,
+   "self_report": 0.0,
+   "subsidiary": 0.109,
+   "hijri": 0.012,
+   "board_approval": 0.0,
+   "no_related_parties": 0.006
+  },
+  "barred": [
+   "date_of_act",
+   "hijri",
+   "no_related_parties",
+   "related_party"
+  ],
+  "words": {
+   "p2": 39,
+   "median": 61,
+   "p98": 101
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 4
+  },
+  "ends_on_impact": 0.685,
+  "openings": [
+   [
+    "signed a",
+    85
+   ],
+   [
+    "announced the",
+    18
+   ],
+   [
+    "signed",
+    9
+   ],
+   [
+    "announced",
+    6
+   ],
+   [
+    "announced that",
+    6
+   ],
+   [
+    "signed an",
+    5
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    84,
+    90
+   ],
+   "date_of_act": [
+    1,
+    90
+   ],
+   "duration": [
+    65,
+    74
+   ],
+   "hijri": [
+    2,
+    90
+   ],
+   "impact": [
+    68,
+    88
+   ],
+   "no_related_parties": [
+    0,
+    64
+   ],
+   "value": [
+    68,
+    79
+   ],
+   "vat": [
+    39,
+    43
+   ],
+   "board_approval": [
+    0,
+    6
+   ],
+   "impact_when": [
+    46,
+    53
+   ],
+   "pct_revenue": [
+    6,
+    7
+   ],
+   "related_party": [
+    3,
+    41
+   ],
+   "subsidiary": [
+    8,
+    10
+   ]
+  },
+  "required": [
+   "counterparty",
+   "vat"
+  ]
+ },
+ "Corporate/contract_award": {
+  "section": "Corporate",
+  "type": "contract_award",
+  "finals": 82,
+  "share": {
+   "value": 0.805,
+   "pct_revenue": 0.195,
+   "duration": 0.451,
+   "counterparty": 0.098,
+   "impact": 0.366,
+   "impact_when": 0.293,
+   "vat": 0.585,
+   "related_party": 0.0,
+   "date_of_act": 0.183,
+   "self_report": 0.0,
+   "subsidiary": 0.11,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "hijri",
+   "no_related_parties",
+   "related_party"
+  ],
+  "words": {
+   "p2": 35,
+   "median": 53.5,
+   "p98": 88
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 4
+  },
+  "ends_on_impact": 0.341,
+  "openings": [
+   [
+    "was",
+    15
+   ],
+   [
+    "announced the",
+    9
+   ],
+   [
+    "won a",
+    9
+   ],
+   [
+    "received a",
+    8
+   ],
+   [
+    "received an",
+    7
+   ],
+   [
+    "announced",
+    5
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    5,
+    37
+   ],
+   "date_of_act": [
+    8,
+    42
+   ],
+   "hijri": [
+    0,
+    42
+   ],
+   "no_related_parties": [
+    0,
+    35
+   ],
+   "value": [
+    30,
+    37
+   ],
+   "vat": [
+    24,
+    29
+   ],
+   "impact": [
+    17,
+    18
+   ],
+   "impact_when": [
+    16,
+    16
+   ],
+   "related_party": [
+    0,
+    12
+   ],
+   "duration": [
+    11,
+    13
+   ],
+   "board_approval": [
+    0,
+    3
+   ],
+   "pct_revenue": [
+    6,
+    6
+   ],
+   "subsidiary": [
+    4,
+    4
+   ]
+  },
+  "required": [
+   "impact",
+   "impact_when"
+  ]
+ },
+ "Corporate/bank_facility": {
+  "section": "Corporate",
+  "type": "bank_facility",
+  "finals": 77,
+  "share": {
+   "value": 0.987,
+   "pct_revenue": 0.0,
+   "duration": 0.558,
+   "counterparty": 0.701,
+   "impact": 0.026,
+   "impact_when": 0.013,
+   "vat": 0.0,
+   "related_party": 0.039,
+   "date_of_act": 0.039,
+   "self_report": 0.0,
+   "subsidiary": 0.104,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "hijri",
+   "no_related_parties",
+   "related_party"
+  ],
+  "words": {
+   "p2": 27,
+   "median": 51,
+   "p98": 84
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.026,
+  "openings": [
+   [
+    "signed a",
+    21
+   ],
+   [
+    "renewed a",
+    9
+   ],
+   [
+    "obtained",
+    6
+   ],
+   [
+    "renewed",
+    5
+   ],
+   [
+    "renewed its",
+    4
+   ],
+   [
+    "subsidiary",
+    3
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    17,
+    27
+   ],
+   "date_of_act": [
+    0,
+    32
+   ],
+   "duration": [
+    20,
+    28
+   ],
+   "hijri": [
+    0,
+    32
+   ],
+   "no_related_parties": [
+    0,
+    25
+   ],
+   "value": [
+    31,
+    31
+   ],
+   "vat": [
+    0,
+    2
+   ],
+   "related_party": [
+    1,
+    11
+   ],
+   "subsidiary": [
+    3,
+    3
+   ],
+   "impact": [
+    2,
+    3
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "board_approval": [
+    0,
+    1
+   ]
+  },
+  "required": [
+   "value"
+  ]
+ },
+ "Corporate/expansion": {
+  "section": "Corporate",
+  "type": "expansion",
+  "finals": 51,
+  "share": {
+   "value": 0.294,
+   "pct_revenue": 0.0,
+   "duration": 0.098,
+   "counterparty": 0.098,
+   "impact": 0.333,
+   "impact_when": 0.196,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.039,
+   "self_report": 0.0,
+   "subsidiary": 0.118,
+   "hijri": 0.0,
+   "board_approval": 0.059,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "hijri"
+  ],
+  "words": {
+   "p2": 32,
+   "median": 58,
+   "p98": 108
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 4
+  },
+  "ends_on_impact": 0.314,
+  "openings": [
+   [
+    "announced the",
+    11
+   ],
+   [
+    "opened a",
+    6
+   ],
+   [
+    "opened",
+    4
+   ],
+   [
+    "board",
+    2
+   ],
+   [
+    "Sea",
+    2
+   ],
+   [
+    "launched",
+    2
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    2,
+    9
+   ],
+   "date_of_act": [
+    0,
+    13
+   ],
+   "duration": [
+    0,
+    6
+   ],
+   "hijri": [
+    0,
+    13
+   ],
+   "impact": [
+    10,
+    11
+   ],
+   "no_related_parties": [
+    0,
+    2
+   ],
+   "related_party": [
+    0,
+    3
+   ],
+   "subsidiary": [
+    1,
+    1
+   ],
+   "impact_when": [
+    6,
+    7
+   ],
+   "board_approval": [
+    0,
+    2
+   ],
+   "value": [
+    1,
+    1
+   ]
+  },
+  "required": [
+   "impact"
+  ]
+ },
+ "Corporate/acquisition": {
+  "section": "Corporate",
+  "type": "acquisition",
+  "finals": 47,
+  "share": {
+   "value": 0.617,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.064,
+   "impact": 0.17,
+   "impact_when": 0.106,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.064,
+   "self_report": 0.0,
+   "subsidiary": 0.255,
+   "hijri": 0.0,
+   "board_approval": 0.043,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "counterparty",
+   "date_of_act",
+   "duration",
+   "hijri"
+  ],
+  "words": {
+   "p2": 36,
+   "median": 57,
+   "p98": 93
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.17,
+  "openings": [
+   [
+    "announced the",
+    5
+   ],
+   [
+    "completed the",
+    5
+   ],
+   [
+    "signed a",
+    3
+   ],
+   [
+    "received the",
+    2
+   ],
+   [
+    "subsidiary",
+    2
+   ],
+   [
+    "said its",
+    2
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    1,
+    14
+   ],
+   "date_of_act": [
+    1,
+    20
+   ],
+   "duration": [
+    0,
+    14
+   ],
+   "hijri": [
+    0,
+    20
+   ],
+   "subsidiary": [
+    5,
+    9
+   ],
+   "value": [
+    10,
+    10
+   ],
+   "related_party": [
+    0,
+    3
+   ],
+   "impact": [
+    6,
+    10
+   ],
+   "no_related_parties": [
+    0,
+    6
+   ],
+   "board_approval": [
+    0,
+    5
+   ],
+   "impact_when": [
+    1,
+    3
+   ]
+  },
+  "required": [
+   "value"
+  ]
+ },
+ "Corporate/project_operations": {
+  "section": "Corporate",
+  "type": "project_operations",
+  "finals": 43,
+  "share": {
+   "value": 0.465,
+   "pct_revenue": 0.0,
+   "duration": 0.14,
+   "counterparty": 0.07,
+   "impact": 0.326,
+   "impact_when": 0.233,
+   "vat": 0.07,
+   "related_party": 0.0,
+   "date_of_act": 0.07,
+   "self_report": 0.0,
+   "subsidiary": 0.116,
+   "hijri": 0.0,
+   "board_approval": 0.093,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "hijri"
+  ],
+  "words": {
+   "p2": 32,
+   "median": 61,
+   "p98": 97
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 4
+  },
+  "ends_on_impact": 0.279,
+  "openings": [
+   [
+    "announced the",
+    2
+   ],
+   [
+    "is",
+    2
+   ],
+   [
+    "announced that",
+    2
+   ],
+   [
+    "said its",
+    2
+   ],
+   [
+    "approved",
+    2
+   ],
+   [
+    "completed the",
+    2
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    1,
+    6
+   ],
+   "date_of_act": [
+    2,
+    12
+   ],
+   "hijri": [
+    0,
+    12
+   ],
+   "impact": [
+    9,
+    11
+   ],
+   "impact_when": [
+    6,
+    7
+   ],
+   "subsidiary": [
+    2,
+    2
+   ],
+   "duration": [
+    1,
+    5
+   ],
+   "no_related_parties": [
+    0,
+    4
+   ],
+   "related_party": [
+    0,
+    4
+   ],
+   "value": [
+    3,
+    4
+   ],
+   "counterparty": [
+    0,
+    6
+   ],
+   "vat": [
+    2,
+    2
+   ]
+  },
+  "required": []
+ },
+ "Corporate/real_estate_deal": {
+  "section": "Corporate",
+  "type": "real_estate_deal",
+  "finals": 43,
+  "share": {
+   "value": 0.884,
+   "pct_revenue": 0.023,
+   "duration": 0.302,
+   "counterparty": 0.395,
+   "impact": 0.628,
+   "impact_when": 0.279,
+   "vat": 0.326,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.209,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "hijri",
+   "no_related_parties"
+  ],
+  "words": {
+   "p2": 46,
+   "median": 72,
+   "p98": 113
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 4
+  },
+  "ends_on_impact": 0.581,
+  "openings": [
+   [
+    "signed a",
+    10
+   ],
+   [
+    "signed an",
+    5
+   ],
+   [
+    "completed the",
+    5
+   ],
+   [
+    "announced the",
+    4
+   ],
+   [
+    "signed",
+    3
+   ],
+   [
+    "and",
+    3
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    12,
+    26
+   ],
+   "date_of_act": [
+    0,
+    31
+   ],
+   "hijri": [
+    0,
+    31
+   ],
+   "impact": [
+    21,
+    29
+   ],
+   "no_related_parties": [
+    0,
+    24
+   ],
+   "value": [
+    24,
+    28
+   ],
+   "vat": [
+    8,
+    11
+   ],
+   "duration": [
+    8,
+    24
+   ],
+   "impact_when": [
+    7,
+    10
+   ],
+   "related_party": [
+    0,
+    2
+   ],
+   "subsidiary": [
+    7,
+    9
+   ],
+   "board_approval": [
+    0,
+    2
+   ]
+  },
+  "required": []
+ },
+ "Corporate/tax_tariff_impact": {
+  "section": "Corporate",
+  "type": "tax_tariff_impact",
+  "finals": 43,
+  "share": {
+   "value": 0.14,
+   "pct_revenue": 0.07,
+   "duration": 0.023,
+   "counterparty": 0.093,
+   "impact": 0.884,
+   "impact_when": 0.372,
+   "vat": 0.023,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.023,
+   "subsidiary": 0.116,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "duration",
+   "hijri"
+  ],
+  "words": {
+   "p2": 35,
+   "median": 48,
+   "p98": 87
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.698,
+  "openings": [
+   [
+    "meets the",
+    7
+   ],
+   [
+    "expects the",
+    6
+   ],
+   [
+    "does",
+    5
+   ],
+   [
+    "announced that",
+    4
+   ],
+   [
+    "said the",
+    4
+   ],
+   [
+    "announced the",
+    4
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    4,
+    10
+   ],
+   "date_of_act": [
+    0,
+    27
+   ],
+   "duration": [
+    0,
+    19
+   ],
+   "hijri": [
+    0,
+    27
+   ],
+   "impact": [
+    25,
+    27
+   ],
+   "impact_when": [
+    11,
+    14
+   ],
+   "value": [
+    0,
+    5
+   ],
+   "pct_revenue": [
+    1,
+    1
+   ],
+   "subsidiary": [
+    3,
+    4
+   ],
+   "board_approval": [
+    0,
+    2
+   ],
+   "vat": [
+    1,
+    1
+   ]
+  },
+  "required": [
+   "impact"
+  ]
+ },
+ "Corporate/market_flows": {
+  "section": "Corporate",
+  "type": "market_flows",
+  "finals": 40,
+  "share": {
+   "value": 1.0,
+   "pct_revenue": 0.025,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "board_approval",
+   "counterparty",
+   "date_of_act",
+   "duration",
+   "hijri",
+   "impact",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "self_report",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 29,
+   "median": 47.0,
+   "p98": 67
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "institutions",
+    14
+   ],
+   [
+    "or",
+    12
+   ],
+   [
+    "were",
+    5
+   ],
+   [
+    "from",
+    3
+   ],
+   [
+    "retail",
+    2
+   ],
+   [
+    "weekly",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/mou": {
+  "section": "Corporate",
+  "type": "mou",
+  "finals": 38,
+  "share": {
+   "value": 0.237,
+   "pct_revenue": 0.0,
+   "duration": 0.368,
+   "counterparty": 0.842,
+   "impact": 0.263,
+   "impact_when": 0.026,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.132,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "hijri",
+   "no_related_parties"
+  ],
+  "words": {
+   "p2": 44,
+   "median": 63.0,
+   "p98": 91
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.263,
+  "openings": [
+   [
+    "signed a",
+    14
+   ],
+   [
+    "signed an",
+    9
+   ],
+   [
+    "announced the",
+    5
+   ],
+   [
+    "and the",
+    2
+   ],
+   [
+    "signed",
+    2
+   ],
+   [
+    "have",
+    1
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    13,
+    14
+   ],
+   "date_of_act": [
+    0,
+    16
+   ],
+   "hijri": [
+    0,
+    16
+   ],
+   "impact": [
+    6,
+    14
+   ],
+   "no_related_parties": [
+    0,
+    12
+   ],
+   "vat": [
+    0,
+    1
+   ],
+   "duration": [
+    6,
+    10
+   ],
+   "subsidiary": [
+    4,
+    6
+   ],
+   "related_party": [
+    0,
+    6
+   ],
+   "value": [
+    2,
+    2
+   ],
+   "board_approval": [
+    0,
+    2
+   ],
+   "pct_revenue": [
+    0,
+    1
+   ]
+  },
+  "required": [
+   "counterparty"
+  ]
+ },
+ "Corporate/results": {
+  "section": "Corporate",
+  "type": "results",
+  "finals": 28,
+  "share": {
+   "value": 0.607,
+   "pct_revenue": 0.0,
+   "duration": 0.214,
+   "counterparty": 0.107,
+   "impact": 0.071,
+   "impact_when": 0.071,
+   "vat": 0.036,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 45,
+   "median": 64.5,
+   "p98": 88
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 4
+  },
+  "ends_on_impact": 0.036,
+  "openings": [
+   [
+    "expects the",
+    2
+   ],
+   [
+    "expects",
+    2
+   ],
+   [
+    "expects to",
+    2
+   ],
+   [
+    "expects its",
+    2
+   ],
+   [
+    "has",
+    1
+   ],
+   [
+    "Ababtain,",
+    1
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    0,
+    1
+   ],
+   "date_of_act": [
+    0,
+    1
+   ],
+   "hijri": [
+    0,
+    1
+   ],
+   "impact": [
+    1,
+    1
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "related_party": [
+    0,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/jv_partnership": {
+  "section": "Corporate",
+  "type": "jv_partnership",
+  "finals": 27,
+  "share": {
+   "value": 0.333,
+   "pct_revenue": 0.0,
+   "duration": 0.222,
+   "counterparty": 0.815,
+   "impact": 0.148,
+   "impact_when": 0.148,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.037,
+   "self_report": 0.0,
+   "subsidiary": 0.111,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 43,
+   "median": 69,
+   "p98": 96
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 4
+  },
+  "ends_on_impact": 0.148,
+  "openings": [
+   [
+    "signed a",
+    9
+   ],
+   [
+    "announced a",
+    3
+   ],
+   [
+    "a",
+    2
+   ],
+   [
+    "Investment",
+    2
+   ],
+   [
+    "entered",
+    1
+   ],
+   [
+    "said",
+    1
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    2,
+    2
+   ],
+   "date_of_act": [
+    0,
+    2
+   ],
+   "duration": [
+    1,
+    2
+   ],
+   "hijri": [
+    0,
+    2
+   ],
+   "impact": [
+    1,
+    2
+   ],
+   "no_related_parties": [
+    0,
+    2
+   ],
+   "related_party": [
+    0,
+    1
+   ],
+   "value": [
+    0,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/company_notice": {
+  "section": "Corporate",
+  "type": "company_notice",
+  "finals": 27,
+  "share": {
+   "value": 0.37,
+   "pct_revenue": 0.0,
+   "duration": 0.111,
+   "counterparty": 0.148,
+   "impact": 0.074,
+   "impact_when": 0.037,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.037,
+   "self_report": 0.037,
+   "subsidiary": 0.148,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 33,
+   "median": 57,
+   "p98": 86
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.074,
+  "openings": [
+   [
+    "announced the",
+    3
+   ],
+   [
+    "is",
+    2
+   ],
+   [
+    "has",
+    2
+   ],
+   [
+    "said",
+    2
+   ],
+   [
+    "received a",
+    1
+   ],
+   [
+    "received an",
+    1
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    1,
+    1
+   ],
+   "impact": [
+    1,
+    2
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "value": [
+    1,
+    2
+   ],
+   "date_of_act": [
+    0,
+    3
+   ],
+   "duration": [
+    0,
+    3
+   ],
+   "hijri": [
+    0,
+    3
+   ],
+   "subsidiary": [
+    1,
+    1
+   ],
+   "no_related_parties": [
+    0,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Economic/EA": {
+  "section": "Economic",
+  "type": "EA",
+  "finals": 26,
+  "share": {
+   "value": 0.346,
+   "pct_revenue": 0.0,
+   "duration": 0.077,
+   "counterparty": 0.038,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "board_approval",
+   "counterparty",
+   "date_of_act",
+   "hijri",
+   "impact",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "self_report",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 48,
+   "median": 62.0,
+   "p98": 102
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia's",
+    3
+   ],
+   [
+    "fell",
+    3
+   ],
+   [
+    "Arabia\u2019s",
+    3
+   ],
+   [
+    "Saudi",
+    2
+   ],
+   [
+    "Arabia",
+    2
+   ],
+   [
+    "operating",
+    2
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/financial_impact": {
+  "section": "Corporate",
+  "type": "financial_impact",
+  "finals": 23,
+  "share": {
+   "value": 0.565,
+   "pct_revenue": 0.087,
+   "duration": 0.304,
+   "counterparty": 0.565,
+   "impact": 0.348,
+   "impact_when": 0.174,
+   "vat": 0.174,
+   "related_party": 0.0,
+   "date_of_act": 0.043,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "date_of_act",
+   "hijri"
+  ],
+  "words": {
+   "p2": 39,
+   "median": 69,
+   "p98": 96
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 4
+  },
+  "ends_on_impact": 0.261,
+  "openings": [
+   [
+    "announced the",
+    2
+   ],
+   [
+    "extended the",
+    2
+   ],
+   [
+    "received an",
+    2
+   ],
+   [
+    "updated",
+    2
+   ],
+   [
+    "announced that",
+    2
+   ],
+   [
+    "signed a",
+    1
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    0,
+    1
+   ],
+   "counterparty": [
+    4,
+    9
+   ],
+   "date_of_act": [
+    0,
+    11
+   ],
+   "duration": [
+    2,
+    8
+   ],
+   "hijri": [
+    0,
+    11
+   ],
+   "impact": [
+    4,
+    8
+   ],
+   "related_party": [
+    0,
+    2
+   ],
+   "subsidiary": [
+    0,
+    1
+   ],
+   "pct_revenue": [
+    1,
+    1
+   ],
+   "vat": [
+    0,
+    1
+   ],
+   "no_related_parties": [
+    0,
+    2
+   ],
+   "value": [
+    2,
+    2
+   ],
+   "impact_when": [
+    2,
+    2
+   ]
+  },
+  "required": []
+ },
+ "Corporate/divestment": {
+  "section": "Corporate",
+  "type": "divestment",
+  "finals": 21,
+  "share": {
+   "value": 0.714,
+   "pct_revenue": 0.0,
+   "duration": 0.048,
+   "counterparty": 0.286,
+   "impact": 0.333,
+   "impact_when": 0.143,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.19,
+   "hijri": 0.0,
+   "board_approval": 0.048,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 39,
+   "median": 71,
+   "p98": 107
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.333,
+  "openings": [
+   [
+    "completed the",
+    4
+   ],
+   [
+    "is",
+    2
+   ],
+   [
+    "announced",
+    1
+   ],
+   [
+    "completely",
+    1
+   ],
+   [
+    "sold",
+    1
+   ],
+   [
+    "has",
+    1
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    0,
+    1
+   ],
+   "date_of_act": [
+    0,
+    6
+   ],
+   "duration": [
+    0,
+    4
+   ],
+   "hijri": [
+    0,
+    6
+   ],
+   "impact": [
+    3,
+    4
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "counterparty": [
+    0,
+    3
+   ],
+   "subsidiary": [
+    3,
+    3
+   ],
+   "value": [
+    5,
+    5
+   ],
+   "no_related_parties": [
+    0,
+    2
+   ],
+   "related_party": [
+    0,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/license_approval": {
+  "section": "Corporate",
+  "type": "license_approval",
+  "finals": 19,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.158,
+   "counterparty": 0.053,
+   "impact": 0.158,
+   "impact_when": 0.158,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.053,
+   "subsidiary": 0.158,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 22,
+   "median": 42,
+   "p98": 68
+  },
+  "sentences": {
+   "median": 1,
+   "p90": 3
+  },
+  "ends_on_impact": 0.158,
+  "openings": [
+   [
+    "received the",
+    3
+   ],
+   [
+    "received a",
+    3
+   ],
+   [
+    "announced that",
+    2
+   ],
+   [
+    "received",
+    1
+   ],
+   [
+    "received an",
+    1
+   ],
+   [
+    "renewed the",
+    1
+   ]
+  ],
+  "kept": {
+   "date_of_act": [
+    0,
+    6
+   ],
+   "duration": [
+    0,
+    3
+   ],
+   "hijri": [
+    0,
+    6
+   ],
+   "counterparty": [
+    0,
+    5
+   ],
+   "impact": [
+    2,
+    3
+   ],
+   "impact_when": [
+    2,
+    2
+   ],
+   "board_approval": [
+    0,
+    1
+   ],
+   "subsidiary": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Economic/HM": {
+  "section": "Economic",
+  "type": "HM",
+  "finals": 19,
+  "share": {
+   "value": 0.053,
+   "pct_revenue": 0.0,
+   "duration": 0.105,
+   "counterparty": 0.053,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.053,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "board_approval",
+   "hijri",
+   "impact",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "self_report",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 38,
+   "median": 73,
+   "p98": 109
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia's",
+    2
+   ],
+   [
+    "of",
+    2
+   ],
+   [
+    "total",
+    2
+   ],
+   [
+    "launched the",
+    1
+   ],
+   [
+    "Arabia\u2019s",
+    1
+   ],
+   [
+    "revealed that",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/EN": {
+  "section": "Economic",
+  "type": "EN",
+  "finals": 18,
+  "share": {
+   "value": 0.056,
+   "pct_revenue": 0.0,
+   "duration": 0.111,
+   "counterparty": 0.111,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.056,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "board_approval",
+   "hijri",
+   "impact",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "self_report",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 42,
+   "median": 60.5,
+   "p98": 115
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia",
+    2
+   ],
+   [
+    "fro",
+    1
+   ],
+   [
+    "in",
+    1
+   ],
+   [
+    "countries",
+    1
+   ],
+   [
+    "Fahad",
+    1
+   ],
+   [
+    "Arabia's",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/sector_stats": {
+  "section": "Corporate",
+  "type": "sector_stats",
+  "finals": 16,
+  "share": {
+   "value": 0.688,
+   "pct_revenue": 0.0,
+   "duration": 0.062,
+   "counterparty": 0.188,
+   "impact": 0.062,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "board_approval",
+   "date_of_act",
+   "hijri",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "self_report",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 48,
+   "median": 73.0,
+   "p98": 93
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "of",
+    1
+   ],
+   [
+    "banks'",
+    1
+   ],
+   [
+    "and the",
+    1
+   ],
+   [
+    "said the",
+    1
+   ],
+   [
+    "Abdullah",
+    1
+   ],
+   [
+    "deposited",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/termination": {
+  "section": "Corporate",
+  "type": "termination",
+  "finals": 16,
+  "share": {
+   "value": 0.438,
+   "pct_revenue": 0.0,
+   "duration": 0.125,
+   "counterparty": 0.438,
+   "impact": 0.312,
+   "impact_when": 0.062,
+   "vat": 0.062,
+   "related_party": 0.0,
+   "date_of_act": 0.062,
+   "self_report": 0.0,
+   "subsidiary": 0.125,
+   "hijri": 0.0,
+   "board_approval": 0.062,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 39,
+   "median": 56.5,
+   "p98": 95
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.25,
+  "openings": [
+   [
+    "received a",
+    3
+   ],
+   [
+    "announced the",
+    2
+   ],
+   [
+    "and",
+    2
+   ],
+   [
+    "said the",
+    1
+   ],
+   [
+    "signed an",
+    1
+   ],
+   [
+    "announced that",
+    1
+   ]
+  ],
+  "kept": {
+   "counterparty": [
+    2,
+    6
+   ],
+   "date_of_act": [
+    1,
+    8
+   ],
+   "hijri": [
+    0,
+    8
+   ],
+   "board_approval": [
+    0,
+    2
+   ],
+   "duration": [
+    1,
+    4
+   ],
+   "impact": [
+    3,
+    6
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "related_party": [
+    0,
+    1
+   ],
+   "value": [
+    1,
+    1
+   ],
+   "subsidiary": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/regulator_action": {
+  "section": "Corporate",
+  "type": "regulator_action",
+  "finals": 16,
+  "share": {
+   "value": 0.125,
+   "pct_revenue": 0.0,
+   "duration": 0.062,
+   "counterparty": 0.062,
+   "impact": 0.062,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.062,
+   "self_report": 0.062,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.062,
+   "no_related_parties": 0.0
+  },
+  "barred": [
+   "hijri",
+   "impact_when",
+   "no_related_parties",
+   "pct_revenue",
+   "related_party",
+   "subsidiary",
+   "vat"
+  ],
+  "words": {
+   "p2": 23,
+   "median": 61.5,
+   "p98": 95
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 5
+  },
+  "ends_on_impact": 0.062,
+  "openings": [
+   [
+    "invited",
+    2
+   ],
+   [
+    "received a",
+    1
+   ],
+   [
+    "approved",
+    1
+   ],
+   [
+    "directed",
+    1
+   ],
+   [
+    "fined",
+    1
+   ],
+   [
+    "said",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/oil_energy_market": {
+  "section": "Corporate",
+  "type": "oil_energy_market",
+  "finals": 14,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.143,
+   "counterparty": 0.071,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 61,
+   "median": 74.5,
+   "p98": 106
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "is",
+    3
+   ],
+   [
+    "set the",
+    3
+   ],
+   [
+    "Arabia",
+    2
+   ],
+   [
+    "has",
+    1
+   ],
+   [
+    "expects",
+    1
+   ],
+   [
+    "continues to",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/BC": {
+  "section": "Economic",
+  "type": "BC",
+  "finals": 13,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.385,
+   "counterparty": 0.077,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 42,
+   "median": 60,
+   "p98": 67
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia's",
+    3
+   ],
+   [
+    "seasonally-adjusted",
+    2
+   ],
+   [
+    "seasonally",
+    1
+   ],
+   [
+    "rose to",
+    1
+   ],
+   [
+    "Rajhi",
+    1
+   ],
+   [
+    "fell",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/debt_issue": {
+  "section": "Corporate",
+  "type": "debt_issue",
+  "finals": 12,
+  "share": {
+   "value": 0.917,
+   "pct_revenue": 0.0,
+   "duration": 0.333,
+   "counterparty": 0.167,
+   "impact": 0.083,
+   "impact_when": 0.083,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.083,
+   "self_report": 0.0,
+   "subsidiary": 0.25,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 44,
+   "median": 62.0,
+   "p98": 86
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.083,
+  "openings": [
+   [
+    "plans to",
+    2
+   ],
+   [
+    "has",
+    2
+   ],
+   [
+    "approved the",
+    1
+   ],
+   [
+    "Salam",
+    1
+   ],
+   [
+    "completed a",
+    1
+   ],
+   [
+    "launched the",
+    1
+   ]
+  ],
+  "kept": {
+   "date_of_act": [
+    0,
+    3
+   ],
+   "hijri": [
+    0,
+    3
+   ],
+   "duration": [
+    2,
+    2
+   ],
+   "value": [
+    2,
+    2
+   ],
+   "counterparty": [
+    1,
+    1
+   ],
+   "impact": [
+    1,
+    1
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "subsidiary": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Economic/NA": {
+  "section": "Economic",
+  "type": "NA",
+  "finals": 11,
+  "share": {
+   "value": 0.091,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 39,
+   "median": 56,
+   "p98": 83
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia\u2019s",
+    3
+   ],
+   [
+    "IMF",
+    2
+   ],
+   [
+    "investments",
+    1
+   ],
+   [
+    "Bloomberg",
+    1
+   ],
+   [
+    "forecast",
+    1
+   ],
+   [
+    "World",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/TL": {
+  "section": "Economic",
+  "type": "TL",
+  "finals": 10,
+  "share": {
+   "value": 0.5,
+   "pct_revenue": 0.0,
+   "duration": 0.2,
+   "counterparty": 0.1,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 46,
+   "median": 62.5,
+   "p98": 95
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "signed",
+    2
+   ],
+   [
+    "Arabia",
+    1
+   ],
+   [
+    "announced the",
+    1
+   ],
+   [
+    "number",
+    1
+   ],
+   [
+    "Ports",
+    1
+   ],
+   [
+    "Arabia's",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/FI": {
+  "section": "Economic",
+  "type": "FI",
+  "finals": 10,
+  "share": {
+   "value": 0.7,
+   "pct_revenue": 0.0,
+   "duration": 0.1,
+   "counterparty": 0.1,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 31,
+   "median": 58.0,
+   "p98": 78
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia",
+    3
+   ],
+   [
+    "inflows",
+    2
+   ],
+   [
+    "in",
+    1
+   ],
+   [
+    "inflows to",
+    1
+   ],
+   [
+    "Ministry",
+    1
+   ],
+   [
+    "direct",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/credit_rating": {
+  "section": "Corporate",
+  "type": "credit_rating",
+  "finals": 10,
+  "share": {
+   "value": 0.1,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.1,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 26,
+   "median": 44.0,
+   "p98": 80
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "announced that",
+    3
+   ],
+   [
+    "said",
+    2
+   ],
+   [
+    "received a",
+    1
+   ],
+   [
+    "is",
+    1
+   ],
+   [
+    "long",
+    1
+   ],
+   [
+    "obtained an",
+    1
+   ]
+  ],
+  "kept": {
+   "date_of_act": [
+    0,
+    5
+   ],
+   "duration": [
+    0,
+    3
+   ],
+   "hijri": [
+    0,
+    5
+   ],
+   "board_approval": [
+    0,
+    1
+   ],
+   "self_report": [
+    0,
+    1
+   ],
+   "value": [
+    0,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/capital_change": {
+  "section": "Corporate",
+  "type": "capital_change",
+  "finals": 9,
+  "share": {
+   "value": 0.889,
+   "pct_revenue": 0.0,
+   "duration": 0.111,
+   "counterparty": 0.222,
+   "impact": 0.111,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.111,
+   "hijri": 0.0,
+   "board_approval": 0.111,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 37,
+   "median": 56,
+   "p98": 101
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 4
+  },
+  "ends_on_impact": 0.111,
+  "openings": [
+   [
+    "implemented the",
+    1
+   ],
+   [
+    "announced",
+    1
+   ],
+   [
+    "signed a",
+    1
+   ],
+   [
+    "received a",
+    1
+   ],
+   [
+    "announced the",
+    1
+   ],
+   [
+    "stated that",
+    1
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    1,
+    3
+   ],
+   "counterparty": [
+    0,
+    2
+   ],
+   "date_of_act": [
+    0,
+    3
+   ],
+   "duration": [
+    0,
+    1
+   ],
+   "hijri": [
+    0,
+    3
+   ],
+   "impact": [
+    0,
+    1
+   ],
+   "subsidiary": [
+    0,
+    1
+   ],
+   "value": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/pif_sovereign": {
+  "section": "Corporate",
+  "type": "pif_sovereign",
+  "finals": 9,
+  "share": {
+   "value": 0.444,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.111,
+   "impact": 0.0,
+   "impact_when": 0.111,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 53,
+   "median": 71,
+   "p98": 94
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "announced",
+    1
+   ],
+   [
+    "Public",
+    1
+   ],
+   [
+    "raised its",
+    1
+   ],
+   [
+    "company",
+    1
+   ],
+   [
+    "launched",
+    1
+   ],
+   [
+    "is",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/CM": {
+  "section": "Economic",
+  "type": "CM",
+  "finals": 9,
+  "share": {
+   "value": 0.778,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.333,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 49,
+   "median": 84,
+   "p98": 104
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "of",
+    2
+   ],
+   [
+    "Arabia",
+    1
+   ],
+   [
+    "market",
+    1
+   ],
+   [
+    "was",
+    1
+   ],
+   [
+    "stock",
+    1
+   ],
+   [
+    "in",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/GD": {
+  "section": "Economic",
+  "type": "GD",
+  "finals": 8,
+  "share": {
+   "value": 0.625,
+   "pct_revenue": 0.0,
+   "duration": 0.375,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.125,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 33,
+   "median": 52.5,
+   "p98": 79
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia",
+    2
+   ],
+   [
+    "announced the",
+    1
+   ],
+   [
+    "through a",
+    1
+   ],
+   [
+    "opened",
+    1
+   ],
+   [
+    "October",
+    1
+   ],
+   [
+    "closed",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/BK": {
+  "section": "Economic",
+  "type": "BK",
+  "finals": 8,
+  "share": {
+   "value": 0.875,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.125,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 44,
+   "median": 62.0,
+   "p98": 83
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "monthly",
+    2
+   ],
+   [
+    "mortgage",
+    1
+   ],
+   [
+    "pre-zakat",
+    1
+   ],
+   [
+    "to",
+    1
+   ],
+   [
+    "and",
+    1
+   ],
+   [
+    "finance",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/PP": {
+  "section": "Economic",
+  "type": "PP",
+  "finals": 7,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 31,
+   "median": 60,
+   "p98": 77
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "rose",
+    7
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/TR": {
+  "section": "Economic",
+  "type": "TR",
+  "finals": 7,
+  "share": {
+   "value": 0.571,
+   "pct_revenue": 0.0,
+   "duration": 0.143,
+   "counterparty": 0.143,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 48,
+   "median": 64,
+   "p98": 77
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia's",
+    4
+   ],
+   [
+    "Arabia\u2019s",
+    2
+   ],
+   [
+    "has",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/PO": {
+  "section": "Economic",
+  "type": "PO",
+  "finals": 7,
+  "share": {
+   "value": 0.143,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 53,
+   "median": 62,
+   "p98": 76
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "models",
+    1
+   ],
+   [
+    "Official",
+    1
+   ],
+   [
+    "Saudi",
+    1
+   ],
+   [
+    "financial",
+    1
+   ],
+   [
+    "Arabia",
+    1
+   ],
+   [
+    "began",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/GB": {
+  "section": "Economic",
+  "type": "GB",
+  "finals": 6,
+  "share": {
+   "value": 0.833,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 38,
+   "median": 54.5,
+   "p98": 64
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia\u2019s",
+    2
+   ],
+   [
+    "of",
+    1
+   ],
+   [
+    "2Q26",
+    1
+   ],
+   [
+    "Arabia's",
+    1
+   ],
+   [
+    "Ratings",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/CP": {
+  "section": "Economic",
+  "type": "CP",
+  "finals": 6,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.167,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 57,
+   "median": 65.0,
+   "p98": 69
+  },
+  "sentences": {
+   "median": 3.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "rose to",
+    2
+   ],
+   [
+    "compared",
+    2
+   ],
+   [
+    "in",
+    1
+   ],
+   [
+    "reached",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/RF": {
+  "section": "Economic",
+  "type": "RF",
+  "finals": 6,
+  "share": {
+   "value": 1.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.167,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 41,
+   "median": 55.0,
+   "p98": 63
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia\u2019s",
+    4
+   ],
+   [
+    "disclosed",
+    1
+   ],
+   [
+    "data",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/TO": {
+  "section": "Economic",
+  "type": "TO",
+  "finals": 6,
+  "share": {
+   "value": 0.667,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 47,
+   "median": 56.5,
+   "p98": 83
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "hotel",
+    1
+   ],
+   [
+    "Arabia's",
+    1
+   ],
+   [
+    "Arabia\u2019s",
+    1
+   ],
+   [
+    "Minister",
+    1
+   ],
+   [
+    "Ministry",
+    1
+   ],
+   [
+    "of",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/GP": {
+  "section": "Economic",
+  "type": "GP",
+  "finals": 6,
+  "share": {
+   "value": 0.667,
+   "pct_revenue": 0.0,
+   "duration": 0.167,
+   "counterparty": 0.333,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 42,
+   "median": 65.5,
+   "p98": 99
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Cultural",
+    1
+   ],
+   [
+    "said",
+    1
+   ],
+   [
+    "projects",
+    1
+   ],
+   [
+    "and",
+    1
+   ],
+   [
+    "provided",
+    1
+   ],
+   [
+    "has",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/CN": {
+  "section": "Economic",
+  "type": "CN",
+  "finals": 6,
+  "share": {
+   "value": 0.833,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.167,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 37,
+   "median": 60.5,
+   "p98": 96
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "total",
+    2
+   ],
+   [
+    "of",
+    2
+   ],
+   [
+    "said",
+    1
+   ],
+   [
+    "reported that",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/market_transfer": {
+  "section": "Corporate",
+  "type": "market_transfer",
+  "finals": 6,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.167,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.667,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 34,
+   "median": 40.5,
+   "p98": 65
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "said its",
+    2
+   ],
+   [
+    "will",
+    1
+   ],
+   [
+    "board",
+    1
+   ],
+   [
+    "submitted its",
+    1
+   ],
+   [
+    "shares",
+    1
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    2,
+    2
+   ],
+   "date_of_act": [
+    1,
+    2
+   ],
+   "duration": [
+    0,
+    2
+   ],
+   "hijri": [
+    0,
+    2
+   ]
+  },
+  "required": []
+ },
+ "Corporate/legal_dispute": {
+  "section": "Corporate",
+  "type": "legal_dispute",
+  "finals": 5,
+  "share": {
+   "value": 0.8,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.4,
+   "impact_when": 0.4,
+   "vat": 0.2,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.4,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 50,
+   "median": 55,
+   "p98": 73
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.4,
+  "openings": [
+   [
+    "announced that",
+    2
+   ],
+   [
+    "said the",
+    1
+   ],
+   [
+    "announces the",
+    1
+   ],
+   [
+    "issued",
+    1
+   ]
+  ],
+  "kept": {
+   "date_of_act": [
+    0,
+    1
+   ],
+   "hijri": [
+    0,
+    1
+   ],
+   "impact": [
+    1,
+    1
+   ],
+   "impact_when": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Economic/LM": {
+  "section": "Economic",
+  "type": "LM",
+  "finals": 5,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.4,
+   "counterparty": 0.4,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 40,
+   "median": 60,
+   "p98": 78
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 4
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Al-Suhaili,",
+    1
+   ],
+   [
+    "announced a",
+    1
+   ],
+   [
+    "unemployment",
+    1
+   ],
+   [
+    "raised the",
+    1
+   ],
+   [
+    "Arabia's",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/TE": {
+  "section": "Economic",
+  "type": "TE",
+  "finals": 5,
+  "share": {
+   "value": 0.4,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.2,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 43,
+   "median": 62,
+   "p98": 80
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Arabia\u2019s",
+    1
+   ],
+   [
+    "showed",
+    1
+   ],
+   [
+    "study",
+    1
+   ],
+   [
+    "Arabia",
+    1
+   ],
+   [
+    "technologies",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/board_mgmt": {
+  "section": "Corporate",
+  "type": "board_mgmt",
+  "finals": 5,
+  "share": {
+   "value": 0.4,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.4,
+   "impact_when": 0.4,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.4,
+   "hijri": 0.0,
+   "board_approval": 0.4,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 39,
+   "median": 65,
+   "p98": 88
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.4,
+  "openings": [
+   [
+    "announced that",
+    1
+   ],
+   [
+    "approved a",
+    1
+   ],
+   [
+    "approved the",
+    1
+   ],
+   [
+    "approved its",
+    1
+   ],
+   [
+    "board",
+    1
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    1,
+    1
+   ],
+   "date_of_act": [
+    0,
+    2
+   ],
+   "hijri": [
+    0,
+    2
+   ],
+   "impact": [
+    1,
+    2
+   ],
+   "counterparty": [
+    0,
+    1
+   ],
+   "impact_when": [
+    1,
+    1
+   ],
+   "value": [
+    1,
+    1
+   ]
+  },
+  "required": []
+ },
+ "Corporate/dividend": {
+  "section": "Corporate",
+  "type": "dividend",
+  "finals": 3,
+  "share": {
+   "value": 1.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 27,
+   "median": 27,
+   "p98": 29
+  },
+  "sentences": {
+   "median": 1,
+   "p90": 1
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "announced the",
+    3
+   ]
+  ],
+  "kept": {
+   "board_approval": [
+    0,
+    3
+   ],
+   "date_of_act": [
+    0,
+    3
+   ],
+   "duration": [
+    0,
+    3
+   ],
+   "hijri": [
+    0,
+    3
+   ],
+   "value": [
+    3,
+    3
+   ]
+  },
+  "required": []
+ },
+ "Economic/IN": {
+  "section": "Economic",
+  "type": "IN",
+  "finals": 3,
+  "share": {
+   "value": 0.667,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 55,
+   "median": 56,
+   "p98": 81
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 2
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "the",
+    1
+   ],
+   [
+    "Authority",
+    1
+   ],
+   [
+    "Ratings",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/MP": {
+  "section": "Economic",
+  "type": "MP",
+  "finals": 3,
+  "share": {
+   "value": 0.333,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 36,
+   "median": 45,
+   "p98": 52
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 2
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "raised its",
+    2
+   ],
+   [
+    "reported",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/index_change": {
+  "section": "Corporate",
+  "type": "index_change",
+  "finals": 3,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 64,
+   "median": 73,
+   "p98": 95
+  },
+  "sentences": {
+   "median": 4,
+   "p90": 5
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "and",
+    2
+   ],
+   [
+    "was",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/RS": {
+  "section": "Economic",
+  "type": "RS",
+  "finals": 2,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 57,
+   "median": 73.0,
+   "p98": 89
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "95.3",
+    1
+   ],
+   [
+    "report",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/ipo_listing": {
+  "section": "Corporate",
+  "type": "ipo_listing",
+  "finals": 2,
+  "share": {
+   "value": 0.5,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.5,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 47,
+   "median": 55.5,
+   "p98": 64
+  },
+  "sentences": {
+   "median": 2.5,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "and",
+    1
+   ],
+   [
+    "Energy",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/general_assembly": {
+  "section": "Corporate",
+  "type": "general_assembly",
+  "finals": 2,
+  "share": {
+   "value": 1.0,
+   "pct_revenue": 0.0,
+   "duration": 0.5,
+   "counterparty": 0.5,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 72,
+   "median": 82.5,
+   "p98": 93
+  },
+  "sentences": {
+   "median": 3.5,
+   "p90": 5
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "shareholders",
+    1
+   ],
+   [
+    "Construction",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/TX": {
+  "section": "Economic",
+  "type": "TX",
+  "finals": 2,
+  "share": {
+   "value": 0.5,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.5,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 50,
+   "median": 56.0,
+   "p98": 62
+  },
+  "sentences": {
+   "median": 2.0,
+   "p90": 2
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "announced that",
+    1
+   ],
+   [
+    "will",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Corporate/emergency_event": {
+  "section": "Corporate",
+  "type": "emergency_event",
+  "finals": 1,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 44,
+   "median": 44,
+   "p98": 44
+  },
+  "sentences": {
+   "median": 2,
+   "p90": 2
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "announced a",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ },
+ "Economic/SR": {
+  "section": "Economic",
+  "type": "SR",
+  "finals": 1,
+  "share": {
+   "value": 0.0,
+   "pct_revenue": 0.0,
+   "duration": 0.0,
+   "counterparty": 0.0,
+   "impact": 0.0,
+   "impact_when": 0.0,
+   "vat": 0.0,
+   "related_party": 0.0,
+   "date_of_act": 0.0,
+   "self_report": 0.0,
+   "subsidiary": 0.0,
+   "hijri": 0.0,
+   "board_approval": 0.0,
+   "no_related_parties": 0.0
+  },
+  "barred": [],
+  "words": {
+   "p2": 59,
+   "median": 59,
+   "p98": 59
+  },
+  "sentences": {
+   "median": 3,
+   "p90": 3
+  },
+  "ends_on_impact": 0.0,
+  "openings": [
+   [
+    "Global",
+    1
+   ]
+  ],
+  "kept": {},
+  "required": []
+ }
+}

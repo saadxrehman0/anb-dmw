@@ -46,6 +46,9 @@ if LIVE:
         if step(f'1a yfinance pull, market date {M} (Sunday Gulf closes)', 'dmw/readers/yahoo_pull.py', M, '--out',
                 f'{D}/yahoo-extract-market.json', must=False):
             print('ALERT yfinance market-date pull failed: Gulf rows stay as the CSV has them', flush=True)
+    if step(f'1a free commodity closes, global date {G} (cnyes, CNBC, Polymerupdate)', 'dmw/readers/commod_free.py', G,
+            '--out', f'{D}/commod-free-extract.json', must=False):
+        print('ALERT free commodity pull failed: Aluminium, Gold, Silver, Ethylene, Urea wait for the Bloomberg Excel', flush=True)
 if os.path.isfile(f'{D}/dmw-data-bloomberg.xlsx'):
     step(f'1b Bloomberg Excel, global date {G}', 'dmw/readers/bloomberg_excel.py', f'{D}/dmw-data-bloomberg.xlsx', G,
          '--market', M, '--out', f'{D}/bloomberg-extract.json')

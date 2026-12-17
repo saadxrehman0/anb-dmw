@@ -43,8 +43,16 @@ def econ_ar(en, db=DB, before=None):
     if mid:                                                   # "name in <country> (period)"
         d, a, m = max(mid, key=lambda x: x[0])
         return f'{m.group(1)} – {a[:m.start()]}{a[m.end():]}', f'history row {d} with the country moved to the front'
+    if en in TRANSLATED:
+        return TRANSLATED[en], 'not in the history: translated (TRANSLATED table)'
     return None, f'"{en}" not in the history: translate'
 
+# series with no Arabic name in the calendar history: one translation each, in the history's "country – name (period)" form.
+# Added when a series first runs (L3.1); shown in the drafts doc before it goes out (17 Dec 2026).
+TRANSLATED = {
+    'US Export Price Index (MoM)': 'الولايات المتحدة – مؤشر أسعار الصادرات (شهريًا)',
+    'US Import Price Index (MoM)': 'الولايات المتحدة – مؤشر أسعار الواردات (شهريًا)',
+}
 N = r'\d[\d,]*(?:\.\d+)?'
 TREE_EVENT = {   # TREE Arabic deck rule (Saad, 10 Dec 2026) and the history's matching distribution form
     'Eligibility for Cash Dividend (SAR N/sh)': 'أحقية أرباح نقدية (ريال سعودي N/للسهم)',

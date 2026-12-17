@@ -1,6 +1,7 @@
 """Order and room for the news (TREE D1, D2, H3). Reads dmw/news/<edition>/items.csv, writes picks.csv:
 Economic (2, D1), then Corporate in D2 order, each with its slide (1 or 2); items that do not fit go to the
-Left out list, reason "no room" (H3.3).
+Left out list, reason "no room" (H3.3). Economic items after the top two stay Economic, in D1 order, with slide
+"draft": they go in the drafts (ANB Rough Draft tab, DMW Write Up) and never in the deck or Corporate (Saad, 17 Dec 2026).
 D2 within a group: covered companies first (dmw/data/coverage.csv), then largest SAR value first, then
 items with no value, newest first. Market cap is not used
 (Saad, 14 Dec 2026: the value / market cap rule was added in error; TREE D2 has the history counts).
@@ -10,6 +11,14 @@ Usage: python3 dmw/news/rank.py <edition date> <market date>"""
 import csv, os, sys
 
 ED, M = sys.argv[1], sys.argv[2]
+# TREE C9 writing gate (Saad, 17 Dec 2026, mandatory): nothing is ranked, and so nothing reaches a deck, until every
+# drafted item passes. dmw_run.py stops the run, rewrites and runs the gate again until it does.
+sys.path.insert(0, 'dmw/news'); import writing_gate                         # noqa: E402
+_ok, _lines = writing_gate.gate(ED)
+if not _ok and os.path.exists(f'dmw/news/{ED}/items.csv'):
+    open(f'dmw/news/{ED}/writing-gate.txt', 'w', encoding='utf-8').write('\n'.join(_lines) + '\n')
+    print('ALERT writing gate failed: ' + _lines[-1] + f'; see dmw/news/{ED}/writing-gate.txt. Nothing ranked.')
+    sys.exit(3)
 D = f'dmw/news/{ED}'
 os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
@@ -46,8 +55,7 @@ for r in bad:
     print(f"ALERT news item {r.get('id')} from {r.get('source')!r} dropped: not an approved source (B2)")
 run = [r for r in items if r['triage'] == 'in' and r.get('source') in APPROVED]
 eco = sorted([r for r in run if r['section'] == 'Economic'], key=lambda r: (int(r['topic'] or 9), -ts(r), r['_n']))   # D1
-picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
-corp = [r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]]   # C5.3 extras
+corp = [r for r in run if r['section'] == 'Corporate']   # extra Economic items stay Economic (draft only), not Corporate
 
 
 def coverage():
@@ -76,12 +84,11 @@ def key(r):
 corp.sort(key=key)
 # History check (B5, C8): every item, best-ranked first, against the past editions; the ones that fail go to Left out
 sys.path.insert(0, 'dmw/news'); import history_check                        # noqa: E402
-failed, alerts = history_check.run(eco[:2] + corp, ED)
-while any(r['id'] in failed for r in eco[:2]):                              # an Economic slot freed: the next candidate takes it
-    eco = [r for r in eco if r['id'] not in failed]
-    corp = sorted([r for r in run if r['section'] == 'Corporate'] + [dict(r, group='5') for r in eco[2:]], key=key)
-    more, _ = history_check.run(eco[:2] + corp, ED); failed.update(more)
-picks = [dict(r, slot=f'Economic {i + 1}', slide='1', rank_note=f"D1 topic {r['topic']}") for i, r in enumerate(eco[:2])]
+failed, alerts = history_check.run(eco + corp, ED)
+eco = [r for r in eco if r['id'] not in failed]                             # a failed top-two item: the next candidate moves up
+# the top two run in the final (slide 1); the rest are draft only (D1.4, Saad 17 Dec 2026)
+picks = [dict(r, slot=f'Economic {i + 1}', slide='1' if i < 2 else 'draft',
+              rank_note=f"D1 topic {r['topic']}" + ('' if i < 2 else '; draft only, not in the final')) for i, r in enumerate(eco)]
 corp = [r for r in corp if r['id'] not in failed]
 checked = [dict(r, triage='left out', reason=failed[r['id']]) for r in run if r['id'] in failed]
 for a_ in alerts:

@@ -21,6 +21,8 @@ Rules: TREE B1-B5, C, D, H3, J and the writing procedure in dmw/news/WRITERS.md.
    Leave out paid press releases (Argaam "Ads - PR", sponsored), reason 'paid press release' (TREE C1.16),
    tested first, even when the item is a name change, rating, sukuk or capital change.
    Items already in dmw/news/{edition}/items.csv are not rewritten unless their source changed.
+2b. Writing gate (TREE C9, mandatory): python3 dmw/news/writing_gate.py {edition}. Fix every failing item in items.csv as
+   its "fix:" line says and run it again until it prints "all pass". Do not go to step 3 before it does.
 3. python3 dmw/news/rank.py {edition} {market}   (D1, D2, H3 order and room; writes picks.csv)
 4. Results filings (TREE I1): if any company filed results since the previous edition's last sweep, read each
    filing's own table and save it as dmw/extracts/{market}/results-<code>.json (shape in dmw/news/results.py).

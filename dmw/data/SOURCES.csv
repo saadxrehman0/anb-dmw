@@ -15,9 +15,15 @@ slide,table,row,source,how read,check before use,decided
 3,Regional,Morocco (MASI),Investing.com World Indices page,Claude in Chrome on the Mac,prev close = CSV,Saad 9 Dec
 3,Regional,Lebanon (BSX),Saad's Bloomberg Excel,file from Saad,,Saad 9 Dec
 3,Regional,all rows,Forward P/E from Saad's Bloomberg Excel,file from Saad,N/A as printed,Saad 9 Dec
-3,Commodities,WTI; Brent; US Natural Gas; Sugar,Saad's Bloomberg Excel (settlement),file from Saad,= FT previous close (price - today's change); Yahoo last bar is NOT the settle,Saad 10 Dec
-3,Commodities,Gold; Silver; Wheat; Aluminum; Cotton,Saad's Bloomberg Excel,file from Saad,free sources differ from BBG history,Saad 9-10 Dec
-3,Commodities,Naphtha; Ethylene; Urea,Saad's Bloomberg Excel,file from Saad,no free source,Saad 9 Dec
+3,Commodities,WTI; Brent; US Natural Gas; Sugar,Yahoo CL=F BZ=F NG=F SB=F daily bar (settlement),yfinance; only the bar dated the market date and only once a later bar exists (until then the bar is still live); never the live price,= CSV on 11; 14; 15 Dec for all five; Investing.com does not match,Saad 17 Dec (closing price; not live)
+3,Commodities,Wheat,Yahoo CBOT contract Bloomberg is on (ZWH27.CBT on 16 Dec),yfinance; the contract whose close equals the CSV's last close; settled bar only; TK in roll months Feb/Apr/Jun/Aug/Nov,backtest 15 Jul-15 Dec: 81 right; 0 wrong; 28 TK,Saad 17 Dec
+3,Commodities,Brent,Yahoo BZ=F settled daily bar only,yfinance; never Yahoo's stated previous close (16 Dec: 84.60 against the ICE settlement 86.18),= CSV on 117 of 117 days 1 Jul-15 Dec; no Yahoo bar on US holidays when ICE trades (Excel then),Saad 17 Dec
+3,Commodities,Aluminum,cnyes Aluminum 3 Month (AD3M) daily close,dmw/readers/commod_free.py,= Bloomberg LMAHDS03 on 119 of 119 days 1 Jul-15 Dec; previous close tested against the CSV,Saad 17 Dec
+3,Commodities,Gold; Silver,CNBC XAU= / XAG= daily bar,dmw/readers/commod_free.py,approximate: gold median gap $0.99 (largest $10.97) and silver median 0.026 against Bloomberg; written as a level; Excel compared when it comes (ALERT NO MATCH),Saad 17 Dec
+3,Commodities,Ethylene,Polymerupdate weekly "Asian ethylene" report: high end of the CFR Southeast Asia range,dmw/readers/commod_free.py (held until the next weekly report),= Bloomberg FINSESEA on 9 of 9 weeks; Bloomberg dates a new value 0-3 days later,Saad 17 Dec
+3,Commodities,Urea,CommodityScope Granular Urea Middle East Non-US weekly,read in the browser (site refuses scripts); commod_free.py --urea VALUE DATE,approximate: 393.9 against Bloomberg 392.5 (10 Dec); Excel compared when it comes,Saad 17 Dec
+3,Commodities,Naphtha,Saad's Bloomberg Excel,file from Saad,no free source equal (TradingEconomics 3 of 9 dates),Saad 9 Dec; 17 Dec
+-,Commodities,Arab Light,discontinued,not read,no free source (OilPrice.com 0 of 107 days); not on any slide; old values kept in the CSV,Saad 17 Dec
 3,Interest Rates,SOFR 3M; SOFR 6M,FRED SOFR90DAYAVG SOFR180DAYAVG,FRED,= CSV on all shared days; Excel matched 10 Dec,Saad 9 Dec
 3,Interest Rates,KSA SAIBOR 3M; 6M,Saad's Bloomberg Excel,file from Saad,,Saad 9 Dec
 3,Charts,TASI Performance; Sector YTD,TASI and sector CSVs,computed,,Saad 9 Dec
@@ -28,3 +34,4 @@ slide,table,row,source,how read,check before use,decided
 all,Arabic deck,names and wording,same pages with the site in Arabic (Tadawul / Argaam); else history-learned wording,Claude in Chrome on the Mac,,Saad 10 Dec
 all,Archive,values used,this repo as CSV (source / page / time / value); no pages kept,,,Saad 10 Dec
 3,Currency,USD vs SAR GBP EUR JPY CHF CNY,Saad's Bloomberg Excel,file from Saad,prev close = CSV,Saad 10 Dec
+3,Commodities,Cotton,Yahoo ICE contract Bloomberg CTA is on (now CTH27.NYB) settled daily bar,yahoo_pull.py contract(): the contract whose close equals the CSV's last close; TK in the month before a delivery month (Feb; Apr; Jun; Sep; Nov),= CSV on 26 of 26 testable days 5 Nov-15 Dec (0 wrong; expired contracts not on Yahoo); CT=F was on other contracts Jul-Oct,Saad 17 Dec
