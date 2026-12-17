@@ -1,0 +1,26 @@
+Final check, edition 2026-12-17 (market date 2026-12-16). Last sweep started 2026-12-17 10:16 PKT.
+
+Held for the next edition (TREE J2)
+- Saudi Ceramic Co. (2040): Board decision to distribute interim cash dividends for H1 2026. Filed 10:18, held for the next edition.
+- Mayar Holding Co. (9568): Results of the Extraordinary General Assembly Meeting (First Meeting). Filed 10:18, held for the next edition.
+  (Tadawul 08:18:43 and 08:18:01 Riyadh time, seen in the late check at 10:23 PKT. Argaam feeds: nothing after the last sweep.)
+
+Last sweep (--last)
+- Tadawul: nothing new after 08:14 Riyadh (10:14 PKT). Argaam feeds and page list: unchanged since the 09:03 read.
+  Arab News Business: unchanged. Arab News showed a "verify you are human" check on the first try; it opened on the second (R3.3).
+- Zawya: one new item, "Saudi wealth fund PIF combines EA, Savvy to create video game giant" (09:23 PKT), left out as
+  2026-12-17-121, same event on Argaam (B3), which runs as 2026-12-17-26.
+- Picks unchanged: Economic 2, Corporate 14, no room 5.
+
+Arabic check (K2)
+- writers.py check 2026-12-17: all 24 EN/AR pairs PASS. No rewrites, nothing failing.
+
+Writing gate (TREE C9)
+- writing_gate.py 2026-12-17: 24 drafted items, all pass.
+
+Layout note from rank.py
+- Slide 2 is 4091 of 4365 characters, inside the 10% room estimate: check slide 2 fit.
+- history check: 2026-12-17-76 (Emirati-Saudi consortium wastewater PPP, Zawya) left out, no past item on this company.
+
+Changes from Saad
+- None received at this stage (dmw-runs runs/2026-12-17/inbox is empty).

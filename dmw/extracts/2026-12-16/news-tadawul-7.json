@@ -1,0 +1,19 @@
+{
+ "source": "Saudi Exchange: Issuer announcements",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-17 10:12 PKT",
+ "machine": "run machine",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Saudi Company for Hardware Announces the Results of the Ordinary General Assembly Meeting (First Meeting)",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99793&anCat=1&cs=4008&locale=en",
+   "page_date": "2026-12-17",
+   "page_time": "08:11",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4008",
+   "text": "Saudi Company for Hardware (SACO) announces the results of the Ordinary General Assembly Meeting (First Meeting), held on 16 December 2026 through modern technology means; attendance 51.78606%. Items approved include related-party transactions and contracts for 2025, such as a store lease in Jeddah with the heirs of Abdullah Taha Bakhsh worth SAR 1,700,000 in 2025, and their authorization for 2026."
+  }
+ ]
+}
