@@ -186,7 +186,7 @@ calendar-extract.json,"Reads 17 Dec 2026 05:57-06:03 PKT, Claude in Chrome (Brow
 calendar-extract.json,"Reads 17 Dec 2026 05:57-06:03 PKT, Claude in Chrome (Browser 1, Mac), one page each: Argaam calendar marketid 3 (EN) 17 Dec with details (Build Station, BinDawood, MESC); Tadawul issuer Dividends calendar (Main Market, sorted by distribution date); investing.com economic calendar Today (display GMT+5:00); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar. Not read before the cut-off: Tadawul GA and Corporate Actions calendars, Tadawul Nomu calendars, investing.com KSA option, Arabic pages.",https://www.argaam.com/en/company/calendar/details/marketid/3/12-17-2026/home ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.investing.com/economic-calendar/ ; https://www.stats.gov.sa/en/statistical-calendar-releases ; https://dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base,2026-12-17 06:00 PKT,rows.sources_used.event,"Tadawul, Argaam"
 calendar-extract.json,"Reads 17 Dec 2026 05:57-06:03 PKT, Claude in Chrome (Browser 1, Mac), one page each: Argaam calendar marketid 3 (EN) 17 Dec with details (Build Station, BinDawood, MESC); Tadawul issuer Dividends calendar (Main Market, sorted by distribution date); investing.com economic calendar Today (display GMT+5:00); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar. Not read before the cut-off: Tadawul GA and Corporate Actions calendars, Tadawul Nomu calendars, investing.com KSA option, Arabic pages.",https://www.argaam.com/en/company/calendar/details/marketid/3/12-17-2026/home ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.investing.com/economic-calendar/ ; https://www.stats.gov.sa/en/statistical-calendar-releases ; https://dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base,2026-12-17 06:00 PKT,rows.sources_used.economic,"Investing.com, GASTAT, IMF ARC"
 commod-free-extract.json,commod-free-extract.json,,,market_date,2026-12-16
-commod-free-extract.json,commod-free-extract.json,,,read_utc,2026-12-17 03:51
+commod-free-extract.json,commod-free-extract.json,,,read_utc,2026-12-17 04:30
 commod-free-extract.json,commod-free-extract.json,,,rows.Aluminium.status,OK
 commod-free-extract.json,commod-free-extract.json,,,rows.Aluminium.date,2026-12-16
 commod-free-extract.json,commod-free-extract.json,,,rows.Aluminium.close,2643.5
@@ -3449,6 +3449,25 @@ yahoo-extract-17.json,yahoo-extract-17.json,,,rows.Cotton.market_time_utc,2026-1
 yahoo-extract-17.json,yahoo-extract-17.json,,,rows.Wheat.session_ended,True
 yahoo-extract-17.json,yahoo-extract-17.json,,,rows.Wheat.stated_read_utc,2026-12-17T03:30:00+00:00
 yahoo-extract-17.json,yahoo-extract-17.json,,,rows.Wheat.market_time_utc,2026-12-17T03:19+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.MSCI World.close,4485.0400390625
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.MSCI EM.close,1445.32
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.WTI.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.WTI.market_time_utc,2026-12-17T04:20+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Brent.close,86.41000366210938
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Brent.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Brent.market_time_utc,2026-12-17T04:19+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Nat Gas.close,3.937000036239624
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Nat Gas.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Nat Gas.market_time_utc,2026-12-17T04:20+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Sugar.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Wheat.close,551.0
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Wheat.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Wheat.market_time_utc,2026-12-17T04:20+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Cotton.ticker,CTH27.NYB
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Cotton.close,89.75
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Cotton.stated_read_utc,2026-12-17T04:30:36+00:00
+yahoo-extract-18.json,yahoo-extract-18.json,,,rows.Cotton.market_time_utc,2026-12-17T04:10+00:00
 yahoo-extract-2.json,yahoo-extract-2.json,,,read_utc,2026-12-17T00:48:46+00:00
 yahoo-extract-2.json,yahoo-extract-2.json,,,rows.MSCI World.close,4483.509765625
 yahoo-extract-2.json,yahoo-extract-2.json,,,rows.MSCI EM.close,1432.96
