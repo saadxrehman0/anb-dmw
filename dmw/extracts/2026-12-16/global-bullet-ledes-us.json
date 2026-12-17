@@ -1,0 +1,19 @@
+{
+ "source": "Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 'Stocks bounce back, dollar surges', received Thu 17 Dec 2026 3:00 AM PKT, read in Claude in Chrome (Gmail web)",
+ "page": "https://mail.google.com/mail/u/0/#search/from%3Atradingday%40thomsonreuters.com",
+ "time_read": "2026-12-17 05:56 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "part": "US",
+   "source": "Reuters Trading Day (Gmail tradingday@thomsonreuters.com) 16 Dec, 'Stocks bounce back, dollar surges'",
+   "url": "gmail search from:tradingday@thomsonreuters.com, message of Thu 17 Dec 2026 3:00 AM PKT",
+   "read_at_pkt": "2026-12-17 05:55",
+   "reuters_lede": "The dollar's turbo-charged rally went up a gear on Wednesday, on growing bets that the gap between US and other countries' interest rates will widen, while Wall Street finally put the brakes on its recent slide as investors bought back cheapened tech and AI stocks.",
+   "reason_clause": "as investors bought back cheapened tech and AI stocks",
+   "reason_clause_ar": "مع إعادة شراء المستثمرين لأسهم التكنولوجيا والذكاء الاصطناعي التي تراجعت أسعارها",
+   "ar_note": "Claude translation (no Arabic Reuters source); Arabic deck rule",
+   "key_market_moves_as_printed": "STOCKS: Dow +0.4%, S&P 500 +1.2%, Nasdaq +1.5%."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "source": "Reads 17 Dec 2026 05:57-06:03 PKT, Claude in Chrome (Browser 1, Mac), one page each: Argaam calendar marketid 3 (EN) 17 Dec with details (Build Station, BinDawood, MESC); Tadawul issuer Dividends calendar (Main Market, sorted by distribution date); investing.com economic calendar Today (display GMT+5:00); GASTAT statistical release calendar; IMF DSBB SAU advance release calendar. Not read before the cut-off: Tadawul GA and Corporate Actions calendars, Tadawul Nomu calendars, investing.com KSA option, Arabic pages.",
+ "page": "https://www.argaam.com/en/company/calendar/details/marketid/3/12-17-2026/home ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.investing.com/economic-calendar/ ; https://www.stats.gov.sa/en/statistical-calendar-releases ; https://dsbb.imf.org/sdds/country/SAU/advance-release-calendar-base",
+ "time_read": "2026-12-17 06:00 PKT",
+ "machine": "Mac",
+ "rows": {
+  "source": "Tadawul dividends calendar (Main), Argaam calendar 17 Dec with details, investing.com Today, GASTAT, IMF ARC SAU",
+  "event": [
+   {
+    "date": "2026-12-17",
+    "code": "4194",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.75/sh)",
+    "sar_per_share": "0.75",
+    "company_en": "Marketing Home Group for Trading Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): 4194 Marketing Home Group for Trading Co., announced 2026-11-30, eligibility 2026-12-06, Account Transfer, distribution 2026-12-17, 0.75; Argaam (BUILD STATION) detail agrees: 'start distributing a 7.5% cash dividend for Q3 2026, at SAR 0.75 per share'"
+   },
+   {
+    "date": "2026-12-17",
+    "code": "4161",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.04/sh)",
+    "sar_per_share": "0.04",
+    "company_en": "BinDawood Holding Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): 4161 BinDawood Holding Co., announced 2026-11-10, eligibility 2026-12-03, Account Transfer, distribution 2026-12-17, 0.04; Argaam detail agrees: '4% cash dividend for H1 2026, at SAR 0.04 per share'"
+   },
+   {
+    "date": "2026-12-17",
+    "code": "2370",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.60/sh)",
+    "sar_per_share": "0.60",
+    "company_en": "",
+    "company_ar": "",
+    "source": "Argaam calendar detail (MESC): 'start distributing a 6% cash dividend for H2 2026, at SAR 0.60 per share'; NOT on the Tadawul dividends calendar (Main) when read 17 Dec (same as the 15 Dec read): Saad to decide (L2.4)"
+   }
+  ],
+  "economic": [
+   {
+    "date": "2026-12-17",
+    "name_en": "US Philadelphia Fed Manufacturing Index",
+    "time": "18:30 PKT (08:30 ET), 3 stars",
+    "prior": "6.3",
+    "estimate": "12.3",
+    "rule": "L3.1 3-star; series in history (US Philadelphia Fed Manufacturing Index, 4 rows). As printed: Philadelphia Fed Manufacturing Index (Dec) Cons 12.3 Prev 6.3"
+   },
+   {
+    "date": "2026-12-17",
+    "name_en": "US Initial Jobless Claims",
+    "time": "18:30 PKT (08:30 ET), 3 stars",
+    "prior": "193K",
+    "estimate": "195K",
+    "rule": "L3.1 3-star; series in history (US Initial Jobless Claims, 22 rows). As printed: Cons 195K Prev 193K"
+   }
+  ],
+  "left_out": "17 Dec: Argaam TASNEE (2060) and Edarat (9557) OGMs (15 Dec detail read: no corporate action, L2.2; details not re-opened today), Argaam sukuk holders meeting (not an L2.1 event); US 2-star and 1-star rows (3-star exist, L3.1: Housing Starts, Building Permits, Export/Import Price Index, Pending Home Sales, Natural Gas Storage, KC Fed, Bill Auctions, Philly Fed sub-indices, Continuing Claims, GDPNow); GASTAT: no release on 17 Dec (next 20 Dec Short-Term Business Indicators); IMF ARC SAU: no December release on 17 Dec (Dec dates 7, 8, 10, 14, 15, 24, 31); Argaam: no Saudi economic item on 17 Dec.",
+  "not_read": "Tadawul General Assembly and Corporate Actions calendars (Main and Nomu), Tadawul Nomu dividends calendar, investing.com KSA option, Arabic pages: 06:12 cut-off",
+  "sources_used": {
+   "event": "Tadawul, Argaam",
+   "economic": "Investing.com, GASTAT, IMF ARC"
+  }
+ }
+}

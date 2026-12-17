@@ -1,0 +1,26 @@
+{
+ "source": "Regional exchange pages, Claude in Chrome: msx.om home page (MSX 30 | AS ON 03:00 PM | DEC 16, 2026 | CLOSED, 7,461.379, 0.100% (7.547); prev = close - printed change); bahrainbourse.com/en BHB Indices panel, 2nd try (Index 1,791.08, Previous Index 1,789.27, Change 1.82 0.1 %; same as the 15 Dec session: no 16 Dec session, Bahrain National Day holiday, so date 2026-12-15); investing.com World Indices, Moroccan All Shares row (Last 16,119.59, Chg. -105.40, -0.65%, Time 10:59:59; prev = last - chg, ties to the 15 Dec close 16,224.99)",
+ "page": "https://www.msx.om/ ; https://bahrainbourse.com/en ; https://www.investing.com/indices/world-indices",
+ "time_read": "2026-12-17 05:54 PKT",
+ "machine": "Mac",
+ "rows": {
+  "MSM": {
+   "symbol": "msx.om MSX 30",
+   "close": 7461.379,
+   "prev": 7453.832,
+   "date": "2026-12-16"
+  },
+  "BHBX": {
+   "symbol": "bahrainbourse.com Bahrain All Share Index",
+   "close": 1791.08,
+   "prev": 1789.27,
+   "date": "2026-12-15"
+  },
+  "MASI": {
+   "symbol": "investing.com world indices (Moroccan All Shares)",
+   "close": 16119.59,
+   "prev": 16224.99,
+   "date": "2026-12-16"
+  }
+ }
+}
