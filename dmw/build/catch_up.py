@@ -6,7 +6,7 @@ name = TASI, Nomu or a sector CSV name (dmw/data/market/<name>.csv). change = Ta
 (blank if the page does not print it); prev_close = the close printed on the row before. One of the two is needed. Values as printed; thousands commas allowed.
 Checks per row, a failed row is skipped with an ALERT and its figures stay TK (TREE A1 catch-up, E1, K1.3):
 - the one check every row passes (dmw/lib/market_csv.py): right date, no duplicate, no gap, previous close matches;
-- every figure is a number; low <= open, close <= high;
+- every figure is a number; low <= open, close <= high (open, high, low and trades are checked, not written);
 A day's close is checked again by the next day's read: its Prev. Close must equal this row (append.py).
 Usage: python3 dmw/build/catch_up.py <day YYYY-MM-DD>      exit 0 = TASI row written or already there, 1 = not"""
 import csv, datetime as dt, os, sys
@@ -39,10 +39,11 @@ for name in NAMES:
         v = [num(r[k]) for k in ('open', 'high', 'low', 'close', 'volume', 'value', 'trades')]
     except (ValueError, KeyError) as e:
         bad.append(name); print(f'ALERT catch-up {D} {name}: a figure is not a number ({e}): row not written'); continue
-    out = [D.isoformat()] + [str(r[k]).replace(',', '').strip() for k in ('open', 'high', 'low', 'close', 'volume', 'value', 'trades')]
+    KEPT = ('close', 'volume', 'value')   # Open, High, Low and Trades are read for the checks but no longer written (Atif, 21 Dec 2026), as in append.py
+    out = [D.isoformat()] + [str(r[k]).replace(',', '').strip() if k in KEPT else '' for k in ('open', 'high', 'low', 'close', 'volume', 'value', 'trades')]
     have = [x for x in body if x[0] == D.isoformat()]
     if have:
-        if have[0] == out: same += 1
+        if [have[0][i] for i in (0, 4, 5, 6)] == [out[i] for i in (0, 4, 5, 6)]: same += 1
         else: bad.append(name); print(f'ALERT catch-up {D} {name}: the CSV already has this date with other values: kept, not overwritten')
         continue
     o, h, l, c = v[:4]

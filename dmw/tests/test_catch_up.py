@@ -36,7 +36,7 @@ try:
     # a close that does not tie to the previous close + change is refused; a good row beside it is written
     rc, out = run('2026-12-13', [row('TASI', c, 1.0, close=c + 3), row('Banks', b, -2.0)])
     assert rc == 1 and 'does not match the table' in out and last('TASI')[0] == '2026-12-10' and last('Banks')[0] == '2026-12-13', out
-    assert last('Banks')[1:] == [f'{b:.2f}', f'{b + 5:.2f}', f'{b - 5:.2f}', f'{b - 2:.2f}', '1000', '2000.5', '30'], last('Banks')
+    assert last('Banks')[1:] == ['', '', '', f'{b - 2:.2f}', '1000', '2000.5', ''], last('Banks')   # Open, High, Low, Trades not written (21 Dec 2026)
     # the corrected TASI row goes in; the Banks row already there is left alone; a second run changes nothing
     rc, out = run('2026-12-13', [row('TASI', c, 1.0), row('Banks', b, -2.0)])
     assert rc == 0 and last('TASI')[0] == '2026-12-13' and '1 already had the identical row' in out, out
