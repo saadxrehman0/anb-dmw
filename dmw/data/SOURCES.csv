@@ -33,5 +33,7 @@ slide,table,row,source,how read,check before use,decided
 2,Economic calendar,Saudi rows,Argaam + investing.com (KSA); dates from GASTAT / IMF ARC; Prior = official first print,Claude in Chrome on the Mac,,Saad 9 Dec
 all,Arabic deck,names and wording,same pages with the site in Arabic (Tadawul / Argaam); else history-learned wording,Claude in Chrome on the Mac,,Saad 10 Dec
 all,Archive,values used,this repo as CSV (source / page / time / value); no pages kept,,,Saad 10 Dec
-3,Currency,USD vs SAR GBP EUR JPY CHF CNY,Saad's Bloomberg Excel,file from Saad,prev close = CSV,Saad 10 Dec
+-,Currency,USD vs SAR GBP EUR JPY CHF CNY,discontinued,not read,not in the DMW (no Currency table on slide 3); old values kept in FX.csv,Atif 21 Dec
 3,Commodities,Cotton,Yahoo ICE contract Bloomberg CTA is on (now CTH27.NYB) settled daily bar,yahoo_pull.py contract(): the contract whose close equals the CSV's last close; TK in the month before a delivery month (Feb; Apr; Jun; Sep; Nov),= CSV on 26 of 26 testable days 5 Nov-15 Dec (0 wrong; expired contracts not on Yahoo); CT=F was on other contracts Jul-Oct,Saad 17 Dec
+-,Market CSVs,TASI; Nomu; sectors: Open High Low Trades,discontinued,not written (dmw/build/append.py),not in the DMW; Close Volume Value still written; old values kept,Atif 21 Dec
+3,Forward P/E (all tables),history,team daily DMW - Data.xlsx 2026 (dmw/data/pe/Market PE.csv; Sector PE.csv),one-off read 21 Dec,basis in each row: BEst 1Y (2026 earnings) to 10 Nov; 2Y (2027) from 11 Nov,Atif 21 Dec

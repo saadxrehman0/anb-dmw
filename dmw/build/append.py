@@ -59,11 +59,12 @@ for c in bad:
     n = next(v for v in FILE.values() if c[0].startswith(v + ' '))
     skip.add(n); print(f'ALERT {c[0]} check failed (CSV {c[1]} vs Tadawul {c[2]}): {n} row not written, its figures TK')
 same = wrote = 0
+KEPT = (3, 4, 5)   # Close, Volume, Value; Open, High, Low and Trades are not in the DMW and no longer written (Atif, 21 Dec 2026)
 for name, vals in new.items():
     if name in skip: continue
-    hdr, body = market_csv.load(name); row = [v.replace(',', '') for v in vals]
+    hdr, body = market_csv.load(name); row = [v.replace(',', '') if i in KEPT else '' for i, v in enumerate(vals)]
     have = next((x for x in body if x[0] == D), None)
-    if have and have[1:] != row:                     # re-run of a full sweep: never overwrite; identical row = already done
+    if have and [have[1 + i] for i in KEPT] != [row[i] for i in KEPT]:                     # re-run of a full sweep: never overwrite; identical row = already done
         print(f'ALERT {name} already has {D} with different values {have} vs {[D] + row}: kept, not overwritten (message Saad)'); skip.add(name); continue
     why = market_csv.check(hdr, body, 'Close', D, row[3], **tie[name])
     if why == 'same': same += 1; continue

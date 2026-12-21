@@ -7,7 +7,7 @@
    the team added or took out, against the run's own list on dmw-runs.
 3. Market data: TASI, Nomu and the 22 sectors must have a row for each of the last 30 sessions, except the days the
    catch-up is about to read. A gap makes the DoD missing and the 3M / 6M averages wrong.
-4. The day before, for every other series (global and regional indices, rates, commodities, FX): a blank cell is named,
+4. The day before, for every other series (global and regional indices, rates, commodities; FX no longer, 21 Dec 2026): a blank cell is named,
    since today's change on the day needs it.
 Each gap that can't be closed is one ALERT line. Exit 0 = no gaps, 1 = a gap is left.
 Usage: python3 dmw/ops/close_gaps.py <edition date>"""
@@ -133,7 +133,7 @@ def day_before(ed):
     pg = g - dt.timedelta(days=1)
     while pg.weekday() > 4: pg -= dt.timedelta(days=1)
     pm = run_day.market_date(m, hol); out = []
-    for n, day in (('Global indices', pg), ('US rates', pg), ('Commodities', pg), ('FX', pg), ('KSA rates', pm), ('Regional indices', pm)):
+    for n, day in (('Global indices', pg), ('US rates', pg), ('Commodities', pg), ('KSA rates', pm), ('Regional indices', pm)):
         with open(os.path.join(REPO, 'dmw', 'data', 'market', n + '.csv'), encoding='utf-8') as fh:
             rd = csv.DictReader(fh); row = next((r for r in rd if r['Date'] == day.isoformat()), {})
         out += [f'{c} {day:%d/%m}' for c in rd.fieldnames[1:] if not row.get(c) and c not in NO_SOURCE and not (n == 'Regional indices' and day.weekday() in WEEKEND.get(c, (4, 5)))]

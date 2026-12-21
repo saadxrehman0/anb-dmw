@@ -74,16 +74,18 @@ names = [os.path.basename(p)[:-4] for p in glob.glob(m.MARKET + '*.csv')]; was =
 T24 = [x for x in names if 'Close' in m.load(x)[0]]
 cut('2026-12-14')
 assert 'appended 2026-12-14 to 24 CSVs' in py('dmw/build/append.py', '2026-12-14')
-assert all(table(x) == was[x] for x in T24), [x for x in T24 if table(x) != was[x]]
-o = py('dmw/build/append.py', '2026-12-14'); assert '24 already had the identical row' in o and all(table(x) == was[x] for x in T24)
+kept = lambda t: [[r[i] for i in (0, 4, 5, 6)] for r in csv.reader(t.splitlines()) if r[0] <= '2026-12-14' or r[0] == 'Date']   # Date Close Volume Value, to the day added back: Open High Low Trades are no longer written (21 Dec 2026)
+assert all(kept(table(x)) == kept(was[x]) for x in T24), [x for x in T24 if kept(table(x)) != kept(was[x])]
+o = py('dmw/build/append.py', '2026-12-14'); assert '24 already had the identical row' in o and all(kept(table(x)) == kept(was[x]) for x in T24)
 o = py('dmw/build/append_global.py', '2026-12-14', '2026-12-14')
 assert 'ADX 2026-12-15 not written: wrong date' in o, o                      # real: Yahoo gave ADX's 14 Dec close dated 15 Dec
-for x in ('Global indices', 'Commodities', 'FX', 'US rates', 'KSA rates'):
+assert table('FX') == ''.join(l for l in was['FX'].splitlines(True) if l[:10] < '2026-12-14' or l.startswith('Date')), 'FX is no longer written'
+for x in ('Global indices', 'Commodities', 'US rates', 'KSA rates'):
     h, b = m.load(x); w = {r[0]: r for r in csv.reader(was[x].splitlines())}
     assert any(r[0] == '2026-12-14' for r in b), x
     for r in b:
         assert all(v == w[r[0]][i] for i, v in enumerate(r) if v), (x, r, w[r[0]])
-print('2. 14 Dec taken out of all the tables and added again from the saved readings: the 24 Tadawul tables are identical byte for byte')
+print('2. 14 Dec taken out of all the tables and added again from the saved readings: the 24 Tadawul tables are the same in Date, Close, Volume and Value; FX is not written')
 # a day missing: nothing of the next day goes in
 for x in names: open(f'{m.MARKET}{x}.csv', 'w', encoding='utf-8', newline='').write(was[x])
 cut('2026-12-13'); o = py('dmw/build/append.py', '2026-12-14')

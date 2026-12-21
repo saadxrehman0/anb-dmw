@@ -1,4 +1,4 @@
-"""Append the global rows (Global indices, Regional indices, Commodities, FX, US rates, KSA rates) to the market CSVs.
+"""Append the global rows (Global indices, Regional indices, Commodities, US rates, KSA rates; FX no longer, 21 Dec 2026) to the market CSVs.
 
 Usage: python dmw/build/append_global.py <market date YYYY-MM-DD> [<global date YYYY-MM-DD>] [--dry]
   market date = the edition's Tadawul session (its data folder); global date = the session of the slide 3 global
@@ -44,11 +44,11 @@ SOURCE = {
                     # Saad, 17 Dec 2026 ("add"): free sources, commod_free.py; Naphtha stays Bloomberg; Arab Light discontinued
                     'Aluminium': 'cnyes', 'Gold': 'cnbc', 'Silver': 'cnbc', 'Ethylene': 'polymerupdate',
                     'Urea': 'commodityscope', 'Naphtha': 'bloomberg'},
-    'FX': {c: 'bloomberg' for c in ('USDSAR', 'USDGBP', 'USDEUR', 'USDJPY', 'USDCHF', 'USDCNY')},
     'US rates': {'SOFR 90D Avg': 'fred', 'SOFR 180D Avg': 'fred'},
     'KSA rates': {'SAIBOR 3M': 'bloomberg', 'SAIBOR 6M': 'bloomberg'},
     'TASI valuation': {'TASI Fwd P/E 2Y': 'bloomberg'},   # Excel J35, a level: no previous-close test (Saad, 10 Dec 2026)
 }
+STOPPED = {'FX'}   # not in the DMW: no longer written; the CSV keeps its old rows (Atif, 21 Dec 2026)
 LEVELS = {('TASI valuation', 'TASI Fwd P/E 2Y')}
 FREE_LEVEL = ('cnbc', 'polymerupdate', 'commodityscope')   # no previous close a script can test: written as levels
 REGIONAL = set(SOURCE['Regional indices'])
@@ -150,6 +150,7 @@ def main():
     cands = [c if len(c) == 8 else c + (None,) for c in candidates(A, gd)]
     xl = {(fn, col, date): (close, prev) for src, fn, col, date, close, prev, note, _ in cands if src == 'bloomberg'}
     for src, fn, col, date, close, prev, note, day in cands:
+        if fn in STOPPED: continue
         want = SOURCE.get(fn, {}).get(col)
         if want != src:
             if src == 'bloomberg' and (want == 'yahoo' or fn == 'Commodities'):   # Excel row read as a cross-check only
