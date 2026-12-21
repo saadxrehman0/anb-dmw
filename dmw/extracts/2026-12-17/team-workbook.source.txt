@@ -1,0 +1,20 @@
+Team file DMW - Data.xlsx, shared drive "0. CBS Recordings" (file saved 21 Dec 2026 08:59), used once at the run owner's request, 21 Dec 2026, to catch up the team-provided (Bloomberg) values after the 17 Dec catch-up.
+Empty market CSV cells filled from its history sheets, nothing overwritten:
+   MSCI World, MSCI EM, Naphtha: 17 and 18 Dec. BSX: 17 and 18 Dec. SAIBOR 3M/6M: 17 Dec.
+   6 FX: 16, 17 and 18 Dec. TASI Fwd P/E: 1Y 15 Dec; 1Y and 2Y 16 and 17 Dec.
+   The workbook repeats the last value on days a market is shut (19 Dec, SAIBOR 18 Dec); those repeats were not used.
+   BHBX 16 Dec left empty: the exchange is its source and the workbook only repeats 15 Dec.
+Checks: where the CSVs already held a value (FX 10-15 Dec, MSCI, BSX, Naphtha, SAIBOR, TASI P/E to 15 Dec) the workbook equals it, or rounds to it (MSCI World 16 Dec 4480.14 vs 4480.1; SAIBOR 16 Dec 6.10773/6.78966 vs 6.11/6.79, kept as they were).
+FLAG (run owner's instruction, 21 Dec 2026): BHBX 16 and 17 Dec = 1791.08 from the team workbook, not the exchange.
+   bahrainbourse.com could not be read on 21 Dec (Cloudflare bot check, HTTP 429), so the exchange close was not available.
+   The workbook prints 1791.08 for every day 15-18 Dec, so these may be the 15 Dec close carried forward: check against
+   bahrainbourse.com and correct if the exchange shows a different close.
+FLAG (run owner's instruction, 21 Dec 2026): values below are from the team workbook (Bloomberg), not their usual source in SOURCES.csv.
+   Regional indices (usual source Yahoo / exchange sites): 17 Dec DFM 6864.24, ADX 10229.12, KSE 9056.62, QE 10436.54,
+   MSM 7439.11, EGX 21518.39, MASI 16166.26; 18 Dec DFM 6863.3, ADX 10160.01, MASI 16153.36 (DFM/ADX 18 Dec: Yahoo dated its close 21 Dec).
+   KSE, QE, MSM, BHBX, EGX 18 Dec left empty: those markets are shut on Fridays and the workbook only repeats 17 Dec.
+   Commodities 17 and 18 Dec: Gold 3693.3301 / 3657.5801 and Silver 43.416 / 42.877 (usual source CNBC; Bloomberg differs slightly),
+   Ethylene 1105 / 1105 (weekly Polymerupdate), Urea 392.5 / 392.5 (weekly CommodityScope), Sugar 17.76 / 17.75 (Yahoo),
+   Aluminium 2706.5 / 2730.5 (cnyes).
+FLAG (run owner's instruction, 21 Dec 2026): US rates SOFR 90D / 180D Avg from the team workbook (Bloomberg SOFR90A / SOFR180A), not FRED:
+   17 Dec 3.94614 / 3.81544; 18 Dec 3.94974 / 3.81855. The workbook equals the CSV on 14-16 Dec; the 20 Dec deck prints 3.95 / 3.82.
