@@ -1,0 +1,45 @@
+{
+ "source": "Yahoo Finance quote pages (F4 primary)",
+ "page": "https://finance.yahoo.com/quote/",
+ "time_read": "2026-12-21 13:40 PKT",
+ "machine": "Browser 1 (Windows), Claude in Chrome",
+ "rows": [
+  {
+   "index": "Nikkei 225",
+   "yahoo_symbol": "^N225",
+   "price": "61,438.76",
+   "change": "+956.41",
+   "pct": "+1.58%",
+   "prev_close": "60,482.35",
+   "time": "At close: 3:45:03 PM GMT+9"
+  },
+  {
+   "index": "Hang Seng",
+   "yahoo_symbol": "^HSI",
+   "price": "22,214.80",
+   "change": "+208.16",
+   "pct": "+0.95%",
+   "prev_close": "22,006.64",
+   "time": "At close: 4:08:26 PM GMT+8"
+  },
+  {
+   "index": "CSI 300",
+   "yahoo_symbol": "000300.SS",
+   "price": "3,987.46",
+   "change": "-3.24",
+   "pct": "-0.08%",
+   "prev_close": "3,990.70",
+   "time": "At close: 3:00:34 PM GMT+8",
+   "flag": "page shows -0.08% for every period 1D..All and a 52-week high 4,007.47 below the 4,047.353 saved for 10 Dec; Reuters quote page would not render"
+  },
+  {
+   "index": "MSCI AC Asia Pacific",
+   "yahoo_symbol": "^302000-USD-STRD",
+   "price": "244.12",
+   "change": "+4.33",
+   "pct": "+1.81%",
+   "prev_close": "239.79",
+   "time": "As of 3:38:29 AM EST. Market Open."
+  }
+ ]
+}

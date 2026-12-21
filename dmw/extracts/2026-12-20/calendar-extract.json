@@ -1,0 +1,70 @@
+{
+ "source": "Tadawul issuer calendars (dividends + GA, Main Market), GASTAT release calendar, Argaam calendar marketid 3 (EN, 21 Dec) and investing.com economic calendar (Today, GMT+5), Claude in Chrome; partial, see left_out",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.stats.gov.sa/en/statistical-calendar-releases ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-21-2026/home ; https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-21 12:55 PKT",
+ "machine": "Mac",
+ "rows": {
+  "event": [
+   {
+    "date": "2026-12-21",
+    "code": "2040",
+    "market": "Main",
+    "type": "Eligibility of Cash Dividend",
+    "event_en": "Eligibility of Cash Dividend (SAR 0.50/sh)",
+    "sar_per_share": "0.50",
+    "company_en": "Saudi Ceramic Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): 2040 Saudi Ceramic Co., announced 2026-12-17, eligibility 2026-12-21, distribution 2027-01-07, ^0.50; Argaam calendar Today agrees (Ex-dividend Date, SAUDI CERAMICS)"
+   },
+   {
+    "date": "2026-12-21",
+    "code": "",
+    "market": "",
+    "type": "Ordinary assembly meeting",
+    "event_en": "Ordinary assembly meeting",
+    "sar_per_share": "",
+    "company_en": "MUFEED",
+    "company_ar": "",
+    "source": "Argaam calendar marketid 3, Today: Ordinary assembly meeting / General Assembly / MUFEED; agenda not read (L2.2: in only with a corporate action on the agenda); not on Tadawul's Main Market GA calendar (it lists 22 Dec onward); Nomu GA calendar not read"
+   },
+   {
+    "date": "2026-12-21",
+    "code": "",
+    "market": "",
+    "type": "Earnings call",
+    "event_en": "Earnings call",
+    "sar_per_share": "",
+    "company_en": "ATAA",
+    "company_ar": "",
+    "source": "Argaam calendar marketid 3, Today: Earnings call / Earnings Call / ATAA"
+   }
+  ],
+  "economic": [
+   {
+    "date": "2026-12-21",
+    "name_en": "US Chicago Fed National Activity (Nov)",
+    "time": "18:30 GMT+5 (08:30 ET), 1 star",
+    "prior": "-0.06",
+    "estimate": "-",
+    "rule": "L3.1 every US release of the day; build checks history"
+   },
+   {
+    "date": "2026-12-21",
+    "name_en": "US 3-Month Bill Auction",
+    "time": "21:30 GMT+5 (11:30 ET), 1 star",
+    "prior": "4.280%",
+    "estimate": "4.211%",
+    "rule": "L3.1 every US release of the day; build checks history"
+   },
+   {
+    "date": "2026-12-21",
+    "name_en": "US 6-Month Bill Auction",
+    "time": "21:30 GMT+5 (11:30 ET), 1 star",
+    "prior": "4.435%",
+    "estimate": "-",
+    "rule": "L3.1; L3.7 no forecast shown"
+   }
+  ],
+  "left_out": "GASTAT statistical release calendar read: no release on 21 Dec (next: Construction Cost Index Nov 2026 on 22 Dec). Not read before the 13:10 stop: Tadawul Nomu calendars, Tadawul corporate actions, IMF ARC SAU, investing.com KSA option, Argaam event details (MUFEED agenda). investing.com rows between 07:30 and 14:30 GMT+5 were scrolled past unread (no US releases normally fall there)."
+ }
+}

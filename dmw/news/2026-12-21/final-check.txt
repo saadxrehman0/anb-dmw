@@ -1,0 +1,26 @@
+Final check, edition 2026-12-21 (market date 2026-12-20). Last sweep started 2026-12-21 13:57 PKT.
+
+Held for the next edition (TREE J2)
+- None. Late check at 14:00 PKT: Tadawul's newest filing is still Nayifat (4081) at 09:36 Riyadh (11:36 PKT);
+  the Argaam feeds' newest item is Jouf Agricultural (Disclosures, 10:59 Riyadh). Nothing filed after 13:57.
+
+Last sweep (--last)
+- Tadawul: no new filing since 09:36 Riyadh. Argaam feeds: only the 11:46 Riyadh foreign-flows item, already in (2026-12-21-167).
+- Argaam page list: one new item, "Nomu: Sure dips to all-time low" (Sure Global Tech, 9550; dated 21/12, no time),
+  left out as 2026-12-21-170, market wrap-up (C1.1). Two older page-list titles were widened by Argaam
+  (Masar + Jarir negotiated deals; SPPC + 2 REITs record lows); both stay left out as market wrap-ups (2026-12-21-156, -157).
+- Zawya and Arab News Business: nothing new since the 13:50 reads. Zawya's sidebar ACWA Hamriyah story is the same event
+  as Tadawul 2026-12-21-36 (B3).
+- Picks: Economic 2, Corporate 16 (slide 1 1155/1300 chars, slide 2 4465/4710): room estimate within 10%, check slide 2 fit.
+
+Arabic check (K2)
+- writers.py check 2026-12-21: every EN/AR pair matches on figures and twin. No Arabic rewrites, nothing failing.
+- Length notes only (English shorter than the finals of that type), none on the slides:
+  2026-12-21-40 (32 words, left out: ran on 20/12), 2026-12-21-43 (33 words, not picked),
+  2026-12-21-121 (37 words, Economic 7, draft only).
+
+Writing gate (TREE C9)
+- writing_gate.py 2026-12-21: 45 drafted items, all pass.
+
+Changes from Saad
+- None received at this stage (dmw-runs has no runs/2026-12-21 inbox; its last commit is the 17 Dec finals).

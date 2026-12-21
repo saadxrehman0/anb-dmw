@@ -1,0 +1,116 @@
+{
+ "source": "Arab News Business (links new since the 13:10 read; times from article:published_time, UTC; headline slider items included)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-21 13:32 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Arab News",
+   "title": "Israeli city celebrates interfaith holiday even as Arab-Jewish tensions escalate",
+   "url": "https://www.arabnews.com/middle-east/israeli-city-celebrates-interfaith-holiday-even-as-arab-jewish-tensions-escalate-3017209",
+   "page_date": "2026-12-20",
+   "page_time": "20:09",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  },
+  {
+   "source": "Arab News",
+   "title": "Two vessels struck, set ablaze in Hormuz: maritime agency",
+   "url": "https://www.arabnews.com/middle-east/two-vessels-struck-set-ablaze-in-hormuz-maritime-agency-3017218",
+   "page_date": "2026-12-20",
+   "page_time": "23:44",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  },
+  {
+   "source": "Arab News",
+   "title": "Dubai Basketball show resilience to overcome Vienna",
+   "url": "https://www.arabnews.com/sport/dubai-basketball-show-resilience-to-overcome-vienna-3017235",
+   "page_date": "2026-12-21",
+   "page_time": "08:16",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Sport"
+  },
+  {
+   "source": "Arab News",
+   "title": "Iraq prepares for return of displaced families to Jurf Al-Sakhr amid militia tensions",
+   "url": "https://www.arabnews.com/middle-east/iraq-prepares-for-return-of-displaced-families-to-jurf-al-sakhr-amid-militia-tensions-3017244",
+   "page_date": "2026-12-21",
+   "page_time": "08:16",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  },
+  {
+   "source": "Arab News",
+   "title": "France’s Barrot enters Gaza briefly, first for a foreign minister since war",
+   "url": "https://www.arabnews.com/middle-east/frances-barrot-enters-gaza-briefly-first-for-a-foreign-minister-since-war-3017242",
+   "page_date": "2026-12-21",
+   "page_time": "08:10",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  },
+  {
+   "source": "Arab News",
+   "title": "Operational stability is key to retaining foreign investment",
+   "url": "https://www.arabnews.com/opinion/operational-stability-is-key-to-retaining-foreign-investment-3015090",
+   "page_date": "2026-12-04",
+   "page_time": "12:23",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Opinion"
+  },
+  {
+   "source": "Arab News",
+   "title": "A new investment landscape emerges in Saudi Arabia",
+   "url": "https://www.arabnews.com/opinion/a-new-investment-landscape-emerges-in-saudi-arabia-3016320",
+   "page_date": "2026-12-13",
+   "page_time": "12:47",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Opinion"
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi Energy Ministry using AI to calculate disruptions before they hit",
+   "url": "https://www.arabnews.com/energy/saudi-energy-ministry-using-ai-to-calculate-disruptions-before-they-hit-3006052",
+   "page_date": "2026-10-13",
+   "page_time": "09:04",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Energy"
+  },
+  {
+   "source": "Arab News",
+   "title": "Geopolitical resilience, not predictions, will shape future investment, experts say at BMG Economic Forum",
+   "url": "https://www.arabnews.com/business/geopolitical-resilience-not-predictions-will-shape-future-investment-experts-say-at-bmg-economic-forum-2650139",
+   "page_date": "2026-07-08",
+   "page_time": "15:40",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Business"
+  }
+ ]
+}

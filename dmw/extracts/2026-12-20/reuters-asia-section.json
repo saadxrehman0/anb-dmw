@@ -1,0 +1,22 @@
+{
+ "source": "Reuters Asian markets section page (story page blocked by CAPTCHA)",
+ "page": "https://www.reuters.com/markets/asia/",
+ "time_read": "2026-12-21 13:30 PKT",
+ "machine": "Browser 1 (Windows), Claude in Chrome",
+ "rows": [
+  {
+   "item": "Asia story headline",
+   "value": "Shares climb in Asia, traders wary on Nvidia, inflation",
+   "age": "3 hours ago",
+   "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-21/"
+  },
+  {
+   "item": "Asia story summary as shown on the section page (not the story page)",
+   "value": "Asian share markets crept higher on Monday, tracking gains on Wall Street, though a key US inflation report this week is likely to underline the risk that yet higher interest rates are coming from the Federal Reserve."
+  },
+  {
+   "item": "story page",
+   "value": "DataDome CAPTCHA on 3 tries a minute apart (R3.3): not read"
+  }
+ ]
+}

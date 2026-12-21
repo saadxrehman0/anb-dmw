@@ -1,0 +1,32 @@
+{
+ "source": "Arab News Business (links new since the 13:32 read; times from article:published_time, UTC)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-21 13:46 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Arab News",
+   "title": "Syria’s top court suspends Assad-era counterterrorism law",
+   "url": "https://www.arabnews.com/middle-east/syrias-top-court-suspends-assad-era-counterterrorism-law-3017247",
+   "page_date": "2026-12-21",
+   "page_time": "08:35",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  },
+  {
+   "source": "Arab News",
+   "title": "Celebrities turn to Amina Muaddi for December magazine shoots",
+   "url": "https://www.arabnews.com/lifestyle/celebrities-turn-to-amina-muaddi-for-december-magazine-shoots-3017237",
+   "page_date": "2026-12-21",
+   "page_time": "08:31",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Lifestyle"
+  }
+ ]
+}

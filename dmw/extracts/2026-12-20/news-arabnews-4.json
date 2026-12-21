@@ -1,0 +1,20 @@
+{
+ "source": "Arab News Business (links new since the 13:46 read; times from article:published_time, UTC)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-21 13:50 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Arab News",
+   "title": "Drone strikes on Sudan displacement camp reportedly kill dozens: UN",
+   "url": "https://www.arabnews.com/middle-east/drone-strikes-on-sudan-displacement-camp-reportedly-kill-dozens-un-3017245",
+   "page_date": "2026-12-21",
+   "page_time": "08:45",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "",
+   "section": "Middle East"
+  }
+ ]
+}
