@@ -3353,3 +3353,40 @@ C:/Users/Akseer/dmw-work/2026-12-22/dmw-runs/runs/2026-12-22/edition.csv: 11 ite
 11:51:16 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
 11:51:18 $ python3 dmw/past-editions/write_edition.py 2026-12-22 C:/Users/Akseer/dmw-work/2026-12-22/dmw-runs/runs/2026-12-22
 C:/Users/Akseer/dmw-work/2026-12-22/dmw-runs/runs/2026-12-22/edition.csv: 11 items
+11:51:24 finals pushed to dmw-runs
+11:51:24 ALERT dmw/extracts/2026-12-21/global-bullet-ledes.csv not pushed: a saved reading was overwritten
+11:51:24 ALERT dmw/extracts/2026-12-21/global-bullet-values.csv not pushed: a saved reading was overwritten
+11:51:30 run data saved to main
+11:58:49 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
+11:58:49 (dry) update the DMW templates artifact
+11:58:49 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
+11:58:49 $ python3 dmw/output/artifact/extract.py C:/Users/Akseer/dmw-work/2026-12-22/final/en.pptx C:/Users/Akseer/dmw-work/2026-12-22/final/ar.pptx 2026-12-22 2026-12-21 C:/Users/Akseer/dmw-work/2026-12-22/artifact
+2026-12-22: 6 slides
+11:58:50 stage artifact: model claude-opus-5-5, effort medium
+11:58:50 $ claude -p <Stage: artifact 2026-12-22...>
+11:59:12   claude saves done.txt
+The "DMW templates" artifact now holds edition 2026-12-22 as version 10, and `done.txt` contains OK. The first attempt was refused because I hadn't yet looked at the `templates.json` already on the artifact. It wasn't a conflict. I listed the artifact's files and the second attempt went through.
+11:59:15 artifact updated
+12:00:47 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
+12:00:47 $ python3 dmw/output/artifact/extract.py C:/Users/Akseer/dmw-work/2026-12-22/final/en.pptx C:/Users/Akseer/dmw-work/2026-12-22/final/ar.pptx 2026-12-22 2026-12-21 C:/Users/Akseer/dmw-work/2026-12-22/artifact
+2026-12-22: 6 slides
+12:00:49 stage artifact: model claude-opus-5-5, effort medium
+12:00:49 $ claude -p <Stage: artifact 2026-12-22...>
+12:01:04   claude saves done.txt
+The "DMW templates" artifact now shows the 22 Dec 2026 English and Arabic edition (version 11), and done.txt holds the word OK.
+
+Before updating, I checked that text.txt is that edition's English and Arabic Daily Market Watch and that index.html is its viewer page. The update went through on the first try with no conflict, and the title, icon, capabilities and contract stayed as they were.
+
+Updated "DMW templates" with the 2026-12-22 edition and wrote done.txt.
+12:01:07 artifact updated
+12:02:22 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
+12:02:22 $ python3 dmw/output/artifact/extract.py C:/Users/Akseer/dmw-work/2026-12-22/final/en.pptx C:/Users/Akseer/dmw-work/2026-12-22/final/ar.pptx 2026-12-22 2026-12-21 C:/Users/Akseer/dmw-work/2026-12-22/artifact
+2026-12-22: 6 slides
+12:02:24 stage artifact: model claude-opus-5-5, effort medium
+12:02:24 $ claude -p <Stage: artifact 2026-12-22...>
+12:02:36   claude saves done.txt
+I updated the "DMW templates" artifact with the 22 Dec 2026 English and Arabic Daily Market Watch (now version 12, same link), and wrote OK to `done.txt`.
+12:02:39 artifact updated
+12:03:24 run 2026-12-22 market 2026-12-21 (run 2026-12-22 2026-12-21)
+12:03:25 $ python3 dmw/past-editions/write_edition.py 2026-12-22 C:/Users/Akseer/dmw-work/2026-12-22/dmw-runs/runs/2026-12-22
+C:/Users/Akseer/dmw-work/2026-12-22/dmw-runs/runs/2026-12-22/edition.csv: 11 items
