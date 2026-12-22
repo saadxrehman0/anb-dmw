@@ -46,3 +46,7 @@ logged_pkt,date,series,old_value,new_value,source,reason
 2026-12-17 09:20,2026-12-16,KSA rates / SAIBOR 3M,,6.11,Saad's final slide 3 (screenshot),"Bloomberg value from Saad's final slide 3, 17 Dec 2026; replaces a blank. Shown precision; fits the slide's %/bps figures; the Excel gives full precision"
 2026-12-17 09:20,2026-12-16,KSA rates / SAIBOR 6M,,6.79,Saad's final slide 3 (screenshot),"Bloomberg value from Saad's final slide 3, 17 Dec 2026; replaces a blank. Shown precision; fits the slide's %/bps figures; the Excel gives full precision"
 2026-12-17 09:20,2026-12-16,Regional indices / BSX,,1617.4,Saad's final slide 3 (screenshot),"Bloomberg value from Saad's final slide 3, 17 Dec 2026; replaces a blank. Shown precision; fits the slide's %/bps figures; the Excel gives full precision"
+2026-12-22 11:21,2026-12-20,KSA rates / SAIBOR 3M,,5.73203,"Bloomberg screenshot from the user, 21 Dec 2026 (G 19)",Bloomberg value from the picture the team sends; replaces a blank
+2026-12-22 11:21,2026-12-20,KSA rates / SAIBOR 6M,,7.00066,"Bloomberg screenshot from the user, 21 Dec 2026 (G 19)",Bloomberg value from the picture the team sends; replaces a blank
+2026-12-22 11:21,2026-12-21,KSA rates / SAIBOR 3M,,5.87435,"Bloomberg screenshot from the user, 22 Dec 2026",Bloomberg value from the picture the team sends; replaces a blank
+2026-12-22 11:21,2026-12-21,KSA rates / SAIBOR 6M,,7.10381,"Bloomberg screenshot from the user, 22 Dec 2026",Bloomberg value from the picture the team sends; replaces a blank
