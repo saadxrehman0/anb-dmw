@@ -1414,12 +1414,12 @@ fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-18.SOFR 180D Avg,3.818550000000000111
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-21.SOFR 90D Avg,3.960830000000000073
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-21.SOFR 180D Avg,3.828110000000000124
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters US close story headline, read on reuters.com/markets/us/ (Claude in Chrome); the story page itself refused the browser"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters US close story, main paragraph pasted by Atif in chat 22 Dec (replaces the headline, kept in global-bullet-us.json)"
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,https://www.reuters.com/business/wall-st-futures-edge-up-chips-megacaps-fuel-year-end-rally-hopes-2026-12-21/
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-22 11:46
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"Wall St closes higher for fourth straight day as Alphabet, Meta climb"
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,"as Alphabet, Meta climb"
-global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع صعود سهمي ألفابت وميتا
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-22 12:00
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"The S&P 500 and the Nasdaq posted a fourth straight session of gains on Monday at the start of a holiday-shortened trading week, as strength across sectors offset some weakness in semiconductors."
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,as strength across sectors offset some weakness in semiconductors
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع تعويض مكاسب مختلف القطاعات بعض الضعف في أسهم أشباه الموصلات
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.source,"Reuters Asia markets story (reuters.com via Claude in Chrome), published 01:40 UTC 22 Dec"
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.url,https://www.reuters.com/world/china/global-markets-global-markets-2026-12-22/
