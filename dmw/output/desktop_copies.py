@@ -27,7 +27,7 @@ Usage: python3 dmw/output/desktop_copies.py <edition date YYYY-MM-DD> <EN deck.p
 import filecmp, glob, os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'lib'))
-import keep_edits, machine, names
+import approved_sources, keep_edits, machine, names
 
 machine.utf8_console()
 
@@ -96,7 +96,13 @@ for lang, deck in (('EN', en), ('AR', ar)):
     if lang == 'EN' and any('kept Saad' in n for n in notes):
         alert(f'{name}: you edited the English; K2 (match the Arabic twin) is not automatic yet, check the AR deck')
 
-# 2. Copies
+# 2. Approved sources only (Atif, 22 Dec 2026, TREE B4.8): a deck stating any other source is not delivered
+bad = [(p, b) for p in (en, ar) if os.path.exists(p) for b in approved_sources.check_deck(p)]
+for p, b in bad: alert(f'unapproved source in {os.path.basename(p)}: {b}')
+if bad:
+    alert('nothing copied to the Desktop: only approved sources may be stated (TREE B4.8)'); sys.exit(2)
+
+# 3. Copies
 pairs = []
 for lang, deck in (('EN', en), ('AR', ar)):
     name = names.deck(lang, ymd)

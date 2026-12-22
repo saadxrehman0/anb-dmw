@@ -27,6 +27,29 @@ def add(rows):
         w.writerows(rows)
 
 
+# Made-up stories, each its own, written in the house form: they must pass dmw/news/writing_gate.py like real ones.
+JOB = {250e6: ('with a made-up airport operator to supply baggage systems', 'مع مشغل مطار افتراضي لتوريد أنظمة الأمتعة'),
+       500e6: ('with an invented water utility to build a desalination plant', 'مع شركة مياه افتراضية لبناء محطة تحلية'),
+       750e6: ('with an imaginary rail company to lay freight track', 'مع شركة قطارات افتراضية لمد خط شحن'),
+       600e6: ('with a dreamed-up cinema chain to fit out theatres', 'مع سلسلة سينما افتراضية لتجهيز صالات العرض'),
+       610e6: ('with an unreal satellite maker to assemble antennas', 'مع مصنع أقمار صناعية افتراضي لتجميع الهوائيات'),
+       90e6: ('with a pretend hospital group to run its laboratories', 'مع مجموعة مستشفيات افتراضية لتشغيل مختبراتها'),
+       91e6: ('with a make-believe university to maintain student housing', 'مع جامعة افتراضية لصيانة سكن الطلاب'),
+       92e6: ('with a fictitious farm cooperative to store grain', 'مع تعاونية زراعية افتراضية لتخزين الحبوب')}
+ECO = {1: ("Saudi Arabia's fictional test shipping index rose 4.1% YoY to 61.3 points in a made-up month, as container traffic at the invented ports grew 7.2% and "
+           'average waiting time fell to 1.4 days, while the transit share of all cargo reached 23.5% (GASTAT)',
+           'ارتفع مؤشر الشحن الاختباري الوهمي في المملكة 4.1% على أساس سنوي إلى 61.3 نقطة في شهر افتراضي، مع نمو حركة الحاويات في الموانئ الوهمية 7.2% وانخفاض متوسط '
+           'مدة الانتظار إلى 1.4 يوم، فيما بلغت حصة العبور من إجمالي البضائع 23.5% (الهيئة العامة للإحصاء)'),
+       2: ('Fictional household spending on hobbies in Saudi Arabia fell 2.6% QoQ to SAR 3.9 bn in an invented quarter, led by a 9.8% drop in pottery classes, '
+           'although spending on chess clubs grew 12.7% and made up 18.4% of the total (GASTAT)',
+           'انخفض إنفاق الأسر الوهمي على الهوايات في المملكة 2.6% على أساس ربعي إلى 3.9 مليار ريال في ربع افتراضي، بقيادة تراجع دروس الفخار 9.8%، '
+           'رغم نمو الإنفاق على أندية الشطرنج 12.7% ليشكل 18.4% من الإجمالي (الهيئة العامة للإحصاء)'),
+       3: ("Saudi Arabia's pretend date harvest reached 845,000 tons in an imaginary season, up 5.5% YoY, with the largest invented orchards adding 31,000 tons in total "
+           'and irrigation costs down 3.3%, while exports took 14.9% of the whole crop (GASTAT)',
+           'بلغ محصول التمور الافتراضي في المملكة 845,000 طن في موسم وهمي، بارتفاع 5.5% على أساس سنوي، إذ أضافت أكبر البساتين الوهمية 31,000 طن '
+           'وانخفضت تكاليف الري 3.3%، فيما شكلت الصادرات 14.9% من المحصول (الهيئة العامة للإحصاء)')}
+
+
 def corp(i, code, value, group='2', paid=False):
     c = CO[code]; en, ar = c['Long Name - English'], c.get('Long Name - Arabic') or c['Short Name - Arabic']
     t = c['Bloomberg Ticker']
@@ -35,19 +58,15 @@ def corp(i, code, value, group='2', paid=False):
             'triage': 'left out' if paid else 'in', 'reason': 'paid press release' if paid else '',
             'section': 'Corporate', 'type_code': 'contract', 'group': group, 'topic': '', 'value_sar': value,
             'published_pkt': '',
-            'text_en': '' if paid else f'{en} ({t}) signed a fictional contract worth SAR {int(value) / 1e6:,.1f} mn with a made-up '
-                       f'client for test works over 24 months; the financial impact is expected from the next quarter (Tadawul).',
-            'text_ar': '' if paid else f'وقعت {ar} ({t}) عقدا وهميا بقيمة {int(value) / 1e6:,.1f} مليون ريال مع عميل افتراضي لأعمال اختبارية '
-                       f'لمدة 24 شهرا، ويتوقع أن يظهر الأثر المالي اعتبارا من الربع القادم (تداول).'}
+            'text_en': '' if paid else f'{en} ({t}) signed a SAR {int(value) / 1e6:,.1f} mn contract {JOB[value][0]} over 24 months; the financial impact is expected from the next quarter (Tadawul)',
+            'text_ar': '' if paid else f'وقعت {ar} ({t}) عقدا بقيمة {int(value) / 1e6:,.1f} مليون ريال {JOB[value][1]} لمدة 24 شهرا، ويتوقع أن يظهر الأثر المالي اعتبارا من الربع القادم (تداول)'}
 
 
 def eco(i, topic):
     return {'id': f'fake-eco-{cnt}-{i}', 'found_pkt': f'{ED} 08:{cnt:02d}', 'source': 'GASTAT', 'url': 'fictional',
             'title': 'Fictional PMI', 'company_code': '', 'triage': 'in', 'reason': '', 'section': 'Economic',
             'type_code': 'data', 'group': '', 'topic': topic, 'value_sar': '', 'published_pkt': f'{ED} 07:{30 + i}',
-            'text_en': f"Saudi Arabia's fictional test index rose to 5{i}.1 in a made-up month, with new orders and output "
-                       'growing at a fast pace (GASTAT).',
-            'text_ar': f'ارتفع المؤشر الاختباري الوهمي في المملكة إلى 5{i}.1 في شهر افتراضي، مع نمو الطلبات الجديدة والإنتاج بوتيرة سريعة (الهيئة العامة للإحصاء).'}
+            'text_en': ECO[i][0], 'text_ar': ECO[i][1]}
 
 
 def result(code, cur, pri, filed):
@@ -76,7 +95,7 @@ if stage.startswith('catch up'):                                   # a missed da
     print(f'catch up {day}: 24 indices saved (fictional)')
 elif stage.startswith('news check'):
     if cnt <= 3:
-        add([eco(cnt, '1'), corp(1, codes[10 + cnt], 250e6 * cnt), corp(2, codes[20 + cnt], 90e6, group='3'),
+        add([eco(cnt, '1'), corp(1, codes[10 + cnt], 250e6 * cnt), corp(2, codes[20 + cnt], (89 + cnt) * 1e6, group='3'),
              corp(3, codes[30 + cnt], 40e6, paid=True)])
     if SCEN == 'morning' and not os.path.exists(f'{D}/results-{codes[0]}.json'):      # the first news check
         result(codes[0], 1250.4, 1100.0, f'{ED} 08:40')
@@ -85,7 +104,7 @@ elif stage.startswith('news check'):
 elif stage.startswith('news every minute'):
     until = p.split('until ', 1)[1].split()[0]                        # moves with --no-wait, so the results flag decides
     res_day = 'results day = yes' in p
-    add([corp(9, codes[50 + cnt], 600e6, group='1')])
+    add([corp(9, codes[50 + cnt], 610e6 if res_day else 600e6, group='1')])
     if SCEN == 'results' and not res_day:
         result(codes[1], -12.3, 40.5, f'{ED} 10:07')
         result(codes[2], 88.8, 88.8, f'{ED} 10:12')
@@ -103,6 +122,17 @@ elif stage.startswith('news every minute'):
     if os.path.exists(f'{D}/results-{codes[1]}.json') or SCEN == 'morning':
         subprocess.run([sys.executable, 'dmw/news/results.py', ED, M, f'{ED} {until}'], check=False)
     print(f'news every minute to {until}: 1 item added, changes done')
+elif stage.startswith('company list'):                               # Tadawul's pages, one made-up rename
+    sys.path.insert(0, 'dmw/data'); import update_companies as u
+    rows = [r for r in u.read(u.CO)[0] if r['Market Type'] != 'Delisted']; pg = [[u.clean(r[c]) for c in u.COL] for r in rows]
+    pg[0][2] = 'Fictional ' + pg[0][2]; bl = {}
+    for r in pg:
+        bl.setdefault(r[0][:2], []).append('|'.join(r))
+    n = {m: sum(r[1] == m for r in pg) for m in ('Main', 'Nomu')}; some = [pg[0]]
+    json.dump({'n': {f'{q}_{m}_{l}': n[m] for q in ('index', 'report') for m in n for l in ('en', 'ar')}, 'date': {'Main_en': M.replace('-', '/')}, 'err': {},
+               'check': {k: u.fnv('\n'.join(v)) for k, v in bl.items()}, 'marks': ' '.join(f"{r[0]}:{u.fnv('|'.join(r))[-3:]}" for r in pg), 'rows': some,
+               'hash': u.fnv(json.dumps(some, ensure_ascii=False, separators=(',', ':')))},
+              open(os.path.expanduser(f'~/dmw-work/{ED}/companies.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 elif stage.startswith('late'):
     open(f'{N}/final-check.txt', 'a', encoding='utf-8').write('nothing held (fictional)\n')
     print('final-check.txt: nothing held')

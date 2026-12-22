@@ -1,55 +1,184 @@
-"""Daily company master update (TREE E1.4, K7; Saad, 9 and 10 Dec 2026) from Tadawul's Indices Performance page,
-Key Constituents table, saved by the run as dmw/extracts/<market date>/key-constituents-extract.json:
-  {"source": "<page, time read>", "rows": [{"code": "2222", "name_en": "...", "sector_en": "...",
-                                           "name_ar": "...", "sector_ar": "..."}, ...]}   (Arabic: locale=ar, same day)
-Rules (Saad, 9 Dec 2026): a new code is added; a changed name or sector is updated and logged in
-companies_history.csv; a Main Market code no longer listed is logged as "not in Key Constituents" (never deleted).
-Safety: more than 20 changes in one day stops with nothing written (the page or the extract is likely wrong);
-message Saad. Tickers are never touched here (monthly Bloomberg list, R1).
-Usage: python3 dmw/data/update_companies.py <market date YYYY-MM-DD> [--dry]"""
-import csv, json, sys
+"""Company list update, every Sunday run (TREE E1.4, K7; Atif, 22 Dec 2026: "create a code to self update new
+listings/renames/add/removes on every Sunday run"). Source: Tadawul's TASI and Nomu index pages (Key Constituents) and the
+Detailed Daily reports of both markets, EN and AR, read in Claude in Chrome by dmw/readers/tadawul_js/company_list_1.js and _2.js
+(stage prompt dmw/ops/prompts/company_list.md). The page gives a short mark per company, so only the companies that
+changed are copied, and one check value per block of codes (first two digits): after the update every block must give the
+page's own check value, else nothing is written.
+  python3 dmw/data/update_companies.py <market date> check <status.json>    which companies to read ("CODES [...]" or "NO CHANGE")
+  python3 dmw/data/update_companies.py <market date> apply <rows.json>      update companies.csv, log in companies_history.csv (the run does this)
+  python3 dmw/data/update_companies.py due <edition date>                   "yes" on a Sunday, or when the last update is over 7 days old
+What changes:
+  - a new code is added (its Bloomberg ticker is blank until the team's Bloomberg list has it: ALERT);
+  - a changed name, trading name, sector or market is updated to Tadawul's exact spelling and logged;
+  - a code missing from the pages is logged the first time and marked "Delisted" when a later weekly read misses it too. The row
+    stays: past editions name the company. "Delisted" is neither Main nor Nomu, so nothing new uses it.
+Safety: a page that did not load, a report not dated the market date, a list much shorter than ours, or more than 20 changes
+stops with nothing written. Bloomberg tickers and ISINs are never touched here."""
+import csv, datetime as dt, io, json, os, re, sys
 
-import os
-M = sys.argv[1]; dry = '--dry' in sys.argv
-SRC = f'dmw/extracts/{M}/key-constituents-extract.json'
-if not os.path.exists(SRC):   # the fast Tadawul read (tadawul_js) does not pull this table yet: say so, change nothing
-    print(f'ALERT company list not updated: {SRC} was not saved (new listings and renames since the last update are missing)')
-    sys.exit(0)
-X = json.load(open(SRC, encoding='utf-8'))
-CO, HI = 'dmw/data/companies.csv', 'dmw/data/companies_history.csv'
-rows = list(csv.DictReader(open(CO, encoding='utf-8')))
-head = list(rows[0].keys())
-by = {r['Code']: r for r in rows}
-FIELDS = (('name_en', 'Long Name - English'), ('sector_en', 'Sector Name - English'),
-          ('name_ar', 'Long Name - Arabic'), ('sector_ar', 'Sector Name - Arabic'))
-src = f"Key Constituents {M}: {X.get('source', '')}"
-log, seen = [], set()
-for x in X['rows']:
-    code = str(x['code']).strip(); seen.add(code)
-    r = by.get(code)
-    if r is None:
-        r = {h: '' for h in head}; r.update({'Code': code, 'Market Type': 'Main'})
-        for k, h in FIELDS:
-            r[h] = x.get(k, '') or ''
-        rows.append(r); by[code] = r
-        log.append((M, code, 'New listing', '', r['Long Name - English'], src)); continue
-    for k, h in FIELDS:
-        v = (x.get(k) or '').strip()
-        if v and v != r[h].strip():
-            log.append((M, code, h, r[h], v, src)); r[h] = v
-    r['Saudi Exchange Last Check'] = M
-for r in rows:
-    if r['Market Type'] == 'Main' and r['Code'] not in seen and X['rows']:
-        log.append((M, r['Code'], 'Status', 'listed', 'not in Key Constituents (check: delisted?)', src))
-for l in log:
-    print('  ' + ' | '.join(l))
-if len(log) > 20:
-    sys.exit(f'STOP: {len(log)} changes in one day, nothing written. Check the extract and message Saad.')
-if not dry:
+CO, HI, COV = 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/data/coverage.csv'
+F = ('code', 'market', 'name_en', 'short_en', 'name_ar', 'short_ar', 'sector_en', 'sector_ar')
+COL = ('Code', 'Market Type', 'Long Name - English', 'Short Name - English', 'Long Name - Arabic', 'Short Name - Arabic',
+       'Sector Name - English', 'Sector Name - Arabic')
+CHECKED = 'Saudi Exchange Last Check'
+GONE = 'not on the Tadawul pages'
+LIMIT = 20
+
+
+def norm(s):
+    return re.sub(r'\s+', ' ', re.sub('[\u200e\u200f\u00a0]', ' ', s or '')).strip()
+
+
+def clean(s):
+    """Tadawul's name as printed (Atif, 22 Dec 2026), without the "*" flag after some trading names and
+    with a Persian kaf or yeh typed as the Arabic letter (history.problems() refuses Persian letters in the decks). Same as CLEAN in company_list_2.js."""
+    return re.sub(r'\s*\*+$', '', norm(s)).replace('\u06a9', '\u0643').replace('\u06cc', '\u064a')
+
+
+def fnv(s):
+    h = 0x811c9dc5
+    for b in s.encode('utf-8'):
+        h = ((h ^ b) * 0x01000193) & 0xffffffff
+    return f'{h:08x}'
+
+
+def read(path):
+    with open(path, encoding='utf-8', newline='') as f:
+        rd = csv.DictReader(f); rows = list(rd)
+        return rows, rd.fieldnames
+
+
+def blocks(rows, skip=()):
+    out = {}
+    for r in sorted(rows, key=lambda r: r['Code']):
+        if r['Market Type'] != 'Delisted' and r['Code'] not in skip:
+            out.setdefault(r['Code'][:2], []).append('|'.join(clean(r[c]) for c in COL))
+    return {k: fnv('\n'.join(v)) for k, v in out.items()}
+
+
+def marks(rows):
+    return {r['Code']: fnv('|'.join(clean(r[c]) for c in COL))[-3:] for r in rows if r['Market Type'] != 'Delisted'}
+
+
+def page_marks(st):
+    return dict(x.split(':') for x in st['marks'].split())
+
+
+def stop(msg):
+    print(f'ALERT company list not updated: {msg}'); sys.exit(1)
+
+
+def sound(st, market, rows):
+    """The page read is whole and of the day, else stop."""
+    if st.get('err'):
+        stop('not read: ' + '; '.join(f'{k} ({v})' for k, v in st['err'].items()))
+    n = st['n']
+    for m in ('Main', 'Nomu'):
+        have = sum(r['Market Type'] == m for r in rows)
+        got = [n.get(f'{p}_{m}_{l}', 0) for p in ('index', 'report') for l in ('en', 'ar')]
+        if min(got) < 0.95 * have:
+            stop(f'{m}: the pages list {got} companies, ours has {have}; a page is likely incomplete')
+    late = {d for d in st['date'].values() if d != market.replace('-', '/')}
+    if late:
+        stop(f'the daily reports are dated {sorted(late)}, not {market}')
+
+
+def due(edition, rows):
+    d = dt.date.fromisoformat(edition); last = max(r[CHECKED] for r in rows)
+    return d.weekday() == 6 or (d - dt.date.fromisoformat(last)).days > 7
+
+
+def update(rows, head, st, market):
+    """(rows, log) after the update. st = the page's rows and check values."""
+    st.setdefault('rows', [])                                                # nothing to copy: only removals, or no change
+    if st['rows'] and fnv(json.dumps(st['rows'], ensure_ascii=False, separators=(',', ':'))) != st['hash']:
+        stop('the copied rows differ from the page; copy them again')
+    hist = read(HI)[0] if os.path.exists(HI) else []
+    by, log, seen = {r['Code']: r for r in rows}, [], set()
+    src = f'Tadawul index pages and Detailed Daily reports, {market}'
+    listed = set(page_marks(st))
+    for v in st['rows']:
+        x = dict(zip(F, map(clean, v)))
+        seen.add(x['code']); r = by.get(x['code'])
+        if r is None:
+            r = {h: '' for h in head}; r.update({c: x[k] for k, c in zip(F, COL)}, Reuters=x['code'] + '.SE'); rows.append(r); by[x['code']] = r
+            log.append((market, x['code'], 'New listing', '', f"{x['name_en']} ({x['market']})", src))
+            old = next((o for o in rows if o is not r and norm(o[COL[2]]) == x['name_en']), None)
+            print(f"ALERT new listing {x['code']} {x['name_en']} ({x['market']}): Bloomberg ticker needed from the team"
+                  + (f"; it was {old['Code']} ({old['Bloomberg Ticker']}) before" if old else ''))
+            continue
+        for k, c in list(zip(F, COL))[1:]:
+            if x[k] and x[k] != norm(r[c]):
+                if k == 'name_en' and x[k].lower()[:4] != r[c].lower()[:4]:
+                    print(f"ALERT {x['code']} {r[c]} is now {x[k]}: check its Bloomberg ticker ({r['Bloomberg Ticker']}) with the team")
+                log.append((market, x['code'], c, r[c], x[k], src)); r[c] = x[k]
+    absent = set()
+    for r in rows:
+        if r['Market Type'] == 'Delisted' or r['Code'] in listed:
+            continue
+        absent.add(r['Code'])
+        before = [h['Date'] for h in hist if h['Code'] == r['Code'] and h['New Value'] == GONE]
+        back = [h['Date'] for h in hist if h['Code'] == r['Code'] and h['Field'] == 'Status' and h['New Value'] == 'listed again']
+        before = [d for d in before if d > max(back, default='')]
+        if not before:
+            log.append((market, r['Code'], 'Status', 'listed', GONE, src))
+            print(f"ALERT {r['Code']} {r[COL[2]]} is not on the Tadawul pages: marked Delisted if the next weekly read misses it too")
+        elif min(before) < market:
+            log.append((market, r['Code'], 'Market Type', r['Market Type'], 'Delisted', src)); r['Market Type'] = 'Delisted'
+            print(f"ALERT {r['Code']} {r[COL[2]]} removed from the active list (missing since {min(before)})")
+    gone_before = {h['Code']: h['New Value'] for h in hist if h['Field'] == 'Status'}
+    log += [(market, c, 'Status', GONE, 'listed again', src) for c in sorted(listed) if gone_before.get(c) == GONE]
+    count = len({x[2:5] if x[2].startswith('Sector') else x for x in log})     # one sector spelled differently is one change, not 68
+    if count > LIMIT:
+        for x in log: print('  ' + ' | '.join(x))
+        stop(f'{count} changes in one week is over the limit of {LIMIT}; check the pages')
+    got = blocks(rows, absent)
+    bad = sorted(k for k in set(got) | set(st['check']) if got.get(k) != st['check'].get(k))
+    if bad:
+        stop(f'after the update the blocks {bad} still differ from the pages: run the check again')
+    return rows, log
+
+
+def save(rows, head, log, market):
+    for r in rows:
+        if r['Market Type'] != 'Delisted' and not any(x[1] == r['Code'] and x[4] == GONE for x in log):
+            r[CHECKED] = market
+    if os.path.exists(COV):                                                  # the coverage list names companies by trading name
+        cov, chead = read(COV); new = {x[3].lower(): x[4] for x in log if x[2] == COL[3] and x[3]}
+        hit = [c for c in cov if c['symbol'].lower() in new]
+        for c in hit:
+            print(f"coverage list: {c['symbol']} is now {new[c['symbol'].lower()]}"); c['symbol'] = new[c['symbol'].lower()]
+        if hit:
+            with open(COV, 'w', newline='', encoding='utf-8') as f:
+                w = csv.DictWriter(f, chead, lineterminator='\n'); w.writeheader(); w.writerows(cov)
     rows.sort(key=lambda r: r['Code'])
-    with open(CO, 'w', newline='', encoding='utf-8') as f:
-        w = csv.DictWriter(f, head, lineterminator='\n')   # the file's own line endings (LF)
-        w.writeheader(); w.writerows(rows)
+    b = io.StringIO(); w = csv.DictWriter(b, head, lineterminator='\n'); w.writeheader(); w.writerows(rows)
+    with open(CO + '.tmp', 'w', newline='', encoding='utf-8') as f:
+        f.write(b.getvalue())
+    os.replace(CO + '.tmp', CO)                                             # whole file or nothing (finding B-01)
     with open(HI, 'a', newline='', encoding='utf-8') as f:
-        csv.writer(f, lineterminator='\r\n').writerows(log)
-print(f"{'DRY RUN: ' if dry else ''}{len(log)} changes; {len(X['rows'])} codes on the page")
+        csv.writer(f, lineterminator='\n').writerows(log)
+
+
+def main(a):
+    rows, head = read(CO)
+    if a[0] == 'due':
+        print('yes' if due(a[1], rows) else 'no'); return
+    market, what, path = a
+    st = json.load(open(path, encoding='utf-8')); sound(st, market, rows)
+    if what == 'check':
+        mine, page = marks(rows), page_marks(st)
+        if blocks(rows) != st['check']:
+            b, diff = blocks(rows), {c for c in page if mine.get(c) != page[c]}
+            for k in st['check']:                                            # two texts can share a short mark: then read the whole block
+                if b.get(k) != st['check'][k] and not any(c[:2] == k for c in diff | (set(mine) - set(page))):
+                    diff |= {c for c in page if c[:2] == k}
+            print('CODES ' + json.dumps(sorted(diff))); return
+        print(f"NO CHANGE: {sum(r['Market Type'] != 'Delisted' for r in rows)} companies checked"); return
+    rows, log = update(rows, head, st, market); save(rows, head, log, market)
+    for x in log: print('  ' + ' | '.join(x[:5]))
+    print(f"company list updated: {len(log)} changes, {sum(r['Market Type'] != 'Delisted' for r in rows)} companies")
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

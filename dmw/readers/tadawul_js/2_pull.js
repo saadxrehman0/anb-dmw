@@ -43,7 +43,7 @@ await Promise.all(Object.keys(parts).filter(p => !ONLY || ONLY.includes(p)).map(
   try { data[p] = await parts[p](); } catch (e) { err[p] = String(e.message || e); } }));
 const js = JSON.stringify(data); let h = 0x811c9dc5;
 for (const b of new TextEncoder().encode(js)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
-const pre = document.createElement('pre'); pre.textContent = JSON.stringify({hash: h, err, data});
+const pre = document.createElement('pre'); pre.translate = false; pre.className = 'notranslate'; pre.textContent = JSON.stringify({hash: h, err, data});
 document.body.innerHTML = ''; document.body.appendChild(pre);
 const g = (p, f) => data[p] ? f(data[p]) : 'ERR';
 JSON.stringify({took_ms: Date.now() - t0, hash: h, chars: pre.textContent.length, err, dd_en: g('dd_en', v => v.date),

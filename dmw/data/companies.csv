@@ -1,398 +1,398 @@
 Code,Market Type,Long Name - English,Short Name - English,Long Name - Arabic,Short Name - Arabic,Sector Name - English,Sector Name - Arabic,Reuters,Bloomberg Ticker,Bloomberg Name,ISIN,Saudi Exchange Last Check
-1010,Main,Riyad Bank,RIBL,بنك الرياض,الرياض,Banks,البنوك,1010.SE,RIBL AB,RIBL AB Equity,SA0007879048,2026-10-29
-1020,Main,Bank Aljazira,BJAZ,بنك الجزيرة,الجزيرة,Banks,البنوك,1020.SE,BJAZ AB,BJAZ AB Equity,SA0007879055,2026-10-29
-1030,Main,Saudi Investment Bank,SAIB,البنك السعودي للإستثمار,الإستثمار,Banks,البنوك,1030.SE,SIBC AB,SIBC AB Equity,SA0007879063,2026-10-29
-1050,Main,Banque Saudi Fransi,BSF,البنك السعودي الفرنسي,بي اس اف,Banks,البنوك,1050.SE,BSF AB,BSF AB Equity,SA0007879782,2026-10-29
-1060,Main,Saudi Awwal Bank,SAB,البنك السعودي الأول,الأول,Banks,البنوك,1060.SE,SABB AB,SABB AB Equity,SA0007879089,2026-10-29
-1080,Main,Arab National Bank,ANB,البنك العربي الوطني,العربي,Banks,البنوك,1080.SE,ARNB AB,ARNB AB Equity,SA0007879105,2026-10-29
-1111,Main,Saudi Tadawul Group Holding Co.,TADAWUL GROUP,شركة مجموعة تداول السعودية القابضة,مجموعة تداول,Financial Services,الخدمات المالية,1111.SE,TADAWULG AB,TADAWULG AB Equity,SA15DHKGHBH4,2026-10-29
-1120,Main,Al Rajhi Bank,ALRAJHI,مصرف الراجحي,الراجحي,Banks,البنوك,1120.SE,RJHI AB,RJHI AB Equity,SA0007879113,2026-10-29
-1140,Main,Bank Albilad,ALBILAD,بنك البلاد,البلاد,Banks,البنوك,1140.SE,ALBI AB,ALBI AB Equity,SA000A0D9HK3,2026-10-29
-1150,Main,Alinma Bank,ALINMA,مصرف الإنماء,الإنماء,Banks,البنوك,1150.SE,ALINMA AB,ALINMA AB Equity,SA122050HV19,2026-10-29
-1180,Main,The Saudi National Bank,SNB,البنك الأهلي السعودي,الأهلي,Banks,البنوك,1180.SE,SNB AB,SNB AB Equity,SA13L050IE10,2026-10-29
-1182,Main,Amlak International Finance Co.,AMLAK,شركة أملاك العالمية للتمويل,أملاك,Financial Services,الخدمات المالية,1182.SE,AMLAK AB,AMLAK AB Equity,SA153G80IF11,2026-10-29
-1183,Main,SHL Finance Co.,SHL,شركة سهل للتمويل,سهل,Financial Services,الخدمات المالية,1183.SE,SHL AB,SHL AB Equity,SA15HG50IFH7,2026-10-29
-1201,Main,Takween Advanced Industries Co.,TAKWEEN,شركة تكوين المتطورة للصناعات,تكوين,Materials,المواد الاساسية,1201.SE,TAKWEEN AB,TAKWEEN AB Equity,SA130G50IOH8,2026-10-29
-1202,Main,Middle East Paper Co.,MEPCO,شركة الشرق الأوسط لصناعة وإنتاج الورق,مبكو,Materials,المواد الاساسية,1202.SE,MEPC AB,MEPC AB Equity,SA13Q050IP16,2026-10-29
-1210,Main,Basic Chemical Industries Co.,BCI,شركة الصناعات الكيميائية الأساسية,بي سي آي,Materials,المواد الاساسية,1210.SE,BCI AB,BCI AB Equity,SA122GF0IT17,2026-10-29
-1211,Main,Saudi Arabian Mining Co.,MAADEN,شركة التعدين العربية السعودية,معادن,Materials,المواد الاساسية,1211.SE,MAADEN AB,MAADEN AB Equity,SA123GA0ITH7,2026-10-29
-1212,Main,Astra Industrial Group,ASTRA INDUSTRIAL,مجموعة أسترا الصناعية,أسترا الصناعية,Capital Goods,السلع الرأسمالية,1212.SE,ASTRA AB,ASTRA AB Equity,SA11RGL0IU14,2026-10-29
-1213,Main,Naseej International Trading Co.,NASEEJ,شركة نسيج العالمية التجارية,نسيج,Consumer Durables & Apparel,السلع طويلة الأجل,1213.SE,NASEEJ AB,NASEEJ AB Equity,SA12GGDGIUH9,2026-10-29
-1214,Main,Al Hassan Ghazi Ibrahim Shaker Co.,SHAKER,شركة الحسن غازي إبراهيم شاكر,شاكر,Capital Goods,السلع الرأسمالية,1214.SE,SHAKER AB,SHAKER AB Equity,SA12I0OGIV12,2026-10-29
-1301,Main,United Wire Factories Co.,ASLAK,شركة إتحاد مصانع الأسلاك,أسلاك,Materials,المواد الاساسية,1301.SE,ASLAK AB,ASLAK AB Equity,SA12RGH0KAH5,2026-10-29
-1302,Main,Bawan Co.,BAWAN,شركة بوان,بوان,Capital Goods,السلع الرأسمالية,1302.SE,BAWAN AB,BAWAN AB Equity,SA13DG50KB18,2026-10-29
-1303,Main,Electrical Industries Co.,EIC,شركة الصناعات الكهربائية,الصناعات الكهربائية,Capital Goods,السلع الرأسمالية,1303.SE,EIC AB,EIC AB Equity,SA13LG50KBH9,2026-10-29
-1304,Main,Al Yamamah Steel Industries Co.,ALYAMAMAH STEEL,شركة اليمامة للصناعات الحديدية,اليمامة للحديد,Materials,المواد الاساسية,1304.SE,YAMAMAH AB,YAMAMAH AB Equity,SA1420I0KC11,2026-10-29
-1320,Main,Saudi Steel Pipe Co.,SSP,الشركة السعودية لأنابيب الصلب,أنابيب السعودية,Materials,المواد الاساسية,1320.SE,SSP AB,SSP AB Equity,SA12B050KK11,2026-10-29
-1321,Main,East Pipes Integrated Company for Industry,EAST PIPES,شركة أنابيب الشرق المتكاملة للصناعة,أنابيب الشرق,Materials,المواد الاساسية,1321.SE,EASTPIPE AB,EASTPIPE AB Equity,SA15GH80KKH0,2026-10-29
-1322,Main,Almasane Alkobra Mining Co.,AMAK,شركة المصانع الكبرى للتعدين,أماك,Materials,المواد الاساسية,1322.SE,AMAK AB,AMAK AB Equity,SA15HG50KL10,2026-10-29
-1323,Main,United Carton Industries Co.,UCIC,الشركة المتحدة لصناعات الكرتون,يو سي آي سي,Materials,المواد الاساسية,1323.SE,UCIC AB,UCIC AB Equity,SA16AGP0KLH7,2026-10-29
-1324,Main,Saleh Abdulaziz Al Rashed and Sons Co.,SALEH ALRASHED,شركة صالح عبدالعزيز الراشد وأولاده,صالح الراشد,Materials,المواد الاساسية,1324.SE,SALEHALR AB,SALEHALR AB Equity,SA16H0MGKM14,2026-10-29
-1325,Main,Watani Iron Steel Co.,WATANI STEEL,شركة وطني للحديد والصلب,حديد وطني,Materials,المواد الاساسية,1325.SE,WATANI AB,WATANI AB Equity,SA16L00GKMH4,2026-10-29
-1810,Main,Seera Group Holding,SEERA,مجموعة سيرا القابضة,سيرا,Consumer Services,الخدمات الإستهلاكية,1810.SE,SEERA AB,SEERA AB Equity,SA132GSGS910,2026-10-29
-1820,Main,BAAN Holding Group Co.,BAAN,شركة مجموعة بان القابضة,بان,Consumer Services,الخدمات الإستهلاكية,1820.SE,AATD AB,AATD AB Equity,SA13IG50SE12,2026-10-29
-1830,Main,Leejam Sports Co.,LEEJAM SPORTS,شركة لجام للرياضة,لجام للرياضة,Consumer Services,الخدمات الإستهلاكية,1830.SE,LEEJAM AB,LEEJAM AB Equity,SA14K0Q0SJ16,2026-10-29
-1831,Main,Maharah Human Resources Co.,MAHARAH,شركة مهارة للموارد البشرية,مهارة,Commercial & Professional SVC,الخدمات التجارية والمهنية,1831.SE,MAHARAH AB,MAHARAH AB Equity,SA14QH2GSJH8,2026-10-29
-1832,Main,Sadr Logistics Co.,SADR,شركة صدر للخدمات اللوجستية,صدر,Commercial & Professional SVC,الخدمات التجارية والمهنية,1832.SE,SADR AB,SADR AB Equity,SA1563RGSK16,2026-10-29
-1833,Main,Al Mawarid Manpower Co.,ALMAWARID,شركة الموارد للقوى البشرية,الموارد,Commercial & Professional SVC,الخدمات التجارية والمهنية,1833.SE,ALMAWARI AB,ALMAWARI AB Equity,SA15QH00SKH0,2026-10-29
-1834,Main,Saudi Manpower Solutions Co.,SMASCO,الشركة السعودية لحلول القوى البشرية,سماسكو,Commercial & Professional SVC,الخدمات التجارية والمهنية,1834.SE,SMASCO AB,SMASCO AB Equity,SA562G3GSL11,2026-10-29
-1835,Main,Tamkeen Human Resource Co.,TAMKEEN,شركة تمكين للموارد البشرية,تمكين,Commercial & Professional SVC,الخدمات التجارية والمهنية,1835.SE,TAMKEEN AB,TAMKEEN AB Equity,SA165GP0SLH5,2026-10-29
-2001,Main,Methanol Chemicals Co.,CHEMANOL,شركة كيمائيات الميثانول,كيمانول,Materials,المواد الاساسية,2001.SE,CHEMANOL AB,CHEMANOL AB Equity,SA124060V8H1,2026-10-29
-2010,Main,Saudi Basic Industries Corp.,SABIC,الشركة السعودية للصناعات الأساسية,سابك,Materials,المواد الاساسية,2010.SE,SABIC AB,SABIC AB Equity,SA0007879121,2026-10-29
-2020,Main,SABIC Agri-Nutrients Co.,SABIC AGRI-NUTRIENTS,شركة سابك للمغذيات الزراعية,سابك للمغذيات الزراعية,Materials,المواد الاساسية,2020.SE,SAFCO AB,SAFCO AB Equity,SA0007879139,2026-10-29
-2030,Main,Saudi Arabia Refineries Co.,SARCO,شركة المصافي العربية السعودية,المصافي,ENERGY,الطاقة,2030.SE,SARCO AB,SARCO AB Equity,SA0007879147,2026-10-29
-2040,Main,Saudi Ceramic Co.,SAUDI CERAMICS,شركة الخزف السعودي,الخزف السعودي,Capital Goods,السلع الرأسمالية,2040.SE,SCERCO AB,SCERCO AB Equity,SA0007879154,2026-10-29
-2050,Main,Savola Group,SAVOLA GROUP,مجموعة صافولا,مجموعة صافولا,Food & Beverages,إنتاج الأغذية,2050.SE,SAVOLA AB,SAVOLA AB Equity,SA0007879162,2026-10-29
-2060,Main,National Industrialization Co.,TASNEE,شركة التصنيع الوطنية,التصنيع,Materials,المواد الاساسية,2060.SE,NIC AB,NIC AB Equity,SA0007879170,2026-10-29
-2070,Main,Saudi Pharmaceutical Industries and Medical Appliances Corp.,SPIMACO,الشركة السعودية للصناعات الدوائية والمستلزمات الطبية,الدوائية,"Pharma, Biotech & Life Science",الأدوية,2070.SE,SPIMACO AB,SPIMACO AB Equity,SA0007879188,2026-10-29
-2080,Main,National Gas and Industrialization Company Holding,GASCO HOLDING,شركة الغاز والتصنيع الأهلية القابضة,الغاز القابضة,Utilities,المرافق العامة,2080.SE,NGIC AB,NGIC AB Equity,SA0007879196,2026-10-29
-2081,Main,Alkhorayef Water and Power Technologies Co.,AWPT,شركة الخريف لتقنية المياه والطاقة,الخريف,Utilities,المرافق العامة,2081.SE,AWPT AB,AWPT AB Equity,SA1591410GH0,2026-10-29
-2082,Main,ACWA POWER Co.,ACWA,شركة أكوا باور,أكوا,Utilities,المرافق العامة,2082.SE,ACWA AB,ACWA AB Equity,SA15CGS10H12,2026-10-29
-2083,Main,The Power and Water Utility Company for Jubail and Yanbu,MARAFIQ,شركة مرافق الكهرباء والمياه بالجبيل وينبع,مرافق,Utilities,المرافق العامة,2083.SE,MARAFIQ AB,MARAFIQ AB Equity,SA15L0N10HH3,2026-10-29
-2084,Main,Miahona Co.,MIAHONA,شركة مياهنا,مياهنا,Utilities,المرافق العامة,2084.SE,MIAHONA AB,MIAHONA AB Equity,SA562G5H0I13,2026-10-29
-2090,Main,National Gypsum Co.,NGC,شركة الجبس الأهلية,جبسكو,Materials,المواد الاساسية,2090.SE,NGCO AB,NGCO AB Equity,SA0007879204,2026-10-29
-2100,Main,Wafrah for Industry and Development Co.,WAFRAH,شركة وفرة للصناعة والتنمية,وفرة,Food & Beverages,إنتاج الأغذية,2100.SE,FPCO AB,FPCO AB Equity,SA0007879220,2026-10-29
-2110,Main,Saudi Cable Co.,SAUDI CABLE,شركة الكابلات السعودية,الكابلات السعودية,Capital Goods,السلع الرأسمالية,2110.SE,SCACO AB,SCACO AB Equity,SA0007879238,2026-10-29
-2120,Main,Saudi Advanced Industries Co.,SAIC,الشركة السعودية للصناعات المتطورة,متطورة,Financial Services,الخدمات المالية,2120.SE,SAIC AB,SAIC AB Equity,SA0007879246,2026-10-29
-2130,Main,Saudi Industrial Development Co.,SIDC,الشركة السعودية للتنمية الصناعية,صدق,Consumer Durables & Apparel,السلع طويلة الأجل,2130.SE,SIDC AB,SIDC AB Equity,SA0007879253,2026-10-29
-2140,Main,AYYAN Investment Co.,AYYAN,شركة أيان للإستثمار,أيان,Food & Beverages,إنتاج الأغذية,2140.SE,AADC AB,AADC AB Equity,SA0007879261,2026-10-29
-2150,Main,The National Company for Glass Industries,ZOUJAJ,شركة الصناعات الزجاجية الوطنية,زجاج,Materials,المواد الاساسية,2150.SE,ZOUJAJ AB,ZOUJAJ AB Equity,SA0007879329,2026-10-29
-2160,Main,Saudi Arabian Amiantit Co.,AMIANTIT,شركة أميانتيت العربية السعودية,أميانتيت,Capital Goods,السلع الرأسمالية,2160.SE,SAAC AB,SAAC AB Equity,SA0007879337,2026-10-29
-2170,Main,Alujain Corp.,ALUJAIN,شركة اللجين,اللجين,Materials,المواد الاساسية,2170.SE,ALCO AB,ALCO AB Equity,SA0007879345,2026-10-29
-2180,Main,Filing and Packing Materials Manufacturing Co.,FIPCO,شركة تصنيع مواد التعبئة والتغليف,فيبكو,Materials,المواد الاساسية,2180.SE,FIPCO AB,FIPCO AB Equity,SA0007879352,2026-10-29
-2190,Main,Sustained Infrastructure Holding Co.,SISCO HOLDING,شركة البنى التحتية المستدامة القابضة,سيسكو القابضة,Transportation,النقل,2190.SE,SISCO AB,SISCO AB Equity,SA0007879360,2026-10-29
-2200,Main,Arabian Pipes Co.,APC,الشركة العربية للأنابيب,أنابيب,Materials,المواد الاساسية,2200.SE,APCO AB,APCO AB Equity,SA0007879378,2026-10-29
-2210,Main,Nama Chemicals Co.,NAMA CHEMICALS,شركة نماء للكيماويات,نماء للكيماويات,Materials,المواد الاساسية,2210.SE,NAMA AB,NAMA AB Equity,SA0007879386,2026-10-29
-2220,Main,National Metal Manufacturing and Casting Co.,MAADANIYAH,الشركة الوطنية لتصنيع وسبك المعادن,معدنية,Materials,المواد الاساسية,2220.SE,NMMCC AB,NMMCC AB Equity,SA0007879394,2026-10-29
-2222,Main,Saudi Arabian Oil Co.,SAUDI ARAMCO,شركة الزيت العربية السعودية,أرامكو السعودية,ENERGY,الطاقة,2222.SE,ARAMCO AB,ARAMCO AB Equity,SA14TG012N13,2026-10-29
-2223,Main,Saudi Aramco Base Oil Co.,LUBEREF,شركة أرامكو السعودية لزيوت الأساس,لوبريف,Materials,المواد الاساسية,2223.SE,LUBEREF AB,LUBEREF AB Equity,SA15M1HH2NH5,2026-10-29
-2230,Main,Saudi Chemical Co.,CHEMICAL,الشركة الكيميائية السعودية القابضة,الكيميائية,Health Care Equipment & Svc,الرعاية الصحية,2230.SE,CHEMICAL AB,CHEMICAL AB Equity,SA0007879402,2026-10-29
-2240,Main,Advanced Building Industries Co.,SENAAT,شركة صناعات البناء المتقدمة,صناعات,Materials,المواد الاساسية,2240.SE,ZIIC AB,ZIIC AB Equity,SA0007879410,2026-10-29
-2250,Main,Saudi Industrial Investment Group,SIIG,المجموعة السعودية للإستثمار الصناعي,المجموعة السعودية,Materials,المواد الاساسية,2250.SE,SIIG AB,SIIG AB Equity,SA000A0B89Q3,2026-10-29
-2270,Main,Saudia Dairy and Foodstuff Co.,SADAFCO,الشركة السعودية لمنتجات الألبان والأغذية,سدافكو,Food & Beverages,إنتاج الأغذية,2270.SE,SADAFCO AB,SADAFCO AB Equity,SA000A0EAXM3,2026-10-29
-2280,Main,Almarai Co.,ALMARAI,شركة المراعي,المراعي,Food & Beverages,إنتاج الأغذية,2280.SE,ALMARAI AB,ALMARAI AB Equity,SA000A0ETHT1,2026-10-29
-2281,Main,Tanmiah Food Co.,TANMIAH,شركة التنمية الغذائية,تنمية,Food & Beverages,إنتاج الأغذية,2281.SE,TANMIAH AB,TANMIAH AB Equity,SA15BH1H3KH5,2026-10-29
-2282,Main,Naqi Water Co.,NAQI,شركة نقي للمياه,نقي,Food & Beverages,إنتاج الأغذية,2282.SE,NAQI AB,NAQI AB Equity,SA15JH2H3L19,2026-10-29
-2283,Main,First Milling Co.,FIRST MILLS,شركة المطاحن الأولى,المطاحن الأولى,Food & Beverages,إنتاج الأغذية,2283.SE,FIRSTMIL AB,FIRSTMIL AB Equity,SA15QGU13LH9,2026-10-29
-2284,Main,Modern Mills for Food Products Co.,MODERN MILLS,شركة المطاحن الحديثة للمنتجات الغذائية,المطاحن الحديثة,Food & Beverages,إنتاج الأغذية,2284.SE,MODERNMI AB,MODERNMI AB Equity,SA1610O13M15,2026-10-29
-2285,Main,Arabian Mills for Food Products Co.,ARABIAN MILLS,شركة المطاحن العربية للمنتجات الغذائية,المطاحن العربية,Food & Beverages,إنتاج الأغذية,2285.SE,ARABIANM AB,ARABIANM AB Equity,SA164H113MH2,2026-10-29
-2286,Main,Fourth Milling Co.,FOURTH MILLING,شركة المطاحن الرابعة,المطاحن الرابعة,Food & Beverages,إنتاج الأغذية,2286.SE,FOURTHMI AB,FOURTHMI AB Equity,SA16502H3N15,2026-10-29
-2287,Main,Arabian Company for Agricultural and Industrial Investment,ENTAJ,الشركة العربية للاستثمار الزراعي والصناعي,إنتاج,Food & Beverages,إنتاج الأغذية,2287.SE,ENTAJ AB,ENTAJ AB Equity,SA1690P13NH3,2026-10-29
-2288,Main,Nofoth Food Products Co.,NOFOTH,شركة نفوذ للمنتجات الغذائية,نفوذ,Food & Beverages,إنتاج الأغذية,2288.SE,NOFOTH AB,NOFOTH AB Equity,SA16GG4H3O15,2026-10-29
-2290,Main,Yanbu National Petrochemical Co.,YANSAB,شركة ينبع الوطنية للبتروكيماويات,ينساب,Materials,المواد الاساسية,2290.SE,YANSAB AB,YANSAB AB Equity,SA000A0HNF36,2026-10-29
-2300,Main,Saudi Paper Manufacturing Co.,SPM,الشركة السعودية لصناعة الورق,صناعة الورق,Materials,المواد الاساسية,2300.SE,SPM AB,SPM AB Equity,SA000A0JK4U9,2026-10-29
-2310,Main,Sahara International Petrochemical Co.,SIPCHEM,شركة الصحراء العالمية للبتروكيماويات,سبكيم العالمية,Materials,المواد الاساسية,2310.SE,SIPCHEM AB,SIPCHEM AB Equity,SA000A0KFKK0,2026-10-29
-2320,Main,Al-Babtain Power and Telecommunication Co.,ALBABTAIN,شركة البابطين للطاقة والإتصالات,البابطين,Capital Goods,السلع الرأسمالية,2320.SE,ALBABTAI AB,ALBABTAI AB Equity,SA000A0LEF64,2026-10-29
-2330,Main,Advanced Petrochemical Co.,ADVANCED,الشركة المتقدمة للبتروكيماويات,المتقدمة,Materials,المواد الاساسية,2330.SE,APPC AB,APPC AB Equity,SA000A0LE310,2026-10-29
-2340,Main,ARTEX Industrial Investment Co.,ARTEX,شركة ارتيكس للاستثمار الصناعي,ارتيكس,Consumer Durables & Apparel,السلع طويلة الأجل,2340.SE,ALABDUL AB,ALABDUL AB Equity,SA000A0LF1T0,2026-10-29
-2350,Main,Saudi Kayan Petrochemical Co.,SAUDI KAYAN,شركة كيان السعودية للبتروكيماويات,كيان السعودية,Materials,المواد الاساسية,2350.SE,KAYAN AB,KAYAN AB Equity,SA000A0MQCJ2,2026-10-29
-2360,Main,Saudi Vitrified Clay Pipes Co.,SVCP,الشركة السعودية لإنتاج الأنابيب الفخارية,الفخارية,Materials,المواد الاساسية,2360.SE,SVCP AB,SVCP AB Equity,SA000A0MSQ64,2026-10-29
-2370,Main,Middle East Specialized Cables Co.,MESC,شركة الشرق الأوسط للكابلات المتخصصة,مسك,Capital Goods,السلع الرأسمالية,2370.SE,MESC AB,MESC AB Equity,SA11TGN15119,2026-10-29
-2380,Main,Rabigh Refining and Petrochemical Co.,PETRO RABIGH,شركة رابغ للتكرير والبتروكيماويات,بترو رابغ,ENERGY,الطاقة,2380.SE,PETROR AB,PETROR AB Equity,SA120GAH5617,2026-10-29
-2381,Main,Arabian Drilling Co.,ARABIAN DRILLING,شركة الحفر العربية,الحفر العربية,ENERGY,الطاقة,2381.SE,ARABIAND AB,ARABIAND AB Equity,SA15L1I156H7,2026-10-29
-2382,Main,Ades Holding Co.,ADES,شركة أديس القابضة,أديس,ENERGY,الطاقة,2382.SE,ADES AB,ADES AB Equity,SA55SG6H5716,2026-10-29
-3002,Main,Najran Cement Co.,NAJRAN CEMENT,شركة أسمنت نجران,أسمنت نجران,Materials,المواد الاساسية,3002.SE,NAJRAN AB,NAJRAN AB Equity,SA132051ET14,2026-10-29
-3003,Main,City Cement Co.,CITY CEMENT,شركة أسمنت المدينة,أسمنت المدينة,Materials,المواد الاساسية,3003.SE,CITYC AB,CITYC AB Equity,SA134G51ETH6,2026-10-29
-3004,Main,Northern Region Cement Co.,NORTHERN CEMENT,شركة أسمنت المنطقة الشمالية,أسمنت الشمالية,Materials,المواد الاساسية,3004.SE,NORTHCEM AB,NORTHCEM AB Equity,SA136051EU12,2026-10-29
-3005,Main,Umm Al-Qura Cement Co.,UACC,شركة أسمنت ام القرى,أسمنت ام القرى,Materials,المواد الاساسية,3005.SE,UACC AB,UACC AB Equity,SA13I051EUH6,2026-10-29
-3007,Main,Zahrat Al Waha for Trading Co.,OASIS,شركة زهرة الواحة للتجارة,الواحة,Materials,المواد الاساسية,3007.SE,OASIS AB,OASIS AB Equity,SA14C0PHEVH7,2026-10-29
-3008,Main,Al Kathiri Holding Co.,ALKATHIRI,شركة الكثيري القابضة,الكثيري,Materials,المواد الاساسية,3008.SE,ALKATHIR AB,ALKATHIR AB Equity,SA14T12HF015,2026-10-29
-3010,Main,Arabian Cement Co.,ACC,شركة الأسمنت العربية,أسمنت العربية,Materials,المواد الاساسية,3010.SE,ARCCO AB,ARCCO AB Equity,SA0007879915,2026-10-29
-3020,Main,Yamama Cement Co.,YC,شركة أسمنت اليمامة,أسمنت اليمامة,Materials,المواد الاساسية,3020.SE,YACCO AB,YACCO AB Equity,SA0007879451,2026-10-29
-3030,Main,Saudi Cement Co.,SAUDI CEMENT,شركة الأسمنت السعودية,أسمنت السعودية,Materials,المواد الاساسية,3030.SE,SACCO AB,SACCO AB Equity,SA0007879469,2026-10-29
-3040,Main,Qassim Cement Co.,QACCO,شركة أسمنت القصيم,أسمنت القصيم,Materials,المواد الاساسية,3040.SE,QACCO AB,QACCO AB Equity,SA0007879493,2026-10-29
-3050,Main,Southern Province Cement Co.,SPCC,شركة أسمنت المنطقة الجنوبية,أسمنت الجنوب,Materials,المواد الاساسية,3050.SE,SOCCO AB,SOCCO AB Equity,SA0007879501,2026-10-29
-3060,Main,Yanbu Cement Co.,YCC,شركة أسمنت ينبع,أسمنت ينبع,Materials,المواد الاساسية,3060.SE,YNCCO AB,YNCCO AB Equity,SA0007879519,2026-10-29
-3080,Main,Eastern Province Cement Co.,EPCCO,شركة أسمنت المنطقة الشرقية,أسمنت الشرقية,Materials,المواد الاساسية,3080.SE,EACCO AB,EACCO AB Equity,SA0007879527,2026-10-29
-3090,Main,Tabuk Cement Co.,TCC,شركة أسمنت تبوك,أسمنت تبوك,Materials,المواد الاساسية,3090.SE,TACCO AB,TACCO AB Equity,SA0007879535,2026-10-29
-3091,Main,Al Jouf Cement Co.,JOUF CEMENT,شركة أسمنت الجوف,أسمنت الجوف,Materials,المواد الاساسية,3091.SE,JOUF AB,JOUF AB Equity,SA12JG51G9H8,2026-10-29
-3092,Main,Riyadh Cement Co.,RIYADH CEMENT,شركة أسمنت الرياض,أسمنت الرياض,Materials,المواد الاساسية,3092.SE,SAWCEM AB,SAWCEM AB Equity,SA15TGH1GA14,2026-10-29
-4001,Main,Abdullah Al Othaim Markets Co.,A.OTHAIM MARKET,شركة أسواق عبدالله العثيم,أسواق ع العثيم,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4001.SE,AOTHAIM AB,AOTHAIM AB Equity,SA1230K1UGH7,2026-10-29
-4002,Main,Mouwasat Medical Services Co.,MOUWASAT,شركة المواساة للخدمات الطبية,المواساة,Health Care Equipment & Svc,الرعاية الصحية,4002.SE,MOUWASAT AB,MOUWASAT AB Equity,SA12C051UH11,2026-10-29
-4003,Main,United Electronics Co.,EXTRA,الشركة المتحدة للإلكترونيات,إكسترا,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4003.SE,EXTRA AB,EXTRA AB Equity,SA12U0RHUHH8,2026-10-29
-4004,Main,Dallah Healthcare Co.,DALLAH HEALTH,شركة دله للخدمات الصحية,دله الصحية,Health Care Equipment & Svc,الرعاية الصحية,4004.SE,DALLAH AB,DALLAH AB Equity,SA135G51UI10,2026-10-29
-4005,Main,National Medical Care Co.,CARE,الشركة الوطنية للرعاية الطبية,رعاية,Health Care Equipment & Svc,الرعاية الصحية,4005.SE,CARE AB,CARE AB Equity,SA139051UIH0,2026-10-29
-4006,Main,Saudi Marketing Co.,FARM SUPERSTORES,الشركة السعودية للتسويق,أسواق المزرعة,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4006.SE,SMARKETI AB,SMARKETI AB Equity,SA13HG51UJ13,2026-10-29
-4007,Main,Al Hammadi Holding,ALHAMMADI,شركة الحمادي القابضة,الحمادي,Health Care Equipment & Svc,الرعاية الصحية,4007.SE,ALHAMMAD AB,ALHAMMAD AB Equity,SA13J051UJH4,2026-10-29
-4008,Main,Saudi Company for Hardware,SACO,الشركة السعودية للعدد والأدوات,ساكو,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4008.SE,SCH AB,SCH AB Equity,SA13Q051UK14,2026-10-29
-4009,Main,Middle East Healthcare Co.,SAUDI GERMAN HEALTH,شركة الشرق الأوسط للرعاية الصحية,السعودي الألماني الصحية,Health Care Equipment & Svc,الرعاية الصحية,4009.SE,MEH AB,MEH AB Equity,SA141H01UKH9,2026-10-29
-4011,Main,Lazurde Company for Jewelry,LAZURDE,شركة لازوردي للمجوهرات,لازوردي,Consumer Durables & Apparel,السلع طويلة الأجل,4011.SE,LAZURDE AB,LAZURDE AB Equity,SA1430IHULH1,2026-10-29
-4012,Main,Thob Al Aseel Co.,ALASEEL,شركة ثوب الأصيل,الأصيل,Consumer Durables & Apparel,السلع طويلة الأجل,4012.SE,ALASEEL AB,ALASEEL AB Equity,SA14TGL1UM17,2026-10-29
-4013,Main,Dr. Sulaiman Al Habib Medical Services Group,SULAIMAN ALHABIB,مجموعة الدكتور سليمان الحبيب للخدمات الطبية,سليمان الحبيب,Health Care Equipment & Svc,الرعاية الصحية,4013.SE,SULAIMAN AB,SULAIMAN AB Equity,SA1510P1UMH1,2026-10-29
-4014,Main,Scientific and Medical Equipment House Co.,EQUIPMENT HOUSE,شركة دار المعدات الطبية والعلمية,دار المعدات,Health Care Equipment & Svc,الرعاية الصحية,4014.SE,EQUIPMEN AB,EQUIPMEN AB Equity,SA15GGQ1UN19,2026-10-29
-4015,Main,Jamjoom Pharmaceuticals Factory Co.,JAMJOOM PHARMA,شركة مصنع جمجوم للأدوية,جمجوم فارما,"Pharma, Biotech & Life Science",الأدوية,4015.SE,JAMJOOMP AB,JAMJOOMP AB Equity,SA15QGU1UNH6,2026-10-29
-4016,Main,Middle East Pharmaceutical Industries Co.,AVALON PHARMA,شركة الشرق الأوسط للصناعات الدوائية,أفالون فارما,"Pharma, Biotech & Life Science",الأدوية,4016.SE,AVALONPH AB,AVALONPH AB Equity,SA160G51UO10,2026-10-29
-4017,Main,Dr. Soliman Abdel Kader Fakeeh Hospital Co.,FAKEEH CARE,شركة مستشفى الدكتور سليمان عبدالقادر فقيه,فقيه الطبية,Health Care Equipment & Svc,الرعاية الصحية,4017.SE,FAKEEHCA AB,FAKEEHCA AB Equity,SA562GSHUOH7,2026-10-29
-4018,Main,Almoosa Health Co.,ALMOOSA,شركة الموسى الصحية,الموسى,Health Care Equipment & Svc,الرعاية الصحية,4018.SE,ALMOOSA AB,ALMOOSA AB Equity,SA1661VHUP11,2026-10-29
-4019,Main,Specialized Medical Company,SMC HEALTHCARE,الشركة الطبية التخصصية,اس ام سي للرعاية الصحية,Health Care Equipment & Svc,الرعاية الصحية,4019.SE,SMCHEALT AB,SMCHEALT AB Equity,SA16B0CHUPH2,2026-10-29
-4020,Main,Saudi Real Estate Co.,ALAKARIA,الشركة العقارية السعودية,العقارية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4020.SE,SRECO AB,SRECO AB Equity,SA0007870047,2026-10-29
-4021,Main,Canadian Medical Center Co.,CMCER,شركة مجمع المركز الكندي الطبي العام,المركز الكندي الطبي,Health Care Equipment & Svc,الرعاية الصحية,4021.SE,CMCER AB,CMCER AB Equity,SA16D04HUQH1,2026-10-29
-4030,Main,National Shipping Company of Saudi Arabia,BAHRI,الشركة الوطنية السعودية للنقل البحري,البحري,ENERGY,الطاقة,4030.SE,NSCSA AB,NSCSA AB Equity,SA0007870054,2026-10-29
-4031,Main,Saudi Ground Services Co.,SGS,الشركة السعودية للخدمات الأرضية,الخدمات الأرضية,Transportation,النقل,4031.SE,SGS AB,SGS AB Equity,SA13R051UVH9,2026-10-29
-4040,Main,Saudi Public Transport Co.,SAPTCO,الشركة السعودية للنقل الجماعي,سابتكو,Transportation,النقل,4040.SE,SAPTCO AB,SAPTCO AB Equity,SA0007870062,2026-10-29
-4050,Main,Saudi Automotive Services Co.,SASCO,الشركة السعودية لخدمات السيارات والمعدات,ساسكو,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4050.SE,SACO AB,SACO AB Equity,SA0007870070,2026-10-29
-4051,Main,Baazeem Trading Co.,BAAZEEM,شركة باعظيم التجارية,باعظيم,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4051.SE,BAAZEEM AB,BAAZEEM AB Equity,SA14TGQHV9H8,2026-10-29
-4061,Main,Anaam International Holding Group,ANAAM HOLDING,مجموعة أنعام الدولية القابضة,أنعام القابضة,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4061.SE,ANAAM AB,ANAAM AB Equity,SA0007870088,2026-10-29
-4070,Main,"Tihama Advertising, Public Relations and Marketing Co.",TAPRCO,شركة تهامة للإعلان والعلاقات العامة والتسويق,تهامة,Media and Entertainment,الإعلام والترفيه,4070.SE,TAPRCO AB,TAPRCO AB Equity,SA0007870096,2026-10-29
-4071,Main,Arabian Contracting Services Co.,ALARABIA,الشركة العربية للتعهدات الفنية,العربية,Media and Entertainment,الإعلام والترفيه,4071.SE,ALARABIA AB,ALARABIA AB Equity,SA15D1I1VJH7,2026-10-29
-4072,Main,MBC Group Co.,MBC GROUP,شركة مجموعة إم بي سي,مجموعة إم بي سي,Media and Entertainment,الإعلام والترفيه,4072.SE,MBCGROUP AB,MBCGROUP AB Equity,SA15U0CHVK19,2026-10-29
-4080,Main,Sinad Holding Co.,SINAD HOLDING,شركة سناد القابضة,سناد القابضة,Food & Beverages,إنتاج الأغذية,4080.SE,ATTMCO AB,ATTMCO AB Equity,SA0007870104,2026-10-29
-4081,Main,Nayifat Finance Co.,NAYIFAT,شركة النايفات للتمويل,النايفات,Financial Services,الخدمات المالية,4081.SE,NAYIFAT AB,NAYIFAT AB Equity,SA15DGH1VOH4,2026-10-29
-4082,Main,Morabaha Marina Financing Co.,MRNA,شركة المرابحة المرنة للتمويل,مرنة,Financial Services,الخدمات المالية,4082.SE,MRNA AB,MRNA AB Equity,SA15QG71VP17,2026-10-29
-4083,Main,United International Holding Co.,TASHEEL,الشركة المتحدة الدولية القابضة,تسهيل,Financial Services,الخدمات المالية,4083.SE,UIHC AB,UIHC AB Equity,SA165I21VPH1,2026-10-29
-4084,Main,Derayah Financial Co.,DERAYAH,شركة دراية المالية,دراية,Financial Services,الخدمات المالية,4084.SE,DERAYAH AB,DERAYAH AB Equity,SA1690F1VQ15,2026-10-29
-4090,Main,Taiba Investments Co.,TAIBA,شركة طيبة للإستثمار,طيبة,Consumer Services,الخدمات الإستهلاكية,4090.SE,TAIBA AB,TAIBA AB Equity,SA0007879790,2026-10-29
-4100,Main,Makkah Construction and Development Co.,MCDC,شركة مكة للإنشاء والتعمير,مكة,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4100.SE,MCDCO AB,MCDCO AB Equity,SA0007879659,2026-10-29
-4110,Main,Batic Investments and Logistics Co.,BATIC,شركة باتك للإستثمار والأعمال اللوجستية,باتك,Capital Goods,السلع الرأسمالية,4110.SE,BATIC AB,BATIC AB Equity,SA0007879808,2026-10-29
-4130,Main,Saudi Darb Investment Co.,SAUDI DARB,شركة درب السعودية الاستثمارية,درب السعودية,Financial Services,الخدمات المالية,4130.SE,ABDICO AB,ABDICO AB Equity,SA0007879667,2026-10-29
-4140,Main,Saudi Industrial Export Co.,SIECO,الشركة السعودية للصادرات الصناعية,صادرات,Capital Goods,السلع الرأسمالية,4140.SE,SIECO AB,SIECO AB Equity,SA0007879675,2026-10-29
-4141,Main,Al-Omran Industrial Trading Co.,ALOMRAN,شركة العمران للصناعة والتجارة,العمران,Capital Goods,السلع الرأسمالية,4141.SE,ALOMRAN AB,ALOMRAN AB Equity,SA153H820MH5,2026-10-29
-4142,Main,Riyadh Cables Group Co.,RIYADH CABLES,شركة مجموعة كابلات الرياض,كابلات الرياض,Capital Goods,السلع الرأسمالية,4142.SE,RIYADHCA AB,RIYADHCA AB Equity,SA15LGLI0N19,2026-10-29
-4143,Main,Al Taiseer Group Talco Industrial Co.,TALCO,شركة مجموعة التيسير تالكو الصناعية,تالكو,Materials,المواد الاساسية,4143.SE,TALCO AB,TALCO AB Equity,SA162GLI0NH7,2026-10-29
-4144,Main,Raoom Trading Co.,RAOOM,شركة رؤوم التجارية,رؤوم,Capital Goods,السلع الرأسمالية,4144.SE,RAOOM AB,RAOOM AB Equity,SA168J0I0O19,2026-10-29
-4145,Main,Obeikan Glass Co.,OGC,شركة العبيكان للزجاج,أو جي سي,Capital Goods,السلع الرأسمالية,4145.SE,OBEKAN AB,OBEKAN AB Equity,SA16BGJ20OH1,2026-10-29
-4146,Main,Gas Arabian Services Co.,GAS,شركة جاز العربية للخدمات,جاز,Capital Goods,السلع الرأسمالية,4146.SE,GAS AB,GAS AB Equity,SA16D0820P10,2026-10-29
-4147,Main,Consolidated Grunenfelder Saady Holding Co.,CGS,شركة اتحاد جروننفلدر سعدي القابضة,سي جي إس,Capital Goods,السلع الرأسمالية,4147.SE,CGS AB,CGS AB Equity,SA16DG520PH3,2026-10-29
-4148,Main,Alwasail Industrial Co.,ALWASAIL INDUSTRIAL,شركة الوسائل الصناعية,الوسائل الصناعية,Capital Goods,السلع الرأسمالية,4148.SE,ALWASAIL AB,ALWASAIL AB Equity,SA16GG1I0Q10,2026-10-29
-4150,Main,Arriyadh Development Co.,ARDCO,شركة الرياض للتعمير,التعمير,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4150.SE,ARDCO AB,ARDCO AB Equity,SA0007879683,2026-10-29
-4160,Main,Thimar Development Holding Co.,THIMAR,شركة ثمار التنمية القابضة,ثمار,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4160.SE,THIMAR AB,THIMAR AB Equity,SA0007879816,2026-10-29
-4161,Main,BinDawood Holding Co.,BINDAWOOD,شركة بن داود القابضة,بن داود,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4161.SE,BINDAWOO AB,BINDAWOO AB Equity,SA154HG210H6,2026-10-29
-4162,Main,Almunajem Foods Co.,ALMUNAJEM,شركة المنجم للأغذية,المنجم,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4162.SE,ALMUNAJE AB,ALMUNAJE AB Equity,SA15DGU21117,2026-10-29
-4163,Main,Aldawaa Medical Services Co.,ALDAWAA,شركة الدواء للخدمات الطبية,الدواء,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4163.SE,ALDAWAA AB,ALDAWAA AB Equity,SA15H14I11H6,2026-10-29
-4164,Main,Nahdi Medical Co.,NAHDI,شركة النهدي الطبية,النهدي,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4164.SE,NAHDI AB,NAHDI AB Equity,SA15HG521213,2026-10-29
-4165,Main,Al Majed Oud Co.,ALMAJED OUD,شركة الماجد للعود,الماجد للعود,Household & Personal Products,المنتجات المنزلية و الشخصية,4165.SE,ALMAJED AB,ALMAJED AB Equity,SA164HF212H1,2026-10-29
-4170,Main,Tourism Enterprise Co.,TECO,شركة المشروعات السياحية,شمس,Consumer Services,الخدمات الإستهلاكية,4170.SE,TECO AB,TECO AB Equity,SA0007879824,2026-10-29
-4180,Main,Fitaihi Holding Group,FITAIHI GROUP,مجموعة فتيحي القابضة,مجموعة فتيحي,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4180.SE,AHFCO AB,AHFCO AB Equity,SA0007879832,2026-10-29
-4190,Main,Jarir Marketing Co.,JARIR,شركة جرير للتسويق,جرير,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4190.SE,JARIR AB,JARIR AB Equity,SA000A0BLA62,2026-10-29
-4191,Main,Abdullah Saad Mohammed Abo Moati for Bookstores Co.,ABO MOATI,شركة عبد الله سعد محمد أبو معطي للمكتبات,أبو معطي,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4191.SE,ABOMOATI AB,ABOMOATI AB Equity,SA14TGAI1FH7,2026-10-29
-4192,Main,AlSaif Stores for Development and Investment Co.,ALSAIF GALLERY,شركة متاجر السيف للتنمية والاستثمار,السيف غاليري,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4192.SE,ALSAIF AB,ALSAIF AB Equity,SA15M1PI1G19,2026-10-29
-4193,Main,Nice One Beauty Digital Marketing Co.,NICE ONE,شركة نايس ون بيوتي للتسويق الإلكتروني,نايس ون,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4193.SE,NICEONE AB,NICEONE AB Equity,SA1660HI1GH4,2026-10-29
-4194,Main,Marketing Home Group for Trading Co.,BUILD STATION,شركة مجموعة منزل التسويق للتجارة,محطة البناء,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4194.SE,BUILDSTA AB,BUILDSTA AB Equity,SA16C1AI1H11,2026-10-29
-4200,Main,Aldrees Petroleum and Transport Services Co.,ALDREES,شركة الدريس للخدمات البترولية و النقليات,الدريس,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4200.SE,ALDREES AB,ALDREES AB Equity,SA000A0HNGZ6,2026-10-29
-4210,Main,Saudi Research and Media Group,SRMG,المجموعة السعودية للأبحاث والإعلام,الأبحاث والإعلام,Media and Entertainment,الإعلام والترفيه,4210.SE,RESEARCH AB,RESEARCH AB Equity,SA000A0JK5M3,2026-10-29
-4220,Main,Emaar The Economic City,EMAAR EC,إعمار المدينة الإقتصادية,إعمار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4220.SE,EMAAR AB,EMAAR AB Equity,SA000A0KDVM8,2026-10-29
-4230,Main,Red Sea International Co.,RED SEA,شركة البحر الأحمر العالمية,البحر الأحمر,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4230.SE,REDSEA AB,REDSEA AB Equity,SA000A0KEWM4,2026-10-29
-4240,Main,AFG International Co.,AFG RETAIL,شركة إيه إف جي إنترناشونال,إيه إف جي ريتيل,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4240.SE,CENOMI AB,CENOMI AB Equity,SA000A0LB2R6,2026-10-29
-4250,Main,Jabal Omar Development Co.,JABAL OMAR,شركة جبل عمر للتطوير,جبل عمر,Consumer Services,الخدمات الإستهلاكية,4250.SE,JOMAR AB,JOMAR AB Equity,SA000A0MR864,2026-10-29
-4260,Main,United International Transportation Co.,BUDGET SAUDI,الشركة المتحدة الدولية للمواصلات,بدجت السعودية,Transportation,النقل,4260.SE,BUDGET AB,BUDGET AB Equity,SA000A0MWH44,2026-10-29
-4261,Main,Theeb Rent a Car Co.,THEEB,شركة ذيب لتأجير السيارات,ذيب,Transportation,النقل,4261.SE,THEEB AB,THEEB AB Equity,SA159GK22IH4,2026-10-29
-4262,Main,Lumi Rental Co.,LUMI,شركة لومي للتأجير,لومي,Transportation,النقل,4262.SE,LUMI AB,LUMI AB Equity,SA15SH122J13,2026-10-29
-4263,Main,SAL Saudi Logistics Services Co.,SAL,شركة سال السعودية للخدمات اللوجستية,سال,Transportation,النقل,4263.SE,SAL AB,SAL AB Equity,SA15T1L22JH8,2026-10-29
-4264,Main,Flynas Co.,FLYNAS,شركة طيران ناس,طيران ناس,Transportation,النقل,4264.SE,FLYNAS AB,FLYNAS AB Equity,SA16AH822K19,2026-10-29
-4265,Main,Cherry Trading Co.,CHERRY,شركة شري للتجارة,شري,Transportation,النقل,4265.SE,CHERRY AB,CHERRY AB Equity,SA16DGE22KH2,2026-10-29
-4270,Main,Saudi Printing and Packaging Co.,SPPC,الشركة السعودية للطباعة والتغليف,طباعة وتغليف,Commercial & Professional SVC,الخدمات التجارية والمهنية,4270.SE,SPPC AB,SPPC AB Equity,SA000A0MSX40,2026-10-29
-4280,Main,Kingdom Holding Co.,KINGDOM,شركة المملكة القابضة,المملكة,Financial Services,الخدمات المالية,4280.SE,KINGDOM AB,KINGDOM AB Equity,SA31RG522S19,2026-10-29
-4290,Main,Alkhaleej Training and Education Co.,ALKHALEEJ TRNG,شركة الخليج للتدريب والتعليم,الخليج للتدريب,Consumer Services,الخدمات الإستهلاكية,4290.SE,ALKHLEEJ AB,ALKHLEEJ AB Equity,SA11TH0I3111,2026-10-29
-4291,Main,National Company for Learning and Education,NCLE,الشركة الوطنية للتربية و التعليم,الوطنية للتعليم,Consumer Services,الخدمات الإستهلاكية,4291.SE,NCLE AB,NCLE AB Equity,SA14L09I31H9,2026-10-29
-4292,Main,Ataa Educational Co.,ATAA,شركة عطاء التعليمية,عطاء,Consumer Services,الخدمات الإستهلاكية,4292.SE,ATAA AB,ATAA AB Equity,SA11RGEI3218,2026-10-29
-4300,Main,Dar Alarkan Real Estate Development Co.,DAR ALARKAN,شركة دار الأركان للتطوير العقاري,دار الأركان,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4300.SE,ALARKAN AB,ALARKAN AB Equity,SA11U0S23612,2026-10-29
-4310,Main,Knowledge Economic City,KEC,مدينة المعرفة الإقتصادية,مدينة المعرفة,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4310.SE,KEC AB,KEC AB Equity,SA12IG523B16,2026-10-29
-4320,Main,Alandalus Property Co.,ALANDALUS,شركة الأندلس العقارية,الأندلس,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4320.SE,ALANDALU AB,ALANDALU AB Equity,SA13U0923G19,2026-10-29
-4321,Main,Arabian Centres Co.,CENOMI CENTERS,شركة المراكز العربية,سينومي سنترز,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4321.SE,CENOMICE AB,CENOMICE AB Equity,SA14QG523GH3,2026-10-29
-4322,Main,Retal Urban Development Co.,RETAL,شركة رتال للتطوير العمراني,رتال,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4322.SE,RETAL AB,RETAL AB Equity,SA15J1S23H17,2026-10-29
-4323,Main,Sumou Real Estate Co.,SUMOU,شركة سمو العقارية,سمو,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4323.SE,SRE AB,SRE AB Equity,SA15SGSI3HH9,2026-10-29
-4324,Main,Banan Real Estate Co.,BANAN,شركة بنان العقارية,بنان,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4324.SE,BANAN AB,BANAN AB Equity,SA3660423I15,2026-10-29
-4325,Main,Umm Al Qura for Development and Construction Co.,MASAR,شركة أم القرى للتنمية والإعمار,مسار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4325.SE,MASAR AB,MASAR AB Equity,SA169G7I3IH8,2026-10-29
-4326,Main,Dar Al Majed Real Estate Co.,ALMAJDIAH,شركة دار الماجد العقارية,الماجدية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4326.SE,ALMAJDIA AB,ALMAJDIA AB Equity,SA16C0723J17,2026-10-29
-4327,Main,Alramz Real Estate Co.,ALRAMZ,شركة الرمز للعقارات,الرمز,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4327.SE,ALRAMZ AB,ALRAMZ AB Equity,SA16E1323JH6,2026-10-29
-4328,Main,Ladun Investment Co.,LADUN,شركة لدن للاستثمار,لدن,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4328.SE,LADUN AB,LADUN AB Equity,SA16K0123K10,2026-10-29
-4330,Main,Riyad REIT Fund,RIYAD REIT,صندوق الرياض ريت,الرياض ريت,REITs,الصناديق العقارية المتداولة,4330.SE,RYDREIT AB,RYDREIT AB Equity,SA145G523L57,2026-10-29
-4331,Main,AlJazira REIT,ALJAZIRA REIT,صندوق الجزيرة ريت,الجزيرة ريت,REITs,الصناديق العقارية المتداولة,4331.SE,ALJAZIRA AB,ALJAZIRA AB Equity,SA148G523LL8,2026-10-29
-4332,Main,Jadwa REIT Al Haramain Fund,JADWA REIT ALHARAMAIN,صندوق جدوى ريت الحرمين,جدوى ريت الحرمين,REITs,الصناديق العقارية المتداولة,4332.SE,JADWA AB,JADWA AB Equity,SA14A0523M59,2026-10-29
-4333,Main,Taleem REIT Fund,TALEEM REIT,صندوق تعليم ريت,تعليم ريت,REITs,الصناديق العقارية المتداولة,4333.SE,TALEEM AB,TALEEM AB Equity,SA14AG523ML1,2026-10-29
-4334,Main,AL Maather REIT Fund,AL MAATHER REIT,صندوق المعذر ريت,المعذر ريت,REITs,الصناديق العقارية المتداولة,4334.SE,MAATHER AB,MAATHER AB Equity,SA14BG523N54,2026-10-29
-4335,Main,Musharaka REIT Fund,MUSHARAKA REIT,صندوق مشاركة ريت,مشاركة ريت,REITs,الصناديق العقارية المتداولة,4335.SE,MUSHREIT AB,MUSHREIT AB Equity,SA14BG523NL8,2026-10-29
-4336,Main,Mulkia Gulf Real Estate REIT,MULKIA REIT,صندوق ملكية عقارات الخليج ريت,ملكية ريت,REITs,الصناديق العقارية المتداولة,4336.SE,MULKIA AB,MULKIA AB Equity,SA14CG523O51,2026-10-29
-4337,Main,AL AZIZIAH REIT Fund,AL AZIZIAH REIT,صندوق العزيزية ريت,العزيزية ريت,REITs,الصناديق العقارية المتداولة,4337.SE,SICOSAUD AB,SICOSAUD AB Equity,SA14DG523OL4,2026-10-29
-4338,Main,AlAhli REIT Fund 1,ALAHLI REIT 1,صندوق الأهلي ريت 1,الأهلي ريت 1,REITs,الصناديق العقارية المتداولة,4338.SE,ALAHLI AB,ALAHLI AB Equity,SA14E0523P52,2026-10-29
-4339,Main,Derayah REIT Fund,DERAYAH REIT,صندوق دراية ريت,دراية ريت,REITs,الصناديق العقارية المتداولة,4339.SE,DERAYAHR AB,DERAYAHR AB Equity,SA14E0523PL6,2026-10-29
-4340,Main,Al Rajhi REIT Fund,Al RAJHI REIT,صندوق الراجحي ريت,الراجحي ريت,REITs,الصناديق العقارية المتداولة,4340.SE,ALRAJHI AB,ALRAJHI AB Equity,SA14GG523Q50,2026-10-29
-4342,Main,Jadwa REIT Saudi Fund,JADWA REIT SAUDI,صندوق جدوى ريت السعودية,جدوى ريت السعودية,REITs,الصناديق العقارية المتداولة,4342.SE,JADWAREI AB,JADWAREI AB Equity,SA14GG523R59,2026-10-29
-4344,Main,SEDCO Capital REIT Fund,SEDCO CAPITAL REIT,صندوق سدكو كابيتال ريت,سدكو كابيتال ريت,REITs,الصناديق العقارية المتداولة,4344.SE,SEDCO AB,SEDCO AB Equity,SA14GG523S58,2026-10-29
-4345,Main,Alinma Retail REIT Fund,ALINMA RETAIL REIT,صندوق الإنماء ريت لقطاع التجزئة,الإنماء ريت للتجزئة,REITs,الصناديق العقارية المتداولة,4345.SE,ALINMARE AB,ALINMARE AB Equity,SA14HG523SL1,2026-10-29
-4346,Main,MEFIC REIT Fund,MEFIC REIT,صندوق ميفك ريت,ميفك ريت,REITs,الصناديق العقارية المتداولة,4346.SE,MEFIC AB,MEFIC AB Equity,SA14I0523T54,2026-10-29
-4347,Main,Bonyan REIT Fund,BONYAN REIT,صندوق بنيان ريت,بنيان ريت,REITs,الصناديق العقارية المتداولة,4347.SE,BONYAN AB,BONYAN AB Equity,SA14I0523TL9,2026-10-29
-4348,Main,Alkhabeer REIT Fund,ALKHABEER REIT,صندوق الخبير ريت,الخبير ريت,REITs,الصناديق العقارية المتداولة,4348.SE,ALKHABEE AB,ALKHABEE AB Equity,SA14LG523U13,2026-10-29
-4349,Main,Alinma Hospitality REIT Fund,ALINMA HOSPITALITY REIT,صندوق الإنماء ريت الفندقي,الإنماء ريت الفندقي,REITs,الصناديق العقارية المتداولة,4349.SE,ALINMAHO AB,ALINMAHO AB Equity,SA15L0523UH6,2026-10-29
-4350,Main,Alistithmar AREIC Diversified REIT Fund,ALISTITHMAR REIT,صندوق الإستثمار اريك ريت المتنوع,الإستثمار ريت,REITs,الصناديق العقارية المتداولة,4350.SE,ALISADRF AB,ALISADRF AB Equity,SA1620523V54,2026-10-29
-5110,Main,Saudi Energy Co.,SAUDI ENERGY,الشركة السعودية للطاقة,السعودية للطاقة,Utilities,المرافق العامة,5110.SE,SECO AB,SECO AB Equity,SA0007879550,2026-10-29
-6001,Main,Halwani Bros. Co.,HB,شركة حلواني إخوان,حلواني إخوان,Food & Beverages,إنتاج الأغذية,6001.SE,HB AB,HB AB Equity,SA1230A2TOH3,2026-10-29
-6002,Main,Herfy Food Services Co.,HERFY FOODS,شركة هرفي للخدمات الغذائية,هرفي للأغذية,Consumer Services,الخدمات الإستهلاكية,6002.SE,HERFY AB,HERFY AB Equity,SA12GGPITP13,2026-10-29
-6004,Main,CATRION Catering Holding Co.,CATRION,شركة كاتريون للتموين القابضة,كاتريون,Commercial & Professional SVC,الخدمات التجارية والمهنية,6004.SE,CATERING AB,CATERING AB Equity,SA1330R2TQ16,2026-10-29
-6010,Main,National Agricultural Development Co.,NADEC,الشركة الوطنية للتنمية الزراعية,نادك,Food & Beverages,إنتاج الأغذية,6010.SE,NADEC AB,NADEC AB Equity,SA0007879568,2026-10-29
-6012,Main,Raydan Food Co.,RAYDAN,شركة ريدان الغذائية,ريدان,Consumer Services,الخدمات الإستهلاكية,6012.SE,RAYDAN AB,RAYDAN AB Equity,SA14TG92TU17,2026-10-29
-6013,Main,Development Works Food Co.,DWF,شركة الأعمال التطويرية الغذائية,التطويرية الغذائية,Consumer Services,الخدمات الإستهلاكية,6013.SE,DWF AB,DWF AB Equity,SA15DG52TUH8,2026-10-29
-6014,Main,Alamar Foods Co.,ALAMAR,شركة الآمار الغذائية,الآمار,Consumer Services,الخدمات الإستهلاكية,6014.SE,ALAMAR AB,ALAMAR AB Equity,SA15JHPITV18,2026-10-29
-6015,Main,Americana Restaurants International PLC - Foreign Company,AMERICANA,شركة أمريكانا للمطاعم العالمية بي إل سي - شركة أجنبية,أمريكانا,Consumer Services,الخدمات الإستهلاكية,6015.SE,AMERICAN AB,AMERICAN AB Equity,AEE01135A222,2026-10-29
-6016,Main,Shatirah House Restaurant Co.,BURGERIZZR,شركة مطاعم بيت الشطيرة للوجبات السريعة,برغرايززر,Consumer Services,الخدمات الإستهلاكية,6016.SE,BURGERIZ AB,BURGERIZ AB Equity,SA1650A2U016,2026-10-29
-6017,Main,Jahez International Company for Information System Technology,JAHEZ,شركة جاهز الدولية لتقنية نظم المعلومات,جاهز,Consumer Services,الخدمات الإستهلاكية,6017.SE,JAHEZ AB,JAHEZ AB Equity,SA1660IIU0H3,2026-10-29
-6018,Main,Sport Clubs Co.,SPORT CLUBS,شركة الأندية للرياضة,الأندية للرياضة,Consumer Services,الخدمات الإستهلاكية,6018.SE,SPORTCLU AB,SPORTCLU AB Equity,SA56BG3IU118,2026-10-29
-6019,Main,Al Masar Al Shamil Education Co.,ALMASAR ALSHAMIL,شركة المسار الشامل للتعليم,المسار الشامل,Consumer Services,الخدمات الإستهلاكية,6019.SE,ALMASARA AB,ALMASARA AB Equity,SA56DG9IU1H8,2026-10-29
-6020,Main,Al Gassim Investment Holding Co.,GACO,شركة القصيم القابضة للاستثمار,جاكو,Food & Beverages,إنتاج الأغذية,6020.SE,GACO AB,GACO AB Equity,SA0007879576,2026-10-29
-6022,Main,Armah Sports Co.,ARMAH,شركة أرماح الرياضية,أرماح,Consumer Services,الخدمات الإستهلاكية,6022.SE,ARMAH AB,ARMAH AB Equity,SA16K0RIU311,2026-10-29
-6040,Main,Tabuk Agricultural Development Co.,TADCO,شركة تبوك للتنمية الزراعية,تبوك الزراعية,Food & Beverages,إنتاج الأغذية,6040.SE,TAACO AB,TAACO AB Equity,SA0007879592,2026-10-29
-6050,Main,Saudi Fisheries Co.,SFICO,الشركة السعودية للأسماك,الأسماك,Food & Beverages,إنتاج الأغذية,6050.SE,SFICO AB,SFICO AB Equity,SA0007879600,2026-10-29
-6060,Main,Ash-Sharqiyah Development Co.,SHARQIYAH DEV,شركة الشرقية للتنمية,الشرقية للتنمية,Food & Beverages,إنتاج الأغذية,6060.SE,ASACO AB,ASACO AB Equity,SA0007879618,2026-10-29
-6070,Main,Al-Jouf Agricultural Development Co.,ALJOUF,شركة الجوف الزراعية,الجوف,Food & Beverages,إنتاج الأغذية,6070.SE,JADCO AB,JADCO AB Equity,SA0007879626,2026-10-29
-6090,Main,Jazan Development and Investment Co.,JAZADCO,شركة جازان للتنمية والاستثمار,جازادكو,Food & Beverages,إنتاج الأغذية,6090.SE,GIZACO AB,GIZACO AB Equity,SA0007879642,2026-10-29
-7010,Main,Saudi Telecom Co.,STC,شركة الإتصالات السعودية,اس تي سي,Telecommunication Services,الإتصالات,7010.SE,STC AB,STC AB Equity,SA0007879543,2026-10-29
-7020,Main,Etihad Etisalat Co.,ETIHAD ETISALAT,شركة إتحاد إتصالات,إتحاد إتصالات,Telecommunication Services,الإتصالات,7020.SE,EEC AB,EEC AB Equity,SA000A0DM9P2,2026-10-29
-7030,Main,Mobile Telecommunication Company Saudi Arabia,ZAIN KSA,شركة الإتصالات المتنقلة السعودية,زين السعودية,Telecommunication Services,الإتصالات,7030.SE,ZAINKSA AB,ZAINKSA AB Equity,SA121053DR18,2026-10-29
-7040,Main,Etihad GO Telecom Co.,GO TELECOM,شركة إتحاد قو للإتصالات,قو للإتصالات,Telecommunication Services,الإتصالات,7040.SE,EAT AB,EAT AB Equity,SA128G53E019,2026-10-29
-7200,Main,Al Moammar Information Systems Co.,MIS,شركة المعمر لأنظمة المعلومات,ام آي اس,Software & Services,التطبيقات وخدمات التقنية,7200.SE,MIS AB,MIS AB Equity,SA14PGMJGG18,2026-10-29
-7201,Main,Arab Sea Information System Co.,ARAB SEA,شركة بحر العرب لأنظمة المعلومات,بحر العرب,Software & Services,التطبيقات وخدمات التقنية,7201.SE,ARABSEA AB,ARABSEA AB Equity,SA1520CJGGH7,2026-10-29
-7202,Main,Arabian Internet and Communications Services Co.,SOLUTIONS,الشركة العربية لخدمات الإنترنت والاتصالات,سلوشنز,Software & Services,التطبيقات وخدمات التقنية,7202.SE,SOLUTION AB,SOLUTION AB Equity,SA15CIBJGH12,2026-10-29
-7203,Main,Elm Co.,ELM,شركة علم,علم,Software & Services,التطبيقات وخدمات التقنية,7203.SE,ELM AB,ELM AB Equity,SA15GG53GHH3,2026-10-29
-7204,Main,Perfect Presentation for Commercial Services Co.,2P,شركة العرض المتقن للخدمات التجارية,توبي,Software & Services,التطبيقات وخدمات التقنية,7204.SE,2P AB,2P AB Equity,SA15LISJGI11,2026-10-29
-7205,Main,Dar Albalad for Business Solutions Co.,DBS,شركة دار البلد لحلول الأعمال,دي بي اس,Software & Services,التطبيقات وخدمات التقنية,7205.SE,ADDAR AB,ADDAR AB Equity,SA76IG4JGIH1,2026-10-29
-7211,Main,Saudi Azm for Communication and Information Technology Co.,AZM,شركة عزم السعودية للاتصالات وتقنية المعلومات,عزم,Software & Services,التطبيقات وخدمات التقنية,7211.SE,AZM AB,AZM AB Equity,SA16BGF3GLH0,2026-10-29
-8010,Main,The Company for Cooperative Insurance,TAWUNIYA,الشركة التعاونية للتأمين,التعاونية,Insurance,التأمين,8010.SE,TAWUNIYA AB,TAWUNIYA AB Equity,SA000A0DPSH3,2026-10-29
-8012,Main,Aljazira Takaful Taawuni Co.,JAZIRA TAKAFUL,شركة الجزيرة تكافل تعاوني,جزيرة تكافل,Insurance,التأمين,8012.SE,JAZTAKAF AB,JAZTAKAF AB Equity,SA13AG53T618,2026-10-29
-8020,Main,Malath Cooperative Insurance Co.,MALATH INSURANCE,شركة ملاذ للتأمين التعاوني,ملاذ للتأمين,Insurance,التأمين,8020.SE,MALATH AB,MALATH AB Equity,SA000A0MJ2J4,2026-10-29
-8030,Main,The Mediterranean and Gulf Insurance and Reinsurance Co.,MEDGULF,شركة المتوسط والخليج للتأمين وإعادة التأمين التعاوني,ميدغلف للتأمين,Insurance,التأمين,8030.SE,MEDGULF AB,MEDGULF AB Equity,SA000A0MJ2H8,2026-10-29
-8040,Main,Mutakamela Insurance Co.,MUTAKAMELA,شركة متكاملة للتأمين,متكاملة,Insurance,التأمين,8040.SE,ALLIANZ AB,ALLIANZ AB Equity,SA000A0MLUG1,2026-10-29
-8050,Main,Salama Cooperative Insurance Co.,SALAMA,شركة سلامة للتأمين التعاوني,سلامة,Insurance,التأمين,8050.SE,SALAMA AB,SALAMA AB Equity,SA000A0MLUE6,2026-10-29
-8060,Main,Walaa Cooperative Insurance Co.,WALAA,شركة ولاء للتأمين التعاوني,ولاء,Insurance,التأمين,8060.SE,WALAA AB,WALAA AB Equity,SA000A0MLUD8,2026-10-29
-8070,Main,Arabian Shield Cooperative Insurance Co.,ARABIAN SHIELD,شركة الدرع العربي للتأمين التعاوني,الدرع العربي,Insurance,التأمين,8070.SE,SHIELD AB,SHIELD AB Equity,SA000A0MLUH9,2026-10-29
-8100,Main,Saudi Arabian Cooperative Insurance Co.,SAICO,الشركة العربية السعودية للتأمين التعاوني,سايكو,Insurance,التأمين,8100.SE,SAICO AB,SAICO AB Equity,SA000A0MR823,2026-10-29
-8120,Main,Gulf Union Alahlia Cooperative Insurance Co.,GULF UNION ALAHLIA,شركة إتحاد الخليج الأهلية للتأمين التعاوني,إتحاد الخليج الأهلية,Insurance,التأمين,8120.SE,GULFUNI AB,GULFUNI AB Equity,SA000A0MR898,2026-10-29
-8150,Main,Allied Cooperative Insurance Group,ACIG,المجموعة المتحدة للتأمين التعاوني,أسيج,Insurance,التأمين,8150.SE,ACIG AB,ACIG AB Equity,SA000A0SR838,2026-10-29
-8160,Main,Arabia Insurance Cooperative Co.,AICC,شركة التأمين العربية التعاونية,التأمين العربية,Insurance,التأمين,8160.SE,AICC AB,AICC AB Equity,SA11T053VG15,2026-10-29
-8170,Main,Al-Etihad Cooperative Insurance Co.,ALETIHAD,شركة الاتحاد للتأمين التعاوني,الاتحاد,Insurance,التأمين,8170.SE,ALETIHAD AB,ALETIHAD AB Equity,SA11T053VL18,2026-10-29
-8180,Main,Al Sagr Cooperative Insurance Co.,ALSAGR INSURANCE,شركة الصقر للتأمين التعاوني,الصقر للتأمين,Insurance,التأمين,8180.SE,SAGR AB,SAGR AB Equity,SA11T053VQ13,2026-10-29
-8190,Main,United Cooperative Assurance Co.,UCA,الشركة المتحدة للتأمين التعاوني,المتحدة للتأمين,Insurance,التأمين,8190.SE,UCA AB,UCA AB Equity,SA121053VV10,2026-10-29
-8200,Main,Saudi Reinsurance Co.,SAUDI RE,الشركة السعودية لإعادة التأمين,الإعادة السعودية,Insurance,التأمين,8200.SE,SAUDIRE AB,SAUDIRE AB Equity,SA1210540419,2026-10-29
-8210,Main,Bupa Arabia for Cooperative Insurance Co.,BUPA ARABIA,شركة بوبا العربية للتأمين التعاوني,بوبا العربية,Insurance,التأمين,8210.SE,BUPA AB,BUPA AB Equity,SA1210540914,2026-10-29
-8230,Main,Al-Rajhi Company for Cooperative Insurance,ALRAJHI TAKAFUL,شركة الراجحي للتأمين التعاوني,تكافل الراجحي,Insurance,التأمين,8230.SE,ARCCI AB,ARCCI AB Equity,SA12A0540J14,2026-10-29
-8240,Main,CHUBB Arabia Cooperative Insurance Co.,CHUBB,شركة تْشب العربية للتأمين التعاوني,تْشب,Insurance,التأمين,8240.SE,ACE AB,ACE AB Equity,SA12A0540O17,2026-10-29
-8250,Main,Gulf Insurance Group,GIG,مجموعة الخليج للتأمين,جي آي جي,Insurance,التأمين,8250.SE,GIG AB,GIG AB Equity,SA12A0540T12,2026-10-29
-8260,Main,Gulf General Cooperative Insurance Co.,GULF GENERAL,الشركة الخليجية العامة للتأمين التعاوني,الخليجية العامة,Insurance,التأمين,8260.SE,GGCI AB,GGCI AB Equity,SA12CG541219,2026-10-29
+1010,Main,Riyad Bank,RIBL,بنك الرياض,الرياض,Banks,البنوك,1010.SE,RIBL AB,RIBL AB Equity,SA0007879048,2026-12-21
+1020,Main,Bank Aljazira,BJAZ,بنك الجزيرة,الجزيرة,Banks,البنوك,1020.SE,BJAZ AB,BJAZ AB Equity,SA0007879055,2026-12-21
+1030,Main,Saudi Investment Bank,SIB,البنك السعودي للإستثمار,الإستثمار,Banks,البنوك,1030.SE,SIBC AB,SIBC AB Equity,SA0007879063,2026-12-21
+1050,Main,Banque Saudi Fransi,BSF,البنك السعودي الفرنسي,بي اس اف,Banks,البنوك,1050.SE,BSF AB,BSF AB Equity,SA0007879782,2026-12-21
+1060,Main,Saudi Awwal Bank,SAB,البنك السعودي الأول,الأول,Banks,البنوك,1060.SE,SABB AB,SABB AB Equity,SA0007879089,2026-12-21
+1080,Main,Arab National Bank,ANB,البنك العربي الوطني,العربي,Banks,البنوك,1080.SE,ARNB AB,ARNB AB Equity,SA0007879105,2026-12-21
+1111,Main,Saudi Tadawul Group Holding Co.,TADAWUL GROUP,شركة مجموعة تداول السعودية القابضة,مجموعة تداول,Financial Services,الخدمات المالية,1111.SE,TADAWULG AB,TADAWULG AB Equity,SA15DHKGHBH4,2026-12-21
+1120,Main,Al Rajhi Bank,ALRAJHI,مصرف الراجحي,الراجحي,Banks,البنوك,1120.SE,RJHI AB,RJHI AB Equity,SA0007879113,2026-12-21
+1140,Main,Bank Albilad,ALBILAD,بنك البلاد,البلاد,Banks,البنوك,1140.SE,ALBI AB,ALBI AB Equity,SA000A0D9HK3,2026-12-21
+1150,Main,Alinma Bank,ALINMA,مصرف الإنماء,الإنماء,Banks,البنوك,1150.SE,ALINMA AB,ALINMA AB Equity,SA122050HV19,2026-12-21
+1180,Main,The Saudi National Bank,SNB,البنك الأهلي السعودي,الأهلي,Banks,البنوك,1180.SE,SNB AB,SNB AB Equity,SA13L050IE10,2026-12-21
+1182,Main,Amlak International Finance Co.,AMLAK,شركة أملاك العالمية للتمويل,أملاك,Financial Services,الخدمات المالية,1182.SE,AMLAK AB,AMLAK AB Equity,SA153G80IF11,2026-12-21
+1183,Main,SHL Finance Co.,SHL,شركة سهل للتمويل,سهل,Financial Services,الخدمات المالية,1183.SE,SHL AB,SHL AB Equity,SA15HG50IFH7,2026-12-21
+1201,Main,Takween Advanced Industries Co.,TAKWEEN,شركة تكوين المتطورة للصناعات,تكوين,Materials,المواد الأساسية,1201.SE,TAKWEEN AB,TAKWEEN AB Equity,SA130G50IOH8,2026-12-21
+1202,Main,Middle East Paper Co.,MEPCO,شركة الشرق الأوسط لصناعة وإنتاج الورق,مبكو,Materials,المواد الأساسية,1202.SE,MEPC AB,MEPC AB Equity,SA13Q050IP16,2026-12-21
+1210,Main,Basic Chemical Industries Co.,BCI,شركة الصناعات الكيميائية الأساسية,بي سي آي,Materials,المواد الأساسية,1210.SE,BCI AB,BCI AB Equity,SA122GF0IT17,2026-12-21
+1211,Main,Saudi Arabian Mining Co.,MAADEN,شركة التعدين العربية السعودية,معادن,Materials,المواد الأساسية,1211.SE,MAADEN AB,MAADEN AB Equity,SA123GA0ITH7,2026-12-21
+1212,Main,Astra Industrial Group,ASTRA INDUSTRIAL,مجموعة أسترا الصناعية,أسترا الصناعية,Capital Goods,السلع الرأسمالية,1212.SE,ASTRA AB,ASTRA AB Equity,SA11RGL0IU14,2026-12-21
+1213,Main,Naseej International Trading Co.,NASEEJ,شركة نسيج العالمية التجارية,نسيج,Consumer Durables & Apparel,السلع طويلة الاجل,1213.SE,NASEEJ AB,NASEEJ AB Equity,SA12GGDGIUH9,2026-12-21
+1214,Main,Al Hassan Ghazi Ibrahim Shaker Co.,SHAKER,شركة الحسن غازي إبراهيم شاكر,شاكر,Capital Goods,السلع الرأسمالية,1214.SE,SHAKER AB,SHAKER AB Equity,SA12I0OGIV12,2026-12-21
+1301,Main,United Wire Factories Co.,ASLAK,شركة إتحاد مصانع الأسلاك,أسلاك,Materials,المواد الأساسية,1301.SE,ASLAK AB,ASLAK AB Equity,SA12RGH0KAH5,2026-12-21
+1302,Main,Bawan Co.,BAWAN,شركة بوان,بوان,Capital Goods,السلع الرأسمالية,1302.SE,BAWAN AB,BAWAN AB Equity,SA13DG50KB18,2026-12-21
+1303,Main,Electrical Industries Co.,EIC,شركة الصناعات الكهربائية,الصناعات الكهربائية,Capital Goods,السلع الرأسمالية,1303.SE,EIC AB,EIC AB Equity,SA13LG50KBH9,2026-12-21
+1304,Main,Al Yamamah Steel Industries Co.,ALYAMAMAH STEEL,شركة اليمامة للصناعات الحديدية,اليمامة للحديد,Materials,المواد الأساسية,1304.SE,YAMAMAH AB,YAMAMAH AB Equity,SA1420I0KC11,2026-12-21
+1320,Main,Saudi Steel Pipe Co.,SSP,الشركة السعودية لأنابيب الصلب,أنابيب السعودية,Materials,المواد الأساسية,1320.SE,SSP AB,SSP AB Equity,SA12B050KK11,2026-12-21
+1321,Main,East Pipes Integrated Company for Industry,EAST PIPES,شركة أنابيب الشرق المتكاملة للصناعة,أنابيب الشرق,Materials,المواد الأساسية,1321.SE,EASTPIPE AB,EASTPIPE AB Equity,SA15GH80KKH0,2026-12-21
+1322,Main,Almasane Alkobra Mining Co.,AMAK,شركة المصانع الكبرى للتعدين,أماك,Materials,المواد الأساسية,1322.SE,AMAK AB,AMAK AB Equity,SA15HG50KL10,2026-12-21
+1323,Main,United Carton Industries Co.,UCIC,الشركة المتحدة لصناعات الكرتون,يو سي آي سي,Materials,المواد الأساسية,1323.SE,UCIC AB,UCIC AB Equity,SA16AGP0KLH7,2026-12-21
+1324,Main,Saleh Abdulaziz Al Rashed and Sons Co.,SALEH ALRASHED,شركة صالح عبدالعزيز الراشد وأولاده,صالح الراشد,Materials,المواد الأساسية,1324.SE,SALEHALR AB,SALEHALR AB Equity,SA16H0MGKM14,2026-12-21
+1325,Main,Watani Iron Steel Co.,WATANI STEEL,شركة وطني للحديد والصلب,حديد وطني,Materials,المواد الأساسية,1325.SE,WATANI AB,WATANI AB Equity,SA16L00GKMH4,2026-12-21
+1810,Main,Seera Group Holding,SEERA,مجموعة سيرا القابضة,سيرا,Consumer Services,الخدمات الإستهلاكية,1810.SE,SEERA AB,SEERA AB Equity,SA132GSGS910,2026-12-21
+1820,Main,BAAN Holding Group Co.,BAAN,شركة مجموعة بان القابضة,بان,Consumer Services,الخدمات الإستهلاكية,1820.SE,AATD AB,AATD AB Equity,SA13IG50SE12,2026-12-21
+1830,Main,Leejam Sports Co.,LEEJAM SPORTS,شركة لجام للرياضة,لجام للرياضة,Consumer Services,الخدمات الإستهلاكية,1830.SE,LEEJAM AB,LEEJAM AB Equity,SA14K0Q0SJ16,2026-12-21
+1831,Main,Maharah Human Resources Co.,MAHARAH,شركة مهارة للموارد البشرية,مهارة,Commercial & Professional Svc,الخدمات التجارية والمهنية,1831.SE,MAHARAH AB,MAHARAH AB Equity,SA14QH2GSJH8,2026-12-21
+1832,Main,Sadr Logistics Co.,SADR,شركة صدر للخدمات اللوجستية,صدر,Commercial & Professional Svc,الخدمات التجارية والمهنية,1832.SE,SADR AB,SADR AB Equity,SA1563RGSK16,2026-12-21
+1833,Main,Al Mawarid Manpower Co.,ALMAWARID,شركة الموارد للقوى البشرية,الموارد,Commercial & Professional Svc,الخدمات التجارية والمهنية,1833.SE,ALMAWARI AB,ALMAWARI AB Equity,SA15QH00SKH0,2026-12-21
+1834,Main,Saudi Manpower Solutions Co.,SMASCO,الشركة السعودية لحلول القوى البشرية,سماسكو,Commercial & Professional Svc,الخدمات التجارية والمهنية,1834.SE,SMASCO AB,SMASCO AB Equity,SA562G3GSL11,2026-12-21
+1835,Main,Tamkeen Human Resource Co.,TAMKEEN,شركة تمكين للموارد البشرية,تمكين,Commercial & Professional Svc,الخدمات التجارية والمهنية,1835.SE,TAMKEEN AB,TAMKEEN AB Equity,SA165GP0SLH5,2026-12-21
+2001,Main,Methanol Chemicals Co.,CHEMANOL,شركة كيمائيات الميثانول,كيمانول,Materials,المواد الأساسية,2001.SE,CHEMANOL AB,CHEMANOL AB Equity,SA124060V8H1,2026-12-21
+2010,Main,Saudi Basic Industries Corp.,SABIC,الشركة السعودية للصناعات الأساسية,سابك,Materials,المواد الأساسية,2010.SE,SABIC AB,SABIC AB Equity,SA0007879121,2026-12-21
+2020,Main,SABIC Agri-Nutrients Co.,SABIC AGRI-NUTRIENTS,شركة سابك للمغذيات الزراعية,سابك للمغذيات الزراعية,Materials,المواد الأساسية,2020.SE,SAFCO AB,SAFCO AB Equity,SA0007879139,2026-12-21
+2030,Main,Saudi Arabia Refineries Co.,SARCO,شركة المصافي العربية السعودية,المصافي,Energy,الطاقة,2030.SE,SARCO AB,SARCO AB Equity,SA0007879147,2026-12-21
+2040,Main,Saudi Ceramic Co.,SAUDI CERAMICS,شركة الخزف السعودي,الخزف السعودي,Capital Goods,السلع الرأسمالية,2040.SE,SCERCO AB,SCERCO AB Equity,SA0007879154,2026-12-21
+2050,Main,Savola Group,SAVOLA GROUP,مجموعة صافولا,مجموعة صافولا,Food & Beverages,إنتاج الأغذية,2050.SE,SAVOLA AB,SAVOLA AB Equity,SA0007879162,2026-12-21
+2060,Main,National Industrialization Co.,TASNEE,شركة التصنيع الوطنية,التصنيع,Materials,المواد الأساسية,2060.SE,NIC AB,NIC AB Equity,SA0007879170,2026-12-21
+2070,Main,Saudi Pharmaceutical Industries and Medical Appliances Corp.,SPIMACO,الشركة السعودية للصناعات الدوائية والمستلزمات الطبية,الدوائية,"Pharma, Biotech & Life Science",الادوية,2070.SE,SPIMACO AB,SPIMACO AB Equity,SA0007879188,2026-12-21
+2080,Main,National Gas and Industrialization Company Holding,GASCO HOLDING,شركة الغاز والتصنيع الأهلية القابضة,الغاز القابضة,Utilities,المرافق العامة,2080.SE,NGIC AB,NGIC AB Equity,SA0007879196,2026-12-21
+2081,Main,Alkhorayef Water and Power Technologies Co.,AWPT,شركة الخريف لتقنية المياه والطاقة,الخريف,Utilities,المرافق العامة,2081.SE,AWPT AB,AWPT AB Equity,SA1591410GH0,2026-12-21
+2082,Main,ACWA POWER Co.,ACWA,شركة أكوا باور,أكوا,Utilities,المرافق العامة,2082.SE,ACWA AB,ACWA AB Equity,SA15CGS10H12,2026-12-21
+2083,Main,The Power and Water Utility Company for Jubail and Yanbu,MARAFIQ,شركة مرافق الكهرباء والمياه بالجبيل وينبع,مرافق,Utilities,المرافق العامة,2083.SE,MARAFIQ AB,MARAFIQ AB Equity,SA15L0N10HH3,2026-12-21
+2084,Main,Miahona Co.,MIAHONA,شركة مياهنا,مياهنا,Utilities,المرافق العامة,2084.SE,MIAHONA AB,MIAHONA AB Equity,SA562G5H0I13,2026-12-21
+2090,Main,National Gypsum Co.,NGC,شركة الجبس الأهلية,جبسكو,Materials,المواد الأساسية,2090.SE,NGCO AB,NGCO AB Equity,SA0007879204,2026-12-21
+2100,Main,Wafrah for Industry and Development Co.,WAFRAH,شركة وفرة للصناعة والتنمية,وفرة,Food & Beverages,إنتاج الأغذية,2100.SE,FPCO AB,FPCO AB Equity,SA0007879220,2026-12-21
+2110,Main,Saudi Cable Co.,SAUDI CABLE,شركة الكابلات السعودية,الكابلات السعودية,Capital Goods,السلع الرأسمالية,2110.SE,SCACO AB,SCACO AB Equity,SA0007879238,2026-12-21
+2120,Main,Saudi Advanced Industries Co.,SAIC,الشركة السعودية للصناعات المتطورة,متطورة,Financial Services,الخدمات المالية,2120.SE,SAIC AB,SAIC AB Equity,SA0007879246,2026-12-21
+2130,Main,Saudi Industrial Development Co.,SIDC,الشركة السعودية للتنمية الصناعية,صدق,Consumer Durables & Apparel,السلع طويلة الاجل,2130.SE,SIDC AB,SIDC AB Equity,SA0007879253,2026-12-21
+2140,Main,AYYAN Investment Co.,AYYAN,شركة أيان للإستثمار,أيان,Food & Beverages,إنتاج الأغذية,2140.SE,AADC AB,AADC AB Equity,SA0007879261,2026-12-21
+2150,Main,The National Company for Glass Industries,ZOUJAJ,شركة الصناعات الزجاجية الوطنية,زجاج,Materials,المواد الأساسية,2150.SE,ZOUJAJ AB,ZOUJAJ AB Equity,SA0007879329,2026-12-21
+2160,Main,Saudi Arabian Amiantit Co.,AMIANTIT,شركة أميانتيت العربية السعودية,أميانتيت,Capital Goods,السلع الرأسمالية,2160.SE,SAAC AB,SAAC AB Equity,SA0007879337,2026-12-21
+2170,Main,Alujain Corp.,ALUJAIN,شركة اللجين,اللجين,Materials,المواد الأساسية,2170.SE,ALCO AB,ALCO AB Equity,SA0007879345,2026-12-21
+2180,Main,Filing and Packing Materials Manufacturing Co.,FIPCO,شركة تصنيع مواد التعبئة والتغليف,فيبكو,Materials,المواد الأساسية,2180.SE,FIPCO AB,FIPCO AB Equity,SA0007879352,2026-12-21
+2190,Main,Sustained Infrastructure Holding Co.,SISCO HOLDING,شركة البنى التحتية المستدامة القابضة,سيسكو القابضة,Transportation,النقل,2190.SE,SISCO AB,SISCO AB Equity,SA0007879360,2026-12-21
+2200,Main,Arabian Pipes Co.,APC,الشركة العربية للأنابيب,أنابيب,Materials,المواد الأساسية,2200.SE,APCO AB,APCO AB Equity,SA0007879378,2026-12-21
+2210,Main,Nama Chemicals Co.,NAMA CHEMICALS,شركة نماء للكيماويات,نماء للكيماويات,Materials,المواد الأساسية,2210.SE,NAMA AB,NAMA AB Equity,SA0007879386,2026-12-21
+2220,Main,National Metal Manufacturing and Casting Co.,MAADANIYAH,الشركة الوطنية لتصنيع وسبك المعادن,معدنية,Materials,المواد الأساسية,2220.SE,NMMCC AB,NMMCC AB Equity,SA0007879394,2026-12-21
+2222,Main,Saudi Arabian Oil Co.,SAUDI ARAMCO,شركة الزيت العربية السعودية,أرامكو السعودية,Energy,الطاقة,2222.SE,ARAMCO AB,ARAMCO AB Equity,SA14TG012N13,2026-12-21
+2223,Main,Saudi Aramco Base Oil Co.,LUBEREF,شركة أرامكو السعودية لزيوت الأساس,لوبريف,Materials,المواد الأساسية,2223.SE,LUBEREF AB,LUBEREF AB Equity,SA15M1HH2NH5,2026-12-21
+2230,Main,Saudi Chemical Co.,CHEMICAL,الشركة الكيميائية السعودية القابضة,الكيميائية,Health Care Equipment & Svc,الرعاية الصحية,2230.SE,CHEMICAL AB,CHEMICAL AB Equity,SA0007879402,2026-12-21
+2240,Main,Advanced Building Industries Co.,SENAAT,شركة صناعات البناء المتقدمة,صناعات,Materials,المواد الأساسية,2240.SE,ZIIC AB,ZIIC AB Equity,SA0007879410,2026-12-21
+2250,Main,Saudi Industrial Investment Group,SIIG,المجموعة السعودية للإستثمار الصناعي,المجموعة السعودية,Materials,المواد الأساسية,2250.SE,SIIG AB,SIIG AB Equity,SA000A0B89Q3,2026-12-21
+2270,Main,Saudia Dairy and Foodstuff Co.,SADAFCO,الشركة السعودية لمنتجات الألبان والأغذية,سدافكو,Food & Beverages,إنتاج الأغذية,2270.SE,SADAFCO AB,SADAFCO AB Equity,SA000A0EAXM3,2026-12-21
+2280,Main,Almarai Co.,ALMARAI,شركة المراعي,المراعي,Food & Beverages,إنتاج الأغذية,2280.SE,ALMARAI AB,ALMARAI AB Equity,SA000A0ETHT1,2026-12-21
+2281,Main,Tanmiah Food Co.,TANMIAH,شركة التنمية الغذائية,تنمية,Food & Beverages,إنتاج الأغذية,2281.SE,TANMIAH AB,TANMIAH AB Equity,SA15BH1H3KH5,2026-12-21
+2282,Main,Naqi Water Co.,NAQI,شركة نقي للمياه,نقي,Food & Beverages,إنتاج الأغذية,2282.SE,NAQI AB,NAQI AB Equity,SA15JH2H3L19,2026-12-21
+2283,Main,First Milling Co.,FIRST MILLS,شركة المطاحن الأولى,المطاحن الأولى,Food & Beverages,إنتاج الأغذية,2283.SE,FIRSTMIL AB,FIRSTMIL AB Equity,SA15QGU13LH9,2026-12-21
+2284,Main,Modern Mills for Food Products Co.,MODERN MILLS,شركة المطاحن الحديثة للمنتجات الغذائية,المطاحن الحديثة,Food & Beverages,إنتاج الأغذية,2284.SE,MODERNMI AB,MODERNMI AB Equity,SA1610O13M15,2026-12-21
+2285,Main,Arabian Mills for Food Products Co.,ARABIAN MILLS,شركة المطاحن العربية للمنتجات الغذائية,المطاحن العربية,Food & Beverages,إنتاج الأغذية,2285.SE,ARABIANM AB,ARABIANM AB Equity,SA164H113MH2,2026-12-21
+2286,Main,Fourth Milling Co.,FOURTH MILLING,شركة المطاحن الرابعة,المطاحن الرابعة,Food & Beverages,إنتاج الأغذية,2286.SE,FOURTHMI AB,FOURTHMI AB Equity,SA16502H3N15,2026-12-21
+2287,Main,Arabian Company for Agricultural and Industrial Investment,ENTAJ,الشركة العربية للاستثمار الزراعي والصناعي,إنتاج,Food & Beverages,إنتاج الأغذية,2287.SE,ENTAJ AB,ENTAJ AB Equity,SA1690P13NH3,2026-12-21
+2288,Main,Nofoth Food Products Co.,NOFOTH,شركة نفوذ للمنتجات الغذائية,نفوذ,Food & Beverages,إنتاج الأغذية,2288.SE,NOFOTH AB,NOFOTH AB Equity,SA16GG4H3O15,2026-12-21
+2290,Main,Yanbu National Petrochemical Co.,YANSAB,شركة ينبع الوطنية للبتروكيماويات,ينساب,Materials,المواد الأساسية,2290.SE,YANSAB AB,YANSAB AB Equity,SA000A0HNF36,2026-12-21
+2300,Main,Saudi Paper Manufacturing Co.,SPM,الشركة السعودية لصناعة الورق,صناعة الورق,Materials,المواد الأساسية,2300.SE,SPM AB,SPM AB Equity,SA000A0JK4U9,2026-12-21
+2310,Main,Sahara International Petrochemical Co.,SIPCHEM,شركة الصحراء العالمية للبتروكيماويات,سبكيم العالمية,Materials,المواد الأساسية,2310.SE,SIPCHEM AB,SIPCHEM AB Equity,SA000A0KFKK0,2026-12-21
+2320,Main,Al-Babtain Power and Telecommunication Co.,ALBABTAIN,شركة البابطين للطاقة والإتصالات,البابطين,Capital Goods,السلع الرأسمالية,2320.SE,ALBABTAI AB,ALBABTAI AB Equity,SA000A0LEF64,2026-12-21
+2330,Main,Advanced Petrochemical Co.,ADVANCED,الشركة المتقدمة للبتروكيماويات,المتقدمة,Materials,المواد الأساسية,2330.SE,APPC AB,APPC AB Equity,SA000A0LE310,2026-12-21
+2340,Main,ARTEX Industrial Investment Co.,ARTEX,شركة ارتيكس للاستثمار الصناعي,ارتيكس,Consumer Durables & Apparel,السلع طويلة الاجل,2340.SE,ALABDUL AB,ALABDUL AB Equity,SA000A0LF1T0,2026-12-21
+2350,Main,Saudi Kayan Petrochemical Co.,SAUDI KAYAN,شركة كيان السعودية للبتروكيماويات,كيان السعودية,Materials,المواد الأساسية,2350.SE,KAYAN AB,KAYAN AB Equity,SA000A0MQCJ2,2026-12-21
+2360,Main,Saudi Vitrified Clay Pipes Co.,SVCP,الشركة السعودية لإنتاج الأنابيب الفخارية,الفخارية,Materials,المواد الأساسية,2360.SE,SVCP AB,SVCP AB Equity,SA000A0MSQ64,2026-12-21
+2370,Main,Middle East Specialized Cables Co.,MESC,شركة الشرق الأوسط للكابلات المتخصصة,مسك,Capital Goods,السلع الرأسمالية,2370.SE,MESC AB,MESC AB Equity,SA11TGN15119,2026-12-21
+2380,Main,Rabigh Refining and Petrochemical Co.,PETRO RABIGH,شركة رابغ للتكرير والبتروكيماويات,بترو رابغ,Energy,الطاقة,2380.SE,PETROR AB,PETROR AB Equity,SA120GAH5617,2026-12-21
+2381,Main,Arabian Drilling Co.,ARABIAN DRILLING,شركة الحفر العربية,الحفر العربية,Energy,الطاقة,2381.SE,ARABIAND AB,ARABIAND AB Equity,SA15L1I156H7,2026-12-21
+2382,Main,Ades Holding Co.,ADES,شركة أديس القابضة,أديس,Energy,الطاقة,2382.SE,ADES AB,ADES AB Equity,SA55SG6H5716,2026-12-21
+3002,Main,Najran Cement Co.,NAJRAN CEMENT,شركة أسمنت نجران,أسمنت نجران,Materials,المواد الأساسية,3002.SE,NAJRAN AB,NAJRAN AB Equity,SA132051ET14,2026-12-21
+3003,Main,City Cement Co.,CITY CEMENT,شركة أسمنت المدينة,أسمنت المدينة,Materials,المواد الأساسية,3003.SE,CITYC AB,CITYC AB Equity,SA134G51ETH6,2026-12-21
+3004,Main,Northern Region Cement Co.,NORTHERN CEMENT,شركة أسمنت المنطقة الشمالية,أسمنت الشمالية,Materials,المواد الأساسية,3004.SE,NORTHCEM AB,NORTHCEM AB Equity,SA136051EU12,2026-12-21
+3005,Main,Umm Al-Qura Cement Co.,UACC,شركة أسمنت ام القرى,أسمنت ام القرى,Materials,المواد الأساسية,3005.SE,UACC AB,UACC AB Equity,SA13I051EUH6,2026-12-21
+3007,Main,Zahrat Al Waha for Trading Co.,OASIS,شركة زهرة الواحة للتجارة,الواحة,Materials,المواد الأساسية,3007.SE,OASIS AB,OASIS AB Equity,SA14C0PHEVH7,2026-12-21
+3008,Main,Al Kathiri Holding Co.,ALKATHIRI,شركة الكثيري القابضة,الكثيري,Materials,المواد الأساسية,3008.SE,ALKATHIR AB,ALKATHIR AB Equity,SA14T12HF015,2026-12-21
+3010,Main,Arabian Cement Co.,ACC,شركة الأسمنت العربية,أسمنت العربية,Materials,المواد الأساسية,3010.SE,ARCCO AB,ARCCO AB Equity,SA0007879915,2026-12-21
+3020,Main,Yamama Cement Co.,YC,شركة أسمنت اليمامة,أسمنت اليمامة,Materials,المواد الأساسية,3020.SE,YACCO AB,YACCO AB Equity,SA0007879451,2026-12-21
+3030,Main,Saudi Cement Co.,SAUDI CEMENT,شركة الأسمنت السعودية,أسمنت السعودية,Materials,المواد الأساسية,3030.SE,SACCO AB,SACCO AB Equity,SA0007879469,2026-12-21
+3040,Main,Qassim Cement Co.,QACCO,شركة أسمنت القصيم,أسمنت القصيم,Materials,المواد الأساسية,3040.SE,QACCO AB,QACCO AB Equity,SA0007879493,2026-12-21
+3050,Main,Southern Province Cement Co.,SPCC,شركة أسمنت المنطقة الجنوبية,أسمنت الجنوب,Materials,المواد الأساسية,3050.SE,SOCCO AB,SOCCO AB Equity,SA0007879501,2026-12-21
+3060,Main,Yanbu Cement Co.,YCC,شركة أسمنت ينبع,أسمنت ينبع,Materials,المواد الأساسية,3060.SE,YNCCO AB,YNCCO AB Equity,SA0007879519,2026-12-21
+3080,Main,Eastern Province Cement Co.,EPCCO,شركة أسمنت المنطقة الشرقية,أسمنت الشرقية,Materials,المواد الأساسية,3080.SE,EACCO AB,EACCO AB Equity,SA0007879527,2026-12-21
+3090,Main,Tabuk Cement Co.,TCC,شركة أسمنت تبوك,أسمنت تبوك,Materials,المواد الأساسية,3090.SE,TACCO AB,TACCO AB Equity,SA0007879535,2026-12-21
+3091,Main,Al Jouf Cement Co.,JOUF CEMENT,شركة أسمنت الجوف,أسمنت الجوف,Materials,المواد الأساسية,3091.SE,JOUF AB,JOUF AB Equity,SA12JG51G9H8,2026-12-21
+3092,Main,Riyadh Cement Co.,RIYADH CEMENT,شركة أسمنت الرياض,أسمنت الرياض,Materials,المواد الأساسية,3092.SE,SAWCEM AB,SAWCEM AB Equity,SA15TGH1GA14,2026-12-21
+4001,Main,Abdullah Al Othaim Markets Co.,A.OTHAIM MARKET,شركة أسواق عبدالله العثيم,أسواق ع العثيم,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4001.SE,AOTHAIM AB,AOTHAIM AB Equity,SA1230K1UGH7,2026-12-21
+4002,Main,Mouwasat Medical Services Co.,MOUWASAT,شركة المواساة للخدمات الطبية,المواساة,Health Care Equipment & Svc,الرعاية الصحية,4002.SE,MOUWASAT AB,MOUWASAT AB Equity,SA12C051UH11,2026-12-21
+4003,Main,United Electronics Co.,EXTRA,الشركة المتحدة للإلكترونيات,إكسترا,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4003.SE,EXTRA AB,EXTRA AB Equity,SA12U0RHUHH8,2026-12-21
+4004,Main,Dallah Healthcare Co.,DALLAH HEALTH,شركة دله للخدمات الصحية,دله الصحية,Health Care Equipment & Svc,الرعاية الصحية,4004.SE,DALLAH AB,DALLAH AB Equity,SA135G51UI10,2026-12-21
+4005,Main,National Medical Care Co.,CARE,الشركة الوطنية للرعاية الطبية,رعاية,Health Care Equipment & Svc,الرعاية الصحية,4005.SE,CARE AB,CARE AB Equity,SA139051UIH0,2026-12-21
+4006,Main,Saudi Marketing Co.,FARM SUPERSTORES,الشركة السعودية للتسويق,أسواق المزرعة,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4006.SE,SMARKETI AB,SMARKETI AB Equity,SA13HG51UJ13,2026-12-21
+4007,Main,Al Hammadi Holding,ALHAMMADI,شركة الحمادي القابضة,الحمادي,Health Care Equipment & Svc,الرعاية الصحية,4007.SE,ALHAMMAD AB,ALHAMMAD AB Equity,SA13J051UJH4,2026-12-21
+4008,Main,Saudi Company for Hardware,SACO,الشركة السعودية للعدد والأدوات,ساكو,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4008.SE,SCH AB,SCH AB Equity,SA13Q051UK14,2026-12-21
+4009,Main,Middle East Healthcare Co.,SAUDI GERMAN HEALTH,شركة الشرق الأوسط للرعاية الصحية,السعودي الألماني الصحية,Health Care Equipment & Svc,الرعاية الصحية,4009.SE,MEH AB,MEH AB Equity,SA141H01UKH9,2026-12-21
+4011,Main,Lazurde Company for Jewelry,LAZURDE,شركة لازوردي للمجوهرات,لازوردي,Consumer Durables & Apparel,السلع طويلة الاجل,4011.SE,LAZURDE AB,LAZURDE AB Equity,SA1430IHULH1,2026-12-21
+4012,Main,Thob Al Aseel Co.,ALASEEL,شركة ثوب الأصيل,الأصيل,Consumer Durables & Apparel,السلع طويلة الاجل,4012.SE,ALASEEL AB,ALASEEL AB Equity,SA14TGL1UM17,2026-12-21
+4013,Main,Dr. Sulaiman Al Habib Medical Services Group,SULAIMAN ALHABIB,مجموعة الدكتور سليمان الحبيب للخدمات الطبية,سليمان الحبيب,Health Care Equipment & Svc,الرعاية الصحية,4013.SE,SULAIMAN AB,SULAIMAN AB Equity,SA1510P1UMH1,2026-12-21
+4014,Main,Scientific and Medical Equipment House Co.,EQUIPMENT HOUSE,شركة دار المعدات الطبية والعلمية,دار المعدات,Health Care Equipment & Svc,الرعاية الصحية,4014.SE,EQUIPMEN AB,EQUIPMEN AB Equity,SA15GGQ1UN19,2026-12-21
+4015,Main,Jamjoom Pharmaceuticals Factory Co.,JAMJOOM PHARMA,شركة مصنع جمجوم للأدوية,جمجوم فارما,"Pharma, Biotech & Life Science",الادوية,4015.SE,JAMJOOMP AB,JAMJOOMP AB Equity,SA15QGU1UNH6,2026-12-21
+4016,Main,Middle East Pharmaceutical Industries Co.,AVALON PHARMA,شركة الشرق الأوسط للصناعات الدوائية,أفالون فارما,"Pharma, Biotech & Life Science",الادوية,4016.SE,AVALONPH AB,AVALONPH AB Equity,SA160G51UO10,2026-12-21
+4017,Main,Dr. Soliman Abdel Kader Fakeeh Hospital Co.,FAKEEH CARE,شركة مستشفى الدكتور سليمان عبدالقادر فقيه,فقيه الطبية,Health Care Equipment & Svc,الرعاية الصحية,4017.SE,FAKEEHCA AB,FAKEEHCA AB Equity,SA562GSHUOH7,2026-12-21
+4018,Main,Almoosa Health Co.,ALMOOSA,شركة الموسى الصحية,الموسى,Health Care Equipment & Svc,الرعاية الصحية,4018.SE,ALMOOSA AB,ALMOOSA AB Equity,SA1661VHUP11,2026-12-21
+4019,Main,Specialized Medical Co.,SMC HEALTHCARE,الشركة الطبية التخصصية,اس ام سي للرعاية الصحية,Health Care Equipment & Svc,الرعاية الصحية,4019.SE,SMCHEALT AB,SMCHEALT AB Equity,SA16B0CHUPH2,2026-12-21
+4020,Main,Saudi Real Estate Co.,ALAKARIA,الشركة العقارية السعودية,العقارية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4020.SE,SRECO AB,SRECO AB Equity,SA0007870047,2026-12-21
+4021,Main,Canadian Medical Center Co.,CMCER,شركة مجمع المركز الكندي الطبي العام,المركز الكندي الطبي,Health Care Equipment & Svc,الرعاية الصحية,4021.SE,CMCER AB,CMCER AB Equity,SA16D04HUQH1,2026-12-21
+4030,Main,National Shipping Company of Saudi Arabia,BAHRI,الشركة الوطنية السعودية للنقل البحري,البحري,Energy,الطاقة,4030.SE,NSCSA AB,NSCSA AB Equity,SA0007870054,2026-12-21
+4031,Main,Saudi Ground Services Co.,SGS,الشركة السعودية للخدمات الأرضية,الخدمات الأرضية,Transportation,النقل,4031.SE,SGS AB,SGS AB Equity,SA13R051UVH9,2026-12-21
+4040,Main,Saudi Public Transport Co.,SAPTCO,الشركة السعودية للنقل الجماعي,سابتكو,Transportation,النقل,4040.SE,SAPTCO AB,SAPTCO AB Equity,SA0007870062,2026-12-21
+4050,Main,Saudi Automotive Services Co.,SASCO,الشركة السعودية لخدمات السيارات والمعدات,ساسكو,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4050.SE,SACO AB,SACO AB Equity,SA0007870070,2026-12-21
+4051,Main,Baazeem Trading Co.,BAAZEEM,شركة باعظيم التجارية,باعظيم,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4051.SE,BAAZEEM AB,BAAZEEM AB Equity,SA14TGQHV9H8,2026-12-21
+4061,Main,Anaam International Holding Group,ANAAM HOLDING,مجموعة أنعام الدولية القابضة,أنعام القابضة,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4061.SE,ANAAM AB,ANAAM AB Equity,SA0007870088,2026-12-21
+4070,Main,"Tihama Advertising, Public Relations and Marketing Co.",TAPRCO,شركة تهامة للإعلان والعلاقات العامة والتسويق,تهامة,Media and Entertainment,الإعلام والترفيه,4070.SE,TAPRCO AB,TAPRCO AB Equity,SA0007870096,2026-12-21
+4071,Main,Arabian Contracting Services Co.,ALARABIA,الشركة العربية للتعهدات الفنية,العربية,Media and Entertainment,الإعلام والترفيه,4071.SE,ALARABIA AB,ALARABIA AB Equity,SA15D1I1VJH7,2026-12-21
+4072,Main,MBC Group Co.,MBC GROUP,شركة مجموعة إم بي سي,مجموعة إم بي سي,Media and Entertainment,الإعلام والترفيه,4072.SE,MBCGROUP AB,MBCGROUP AB Equity,SA15U0CHVK19,2026-12-21
+4080,Main,Sinad Holding Co.,SINAD HOLDING,شركة سناد القابضة,سناد القابضة,Food & Beverages,إنتاج الأغذية,4080.SE,ATTMCO AB,ATTMCO AB Equity,SA0007870104,2026-12-21
+4081,Main,Nayifat Finance Co.,NAYIFAT,شركة النايفات للتمويل,النايفات,Financial Services,الخدمات المالية,4081.SE,NAYIFAT AB,NAYIFAT AB Equity,SA15DGH1VOH4,2026-12-21
+4082,Main,Morabaha Marina Financing Co.,MRNA,شركة المرابحة المرنة للتمويل,مرنة,Financial Services,الخدمات المالية,4082.SE,MRNA AB,MRNA AB Equity,SA15QG71VP17,2026-12-21
+4083,Main,United International Holding Co.,TASHEEL,الشركة المتحدة الدولية القابضة,تسهيل,Financial Services,الخدمات المالية,4083.SE,UIHC AB,UIHC AB Equity,SA165I21VPH1,2026-12-21
+4084,Main,Derayah Financial Co.,DERAYAH,شركة دراية المالية,دراية,Financial Services,الخدمات المالية,4084.SE,DERAYAH AB,DERAYAH AB Equity,SA1690F1VQ15,2026-12-21
+4090,Main,Taiba Investments Co.,TAIBA,شركة طيبة للإستثمار,طيبة,Consumer Services,الخدمات الإستهلاكية,4090.SE,TAIBA AB,TAIBA AB Equity,SA0007879790,2026-12-21
+4100,Main,Makkah Construction and Development Co.,MCDC,شركة مكة للإنشاء والتعمير,مكة,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4100.SE,MCDCO AB,MCDCO AB Equity,SA0007879659,2026-12-21
+4110,Main,Batic Investments and Logistics Co.,BATIC,شركة باتك للإستثمار والأعمال اللوجستية,باتك,Capital Goods,السلع الرأسمالية,4110.SE,BATIC AB,BATIC AB Equity,SA0007879808,2026-12-21
+4130,Main,Saudi Darb Investment Co.,SAUDI DARB,شركة درب السعودية الأستثمارية,درب السعودية,Financial Services,الخدمات المالية,4130.SE,ABDICO AB,ABDICO AB Equity,SA0007879667,2026-12-21
+4140,Main,Saudi Industrial Export Co.,SIECO,الشركة السعودية للصادرات الصناعية,صادرات,Capital Goods,السلع الرأسمالية,4140.SE,SIECO AB,SIECO AB Equity,SA0007879675,2026-12-21
+4141,Main,Al-Omran Industrial Trading Co.,ALOMRAN,شركة العمران للصناعة والتجارة,العمران,Capital Goods,السلع الرأسمالية,4141.SE,ALOMRAN AB,ALOMRAN AB Equity,SA153H820MH5,2026-12-21
+4142,Main,Riyadh Cables Group Co.,RIYADH CABLES,شركة مجموعة كابلات الرياض,كابلات الرياض,Capital Goods,السلع الرأسمالية,4142.SE,RIYADHCA AB,RIYADHCA AB Equity,SA15LGLI0N19,2026-12-21
+4143,Main,Al Taiseer Group Talco Industrial Co.,TALCO,شركة مجموعة التيسير تالكو الصناعية,تالكو,Materials,المواد الأساسية,4143.SE,TALCO AB,TALCO AB Equity,SA162GLI0NH7,2026-12-21
+4144,Main,Raoom Trading Co.,RAOOM,شركة رؤوم التجارية,رؤوم,Capital Goods,السلع الرأسمالية,4144.SE,RAOOM AB,RAOOM AB Equity,SA168J0I0O19,2026-12-21
+4145,Main,Obeikan Glass Co.,OGC,شركة العبيكان للزجاج,أو جي سي,Capital Goods,السلع الرأسمالية,4145.SE,OBEKAN AB,OBEKAN AB Equity,SA16BGJ20OH1,2026-12-21
+4146,Main,Gas Arabian Services Co.,GAS,شركة جاز العربية للخدمات,جاز,Capital Goods,السلع الرأسمالية,4146.SE,GAS AB,GAS AB Equity,SA16D0820P10,2026-12-21
+4147,Main,Consolidated Grunenfelder Saady Holding Co.,CGS,شركة اتحاد جروننفلدر سعدي القابضة,سي جي إس,Capital Goods,السلع الرأسمالية,4147.SE,CGS AB,CGS AB Equity,SA16DG520PH3,2026-12-21
+4148,Main,Alwasail Industrial Co.,ALWASAIL INDUSTRIAL,شركة الوسائل الصناعية,الوسائل الصناعية,Capital Goods,السلع الرأسمالية,4148.SE,ALWASAIL AB,ALWASAIL AB Equity,SA16GG1I0Q10,2026-12-21
+4150,Main,Arriyadh Development Co.,ARDCO,شركة الرياض للتعمير,التعمير,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4150.SE,ARDCO AB,ARDCO AB Equity,SA0007879683,2026-12-21
+4160,Main,Thimar Development Holding Co.,THIMAR,شركة ثمار التنمية القابضة,ثمار,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4160.SE,THIMAR AB,THIMAR AB Equity,SA0007879816,2026-12-21
+4161,Main,BinDawood Holding Co.,BINDAWOOD,شركة بن داود القابضة,بن داود,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4161.SE,BINDAWOO AB,BINDAWOO AB Equity,SA154HG210H6,2026-12-21
+4162,Main,Almunajem Foods Co.,ALMUNAJEM,شركة المنجم للأغذية,المنجم,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4162.SE,ALMUNAJE AB,ALMUNAJE AB Equity,SA15DGU21117,2026-12-21
+4163,Main,Aldawaa Medical Services Co.,ALDAWAA,شركة الدواء للخدمات الطبية,الدواء,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4163.SE,ALDAWAA AB,ALDAWAA AB Equity,SA15H14I11H6,2026-12-21
+4164,Main,Nahdi Medical Co.,NAHDI,شركة النهدي الطبية,النهدي,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,4164.SE,NAHDI AB,NAHDI AB Equity,SA15HG521213,2026-12-21
+4165,Main,Al Majed Oud Co.,ALMAJED OUD,شركة الماجد للعود,الماجد للعود,Household & Personal Products,المنتجات المنزلية و الشخصية,4165.SE,ALMAJED AB,ALMAJED AB Equity,SA164HF212H1,2026-12-21
+4170,Main,Tourism Enterprise Co.,TECO,شركة المشروعات السياحية,شمس,Consumer Services,الخدمات الإستهلاكية,4170.SE,TECO AB,TECO AB Equity,SA0007879824,2026-12-21
+4180,Main,Fitaihi Holding Group,FITAIHI GROUP,مجموعة فتيحي القابضة,مجموعة فتيحي,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4180.SE,AHFCO AB,AHFCO AB Equity,SA0007879832,2026-12-21
+4190,Main,Jarir Marketing Co.,JARIR,شركة جرير للتسويق,جرير,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4190.SE,JARIR AB,JARIR AB Equity,SA000A0BLA62,2026-12-21
+4191,Main,Abdullah Saad Mohammed Abo Moati for Bookstores Co.,ABO MOATI,شركة عبد الله سعد محمد أبو معطي للمكتبات,أبو معطي,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4191.SE,ABOMOATI AB,ABOMOATI AB Equity,SA14TGAI1FH7,2026-12-21
+4192,Main,AlSaif Stores for Development and Investment Co.,ALSAIF GALLERY,شركة متاجر السيف للتنمية والاستثمار,السيف غاليري,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4192.SE,ALSAIF AB,ALSAIF AB Equity,SA15M1PI1G19,2026-12-21
+4193,Main,Nice One Beauty Digital Marketing Co.,NICE ONE,شركة نايس ون بيوتي للتسويق الإلكتروني,نايس ون,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4193.SE,NICEONE AB,NICEONE AB Equity,SA1660HI1GH4,2026-12-21
+4194,Main,Marketing Home Group for Trading Co.,BUILD STATION,شركة مجموعة منزل التسويق للتجارة,محطة البناء,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4194.SE,BUILDSTA AB,BUILDSTA AB Equity,SA16C1AI1H11,2026-12-21
+4200,Main,Aldrees Petroleum and Transport Services Co.,ALDREES,شركة الدريس للخدمات البترولية و النقليات,الدريس,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4200.SE,ALDREES AB,ALDREES AB Equity,SA000A0HNGZ6,2026-12-21
+4210,Main,Saudi Research and Media Group,SRMG,المجموعة السعودية للأبحاث والإعلام,الأبحاث والإعلام,Media and Entertainment,الإعلام والترفيه,4210.SE,RESEARCH AB,RESEARCH AB Equity,SA000A0JK5M3,2026-12-21
+4220,Main,Emaar The Economic City,EMAAR EC,إعمار المدينة الإقتصادية,إعمار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4220.SE,EMAAR AB,EMAAR AB Equity,SA000A0KDVM8,2026-12-21
+4230,Main,Red Sea International Co.,RED SEA,شركة البحر الأحمر العالمية,البحر الأحمر,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4230.SE,REDSEA AB,REDSEA AB Equity,SA000A0KEWM4,2026-12-21
+4240,Main,AFG International Co.,AFG RETAIL,شركة إيه إف جي إنترناشونال,إيه إف جي ريتيل,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,4240.SE,CENOMI AB,CENOMI AB Equity,SA000A0LB2R6,2026-12-21
+4250,Main,Jabal Omar Development Co.,JABAL OMAR,شركة جبل عمر للتطوير,جبل عمر,Consumer Services,الخدمات الإستهلاكية,4250.SE,JOMAR AB,JOMAR AB Equity,SA000A0MR864,2026-12-21
+4260,Main,United International Transportation Co.,BUDGET SAUDI,الشركة المتحدة الدولية للمواصلات,بدجت السعودية,Transportation,النقل,4260.SE,BUDGET AB,BUDGET AB Equity,SA000A0MWH44,2026-12-21
+4261,Main,Theeb Rent a Car Co.,THEEB,شركة ذيب لتأجير السيارات,ذيب,Transportation,النقل,4261.SE,THEEB AB,THEEB AB Equity,SA159GK22IH4,2026-12-21
+4262,Main,Lumi Rental Co.,LUMI,شركة لومي للتأجير,لومي,Transportation,النقل,4262.SE,LUMI AB,LUMI AB Equity,SA15SH122J13,2026-12-21
+4263,Main,SAL Saudi Logistics Services Co.,SAL,شركة سال السعودية للخدمات اللوجستية,سال,Transportation,النقل,4263.SE,SAL AB,SAL AB Equity,SA15T1L22JH8,2026-12-21
+4264,Main,Flynas Co.,FLYNAS,شركة طيران ناس,طيران ناس,Transportation,النقل,4264.SE,FLYNAS AB,FLYNAS AB Equity,SA16AH822K19,2026-12-21
+4265,Main,Cherry Trading Co.,CHERRY,شركة شري للتجارة,شري,Transportation,النقل,4265.SE,CHERRY AB,CHERRY AB Equity,SA16DGE22KH2,2026-12-21
+4270,Main,Saudi Printing and Packaging Co.,SPPC,الشركة السعودية للطباعة والتغليف,طباعة وتغليف,Commercial & Professional Svc,الخدمات التجارية والمهنية,4270.SE,SPPC AB,SPPC AB Equity,SA000A0MSX40,2026-12-21
+4280,Main,Kingdom Holding Co.,KINGDOM,شركة المملكة القابضة,المملكة,Financial Services,الخدمات المالية,4280.SE,KINGDOM AB,KINGDOM AB Equity,SA31RG522S19,2026-12-21
+4290,Main,Alkhaleej Training and Education Co.,ALKHALEEJ TRNG,شركة الخليج للتدريب والتعليم,الخليج للتدريب,Consumer Services,الخدمات الإستهلاكية,4290.SE,ALKHLEEJ AB,ALKHLEEJ AB Equity,SA11TH0I3111,2026-12-21
+4291,Main,National Company for Learning and Education,NCLE,الشركة الوطنية للتربية و التعليم,الوطنية للتعليم,Consumer Services,الخدمات الإستهلاكية,4291.SE,NCLE AB,NCLE AB Equity,SA14L09I31H9,2026-12-21
+4292,Main,Ataa Educational Co.,ATAA,شركة عطاء التعليمية,عطاء,Consumer Services,الخدمات الإستهلاكية,4292.SE,ATAA AB,ATAA AB Equity,SA11RGEI3218,2026-12-21
+4300,Main,Dar Alarkan Real Estate Development Co.,DAR ALARKAN,شركة دار الأركان للتطوير العقاري,دار الأركان,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4300.SE,ALARKAN AB,ALARKAN AB Equity,SA11U0S23612,2026-12-21
+4310,Main,Knowledge Economic City,KEC,مدينة المعرفة الإقتصادية,مدينة المعرفة,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4310.SE,KEC AB,KEC AB Equity,SA12IG523B16,2026-12-21
+4320,Main,Alandalus Property Co.,ALANDALUS,شركة الأندلس العقارية,الأندلس,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4320.SE,ALANDALU AB,ALANDALU AB Equity,SA13U0923G19,2026-12-21
+4321,Main,Arabian Centres Co.,CENOMI CENTERS,شركة المراكز العربية,سينومي سنترز,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4321.SE,CENOMICE AB,CENOMICE AB Equity,SA14QG523GH3,2026-12-21
+4322,Main,Retal Urban Development Co.,RETAL,شركة رتال للتطوير العمراني,رتال,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4322.SE,RETAL AB,RETAL AB Equity,SA15J1S23H17,2026-12-21
+4323,Main,Sumou Real Estate Co.,SUMOU,شركة سمو العقارية,سمو,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4323.SE,SRE AB,SRE AB Equity,SA15SGSI3HH9,2026-12-21
+4324,Main,Banan Real Estate Co.,BANAN,شركة بنان العقارية,بنان,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4324.SE,BANAN AB,BANAN AB Equity,SA3660423I15,2026-12-21
+4325,Main,Umm Al Qura for Development and Construction Co.,MASAR,شركة أم القرى للتنمية والإعمار,مسار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4325.SE,MASAR AB,MASAR AB Equity,SA169G7I3IH8,2026-12-21
+4326,Main,Dar Al Majed Real Estate Co.,ALMAJDIAH,شركة دار الماجد العقارية,الماجدية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4326.SE,ALMAJDIA AB,ALMAJDIA AB Equity,SA16C0723J17,2026-12-21
+4327,Main,Alramz Real Estate Co.,ALRAMZ,شركة الرمز للعقارات,الرمز,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4327.SE,ALRAMZ AB,ALRAMZ AB Equity,SA16E1323JH6,2026-12-21
+4328,Main,Ladun Investment Co.,LADUN,شركة لدن للاستثمار,لدن,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,4328.SE,LADUN AB,LADUN AB Equity,SA16K0123K10,2026-12-21
+4330,Main,Riyad REIT Fund,RIYAD REIT,صندوق الرياض ريت,الرياض ريت,REITs,الصناديق العقارية المتداولة,4330.SE,RYDREIT AB,RYDREIT AB Equity,SA145G523L57,2026-12-21
+4331,Main,AlJazira REIT,ALJAZIRA REIT,صندوق الجزيرة ريت,الجزيرة ريت,REITs,الصناديق العقارية المتداولة,4331.SE,ALJAZIRA AB,ALJAZIRA AB Equity,SA148G523LL8,2026-12-21
+4332,Main,Jadwa REIT Al Haramain Fund,JADWA REIT ALHARAMAIN,صندوق جدوى ريت الحرمين,جدوى ريت الحرمين,REITs,الصناديق العقارية المتداولة,4332.SE,JADWA AB,JADWA AB Equity,SA14A0523M59,2026-12-21
+4333,Main,Taleem REIT Fund,TALEEM REIT,صندوق تعليم ريت,تعليم ريت,REITs,الصناديق العقارية المتداولة,4333.SE,TALEEM AB,TALEEM AB Equity,SA14AG523ML1,2026-12-21
+4334,Main,AL Maather REIT Fund,AL MAATHER REIT,صندوق المعذر ريت,المعذر ريت,REITs,الصناديق العقارية المتداولة,4334.SE,MAATHER AB,MAATHER AB Equity,SA14BG523N54,2026-12-21
+4335,Main,Musharaka REIT Fund,MUSHARAKA REIT,صندوق مشاركة ريت,مشاركة ريت,REITs,الصناديق العقارية المتداولة,4335.SE,MUSHREIT AB,MUSHREIT AB Equity,SA14BG523NL8,2026-12-21
+4336,Main,Mulkia Gulf Real Estate REIT,MULKIA REIT,صندوق ملكية عقارات الخليج ريت,ملكية ريت,REITs,الصناديق العقارية المتداولة,4336.SE,MULKIA AB,MULKIA AB Equity,SA14CG523O51,2026-12-21
+4337,Main,AL AZIZIAH REIT Fund,AL AZIZIAH REIT,صندوق العزيزية ريت,العزيزية ريت,REITs,الصناديق العقارية المتداولة,4337.SE,SICOSAUD AB,SICOSAUD AB Equity,SA14DG523OL4,2026-12-21
+4338,Main,AlAhli REIT Fund 1,ALAHLI REIT 1,صندوق الأهلي ريت 1,الأهلي ريت 1,REITs,الصناديق العقارية المتداولة,4338.SE,ALAHLI AB,ALAHLI AB Equity,SA14E0523P52,2026-12-21
+4339,Main,Derayah REIT Fund,DERAYAH REIT,صندوق دراية ريت,دراية ريت,REITs,الصناديق العقارية المتداولة,4339.SE,DERAYAHR AB,DERAYAHR AB Equity,SA14E0523PL6,2026-12-21
+4340,Main,Al Rajhi REIT Fund,Al RAJHI REIT,صندوق الراجحي ريت,الراجحي ريت,REITs,الصناديق العقارية المتداولة,4340.SE,ALRAJHI AB,ALRAJHI AB Equity,SA14GG523Q50,2026-12-21
+4342,Main,Jadwa REIT Saudi Fund,JADWA REIT SAUDI,صندوق جدوى ريت السعودية,جدوى ريت السعودية,REITs,الصناديق العقارية المتداولة,4342.SE,JADWAREI AB,JADWAREI AB Equity,SA14GG523R59,2026-12-21
+4344,Main,SEDCO Capital REIT Fund,SEDCO CAPITAL REIT,صندوق سدكو كابيتال ريت,سدكو كابيتال ريت,REITs,الصناديق العقارية المتداولة,4344.SE,SEDCO AB,SEDCO AB Equity,SA14GG523S58,2026-12-21
+4345,Main,Alinma Retail REIT Fund,ALINMA RETAIL REIT,صندوق الإنماء ريت لقطاع التجزئة,الإنماء ريت للتجزئة,REITs,الصناديق العقارية المتداولة,4345.SE,ALINMARE AB,ALINMARE AB Equity,SA14HG523SL1,2026-12-21
+4346,Main,MEFIC REIT Fund,MEFIC REIT,صندوق ميفك ريت,ميفك ريت,REITs,الصناديق العقارية المتداولة,4346.SE,MEFIC AB,MEFIC AB Equity,SA14I0523T54,2026-12-21
+4347,Main,Bonyan REIT Fund,BONYAN REIT,صندوق بنيان ريت,بنيان ريت,REITs,الصناديق العقارية المتداولة,4347.SE,BONYAN AB,BONYAN AB Equity,SA14I0523TL9,2026-12-21
+4348,Main,Alkhabeer REIT Fund,ALKHABEER REIT,صندوق الخبير ريت,الخبير ريت,REITs,الصناديق العقارية المتداولة,4348.SE,ALKHABEE AB,ALKHABEE AB Equity,SA14LG523U13,2026-12-21
+4349,Main,Alinma Hospitality REIT Fund,ALINMA HOSPITALITY REIT,صندوق الإنماء ريت الفندقي,الإنماء ريت الفندقي,REITs,الصناديق العقارية المتداولة,4349.SE,ALINMAHO AB,ALINMAHO AB Equity,SA15L0523UH6,2026-12-21
+4350,Main,Alistithmar AREIC Diversified REIT Fund,ALISTITHMAR REIT,صندوق الإستثمار اريك ريت المتنوع,الإستثمار ريت,REITs,الصناديق العقارية المتداولة,4350.SE,ALISADRF AB,ALISADRF AB Equity,SA1620523V54,2026-12-21
+5110,Main,Saudi Energy Co.,SAUDI ENERGY,الشركة السعودية للطاقة,السعودية للطاقة,Utilities,المرافق العامة,5110.SE,SECO AB,SECO AB Equity,SA0007879550,2026-12-21
+6001,Main,Halwani Bros. Co.,HB,شركة حلواني إخوان,حلواني إخوان,Food & Beverages,إنتاج الأغذية,6001.SE,HB AB,HB AB Equity,SA1230A2TOH3,2026-12-21
+6002,Main,Herfy Food Services Co.,HERFY FOODS,شركة هرفي للخدمات الغذائية,هرفي للأغذية,Consumer Services,الخدمات الإستهلاكية,6002.SE,HERFY AB,HERFY AB Equity,SA12GGPITP13,2026-12-21
+6004,Main,CATRION Catering Holding Co.,CATRION,شركة كاتريون للتموين القابضة,كاتريون,Commercial & Professional Svc,الخدمات التجارية والمهنية,6004.SE,CATERING AB,CATERING AB Equity,SA1330R2TQ16,2026-12-21
+6010,Main,National Agricultural Development Co.,NADEC,الشركة الوطنية للتنمية الزراعية,نادك,Food & Beverages,إنتاج الأغذية,6010.SE,NADEC AB,NADEC AB Equity,SA0007879568,2026-12-21
+6012,Main,Raydan Food Co.,RAYDAN,شركة ريدان الغذائية,ريدان,Consumer Services,الخدمات الإستهلاكية,6012.SE,RAYDAN AB,RAYDAN AB Equity,SA14TG92TU17,2026-12-21
+6013,Main,Development Works Food Co.,DWF,شركة الأعمال التطويرية الغذائية,التطويرية الغذائية,Consumer Services,الخدمات الإستهلاكية,6013.SE,DWF AB,DWF AB Equity,SA15DG52TUH8,2026-12-21
+6014,Main,Alamar Foods Co.,ALAMAR,شركة الآمار الغذائية,الآمار,Consumer Services,الخدمات الإستهلاكية,6014.SE,ALAMAR AB,ALAMAR AB Equity,SA15JHPITV18,2026-12-21
+6015,Main,Americana Restaurants International PLC - Foreign Company,AMERICANA,شركة أمريكانا للمطاعم العالمية بي إل سي - شركة أجنبية,أمريكانا,Consumer Services,الخدمات الإستهلاكية,6015.SE,AMERICAN AB,AMERICAN AB Equity,AEE01135A222,2026-12-21
+6016,Main,Shatirah House Restaurant Co.,BURGERIZZR,شركة مطاعم بيت الشطيرة للوجبات السريعة,برغرايززر,Consumer Services,الخدمات الإستهلاكية,6016.SE,BURGERIZ AB,BURGERIZ AB Equity,SA1650A2U016,2026-12-21
+6017,Main,Jahez International Company for Information System Technology,JAHEZ,شركة جاهز الدولية لتقنية نظم المعلومات,جاهز,Consumer Services,الخدمات الإستهلاكية,6017.SE,JAHEZ AB,JAHEZ AB Equity,SA1660IIU0H3,2026-12-21
+6018,Main,Sport Clubs Co.,SPORT CLUBS,شركة الأندية للرياضة,الأندية للرياضة,Consumer Services,الخدمات الإستهلاكية,6018.SE,SPORTCLU AB,SPORTCLU AB Equity,SA56BG3IU118,2026-12-21
+6019,Main,Al Masar Al Shamil Education Co.,ALMASAR ALSHAMIL,شركة المسار الشامل للتعليم,المسار الشامل,Consumer Services,الخدمات الإستهلاكية,6019.SE,ALMASARA AB,ALMASARA AB Equity,SA56DG9IU1H8,2026-12-21
+6020,Main,Al Gassim Investment Holding Co.,GACO,شركة القصيم القابضة للاستثمار,جاكو,Food & Beverages,إنتاج الأغذية,6020.SE,GACO AB,GACO AB Equity,SA0007879576,2026-12-21
+6022,Main,Armah Sports Co.,ARMAH,شركة أرماح الرياضية,أرماح,Consumer Services,الخدمات الإستهلاكية,6022.SE,ARMAH AB,ARMAH AB Equity,SA16K0RIU311,2026-12-21
+6040,Main,Tabuk Agricultural Development Co.,TADCO,شركة تبوك للتنمية الزراعية,تبوك الزراعية,Food & Beverages,إنتاج الأغذية,6040.SE,TAACO AB,TAACO AB Equity,SA0007879592,2026-12-21
+6050,Main,Saudi Fisheries Co.,SFICO,الشركة السعودية للأسماك,الأسماك,Food & Beverages,إنتاج الأغذية,6050.SE,SFICO AB,SFICO AB Equity,SA0007879600,2026-12-21
+6060,Main,Ash-Sharqiyah Development Co.,SHARQIYAH DEV,شركة الشرقية للتنمية,الشرقية للتنمية,Food & Beverages,إنتاج الأغذية,6060.SE,ASACO AB,ASACO AB Equity,SA0007879618,2026-12-21
+6070,Main,Al-Jouf Agricultural Development Co.,ALJOUF,شركة الجوف الزراعية,الجوف,Food & Beverages,إنتاج الأغذية,6070.SE,JADCO AB,JADCO AB Equity,SA0007879626,2026-12-21
+6090,Main,Jazan Development and Investment Co.,JAZADCO,شركة جازان للتنمية والاستثمار,جازادكو,Food & Beverages,إنتاج الأغذية,6090.SE,GIZACO AB,GIZACO AB Equity,SA0007879642,2026-12-21
+7010,Main,Saudi Telecom Co.,STC,شركة الإتصالات السعودية,اس تي سي,Telecommunication Services,الإتصالات,7010.SE,STC AB,STC AB Equity,SA0007879543,2026-12-21
+7020,Main,Etihad Etisalat Co.,ETIHAD ETISALAT,شركة إتحاد إتصالات,إتحاد إتصالات,Telecommunication Services,الإتصالات,7020.SE,EEC AB,EEC AB Equity,SA000A0DM9P2,2026-12-21
+7030,Main,Mobile Telecommunication Company Saudi Arabia,ZAIN KSA,شركة الإتصالات المتنقلة السعودية,زين السعودية,Telecommunication Services,الإتصالات,7030.SE,ZAINKSA AB,ZAINKSA AB Equity,SA121053DR18,2026-12-21
+7040,Main,Etihad GO Telecom Co.,GO TELECOM,شركة إتحاد قو للإتصالات,قو للإتصالات,Telecommunication Services,الإتصالات,7040.SE,EAT AB,EAT AB Equity,SA128G53E019,2026-12-21
+7200,Main,Al Moammar Information Systems Co.,MIS,شركة المعمر لأنظمة المعلومات,ام آي اس,Software & Services,التطبيقات وخدمات التقنية,7200.SE,MIS AB,MIS AB Equity,SA14PGMJGG18,2026-12-21
+7201,Main,Arab Sea Information System Co.,ARAB SEA,شركة بحر العرب لأنظمة المعلومات,بحر العرب,Software & Services,التطبيقات وخدمات التقنية,7201.SE,ARABSEA AB,ARABSEA AB Equity,SA1520CJGGH7,2026-12-21
+7202,Main,Arabian Internet and Communications Services Co.,SOLUTIONS,الشركة العربية لخدمات الإنترنت والاتصالات,سلوشنز,Software & Services,التطبيقات وخدمات التقنية,7202.SE,SOLUTION AB,SOLUTION AB Equity,SA15CIBJGH12,2026-12-21
+7203,Main,Elm Co.,ELM,شركة علم,علم,Software & Services,التطبيقات وخدمات التقنية,7203.SE,ELM AB,ELM AB Equity,SA15GG53GHH3,2026-12-21
+7204,Main,Perfect Presentation for Commercial Services Co.,2P,شركة العرض المتقن للخدمات التجارية,توبي,Software & Services,التطبيقات وخدمات التقنية,7204.SE,2P AB,2P AB Equity,SA15LISJGI11,2026-12-21
+7205,Main,Dar Albalad for Business Solutions Co.,DBS,شركة دار البلد لحلول الأعمال,دي بي اس,Software & Services,التطبيقات وخدمات التقنية,7205.SE,ADDAR AB,ADDAR AB Equity,SA76IG4JGIH1,2026-12-21
+7211,Main,Saudi Azm for Communication and Information Technology Co.,AZM,شركة عزم السعودية للاتصالات وتقنية المعلومات,عزم,Software & Services,التطبيقات وخدمات التقنية,7211.SE,AZM AB,AZM AB Equity,SA16BGF3GLH0,2026-12-21
+8010,Main,The Company for Cooperative Insurance,TAWUNIYA,الشركة التعاونية للتأمين,التعاونية,Insurance,التأمين,8010.SE,TAWUNIYA AB,TAWUNIYA AB Equity,SA000A0DPSH3,2026-12-21
+8012,Main,Aljazira Takaful Taawuni Co.,JAZIRA TAKAFUL,شركة الجزيرة تكافل تعاوني,جزيرة تكافل,Insurance,التأمين,8012.SE,JAZTAKAF AB,JAZTAKAF AB Equity,SA13AG53T618,2026-12-21
+8020,Main,Malath Cooperative Insurance Co.,MALATH INSURANCE,شركة ملاذ للتأمين التعاوني,ملاذ للتأمين,Insurance,التأمين,8020.SE,MALATH AB,MALATH AB Equity,SA000A0MJ2J4,2026-12-21
+8030,Main,The Mediterranean and Gulf Insurance and Reinsurance Co.,MEDGULF,شركة المتوسط والخليج للتأمين وإعادة التأمين التعاوني,ميدغلف للتأمين,Insurance,التأمين,8030.SE,MEDGULF AB,MEDGULF AB Equity,SA000A0MJ2H8,2026-12-21
+8040,Main,Mutakamela Insurance Co.,MUTAKAMELA,شركة متكاملة للتأمين,متكاملة,Insurance,التأمين,8040.SE,ALLIANZ AB,ALLIANZ AB Equity,SA000A0MLUG1,2026-12-21
+8050,Main,Salama Cooperative Insurance Co.,SALAMA,شركة سلامة للتأمين التعاوني,سلامة,Insurance,التأمين,8050.SE,SALAMA AB,SALAMA AB Equity,SA000A0MLUE6,2026-12-21
+8060,Main,Walaa Cooperative Insurance Co.,WALAA,شركة ولاء للتأمين التعاوني,ولاء,Insurance,التأمين,8060.SE,WALAA AB,WALAA AB Equity,SA000A0MLUD8,2026-12-21
+8070,Main,Arabian Shield Cooperative Insurance Co.,ARABIAN SHIELD,شركة الدرع العربي للتأمين التعاوني,الدرع العربي,Insurance,التأمين,8070.SE,SHIELD AB,SHIELD AB Equity,SA000A0MLUH9,2026-12-21
+8100,Main,Saudi Arabian Cooperative Insurance Co.,SAICO,الشركة العربية السعودية للتأمين التعاوني,سايكو,Insurance,التأمين,8100.SE,SAICO AB,SAICO AB Equity,SA000A0MR823,2026-12-21
+8120,Main,Gulf Union Alahlia Cooperative Insurance Co.,GULF UNION ALAHLIA,شركة إتحاد الخليج الأهلية للتأمين التعاوني,إتحاد الخليج الأهلية,Insurance,التأمين,8120.SE,GULFUNI AB,GULFUNI AB Equity,SA000A0MR898,2026-12-21
+8150,Main,Allied Cooperative Insurance Group,ACIG,المجموعة المتحدة للتأمين التعاوني,أسيج,Insurance,التأمين,8150.SE,ACIG AB,ACIG AB Equity,SA000A0SR838,2026-12-21
+8160,Main,Arabia Insurance Cooperative Co.,AICC,شركة التأمين العربية التعاونية,التأمين العربية,Insurance,التأمين,8160.SE,AICC AB,AICC AB Equity,SA11T053VG15,2026-12-21
+8170,Main,Al-Etihad Cooperative Insurance Co.,ALETIHAD,شركة الاتحاد للتأمين التعاوني,الاتحاد,Insurance,التأمين,8170.SE,ALETIHAD AB,ALETIHAD AB Equity,SA11T053VL18,2026-12-21
+8180,Main,Al Sagr Cooperative Insurance Co.,ALSAGR INSURANCE,شركة الصقر للتأمين التعاوني,الصقر للتأمين,Insurance,التأمين,8180.SE,SAGR AB,SAGR AB Equity,SA11T053VQ13,2026-12-21
+8190,Main,United Cooperative Assurance Co.,UCA,الشركة المتحدة للتأمين التعاوني,المتحدة للتأمين,Insurance,التأمين,8190.SE,UCA AB,UCA AB Equity,SA121053VV10,2026-12-21
+8200,Main,Saudi Reinsurance Co.,SAUDI RE,الشركة السعودية لإعادة التأمين,الإعادة السعودية,Insurance,التأمين,8200.SE,SAUDIRE AB,SAUDIRE AB Equity,SA1210540419,2026-12-21
+8210,Main,Bupa Arabia for Cooperative Insurance Co.,BUPA ARABIA,شركة بوبا العربية للتأمين التعاوني,بوبا العربية,Insurance,التأمين,8210.SE,BUPA AB,BUPA AB Equity,SA1210540914,2026-12-21
+8230,Main,Al-Rajhi Company for Cooperative Insurance,ALRAJHI TAKAFUL,شركة الراجحي للتأمين التعاوني,تكافل الراجحي,Insurance,التأمين,8230.SE,ARCCI AB,ARCCI AB Equity,SA12A0540J14,2026-12-21
+8240,Main,CHUBB Arabia Cooperative Insurance Co.,CHUBB,شركة تْشب العربية للتأمين التعاوني,تْشب,Insurance,التأمين,8240.SE,ACE AB,ACE AB Equity,SA12A0540O17,2026-12-21
+8250,Main,Gulf Insurance Group,GIG,مجموعة الخليج للتأمين,جي آي جي,Insurance,التأمين,8250.SE,GIG AB,GIG AB Equity,SA12A0540T12,2026-12-21
+8260,Main,Gulf General Cooperative Insurance Co.,GULF GENERAL,الشركة الخليجية العامة للتأمين التعاوني,الخليجية العامة,Insurance,التأمين,8260.SE,GGCI AB,GGCI AB Equity,SA12CG541219,2026-12-21
 8270,Main,Buruj Cooperative Insurance Co.,BURUJ,شركة بروج للتأمين التعاوني,بروج للتأمين,Insurance,التأمين,8270.SE,BURUJ AB,BURUJ AB Equity,SA12CG541714,2026-10-29
-8280,Main,LIVA Insurance Co.,LIVA,شركة ليفا للتأمين,ليفا,Insurance,التأمين,8280.SE,LIVA AB,LIVA AB Equity,SA12CG541C16,2026-10-29
-8300,Main,Wataniya Insurance Co.,WATANIYA,الشركة الوطنية للتأمين,الوطنية,Insurance,التأمين,8300.SE,WATAN AB,WATAN AB Equity,SA12HG541M13,2026-10-29
-8310,Main,Amana Cooperative Insurance Co.,AMANA INSURANCE,شركة أمانة للتأمين التعاوني,أمانة للتأمين,Insurance,التأمين,8310.SE,AMANA AB,AMANA AB Equity,SA12HG541R18,2026-10-29
-8311,Main,Saudi Enaya Cooperative Insurance Co.,ENAYA,شركة عناية السعودية للتأمين التعاوني,عناية,Insurance,التأمين,8311.SE,ENAYA AB,ENAYA AB Equity,SA12U0541RH2,2026-10-29
-8313,Main,Rasan Information Technology Co.,RASAN,شركة رسن لتقنية المعلومات,رسن,Insurance,التأمين,8313.SE,RASAN AB,RASAN AB Equity,SA162GIK1SH5,2026-10-29
-9300,Nomu,Alwaha REIT Fund,ALWAHA REIT,صندوق الواحة ريت,الواحة ريت,REITs,الصناديق العقارية المتداولة,9300.SE,ALWAHA AB,ALWAHA AB Equity,SA15KG54HA19,2026-10-29
-9510,Nomu,National Building and Marketing Co.,NBM,الشركة الوطنية للبناء والتسويق,الوطنية للبناء والتسويق,Capital Goods,السلع الرأسمالية,9510.SE,NBM AB,NBM AB Equity,SA14I0DKKJ17,2026-10-29
-9514,Nomu,Mohammed Hasan AlNaqool Sons Co.,ALNAQOOL,شركة أبناء محمد حسن الناقول,الناقول,Materials,المواد الاساسية,9514.SE,ALNAQOOL AB,ALNAQOOL AB Equity,SA158GAKKL15,2026-10-29
-9515,Nomu,Fesh Fash Snack Food Production Co.,FESH FASH,شركة مصنع فش فاش للمواد الغذائية,فش فاش,Food & Beverages,إنتاج الأغذية,9515.SE,FESHFASH AB,FESHFASH AB Equity,SA15A054KLH2,2026-10-29
-9516,Nomu,Natural Gas Distribution Co.,NGDC,شركة توزيع الغاز الطبيعي,غاز,Utilities,المرافق العامة,9516.SE,NGDC AB,NGDC AB Equity,SA15AG54KM12,2026-10-29
-9517,Nomu,MOBI Industry Co.,MOBI INDUSTRY,شركة موبي للصناعة,موبي للصناعة,Household & Personal Products,المنتجات المنزلية و الشخصية,9517.SE,MOBI AB,MOBI AB Equity,SA15BG54KMH4,2026-10-29
-9521,Nomu,Inmar Company for Real Estate Development and Investment,INMAR,شركة إنمار للتطوير والاستثمار العقاري,إنمار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9521.SE,ENMAALRA AB,ENMAALRA AB Equity,SA15D07KKOH6,2026-10-29
-9522,Nomu,Alhasoob Co.,ALHASOOB,شركة الحاسوب للتجارة,الحاسوب,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9522.SE,ALHASOOB AB,ALHASOOB AB Equity,SA15D1FKKP14,2026-10-29
-9523,Nomu,Group Five Pipe Saudi Co.,GROUP FIVE,شركة جروب فايف السعودية للأنابيب,جروب فايف,Materials,المواد الاساسية,9523.SE,GROUPFIV AB,GROUPFIV AB Equity,SA15DGHKKPH8,2026-10-29
-9524,Nomu,Advance International Company for Communication and Information Technology,AICTEC,شركة تقدم العالمية للاتصالات وتقنية المعلومات,آيكتك,Software & Services,التطبيقات وخدمات التقنية,9524.SE,AICTEC AB,AICTEC AB Equity,SA15E1N4KQ13,2026-10-29
-9527,Nomu,AME Company for Medical Supplies,AME,شركة ألف ميم ياء للمعدات والأجهزة الطبية,ألف ميم ياء,Health Care Equipment & Svc,الرعاية الصحية,9527.SE,AME AB,AME AB Equity,SA15GGP4KRH1,2026-10-29
-9530,Nomu,Arabian International Healthcare Holding Co.,TIBBIYAH,الشركة الطبية العربية العالمية القابضة,طبية,Health Care Equipment & Svc,الرعاية الصحية,9530.SE,TIBBIYAH AB,TIBBIYAH AB Equity,SA15H194KT19,2026-10-29
-9532,Nomu,Aljouf Mineral Water Bottling Co.,HILWA,شركة مصنع مياه الجوف الصحية,حلوة,Food & Beverages,إنتاج الأغذية,9532.SE,ALJOUFWA AB,ALJOUFWA AB Equity,SA15H0HKKU17,2026-10-29
-9533,Nomu,Saudi Parts Center Co.,SPC,شركة المركز الآلي السعودي,المركز الآلي,Capital Goods,السلع الرأسمالية,9533.SE,SPC AB,SPC AB Equity,SA15GGOKKUH7,2026-10-29
-9536,Nomu,Arabian Food and Dairy Factories Co.,FADECO,شركة المصانع العربية للمأكولات والألبان,فاديكو,Food & Beverages,إنتاج الأغذية,9536.SE,FADECO AB,FADECO AB Equity,SA15IH3KL016,2026-10-29
-9537,Nomu,Amwaj International Co.,AMWAJ INTERNATIONAL,شركة أمواج الدولية,أمواج الدولية,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9537.SE,AMWAJ AB,AMWAJ AB Equity,SA15IH44L0H7,2026-10-29
-9538,Nomu,Naseej for Technology Co.,NASEEJ TECH,شركة نسيج للتقنية,نسيج للتقنية,Software & Services,التطبيقات وخدمات التقنية,9538.SE,NASEEJTE AB,NASEEJTE AB Equity,SA15IH34L116,2026-10-29
-9539,Nomu,Aqaseem Factory for Chemicals and Plastics Co.,AQASEEM,شركة مصنع أقاسيم لصناعة المواد الكيماوية والبلاستيكية,أقاسيم,Materials,المواد الاساسية,9539.SE,AQASEEM AB,AQASEEM AB Equity,SA15IGO4L1H9,2026-10-29
-9540,Nomu,National Environmental Recycling Co.,TADWEEER,شركة تدوير البيئة الأهلية,تدوير,Commercial & Professional SVC,الخدمات التجارية والمهنية,9540.SE,TADWEEER AB,TADWEEER AB Equity,SA15IH0KL210,2026-10-29
-9541,Nomu,Academy of Learning Co.,ACADEMY OF LEARNING,شركة أكاديمية التعلم,أكاديمية التعلم,Consumer Services,الخدمات الإستهلاكية,9541.SE,ACADEMY AB,ACADEMY AB Equity,SA15J0K4L2H7,2026-10-29
-9542,Nomu,Keir International Co.,KEIR,شركة كير الدولية,كير,Capital Goods,السلع الرأسمالية,9542.SE,KEIR AB,KEIR AB Equity,SA15J0H4L312,2026-10-29
-9543,Nomu,Saudi Networkers Services Co.,NETWORKERS,شركة نت وركرس السعودية للخدمات,نت وركرس,Software & Services,التطبيقات وخدمات التقنية,9543.SE,NETWORKE AB,NETWORKE AB Equity,SA15JH3KL3H8,2026-10-29
-9544,Nomu,Future Care Trading Co.,FUTURE CARE,شركة الرعاية المستقبلية التجارية,الرعاية المستقبلية,Health Care Equipment & Svc,الرعاية الصحية,9544.SE,FUTURECA AB,FUTURECA AB Equity,SA15JHD4L416,2026-10-29
-9545,Nomu,International Human Resources Co.,ALDAWLIAH,الشركة الدولية للموارد البشرية,الدولية,Commercial & Professional SVC,الخدمات التجارية والمهنية,9545.SE,ALDAWLIA AB,ALDAWLIA AB Equity,SA15K0H4L4H6,2026-10-29
-9546,Nomu,Naba Alsaha Medical Services Co.,NABA ALSAHA,شركة نبع الصحة للخدمات الطبية,نبع الصحة,Health Care Equipment & Svc,الرعاية الصحية,9546.SE,NABA AB,NABA AB Equity,SA15K0SKL513,2026-10-29
-9547,Nomu,Rawasi Albina Investment Co.,RAWASI,شركة رواسي البناء للاستثمار,رواسي,Capital Goods,السلع الرأسمالية,9547.SE,RAWASI AB,RAWASI AB Equity,SA15JGK4L5H6,2026-10-29
-9548,Nomu,Arabian Plastic Industrial Co.,APICO,شركة صناعة البلاستيك العربية,ابيكو,Materials,المواد الاساسية,9548.SE,APICO AB,APICO AB Equity,SA15KGDKL611,2026-10-29
-9549,Nomu,Abdulaziz and Mansour Ibrahim Albabtin Co.,ALBABTAIN FOOD,شركة عبدالعزيز ومنصور ابراهيم البابطين,البابطين الغذائية,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,9549.SE,BABTAINF AB,BABTAINF AB Equity,SA15L16KL6H8,2026-10-29
-9550,Nomu,Sure Global Tech Co.,SURE,شركة شور العالمية للتقنية,شور,Software & Services,التطبيقات وخدمات التقنية,9550.SE,SURE AB,SURE AB Equity,SA15L134L718,2026-10-29
-9551,Nomu,Knowledge Tower Trading Co.,KNOWLEDGE TOWER,شركة برج المعرفة التجارية,برج المعرفة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9551.SE,KNOWLEDG AB,KNOWLEDG AB Equity,SA15L0K4L7H2,2026-10-29
-9552,Nomu,Saudi Top for Trading Co.,SAUDI TOP,شركة قمة السعودية للتجارة,قمة السعودية,Materials,المواد الاساسية,9552.SE,SAUDITOP AB,SAUDITOP AB Equity,SA15LI2KL814,2026-10-29
-9553,Nomu,Molan Steel Co.,MOLAN,شركة ملان لمنتجات الحديد,ملان,Materials,المواد الاساسية,9553.SE,MOLAN AB,MOLAN AB Equity,SA15LGC4L8H3,2026-10-29
-9555,Nomu,Leen Alkhair Trading Co.,LEEN ALKHAIR,شركة لين الخير للتجارة,لين الخير,Food & Beverages,إنتاج الأغذية,9555.SE,LEENALKH AB,LEENALKH AB Equity,SA15M10KL9H7,2026-10-29
-9557,Nomu,Edarat Communication and Information Technology Co.,EDARAT,شركة إدارات للاتصالات وتقنية المعلومات,إدارات,Software & Services,التطبيقات وخدمات التقنية,9557.SE,EDARAT AB,EDARAT AB Equity,SA15M4M4LAH3,2026-10-29
-9558,Nomu,Alqemam for Computer Systems Co.,ALQEMAM,شركة تقنيات القمم للحاسبات والنظم التجارية,القمم,Software & Services,التطبيقات وخدمات التقنية,9558.SE,ALQEMAM AB,ALQEMAM AB Equity,SA15OH84LB11,2026-10-29
-9559,Nomu,Balady Poultry Co.,BALADY,شركة بلدي للدواجن,بلدي,Food & Beverages,إنتاج الأغذية,9559.SE,BALADY AB,BALADY AB Equity,SA15OHDKLBH0,2026-10-29
-9560,Nomu,Waja Co.,WAJA,شركة وجا,وجا,Capital Goods,السلع الرأسمالية,9560.SE,WAJA AB,WAJA AB Equity,SA15P1D4LC16,2026-10-29
-9561,Nomu,Knowledge Net Co.,KNOWLEDGENET,شركة شبكة المعرفة للحاسب الالي,نولجنت,Software & Services,التطبيقات وخدمات التقنية,9561.SE,KNOWLNET AB,KNOWLNET AB Equity,SA15PGK4LCH5,2026-10-29
-9562,Nomu,Foods Gate Trading Co.,FOODS GATE,شركة بوابة الأطعمة التجارية,بوابة الأطعمة,Consumer Services,الخدمات الإستهلاكية,9562.SE,FOODSGAT AB,FOODSGAT AB Equity,SA15PGS4LD16,2026-10-29
-9563,Nomu,Bena Steel Industries Co.,BENA,شركة بناء للصناعات الحديدية,بناء,Materials,المواد الاساسية,9563.SE,BENA AB,BENA AB Equity,SA15PGQ4LDH7,2026-10-29
-9564,Nomu,Horizon Food Co.,HORIZON FOOD,شركة آفاق الغذاء,آفاق الغذاء,Food & Beverages,إنتاج الأغذية,9564.SE,HORIZON AB,HORIZON AB Equity,SA15PGIKLE15,2026-10-29
-9565,Nomu,Meyar Co.,MEYAR,شركة معيار,معيار,Materials,المواد الاساسية,9565.SE,MEYAR AB,MEYAR AB Equity,SA15PGTKLEH9,2026-10-29
-9566,Nomu,Saudi Lime Industries Co.,LIME INDUSTRIES,الشركة السعودية للصناعات الجيرية,الصناعات الجيرية,Materials,المواد الاساسية,9566.SE,LIMEINDU AB,LIMEINDU AB Equity,SA15Q08KLF13,2026-10-29
-9567,Nomu,Ghida Alsultan for Fast Food Co.,GHIDA ALSULTAN,شركة غذاء السلطان للوجبات السريعة,غذاء السلطان,Consumer Services,الخدمات الإستهلاكية,9567.SE,GHIDA AB,GHIDA AB Equity,SA15PHA4LFH9,2026-10-29
-9568,Nomu,Mayar Holding Co.,MAYAR,شركة ميار القابضة,ميار,Capital Goods,السلع الرأسمالية,9568.SE,MAYAR AB,MAYAR AB Equity,SA15PH34LG16,2026-10-29
-9569,Nomu,"Almuneef Company for Trade, Industry, Agriculture and Contracting",ALMUNEEF,شركة آل منيف للتجارة والصناعة والزراعة والمقاولات,آل منيف,Capital Goods,السلع الرأسمالية,9569.SE,ALMUNEEF AB,ALMUNEEF AB Equity,SA15QH34LGH2,2026-10-29
-9570,Nomu,Tam Development Co.,TAM DEVELOPMENT,شركة تام التنموية,تام التنموية,Commercial & Professional SVC,الخدمات التجارية والمهنية,9570.SE,TAMDEVEL AB,TAMDEVEL AB Equity,SA15R214LH17,2026-10-29
-9571,Nomu,Munawla Cargo Co.,MUNAWLA,شركة المناولة للشحن,مناوله,Transportation,النقل,9571.SE,MUNAWLA AB,MUNAWLA AB Equity,SA15S1N4LHH7,2026-10-29
-9572,Nomu,Al-Razi Medical Co.,ALRAZI,شركة الرازي الطبية,الرازي,Health Care Equipment & Svc,الرعاية الصحية,9572.SE,ALRAZI AB,ALRAZI AB Equity,SA15R0E4LI18,2026-10-29
-9574,Nomu,Professional Medical Expertise Co.,PRO MEDEX,شركة الخدمات الطبية المتخصصة,بروميديكس,Health Care Equipment & Svc,الرعاية الصحية,9574.SE,PROMEDEX AB,PROMEDEX AB Equity,SA15RH24LJ13,2026-10-29
-9575,Nomu,Marble Design Co.,MARBLE DESIGN,شركة مصنع تصميم الرخام,ماربل ديزاين,Materials,المواد الاساسية,9575.SE,MARBLED AB,MARBLED AB Equity,SA15S0S4LJH9,2026-10-29
-9576,Nomu,Paper Home Co.,PAPER HOME,شركة منزل الورق,منزل الورق,Materials,المواد الاساسية,9576.SE,PAPERHOM AB,PAPERHOM AB Equity,SA15RH5KLK15,2026-10-29
-9577,Nomu,Dar Almarkabah for Renting Cars Co.,DAR ALMARKABAH,شركة دار المركبة لتأجير السيارات,دار المركبة,Transportation,النقل,9577.SE,DARALMAR AB,DARALMAR AB Equity,SA15S0K4LKH5,2026-10-29
-9578,Nomu,Atlas Elevators General Trading and Contracting Co.,ATLAS ELEVATORS,شركة مصاعد أطلس للتجارة العامة والمقاولات,مصاعد أطلس,Capital Goods,السلع الرأسمالية,9578.SE,ATLAS AB,ATLAS AB Equity,SA15SGBKLL10,2026-10-29
-9579,Nomu,Rimath Hospitality Co.,RIMATH,شركة رماث الضيافة,رماث,Household & Personal Products,المنتجات المنزلية و الشخصية,9579.SE,IOUD AB,IOUD AB Equity,SA15SGOKLLH9,2026-10-29
-9580,Nomu,Al Rashid Industrial Co.,ALRASHID INDUSTRIAL,شركة الراشد للصناعة,الراشد للصناعة,Materials,المواد الاساسية,9580.SE,ALRASHID AB,ALRASHID AB Equity,SA15S0CKLM18,2026-10-29
-9581,Nomu,Clean Life Co.,CLEAN LIFE,شركة حياة النظافة,كلين لايف,Consumer Services,الخدمات الإستهلاكية,9581.SE,CLEANLIF AB,CLEANLIF AB Equity,SA15SHO4LMH6,2026-10-29
-9583,Nomu,United Mining Industries Co.,UNITED MINING,شركة المتحدة للصناعات التعدينية,المتحدة للتعدين,Capital Goods,السلع الرأسمالية,9583.SE,UNITEDMI AB,UNITEDMI AB Equity,SA15T0H4LNH2,2026-10-29
-9584,Nomu,Riyal Investment and Development Co.,RIYAL,شركة ريال للاستثمار والتنمية,ريال,Transportation,النقل,9584.SE,RIYAL AB,RIYAL AB Equity,SA15SGL4LO12,2026-10-29
-9585,Nomu,Mulkia Investment Co.,MULKIA,شركة ملكية للاستثمار,ملكية,Financial Services,الخدمات المالية,9585.SE,MULKIAIN AB,MULKIAIN AB Equity,SA15T0J4LOH8,2026-10-29
-9586,Nomu,Osool and Bakheet Investment Co.,OSOOL AND BAKHEET,شركة أصول وبخيت الاستثمارية,أصول وبخيت,Financial Services,الخدمات المالية,9586.SE,OSOOL AB,OSOOL AB Equity,SA15T0MKLP11,2026-10-29
-9587,Nomu,Lana Medical Co.,LANA,شركة لانا الطبية,لانا,Health Care Equipment & Svc,الرعاية الصحية,9587.SE,LANA AB,LANA AB Equity,SA15TGFKLPH6,2026-10-29
-9588,Nomu,Riyadh Steel Co.,RIYADH STEEL,شركة الرياض للحديد,حديد الرياض,Materials,المواد الاساسية,9588.SE,RIYADHST AB,RIYADHST AB Equity,SA15TG8KLQ14,2026-10-29
-9589,Nomu,Fad International Co.,FAD,شركة فاد العالمية,فاد,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9589.SE,FAD AB,FAD AB Equity,SA15THA4LQH2,2026-10-29
-9591,Nomu,View United Real Estate Development Co.,VIEW,شركة فيو المتحدة للتطوير العقاري,فيو,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9591.SE,VIEW AB,VIEW AB Equity,SA15TH34LRH3,2026-10-29
-9592,Nomu,Almujtama Alraida Medical Co.,ALMUJTAMA MEDICAL,شركة المجتمع الرائدة الطبية,المجتمع الطبية,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,9592.SE,ALMUJTAM AB,ALMUJTAM AB Equity,SA15U0K4LS18,2026-10-29
-9593,Nomu,Pan Gulf Marketing Co.,PAN GULF,شركة عبر الخليج للتسويق,عبر الخليج,Commercial & Professional SVC,الخدمات التجارية والمهنية,9593.SE,PANGULF AB,PANGULF AB Equity,SA161054LSH3,2026-10-29
-9594,Nomu,Al-Modawat Specialized Medical Co.,ALMODAWAT,شركة المداواة التخصصية الطبية,المداواة,Health Care Equipment & Svc,الرعاية الصحية,9594.SE,ALMODAWA AB,ALMODAWA AB Equity,SA161054LT11,2026-10-29
-9595,Nomu,WSM for Information Technology Co.,WSM,شركة وسم الأعمال لتقنية المعلومات,وسم,Software & Services,التطبيقات وخدمات التقنية,9595.SE,WSM AB,WSM AB Equity,SA160GOKLTH1,2026-10-29
-9596,Nomu,Quara Finance Co.,QUARA,شركة كوارا للتمويل,كوارا,Financial Services,الخدمات المالية,9596.SE,QUARA AB,QUARA AB Equity,SA16107KLU11,2026-10-29
-9597,Nomu,Leaf Global Environmental Services Co.,LEAF,شركة الليف العالمية للخدمات البيئية,الليف,Commercial & Professional SVC,الخدمات التجارية والمهنية,9597.SE,LEAF AB,LEAF AB Equity,SA1630P4LUH2,2026-10-29
-9598,Nomu,Al Mohafaza Company for Education,ALMOHAFAZA FOR EDUCATION,شركة المحافظة للتعليم,المحافظة للتعليم,Consumer Services,الخدمات الإستهلاكية,9598.SE,ALMOHAFA AB,ALMOHAFA AB Equity,SA161G54LV18,2026-10-29
-9599,Nomu,Taqat Mineral Trading Co.,TAQAT,شركة الطاقات المعدنية للتجارة,طاقات,Materials,المواد الاساسية,9599.SE,TAQAT AB,TAQAT AB Equity,SA161G94LVH0,2026-10-29
-9600,Nomu,Qomel Co.,QOMEL,شركة كومل,كومل,Health Care Equipment & Svc,الرعاية الصحية,9600.SE,QOMEL AB,QOMEL AB Equity,SA162184M018,2026-10-29
-9601,Nomu,Mohammed Hadi Al Rasheed and Partners Co.,ALRASHEED,شركة محمد هادي الرشيد وشركاه,الرشيد,Materials,المواد الاساسية,9601.SE,ALRASHEE AB,ALRASHEE AB Equity,SA162GE4M0H5,2026-10-29
-9602,Nomu,Yaqeen Capital Co.,YAQEEN,شركة يقين المالية,يقين,Financial Services,الخدمات المالية,9602.SE,YAQEEN AB,YAQEEN AB Equity,SA1620K4M113,2026-10-29
-9603,Nomu,Horizon Educational Co.,HORIZON EDUCATIONAL,شركة الأفق التعليمية,الأفق التعليمية,Consumer Services,الخدمات الإستهلاكية,9603.SE,HORIZONE AB,HORIZONE AB Equity,SA162GR4M1H5,2026-10-29
-9604,Nomu,Miral Dental Clinics Co.,MIRAL,شركة ميرال للعيادات الطبية,ميرال,Health Care Equipment & Svc,الرعاية الصحية,9604.SE,MIRAL AB,MIRAL AB Equity,SA162HI4M217,2026-10-29
-9605,Nomu,Neft Alsharq Company for Chemical Industries,NEFT ALSHARQ,شركة نفط الشرق للصناعات الكيماوية,نفط الشرق,Materials,المواد الاساسية,9605.SE,NEFTALSH AB,NEFTALSH AB Equity,SA16301KM2H2,2026-10-29
-9606,Nomu,Altharwah Albashariyyah Co.,THARWAH,شركة الثروة البشرية,ثروة,Commercial & Professional SVC,الخدمات التجارية والمهنية,9606.SE,THARWAH AB,THARWAH AB Equity,SA16402KM313,2026-10-29
-9607,Nomu,ASG Plastic Factory Co.,ASG,شركة مصنع عسق للبلاستيك,عسق,Materials,المواد الاساسية,9607.SE,ASG AB,ASG AB Equity,SA1640OKM4H8,2026-10-29
-9608,Nomu,Al Ashghal Al Moysra Co.,ALASHGHAL ALMOYSRA,شركة الأشغال الميسرة,الأشغال الميسرة,Capital Goods,السلع الرأسمالية,9608.SE,ALASHGHA AB,ALASHGHA AB Equity,SA163GP4M416,2026-10-29
-9609,Nomu,Naas Petrol Factory Co.,NAAS PETROL,شركة مصنع بترول ناس,بترول ناس,Materials,المواد الاساسية,9609.SE,NAASPETR AB,NAASPETR AB Equity,SA164054M3H7,2026-10-29
-9610,Nomu,First Avenue for Real Estate Development Co.,FIRST AVENUE,شركة الجادة الأولى للتطوير العقاري,الجادة الأولى,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9610.SE,FIRSTAVE AB,FIRSTAVE AB Equity,SA164G34M512,2026-10-29
-9611,Nomu,Arabian United Float Glass Co.,UFG,الشركة العربية المتحدة للزجاج المسطح,المتحدة للزجاج المسطح,Capital Goods,السلع الرأسمالية,9611.SE,UFG AB,UFG AB Equity,SA164G54M5H6,2026-10-29
-9612,Nomu,Sama Healthy Water Factory Co.,SAMA WATER,شركة مصنع مياه سما الصحية,مياه سما,Food & Beverages,إنتاج الأغذية,9612.SE,SAMAWATE AB,SAMAWATE AB Equity,SA165014M618,2026-10-29
-9613,Nomu,Shalfa Facilities Management Co.,SHALFA,شركة شلفا لإدارة المرافق,شلفا,Commercial & Professional SVC,الخدمات التجارية والمهنية,9613.SE,SHALFA AB,SHALFA AB Equity,SA1650UKM6H2,2026-10-29
-9614,Nomu,Purity for Information Technology Co.,PURITY,شركة نقاوة لتقنية المعلومات,نقاوة,Software & Services,التطبيقات وخدمات التقنية,9614.SE,PURITY AB,PURITY AB Equity,SA165044M714,2026-10-29
-9615,Nomu,Mufeed Co.,MUFEED,شركة مفيد,مفيد,Media and Entertainment,الإعلام والترفيه,9615.SE,MUFEED AB,MUFEED AB Equity,SA16516KM7H2,2026-10-29
-9616,Nomu,Jana Medical Co.,JANA,شركة جنى الطبية,جنى,Health Care Equipment & Svc,الرعاية الصحية,9616.SE,JANA AB,JANA AB Equity,SA165GM4M813,2026-10-29
-9617,Nomu,Arabica Star Co.,ARABICA STAR,شركة ستار العربية,ارابيكا ستار,Consumer Services,الخدمات الإستهلاكية,9617.SE,ARABICA AB,ARABICA AB Equity,SA165H04M8H9,2026-10-29
-9618,Nomu,Alfakhera for Mens Tailoring Co.,ALFAKHERA,شركة الفاخرة للخياطة الرجالية,الفاخرة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9618.SE,ALFAKHER AB,ALFAKHER AB Equity,SA165G34M915,2026-10-29
-9619,Nomu,Multi Business Group Co.,MULTI BUSINESS,شركة مجموعة الأعمال المتعددة,الأعمال المتعددة,Capital Goods,السلع الرأسمالية,9619.SE,MULTIBUS AB,MULTIBUS AB Equity,SA165G7KM9H1,2026-10-29
-9620,Nomu,Balsm Alofoq Medical Co.,BALSM MEDICAL,شركة بلسم الأفق الطبية,بلسم الطبية,Health Care Equipment & Svc,الرعاية الصحية,9620.SE,BALSMALO AB,BALSMALO AB Equity,SA165GU4MA16,2026-10-29
-9621,Nomu,Digital Research Co.,DRC,شركة الأبحاث الرقمية,دي آر سي,Commercial & Professional SVC,الخدمات التجارية والمهنية,9621.SE,DRC AB,DRC AB Equity,SA165H9KMAH8,2026-10-29
-9622,Nomu,Shmoh Almadi Co.,SMC,شركة شموع الماضي,شموع الماضي,Food & Beverages,إنتاج الأغذية,9622.SE,SMC AB,SMC AB Equity,SA1660B4MB12,2026-10-29
-9623,Nomu,Albattal Factory for Chemical Industries Co.,ALBATTAL FACTORY,شركة مصنع البتال للصناعات الكيميائية,مصنع البتال,Materials,المواد الاساسية,9623.SE,ALBATTAL AB,ALBATTAL AB Equity,SA1660VKMBH8,2026-10-29
-9624,Nomu,Alshehili Company for Metal Industries,ALSHEHILI METAL,شركة الشهيلي للصناعات المعدنية,الشهيلي المعدنية,Capital Goods,السلع الرأسمالية,9624.SE,ALSHEHIL AB,ALSHEHIL AB Equity,SA168H84MC16,2026-10-29
-9625,Nomu,Itmam Consultancy Co.,ITMAM,شركة الإتمام الاستشارية,إتمام,Commercial & Professional SVC,الخدمات التجارية والمهنية,9625.SE,ITMAM AB,ITMAM AB Equity,SA168G7KMCH6,2026-10-29
-9626,Nomu,Basma Adeem Medical Co.,SMILE CARE,شركة بسمة اديم الطبية,سمايل كير,Health Care Equipment & Svc,الرعاية الصحية,9626.SE,SMILECAR AB,SMILECAR AB Equity,SA168G24MD19,2026-10-29
-9627,Nomu,Twareat Medical Care Co.,TMC,شركة طوارئيات للعناية الطبية,طوارئيات,Health Care Equipment & Svc,الرعاية الصحية,9627.SE,TMC AB,TMC AB Equity,SA168G64MDH4,2026-10-29
-9628,Nomu,Lamasat Co.,LAMASAT,شركة لمسات,لمسات,Consumer Services,الخدمات الإستهلاكية,9628.SE,LAMASAT AB,LAMASAT AB Equity,SA76902KME11,2026-10-29
-9630,Nomu,Ratio Speciality Company for Trading,RATIO,شركة النسبة المختصة للتجارة,ريشيو,Consumer Services,الخدمات الإستهلاكية,9630.SE,RATIO AB,RATIO AB Equity,SA169054MF19,2026-10-29
-9631,Nomu,Hedab Alkhaleej Trading Co.,HKC,شركة هضاب الخليج التجارية,هضاب الخليج,Capital Goods,السلع الرأسمالية,9631.SE,HKC AB,HKC AB Equity,SA1690Q4MFH7,2026-10-29
-9632,Nomu,Future Vision for Health Training Co.,FUTURE VISION,شركة رؤية المستقبل للتدريب الصحي,رؤية المستقبل,Consumer Services,الخدمات الإستهلاكية,9632.SE,FUTUREVI AB,FUTUREVI AB Equity,SA16A03KMG13,2026-10-29
-9633,Nomu,Service Equipment Co.,SERVICE EQUIPMENT,شركة آلات الصيانة,آلات الصيانة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9633.SE,SERVICEE AB,SERVICEE AB Equity,SA16A1A4MGH8,2026-10-29
-9634,Nomu,Adeer Real Estate Co.,ADEER,شركة أدير العقارية,أدير,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9634.SE,ADEER AB,ADEER AB Equity,SA16A1AKMH11,2026-10-29
-9635,Nomu,Dkhoun National Trading Co.,DKHOUN,شركة دخون الوطنية للتجارة,دخون,Household & Personal Products,المنتجات المنزلية و الشخصية,9635.SE,DKHOUN AB,DKHOUN AB Equity,SA16A1SKMHH5,2026-10-29
-9636,Nomu,Al Kuzama Trading Co.,ALKUZAMA,شركة الخزامى التجارية,الخزامى,Consumer Services,الخدمات الإستهلاكية,9636.SE,ALKUZAMA AB,ALKUZAMA AB Equity,SA16AG54MI15,2026-10-29
-9637,Nomu,Axelerated Solutions for Information and Communication Technology Co.,AXELERATED SOLUTIONS,شركة الحلول المتسارعة للاتصالات و تقنية المعلومات,الحلول المتسارعة,Software & Services,التطبيقات وخدمات التقنية,9637.SE,AXELERAT AB,AXELERAT AB Equity,SA16AGDKMIH2,2026-10-29
-9639,Nomu,Anmat Technology for Trading Co.,ANMAT,شركة أنماط التقنية للتجارة,أنماط,Software & Services,التطبيقات وخدمات التقنية,9639.SE,ANMAT AB,ANMAT AB Equity,SA36AG4KMJH2,2026-10-29
-9640,Nomu,Asas Makeen Real Estate Development and Investment Co.,ASAS MAKEEN,شركة أساس مكين للتطوير والاستثمار العقاري,أساس مكين,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9640.SE,MAKEEN AB,MAKEEN AB Equity,SA16AH84MK14,2026-10-29
-9641,Nomu,Hawyia Auctions Co.,HAWYIA,شركة هوية للمزادات,هوية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9641.SE,HAWYIA AB,HAWYIA AB Equity,SA16AG6KMKH9,2026-10-29
-9642,Nomu,Time Entertainment Co.,TIME,شركة الوقت للفعاليات الترفيهية,تايم,Media and Entertainment,الإعلام والترفيه,9642.SE,TIME AB,TIME AB Equity,SA16B184ML18,2026-10-29
-9644,Nomu,Naf Company for Feed for Industry,NAF,شركة ناف للعلف للصناعة,ناف,Food & Beverages,إنتاج الأغذية,9644.SE,NAF AB,NAF AB Equity,SA16B164MM11,2026-10-29
-9645,Nomu,National Signage Industrial Co.,SIGN WORLD,شركة اللوحات الوطنية للصناعة,ساين وورلد,Technology Hardware & Equipment,الأجهزة والمعدات التقنية,9645.SE,SIGNWORL AB,SIGNWORL AB Equity,SA16C064MMH2,2026-10-29
-9647,Nomu,Wajd Life Trading Co.,WAJD LIFE,شركة وجد الحياة للتجارة,وجد الحياة,Health Care Equipment & Svc,الرعاية الصحية,9647.SE,WAJDLIFE AB,WAJDLIFE AB Equity,SA16CG2KMNH0,2026-10-29
-9648,Nomu,Hamad Mohammed Bin Saedan Real Estate Co.,HAMAD BIN SAEDAN REAL ESTATE,شركة حمد محمد بن سعيدان العقارية,حمد بن سعيدان العقارية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9648.SE,HAMADBIN AB,HAMADBIN AB Equity,SA56C06KMO19,2026-10-29
-9649,Nomu,Jamjoom Fashion Trading Co.,JAMJOOM FASHION,شركة جمجوم فاشن للتجارة,جمجوم فاشن,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9649.SE,JAMJOOMF AB,JAMJOOMF AB Equity,SA16CI8KMOH3,2026-10-29
-9650,Nomu,Sahat Almajd Trading Co.,SAHAT ALMAJD,شركة ساحة المجد للتجارة,ساحة المجد,Food & Beverages,إنتاج الأغذية,9650.SE,SAHATALM AB,SAHATALM AB Equity,SA16D03KMP19,2026-10-29
-9651,Nomu,Abdulaziz Bin Ahmed Altwijri Trading Co.,ALTWIJRI,شركة عبدالعزيز بن أحمد التويجري للتجارة,التويجري,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9651.SE,ALTWIJRI AB,ALTWIJRI AB Equity,SA16DGCKMPH3,2026-10-29
-9653,Nomu,Khaled Dhafer and Brothers for Logistics Services Co.,KDL,شركة خالد ظافر وإخوانه للخدمات اللوجستية,خالد ظافر وإخوانه,Transportation,النقل,9653.SE,KDL AB,KDL AB Equity,SA16DGBKMQH3,2026-10-29
-9655,Nomu,MSGA Investment Co.,MSGA,شركة مسقا للاستثمار,مسقا,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9655.SE,MSGA AB,MSGA AB Equity,SA16J034MRH7,2026-10-29
+8280,Main,LIVA Insurance Co.,LIVA,شركة ليفا للتأمين,ليفا,Insurance,التأمين,8280.SE,LIVA AB,LIVA AB Equity,SA12CG541C16,2026-12-21
+8300,Main,Wataniya Insurance Co.,WATANIYA,الشركة الوطنية للتأمين,الوطنية,Insurance,التأمين,8300.SE,WATAN AB,WATAN AB Equity,SA12HG541M13,2026-12-21
+8310,Main,Amana Cooperative Insurance Co.,AMANA INSURANCE,شركة أمانة للتأمين التعاوني,أمانة للتأمين,Insurance,التأمين,8310.SE,AMANA AB,AMANA AB Equity,SA12HG541R18,2026-12-21
+8311,Main,Saudi Enaya Cooperative Insurance Co.,ENAYA,شركة عناية السعودية للتأمين التعاوني,عناية,Insurance,التأمين,8311.SE,ENAYA AB,ENAYA AB Equity,SA12U0541RH2,2026-12-21
+8313,Main,Rasan Information Technology Co.,RASAN,شركة رسن لتقنية المعلومات,رسن,Insurance,التأمين,8313.SE,RASAN AB,RASAN AB Equity,SA162GIK1SH5,2026-12-21
+9300,Nomu,Alwaha REIT Fund,ALWAHA REIT,صندوق الواحة ريت,الواحة ريت,REITs,الصناديق العقارية المتداولة,9300.SE,ALWAHA AB,ALWAHA AB Equity,SA15KG54HA19,2026-12-21
+9510,Nomu,National Building and Marketing Co.,NBM,الشركة الوطنية للبناء والتسويق,الوطنية للبناء والتسويق,Capital Goods,السلع الرأسمالية,9510.SE,NBM AB,NBM AB Equity,SA14I0DKKJ17,2026-12-21
+9514,Nomu,Mohammed Hasan AlNaqool Sons Co.,ALNAQOOL,شركة أبناء محمد حسن الناقول,الناقول,Materials,المواد الأساسية,9514.SE,ALNAQOOL AB,ALNAQOOL AB Equity,SA158GAKKL15,2026-12-21
+9515,Nomu,Fesh Fash Snack Food Production Co.,FESH FASH,شركة مصنع فش فاش للمواد الغذائية,فش فاش,Food & Beverages,إنتاج الأغذية,9515.SE,FESHFASH AB,FESHFASH AB Equity,SA15A054KLH2,2026-12-21
+9516,Nomu,Natural Gas Distribution Co.,NGDC,شركة توزيع الغاز الطبيعي,غاز,Utilities,المرافق العامة,9516.SE,NGDC AB,NGDC AB Equity,SA15AG54KM12,2026-12-21
+9517,Nomu,MOBI Industry Co.,MOBI INDUSTRY,شركة موبي للصناعة,موبي للصناعة,Household & Personal Products,المنتجات المنزلية و الشخصية,9517.SE,MOBI AB,MOBI AB Equity,SA15BG54KMH4,2026-12-21
+9521,Nomu,Inmar Company for Real Estate Development and Investment,INMAR,شركة إنمار للتطوير والاستثمار العقاري,إنمار,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9521.SE,ENMAALRA AB,ENMAALRA AB Equity,SA15D07KKOH6,2026-12-21
+9522,Nomu,Alhasoob Co.,ALHASOOB,شركة الحاسوب للتجارة,الحاسوب,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9522.SE,ALHASOOB AB,ALHASOOB AB Equity,SA15D1FKKP14,2026-12-21
+9523,Nomu,Group Five Pipe Saudi Co.,GROUP FIVE,شركة جروب فايف السعودية للأنابيب,جروب فايف,Materials,المواد الأساسية,9523.SE,GROUPFIV AB,GROUPFIV AB Equity,SA15DGHKKPH8,2026-12-21
+9524,Nomu,Advance International Company for Communication and Information Technology,AICTEC,شركة تقدم العالمية للاتصالات وتقنية المعلومات,آيكتك,Software & Services,التطبيقات وخدمات التقنية,9524.SE,AICTEC AB,AICTEC AB Equity,SA15E1N4KQ13,2026-12-21
+9527,Nomu,AME Company for Medical Supplies,AME,شركة ألف ميم ياء للمعدات والأجهزة الطبية,ألف ميم ياء,Health Care Equipment & Svc,الرعاية الصحية,9527.SE,AME AB,AME AB Equity,SA15GGP4KRH1,2026-12-21
+9530,Nomu,Arabian International Healthcare Holding Co.,TIBBIYAH,الشركة الطبية العربية العالمية القابضة,طبية,Health Care Equipment & Svc,الرعاية الصحية,9530.SE,TIBBIYAH AB,TIBBIYAH AB Equity,SA15H194KT19,2026-12-21
+9532,Nomu,Aljouf Mineral Water Bottling Co.,HILWA,شركة مصنع مياه الجوف الصحية,حلوة,Food & Beverages,إنتاج الأغذية,9532.SE,ALJOUFWA AB,ALJOUFWA AB Equity,SA15H0HKKU17,2026-12-21
+9533,Nomu,Saudi Parts Center Co.,SPC,شركة المركز الآلي السعودي,المركز الآلي,Capital Goods,السلع الرأسمالية,9533.SE,SPC AB,SPC AB Equity,SA15GGOKKUH7,2026-12-21
+9536,Nomu,Arabian Food and Dairy Factories Co.,FADECO,شركة المصانع العربية للمأكولات والألبان,فاديكو,Food & Beverages,إنتاج الأغذية,9536.SE,FADECO AB,FADECO AB Equity,SA15IH3KL016,2026-12-21
+9537,Nomu,Amwaj International Co.,AMWAJ INTERNATIONAL,شركة أمواج الدولية,أمواج الدولية,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9537.SE,AMWAJ AB,AMWAJ AB Equity,SA15IH44L0H7,2026-12-21
+9538,Nomu,Naseej for Technology Co.,NASEEJ TECH,شركة نسيج للتقنية,نسيج للتقنية,Software & Services,التطبيقات وخدمات التقنية,9538.SE,NASEEJTE AB,NASEEJTE AB Equity,SA15IH34L116,2026-12-21
+9539,Nomu,Aqaseem Factory for Chemicals and Plastics Co.,AQASEEM,شركة مصنع أقاسيم لصناعة المواد الكيماوية والبلاستيكية,أقاسيم,Materials,المواد الأساسية,9539.SE,AQASEEM AB,AQASEEM AB Equity,SA15IGO4L1H9,2026-12-21
+9540,Nomu,National Environmental Recycling Co.,TADWEEER,شركة تدوير البيئة الأهلية,تدوير,Commercial & Professional Svc,الخدمات التجارية والمهنية,9540.SE,TADWEEER AB,TADWEEER AB Equity,SA15IH0KL210,2026-12-21
+9541,Nomu,Academy of Learning Co.,ACADEMY OF LEARNING,شركة أكاديمية التعلم,أكاديمية التعلم,Consumer Services,الخدمات الإستهلاكية,9541.SE,ACADEMY AB,ACADEMY AB Equity,SA15J0K4L2H7,2026-12-21
+9542,Nomu,Keir International Co.,KEIR,شركة كير الدولية,كير,Capital Goods,السلع الرأسمالية,9542.SE,KEIR AB,KEIR AB Equity,SA15J0H4L312,2026-12-21
+9543,Nomu,Saudi Networkers Services Co.,NETWORKERS,شركة نت وركرس السعودية للخدمات,نت وركرس,Software & Services,التطبيقات وخدمات التقنية,9543.SE,NETWORKE AB,NETWORKE AB Equity,SA15JH3KL3H8,2026-12-21
+9544,Nomu,Future Care Trading Co.,FUTURE CARE,شركة الرعاية المستقبلية التجارية,الرعاية المستقبلية,Health Care Equipment & Svc,الرعاية الصحية,9544.SE,FUTURECA AB,FUTURECA AB Equity,SA15JHD4L416,2026-12-21
+9545,Nomu,International Human Resources Co.,ALDAWLIAH,الشركة الدولية للموارد البشرية,الدولية,Commercial & Professional Svc,الخدمات التجارية والمهنية,9545.SE,ALDAWLIA AB,ALDAWLIA AB Equity,SA15K0H4L4H6,2026-12-21
+9546,Nomu,Naba Alsaha Medical Services Co.,NABA ALSAHA,شركة نبع الصحة للخدمات الطبية,نبع الصحة,Health Care Equipment & Svc,الرعاية الصحية,9546.SE,NABA AB,NABA AB Equity,SA15K0SKL513,2026-12-21
+9547,Nomu,Rawasi Albina Investment Co.,RAWASI,شركة رواسي البناء للاستثمار,رواسي,Capital Goods,السلع الرأسمالية,9547.SE,RAWASI AB,RAWASI AB Equity,SA15JGK4L5H6,2026-12-21
+9548,Nomu,Arabian Plastic Industrial Co.,APICO,شركة صناعة البلاستيك العربية,ابيكو,Materials,المواد الأساسية,9548.SE,APICO AB,APICO AB Equity,SA15KGDKL611,2026-12-21
+9549,Nomu,Abdulaziz and Mansour Ibrahim Albabtin Co.,ALBABTAIN FOOD,شركة عبدالعزيز ومنصور ابراهيم البابطين,البابطين الغذائية,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,9549.SE,BABTAINF AB,BABTAINF AB Equity,SA15L16KL6H8,2026-12-21
+9550,Nomu,Sure Global Tech Co.,SURE,شركة شور العالمية للتقنية,شور,Software & Services,التطبيقات وخدمات التقنية,9550.SE,SURE AB,SURE AB Equity,SA15L134L718,2026-12-21
+9551,Nomu,Knowledge Tower Trading Co.,KNOWLEDGE TOWER,شركة برج المعرفة التجارية,برج المعرفة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9551.SE,KNOWLEDG AB,KNOWLEDG AB Equity,SA15L0K4L7H2,2026-12-21
+9552,Nomu,Saudi Top for Trading Co.,SAUDI TOP,شركة قمة السعودية للتجارة,قمة السعودية,Materials,المواد الأساسية,9552.SE,SAUDITOP AB,SAUDITOP AB Equity,SA15LI2KL814,2026-12-21
+9553,Nomu,Molan Steel Co.,MOLAN,شركة ملان لمنتجات الحديد,ملان,Materials,المواد الأساسية,9553.SE,MOLAN AB,MOLAN AB Equity,SA15LGC4L8H3,2026-12-21
+9555,Nomu,Leen Alkhair Trading Co.,LEEN ALKHAIR,شركة لين الخير للتجارة,لين الخير,Food & Beverages,إنتاج الأغذية,9555.SE,LEENALKH AB,LEENALKH AB Equity,SA15M10KL9H7,2026-12-21
+9557,Nomu,Edarat Communication and Information Technology Co.,EDARAT,شركة إدارات للاتصالات وتقنية المعلومات,إدارات,Software & Services,التطبيقات وخدمات التقنية,9557.SE,EDARAT AB,EDARAT AB Equity,SA15M4M4LAH3,2026-12-21
+9558,Nomu,Alqemam for Computer Systems Co.,ALQEMAM,شركة تقنيات القمم للحاسبات والنظم التجارية,القمم,Software & Services,التطبيقات وخدمات التقنية,9558.SE,ALQEMAM AB,ALQEMAM AB Equity,SA15OH84LB11,2026-12-21
+9559,Nomu,Balady Poultry Co.,BALADY,شركة بلدي للدواجن,بلدي,Food & Beverages,إنتاج الأغذية,9559.SE,BALADY AB,BALADY AB Equity,SA15OHDKLBH0,2026-12-21
+9560,Nomu,Waja Co.,WAJA,شركة وجا,وجا,Capital Goods,السلع الرأسمالية,9560.SE,WAJA AB,WAJA AB Equity,SA15P1D4LC16,2026-12-21
+9561,Nomu,Knowledge Net Co.,KNOWLEDGENET,شركة شبكة المعرفة للحاسب الالي,نولجنت,Software & Services,التطبيقات وخدمات التقنية,9561.SE,KNOWLNET AB,KNOWLNET AB Equity,SA15PGK4LCH5,2026-12-21
+9562,Nomu,Foods Gate Trading Co.,FOODS GATE,شركة بوابة الأطعمة التجارية,بوابة الأطعمة,Consumer Services,الخدمات الإستهلاكية,9562.SE,FOODSGAT AB,FOODSGAT AB Equity,SA15PGS4LD16,2026-12-21
+9563,Nomu,Bena Steel Industries Co.,BENA,شركة بناء للصناعات الحديدية,بناء,Materials,المواد الأساسية,9563.SE,BENA AB,BENA AB Equity,SA15PGQ4LDH7,2026-12-21
+9564,Nomu,Horizon Food Co.,HORIZON FOOD,شركة آفاق الغذاء,آفاق الغذاء,Food & Beverages,إنتاج الأغذية,9564.SE,HORIZON AB,HORIZON AB Equity,SA15PGIKLE15,2026-12-21
+9565,Nomu,Meyar Co.,MEYAR,شركة معيار,معيار,Materials,المواد الأساسية,9565.SE,MEYAR AB,MEYAR AB Equity,SA15PGTKLEH9,2026-12-21
+9566,Nomu,Saudi Lime Industries Co.,LIME INDUSTRIES,الشركة السعودية للصناعات الجيرية,الصناعات الجيرية,Materials,المواد الأساسية,9566.SE,LIMEINDU AB,LIMEINDU AB Equity,SA15Q08KLF13,2026-12-21
+9567,Nomu,Ghida Alsultan for Fast Food Co.,GHIDA ALSULTAN,شركة غذاء السلطان للوجبات السريعة,غذاء السلطان,Consumer Services,الخدمات الإستهلاكية,9567.SE,GHIDA AB,GHIDA AB Equity,SA15PHA4LFH9,2026-12-21
+9568,Nomu,Mayar Holding Co.,MAYAR,شركة ميار القابضة,ميار,Capital Goods,السلع الرأسمالية,9568.SE,MAYAR AB,MAYAR AB Equity,SA15PH34LG16,2026-12-21
+9569,Nomu,"Almuneef Company for Trade, Industry, Agriculture and Contracting",ALMUNEEF,شركة آل منيف للتجارة والصناعة والزراعة والمقاولات,آل منيف,Capital Goods,السلع الرأسمالية,9569.SE,ALMUNEEF AB,ALMUNEEF AB Equity,SA15QH34LGH2,2026-12-21
+9570,Nomu,Tam Development Co.,TAM DEVELOPMENT,شركة تام التنموية,تام التنموية,Commercial & Professional Svc,الخدمات التجارية والمهنية,9570.SE,TAMDEVEL AB,TAMDEVEL AB Equity,SA15R214LH17,2026-12-21
+9571,Nomu,Munawla Cargo Co.,MUNAWLA,شركة المناولة للشحن,مناوله,Transportation,النقل,9571.SE,MUNAWLA AB,MUNAWLA AB Equity,SA15S1N4LHH7,2026-12-21
+9572,Nomu,Al-Razi Medical Co.,ALRAZI,شركة الرازي الطبية,الرازي,Health Care Equipment & Svc,الرعاية الصحية,9572.SE,ALRAZI AB,ALRAZI AB Equity,SA15R0E4LI18,2026-12-21
+9574,Nomu,Professional Medical Expertise Co.,PRO MEDEX,شركة الخدمات الطبية المتخصصة,بروميديكس,Health Care Equipment & Svc,الرعاية الصحية,9574.SE,PROMEDEX AB,PROMEDEX AB Equity,SA15RH24LJ13,2026-12-21
+9575,Nomu,Marble Design Co.,MARBLE DESIGN,شركة ماربل ديزاين,ماربل ديزاين,Materials,المواد الأساسية,9575.SE,MARBLED AB,MARBLED AB Equity,SA15S0S4LJH9,2026-12-21
+9576,Nomu,Paper Home Co.,PAPER HOME,شركة منزل الورق,منزل الورق,Materials,المواد الأساسية,9576.SE,PAPERHOM AB,PAPERHOM AB Equity,SA15RH5KLK15,2026-12-21
+9577,Nomu,Dar Almarkabah for Renting Cars Co.,DAR ALMARKABAH,شركة دار المركبة لتأجير السيارات,دار المركبة,Transportation,النقل,9577.SE,DARALMAR AB,DARALMAR AB Equity,SA15S0K4LKH5,2026-12-21
+9578,Nomu,Atlas Elevators General Trading and Contracting Co.,ATLAS ELEVATORS,شركة مصاعد أطلس للتجارة العامة والمقاولات,مصاعد أطلس,Capital Goods,السلع الرأسمالية,9578.SE,ATLAS AB,ATLAS AB Equity,SA15SGBKLL10,2026-12-21
+9579,Nomu,Rimath Hospitality Co.,RIMATH,شركة رماث الضيافة,رماث,Household & Personal Products,المنتجات المنزلية و الشخصية,9579.SE,IOUD AB,IOUD AB Equity,SA15SGOKLLH9,2026-12-21
+9580,Nomu,Al Rashid Industrial Co.,ALRASHID INDUSTRIAL,شركة الراشد للصناعة,الراشد للصناعة,Materials,المواد الأساسية,9580.SE,ALRASHID AB,ALRASHID AB Equity,SA15S0CKLM18,2026-12-21
+9581,Nomu,Clean Life Co.,CLEAN LIFE,شركة حياة النظافة,كلين لايف,Consumer Services,الخدمات الإستهلاكية,9581.SE,CLEANLIF AB,CLEANLIF AB Equity,SA15SHO4LMH6,2026-12-21
+9583,Nomu,United Mining Industries Co.,UNITED MINING,شركة المتحدة للصناعات التعدينية,المتحدة للتعدين,Capital Goods,السلع الرأسمالية,9583.SE,UNITEDMI AB,UNITEDMI AB Equity,SA15T0H4LNH2,2026-12-21
+9584,Nomu,Riyal Investment and Development Co.,RIYAL,شركة ريال للاستثمار والتنمية,ريال,Transportation,النقل,9584.SE,RIYAL AB,RIYAL AB Equity,SA15SGL4LO12,2026-12-21
+9585,Nomu,Mulkia Investment Co.,MULKIA,شركة ملكية للاستثمار,ملكية,Financial Services,الخدمات المالية,9585.SE,MULKIAIN AB,MULKIAIN AB Equity,SA15T0J4LOH8,2026-12-21
+9586,Nomu,Osool and Bakheet Investment Co.,OSOOL AND BAKHEET,شركة أصول وبخيت الاستثمارية,أصول وبخيت,Financial Services,الخدمات المالية,9586.SE,OSOOL AB,OSOOL AB Equity,SA15T0MKLP11,2026-12-21
+9587,Nomu,Lana Medical Co.,LANA,شركة لانا الطبية,لانا,Health Care Equipment & Svc,الرعاية الصحية,9587.SE,LANA AB,LANA AB Equity,SA15TGFKLPH6,2026-12-21
+9588,Nomu,Riyadh Steel Co.,RIYADH STEEL,شركة الرياض للحديد,حديد الرياض,Materials,المواد الأساسية,9588.SE,RIYADHST AB,RIYADHST AB Equity,SA15TG8KLQ14,2026-12-21
+9589,Nomu,Fad International Co.,FAD,شركة فاد العالمية,فاد,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9589.SE,FAD AB,FAD AB Equity,SA15THA4LQH2,2026-12-21
+9591,Nomu,View United Real Estate Development Co.,VIEW,شركة فيو المتحدة للتطوير العقاري,فيو,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9591.SE,VIEW AB,VIEW AB Equity,SA15TH34LRH3,2026-12-21
+9592,Nomu,Almujtama Alraida Medical Co.,ALMUJTAMA MEDICAL,شركة المجتمع الرائدة الطبية,المجتمع الطبية,Consumer Staples Distribution & Retail,تجزئة وتوزيع السلع الاستهلاكية,9592.SE,ALMUJTAM AB,ALMUJTAM AB Equity,SA15U0K4LS18,2026-12-21
+9593,Nomu,Pan Gulf Marketing Co.,PAN GULF,شركة عبر الخليج للتسويق,عبر الخليج,Commercial & Professional Svc,الخدمات التجارية والمهنية,9593.SE,PANGULF AB,PANGULF AB Equity,SA161054LSH3,2026-12-21
+9594,Nomu,Al-Modawat Specialized Medical Co.,ALMODAWAT,شركة المداواة التخصصية الطبية,المداواة,Health Care Equipment & Svc,الرعاية الصحية,9594.SE,ALMODAWA AB,ALMODAWA AB Equity,SA161054LT11,2026-12-21
+9595,Nomu,WSM for Information Technology Co.,WSM,شركة وسم الأعمال لتقنية المعلومات,وسم,Software & Services,التطبيقات وخدمات التقنية,9595.SE,WSM AB,WSM AB Equity,SA160GOKLTH1,2026-12-21
+9596,Nomu,Quara Finance Co.,QUARA,شركة كوارا للتمويل,كوارا,Financial Services,الخدمات المالية,9596.SE,QUARA AB,QUARA AB Equity,SA16107KLU11,2026-12-21
+9597,Nomu,Leaf Global Environmental Services Co.,LEAF,شركة الليف العالمية للخدمات البيئية,الليف,Commercial & Professional Svc,الخدمات التجارية والمهنية,9597.SE,LEAF AB,LEAF AB Equity,SA1630P4LUH2,2026-12-21
+9598,Nomu,Al Mohafaza Company for Education,ALMOHAFAZA FOR EDUCATION,شركة المحافظة للتعليم,المحافظة للتعليم,Consumer Services,الخدمات الإستهلاكية,9598.SE,ALMOHAFA AB,ALMOHAFA AB Equity,SA161G54LV18,2026-12-21
+9599,Nomu,Taqat Mineral Trading Co.,TAQAT,شركة الطاقات المعدنية للتجارة,طاقات,Materials,المواد الأساسية,9599.SE,TAQAT AB,TAQAT AB Equity,SA161G94LVH0,2026-12-21
+9600,Nomu,Qomel Co.,QOMEL,شركة كومل,كومل,Health Care Equipment & Svc,الرعاية الصحية,9600.SE,QOMEL AB,QOMEL AB Equity,SA162184M018,2026-12-21
+9601,Nomu,Mohammed Hadi Al Rasheed and Partners Co.,ALRASHEED,شركة محمد هادي الرشيد وشركاه,الرشيد,Materials,المواد الأساسية,9601.SE,ALRASHEE AB,ALRASHEE AB Equity,SA162GE4M0H5,2026-12-21
+9602,Nomu,Yaqeen Capital Co.,YAQEEN,شركة يقين المالية,يقين,Financial Services,الخدمات المالية,9602.SE,YAQEEN AB,YAQEEN AB Equity,SA1620K4M113,2026-12-21
+9603,Nomu,Horizon Educational Co.,HORIZON EDUCATIONAL,شركة الأفق التعليمية,الأفق التعليمية,Consumer Services,الخدمات الإستهلاكية,9603.SE,HORIZONE AB,HORIZONE AB Equity,SA162GR4M1H5,2026-12-21
+9604,Nomu,Miral Dental Clinics Co.,MIRAL,شركة ميرال للعيادات الطبية,ميرال,Health Care Equipment & Svc,الرعاية الصحية,9604.SE,MIRAL AB,MIRAL AB Equity,SA162HI4M217,2026-12-21
+9605,Nomu,Neft Alsharq Company for Chemical Industries,NEFT ALSHARQ,شركة نفط الشرق للصناعات الكيماوية,نفط الشرق,Materials,المواد الأساسية,9605.SE,NEFTALSH AB,NEFTALSH AB Equity,SA16301KM2H2,2026-12-21
+9606,Nomu,Altharwah Albashariyyah Co.,THARWAH,شركة الثروة البشرية,ثروة,Commercial & Professional Svc,الخدمات التجارية والمهنية,9606.SE,THARWAH AB,THARWAH AB Equity,SA16402KM313,2026-12-21
+9607,Nomu,ASG Plastic Factory Co.,ASG,شركة مصنع عسق للبلاستيك,عسق,Materials,المواد الأساسية,9607.SE,ASG AB,ASG AB Equity,SA1640OKM4H8,2026-12-21
+9608,Nomu,Al Ashghal Al Moysra Co.,ALASHGHAL ALMOYSRA,شركة الأشغال الميسرة,الأشغال الميسرة,Capital Goods,السلع الرأسمالية,9608.SE,ALASHGHA AB,ALASHGHA AB Equity,SA163GP4M416,2026-12-21
+9609,Nomu,Naas Petrol Factory Co.,NAAS PETROL,شركة مصنع بترول ناس,بترول ناس,Materials,المواد الأساسية,9609.SE,NAASPETR AB,NAASPETR AB Equity,SA164054M3H7,2026-12-21
+9610,Nomu,First Avenue for Real Estate Development Co.,FIRST AVENUE,شركة الجادة الأولى للتطوير العقاري,الجادة الأولى,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9610.SE,FIRSTAVE AB,FIRSTAVE AB Equity,SA164G34M512,2026-12-21
+9611,Nomu,Arabian United Float Glass Co.,UFG,الشركة العربية المتحدة للزجاج المسطح,المتحدة للزجاج المسطح,Capital Goods,السلع الرأسمالية,9611.SE,UFG AB,UFG AB Equity,SA164G54M5H6,2026-12-21
+9612,Nomu,Sama Healthy Water Factory Co.,SAMA WATER,شركة مصنع مياه سما الصحية,مياه سما,Food & Beverages,إنتاج الأغذية,9612.SE,SAMAWATE AB,SAMAWATE AB Equity,SA165014M618,2026-12-21
+9613,Nomu,Shalfa Facilities Management Co.,SHALFA,شركة شلفا لإدارة المرافق,شلفا,Commercial & Professional Svc,الخدمات التجارية والمهنية,9613.SE,SHALFA AB,SHALFA AB Equity,SA1650UKM6H2,2026-12-21
+9614,Nomu,Purity for Information Technology Co.,PURITY,شركة نقاوة لتقنية المعلومات,نقاوة,Software & Services,التطبيقات وخدمات التقنية,9614.SE,PURITY AB,PURITY AB Equity,SA165044M714,2026-12-21
+9615,Nomu,Mufeed Co.,MUFEED,شركة مفيد,مفيد,Media and Entertainment,الإعلام والترفيه,9615.SE,MUFEED AB,MUFEED AB Equity,SA16516KM7H2,2026-12-21
+9616,Nomu,Jana Medical Co.,JANA,شركة جنى الطبية,جنى,Health Care Equipment & Svc,الرعاية الصحية,9616.SE,JANA AB,JANA AB Equity,SA165GM4M813,2026-12-21
+9617,Nomu,Arabica Star Co.,ARABICA STAR,شركة ستار العربية,ارابيكا ستار,Consumer Services,الخدمات الإستهلاكية,9617.SE,ARABICA AB,ARABICA AB Equity,SA165H04M8H9,2026-12-21
+9618,Nomu,Alfakhera for Mens Tailoring Co.,ALFAKHERA,شركة الفاخرة للخياطة الرجالية,الفاخرة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9618.SE,ALFAKHER AB,ALFAKHER AB Equity,SA165G34M915,2026-12-21
+9619,Nomu,Multi Business Group Co.,MULTI BUSINESS,شركة مجموعة الأعمال المتعددة,الأعمال المتعددة,Capital Goods,السلع الرأسمالية,9619.SE,MULTIBUS AB,MULTIBUS AB Equity,SA165G7KM9H1,2026-12-21
+9620,Nomu,Balsm Alofoq Medical Co.,BALSM MEDICAL,شركة بلسم الأفق الطبية,بلسم الطبية,Health Care Equipment & Svc,الرعاية الصحية,9620.SE,BALSMALO AB,BALSMALO AB Equity,SA165GU4MA16,2026-12-21
+9621,Nomu,Digital Research Co.,DRC,شركة الأبحاث الرقمية,دي آر سي,Commercial & Professional Svc,الخدمات التجارية والمهنية,9621.SE,DRC AB,DRC AB Equity,SA165H9KMAH8,2026-12-21
+9622,Nomu,Shmoh Almadi Co.,SMC,شركة شموع الماضي,شموع الماضي,Food & Beverages,إنتاج الأغذية,9622.SE,SMC AB,SMC AB Equity,SA1660B4MB12,2026-12-21
+9623,Nomu,Albattal Factory for Chemical Industries Co.,ALBATTAL FACTORY,شركة مصنع البتال للصناعات الكيميائية,مصنع البتال,Materials,المواد الأساسية,9623.SE,ALBATTAL AB,ALBATTAL AB Equity,SA1660VKMBH8,2026-12-21
+9624,Nomu,Alshehili Company for Metal Industries,ALSHEHILI METAL,شركة الشهيلي للصناعات المعدنية,الشهيلي المعدنية,Capital Goods,السلع الرأسمالية,9624.SE,ALSHEHIL AB,ALSHEHIL AB Equity,SA168H84MC16,2026-12-21
+9625,Nomu,Itmam Consultancy Co.,ITMAM,شركة الإتمام الاستشارية,إتمام,Commercial & Professional Svc,الخدمات التجارية والمهنية,9625.SE,ITMAM AB,ITMAM AB Equity,SA168G7KMCH6,2026-12-21
+9626,Nomu,Basma Adeem Medical Co.,SMILE CARE,شركة بسمة اديم الطبية,سمايل كير,Health Care Equipment & Svc,الرعاية الصحية,9626.SE,SMILECAR AB,SMILECAR AB Equity,SA168G24MD19,2026-12-21
+9627,Nomu,Twareat Medical Care Co.,TMC,شركة طوارئيات للعناية الطبية,طوارئيات,Health Care Equipment & Svc,الرعاية الصحية,9627.SE,TMC AB,TMC AB Equity,SA168G64MDH4,2026-12-21
+9628,Nomu,Lamasat Co.,LAMASAT,شركة لمسات,لمسات,Consumer Services,الخدمات الإستهلاكية,9628.SE,LAMASAT AB,LAMASAT AB Equity,SA76902KME11,2026-12-21
+9630,Nomu,Ratio Speciality Company for Trading,RATIO,شركة النسبة المختصة للتجارة,ريشيو,Consumer Services,الخدمات الإستهلاكية,9630.SE,RATIO AB,RATIO AB Equity,SA169054MF19,2026-12-21
+9631,Nomu,Hedab Alkhaleej Trading Co.,HKC,شركة هضاب الخليج التجارية,هضاب الخليج,Capital Goods,السلع الرأسمالية,9631.SE,HKC AB,HKC AB Equity,SA1690Q4MFH7,2026-12-21
+9632,Nomu,Future Vision for Health Training Co.,FUTURE VISION,شركة رؤية المستقبل للتدريب الصحي,رؤية المستقبل,Consumer Services,الخدمات الإستهلاكية,9632.SE,FUTUREVI AB,FUTUREVI AB Equity,SA16A03KMG13,2026-12-21
+9633,Nomu,Service Equipment Co.,SERVICE EQUIPMENT,شركة آلات الصيانة,آلات الصيانة,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9633.SE,SERVICEE AB,SERVICEE AB Equity,SA16A1A4MGH8,2026-12-21
+9634,Nomu,Adeer Real Estate Co.,ADEER,شركة أدير العقارية,أدير,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9634.SE,ADEER AB,ADEER AB Equity,SA16A1AKMH11,2026-12-21
+9635,Nomu,Dkhoun National Trading Co.,DKHOUN,شركة دخون الوطنية للتجارة,دخون,Household & Personal Products,المنتجات المنزلية و الشخصية,9635.SE,DKHOUN AB,DKHOUN AB Equity,SA16A1SKMHH5,2026-12-21
+9636,Nomu,Ethrad Trading Co.,ETHRAD,شركة إثراد التجارية,إثراد,Consumer Services,الخدمات الإستهلاكية,9636.SE,ALKUZAMA AB,ALKUZAMA AB Equity,SA16AG54MI15,2026-12-21
+9637,Nomu,Axelerated Solutions for Information and Communication Technology Co.,AXELERATED SOLUTIONS,شركة الحلول المتسارعة للاتصالات و تقنية المعلومات,الحلول المتسارعة,Software & Services,التطبيقات وخدمات التقنية,9637.SE,AXELERAT AB,AXELERAT AB Equity,SA16AGDKMIH2,2026-12-21
+9639,Nomu,Anmat Technology for Trading Co.,ANMAT,شركة أنماط التقنية للتجارة,أنماط,Software & Services,التطبيقات وخدمات التقنية,9639.SE,ANMAT AB,ANMAT AB Equity,SA36AG4KMJH2,2026-12-21
+9640,Nomu,Asas Makeen Real Estate Development and Investment Co.,ASAS MAKEEN,شركة أساس مكين للتطوير والاستثمار العقاري,أساس مكين,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9640.SE,MAKEEN AB,MAKEEN AB Equity,SA16AH84MK14,2026-12-21
+9641,Nomu,Hawyia Auctions Co.,HAWYIA,شركة هوية للمزادات,هوية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9641.SE,HAWYIA AB,HAWYIA AB Equity,SA16AG6KMKH9,2026-12-21
+9642,Nomu,Time Entertainment Co.,TIME,شركة الوقت للفعاليات الترفيهية,تايم,Media and Entertainment,الإعلام والترفيه,9642.SE,TIME AB,TIME AB Equity,SA16B184ML18,2026-12-21
+9644,Nomu,Naf Company for Feed for Industry,NAF,شركة ناف للعلف للصناعة,ناف,Food & Beverages,إنتاج الأغذية,9644.SE,NAF AB,NAF AB Equity,SA16B164MM11,2026-12-21
+9645,Nomu,National Signage Industrial Co.,SIGN WORLD,شركة اللوحات الوطنية للصناعة,ساين وورلد,Technology Hardware & Equipment,الأجهزة والمعدات التقنية,9645.SE,SIGNWORL AB,SIGNWORL AB Equity,SA16C064MMH2,2026-12-21
+9647,Nomu,Wajd Life Trading Co.,WAJD LIFE,شركة وجد الحياة للتجارة,وجد الحياة,Health Care Equipment & Svc,الرعاية الصحية,9647.SE,WAJDLIFE AB,WAJDLIFE AB Equity,SA16CG2KMNH0,2026-12-21
+9648,Nomu,Hamad Mohammed Bin Saedan Real Estate Co.,HAMAD BIN SAEDAN REAL ESTATE,شركة حمد محمد بن سعيدان العقارية,حمد بن سعيدان العقارية,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9648.SE,HAMADBIN AB,HAMADBIN AB Equity,SA56C06KMO19,2026-12-21
+9649,Nomu,Jamjoom Fashion Trading Co.,JAMJOOM FASHION,شركة جمجوم فاشن للتجارة,جمجوم فاشن,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9649.SE,JAMJOOMF AB,JAMJOOMF AB Equity,SA16CI8KMOH3,2026-12-21
+9650,Nomu,Sahat Almajd Trading Co.,SAHAT ALMAJD,شركة ساحة المجد للتجارة,ساحة المجد,Food & Beverages,إنتاج الأغذية,9650.SE,SAHATALM AB,SAHATALM AB Equity,SA16D03KMP19,2026-12-21
+9651,Nomu,Abdulaziz Bin Ahmed Altwijri Trading Co.,ALTWIJRI,شركة عبدالعزيز بن أحمد التويجري للتجارة,التويجري,Consumer Discretionary Distribution & Retail,تجزئة وتوزيع السلع الكمالية,9651.SE,ALTWIJRI AB,ALTWIJRI AB Equity,SA16DGCKMPH3,2026-12-21
+9653,Nomu,Khaled Dhafer and Brothers for Logistics Services Co.,KDL,شركة خالد ظافر وإخوانه للخدمات اللوجستية,خالد ظافر وإخوانه,Transportation,النقل,9653.SE,KDL AB,KDL AB Equity,SA16DGBKMQH3,2026-12-21
+9655,Nomu,MSGA Investment Co.,MSGA,شركة مسقا للاستثمار,مسقا,Real Estate Mgmt & Dev't,إدارة وتطوير العقارات,9655.SE,MSGA AB,MSGA AB Equity,SA16J034MRH7,2026-12-21

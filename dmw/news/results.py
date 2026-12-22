@@ -2,8 +2,8 @@
 dmw/extracts/<market date>/results-*.json, rows copied from each filing's own table cells:
   {"code": "2222", "market": "Main", "period": "Q3 2026" (any form; written as 3Q26), "current_sar": 1234567000, "prior_sar": 1100000000,
    "filing_pct": 12.2, "filed": "YYYY-MM-DD HH:MM" (PKT), "url": "..."}
-Consensus (I3) from the Bloomberg Excel's consensus rows when bloomberg-extract.json carries them
-(rows "Consensus|<code>": {"close": <SAR>}); none yet: "-".
+Consensus (I3): the team's figures in dmw/extracts/<market date>/consensus.json (dmw/news/consensus.py), else the Bloomberg
+Excel's rows "Consensus|<code>": {"close": <SAR>}; none yet: "-".
 Writes dmw/news/<edition date>/results.csv, rows 'in' in I4 order (covered first, then the rest, each by net profit
 high to low, so profits largest first then smallest loss first; another period at the end, starred).
 Usage: python3 dmw/news/results.py <edition date> <market date> "<last sweep YYYY-MM-DD HH:MM>"
@@ -16,6 +16,8 @@ CO = results_rules.companies()
 ED, M, CUT = sys.argv[1], sys.argv[2], sys.argv[3]
 A = f'dmw/extracts/{M}/'
 bx = json.load(open(readings.latest(A + 'bloomberg-extract.json'), encoding='utf-8'))['rows'] if os.path.exists(A + 'bloomberg-extract.json') else {}
+import consensus                                                             # noqa: E402
+GIVEN = consensus.load(M)
 rows = [r for f in sorted(glob.glob(A + 'results-*.json')) for r in json.load(open(f, encoding='utf-8'))['rows']]
 
 
@@ -50,7 +52,7 @@ for r in rows:
     pct = '' if flip else r.get('filing_pct', '')                                              # I2.5
     # filing's own rounding; Tadawul's % divides by the prior's size, so a smaller loss shows as a rise (-40 vs -90: +55.6%)
     fits = flip or not r['prior_sar'] or abs((r['current_sar'] - r['prior_sar']) / abs(r['prior_sar']) * 100 - float(r['filing_pct'])) <= 0.1
-    c = bx.get(f"Consensus|{r['code']}", {}).get('close')
+    c = GIVEN.get(r['code'], bx.get(f"Consensus|{r['code']}", {}).get('close'))
     if c:
         var = (r['current_sar'] - c) / abs(c) * 100                                             # I3: size of consensus (Saad, 11 Dec)
         verdict = 'in line' if r['current_sar'] == c else ('Beat' if r['current_sar'] > c else 'Miss')

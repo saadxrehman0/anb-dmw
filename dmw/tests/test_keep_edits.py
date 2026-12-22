@@ -14,7 +14,13 @@ def set_cell(c, texts):
         rs[0].text=t
         for r in rs[1:]: r._r.getparent().remove(r._r)
 def build(path, econ, corp, fig):
-    P=Presentation(T); t=news(P); set_cell(t.cell(6,0),econ); set_cell(t.cell(10,0),corp); set_cell(t.cell(1,0),[fig]); P.save(path)
+    P=Presentation(T); t=news(P); set_cell(t.cell(6,0),econ); set_cell(t.cell(10,0),corp); set_cell(t.cell(1,0),[fig])
+    for sl in P.slides:                                  # the template's "[Source 1 - paste]" blanks: only approved sources are delivered (B4.8)
+        for sh in sl.shapes:
+            for r in (sh.table.rows if sh.has_table else ()):
+                for c in r.cells:
+                    if c.text.startswith('Source: ['): set_cell(c,['Source: Tadawul'])
+    P.save(path)
 def show(path):
     t=news(Presentation(path)); return [[p.text for p in t.cell(r,0).text_frame.paragraphs] for r in (1,6,10)]
 import tempfile; os.chdir(tempfile.mkdtemp()); D='desk'; os.makedirs(D,exist_ok=True); os.makedirs('w',exist_ok=True)

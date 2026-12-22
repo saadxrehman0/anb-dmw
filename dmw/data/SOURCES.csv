@@ -27,7 +27,7 @@ slide,table,row,source,how read,check before use,decided
 3,Interest Rates,SOFR 3M; SOFR 6M,FRED SOFR90DAYAVG SOFR180DAYAVG,FRED,= CSV on all shared days; Excel matched 10 Dec,Saad 9 Dec
 3,Interest Rates,KSA SAIBOR 3M; 6M,Saad's Bloomberg Excel,file from Saad,,Saad 9 Dec
 3,Charts,TASI Performance; Sector YTD,TASI and sector CSVs,computed,,Saad 9 Dec
-3,Charts,P/E & DY,OPEN: no source,,,
+3,Charts,P/E & DY,DEPRECATED 22 Dec 2026: chart not made (TREE A2c.2),,,
 2,Event calendar,company events,Tadawul issuer calendars (Main + Nomu); Argaam to cross-check,Claude in Chrome on the Mac,,Saad 9 Dec
 2,Economic calendar,US rows,investing.com economic calendar,Claude in Chrome on the Mac,,Saad 9 Dec
 2,Economic calendar,Saudi rows,Argaam + investing.com (KSA); dates from GASTAT / IMF ARC; Prior = official first print,Claude in Chrome on the Mac,,Saad 9 Dec

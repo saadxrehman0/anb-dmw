@@ -9,7 +9,7 @@ import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day, results_rules, runs_tree, sections, machine, market_csv, readings   # noqa: E402
+import approved_sources, timeline, run_day, results_rules, runs_tree, sections, machine, market_csv, readings   # noqa: E402
 os.chdir(REPO)                                                             # the data paths are relative to the repo
 PY = machine.PY; machine.utf8_console()
 PKT = dt.timezone(dt.timedelta(hours=5))
@@ -83,6 +83,11 @@ def claude(stage, until=None, **kw):
     """Run one stage prompt with Claude Code on this machine (Claude in Chrome reads the pages)."""
     p = (f'Browser: Claude in Chrome on this machine, "{machine.browser_label()}". If more than one browser is connected, select '
          'that one yourself (select_browser); never ask a question, nobody is at the keyboard.\n'
+         'If Claude in Chrome is not connected or does not answer after 3 tries a minute apart, use the backup browser for the rest of '
+         'this stage and print "ALERT Claude in Chrome did not answer, backup browser used": python3 dmw/readers/backup_browser.py open <url> '
+         '[js <file>] [open <url> js <file> ...] text [<file>]  (one call = one fresh browser, so put steps that share a tab in one '
+         'call; save a changed copy of a script in the work folder). The backup is never for a page that opened and refused access or asked for a robot check: '
+         'skip that page and say so.\n'
          f'Python: where a stage note says python3, run "{machine.slash(PY)}" (this machine\'s Python). Paths use forward slashes.\n\n'
          + open(f'{REPO}/dmw/ops/prompts/{stage}.md', encoding='utf-8').read())
     prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
@@ -124,17 +129,17 @@ def step_line(ev):
             out.append('saves ' + os.path.basename(i['file_path']))
         elif n == 'Bash' and i.get('command'):
             cm = str(i['command']).split('\n')[0]
-            if 'save_extract' in cm or 'update_companies' in cm or 'dmw_run.py' in cm:
+            if 'backup_browser' in cm or 'save_extract' in cm or 'update_companies' in cm or 'dmw_run.py' in cm:
                 out.append('runs ' + cm[:120])
     return '; '.join(out) or None
 
 
-def stream_claude(cmd, timeout, label, prompt=None):
+def stream_claude(cmd, timeout, label, prompt=None, cwd=None):
     """Run claude -p and log its steps as they happen (pages opened, files saved), then its final text."""
     log(f'$ claude -p <{label}...>')
     import tempfile, threading
     errf = tempfile.TemporaryFile(mode='w+', encoding='utf-8', errors='replace')       # a file, so a full pipe never blocks claude
-    pr = subprocess.Popen(cmd, cwd=REPO, stdin=subprocess.PIPE if prompt is not None else subprocess.DEVNULL, stdout=subprocess.PIPE,
+    pr = subprocess.Popen(cmd, cwd=cwd or REPO, stdin=subprocess.PIPE if prompt is not None else subprocess.DEVNULL, stdout=subprocess.PIPE,
                           stderr=errf, text=True, encoding='utf-8', errors='replace', env=machine.env())
     if prompt is not None:
         threading.Thread(target=lambda: (pr.stdin.write(prompt), pr.stdin.close()), daemon=True).start()
@@ -307,6 +312,7 @@ def finals(results):
     rank()
     if results:
         last = [e for _, e, n in timeline.steps(True) if n == 'news_live'][0]          # I1.3: cut-off = the last sweep
+        ask_consensus(last)
         sh(PY, 'dmw/news/results.py', ED, M, f'{ED} {last}')
     if decks('finals'):
         return 1
@@ -324,7 +330,49 @@ def finals(results):
     sh(PY, 'dmw/output/email_mb.py', en[0], ED, f, *em)
     emails = glob.glob(f'{f}/EMAIL MB *.docx')   # "EMAIL MB - YYYYMMDD.docx" (dmw/lib/names.py)
     sh(PY, 'dmw/output/desktop_copies.py', ED, en[0], ar[0], *emails[:1])
-    return push() or rc
+    e = push()
+    artifact()                                                           # after the finals are out: it can never hold them up
+    company_list()
+    return e or rc
+
+
+def company_list():
+    """New listings, renames and removals (Atif, 22 Dec 2026, TREE E1.4): every Sunday run, after the finals are out so it can
+    never hold them up, or on the next run when a Sunday was missed. The stage reads the pages; this code updates the list."""
+    due = subprocess.run([PY, 'dmw/data/update_companies.py', 'due', ED], cwd=REPO, capture_output=True, text=True, encoding='utf-8', env=machine.env())
+    if a.only != 'companies' and due.stdout.strip() != 'yes':
+        return 0
+    f = f'{WORK}/companies.json'
+    if os.path.exists(f) and not a.dry:
+        os.remove(f)
+    claude('company_list')
+    if not a.dry and not os.path.exists(f):
+        alert('company list not updated: Tadawul\'s company pages were not read; the next run tries again'); return 1
+    rc = sh(PY, 'dmw/data/update_companies.py', M, 'apply', f, ok=(0, 1))    # its own ALERT line says why it stopped
+    save_after('the company list')
+    return rc
+
+
+def ask_consensus(until='10:15'):
+    """A results day needs consensus net profit from the team (Atif, 22 Dec 2026, TREE I3.3): ask for it by company name, each
+    time a new company turns up. dmw/news/consensus.py saves the team's figures; the cells stay "-" until then."""
+    r = subprocess.run([PY, 'dmw/news/consensus.py', 'ask', M, f'{ED} {until}'], cwd=REPO, capture_output=True, text=True, encoding='utf-8', env=machine.env())
+    want = r.stdout.strip()
+    if r.returncode or not want:
+        return
+    seen = f'{WORK}/consensus-asked.txt'
+    if not os.path.exists(seen) or open(seen, encoding='utf-8').read() != want:
+        open(seen, 'w', encoding='utf-8').write(want)
+        alert('NEEDED FROM YOU, consensus net profit (SAR mn) for: ' + want + '. Until it is given these cells show "-"')
+
+
+def unapproved_sources(decks_):
+    """TREE B4.8 (Atif, 22 Dec 2026): a deck that states a source outside dmw/lib/approved_sources.py does not go out. The
+    check is code, not a prompt: no model can pass it by saying so."""
+    bad = [f'{os.path.basename(p)}: {b}' for p in decks_ if os.path.exists(p) for b in approved_sources.check_deck(p)]
+    for b in bad:
+        alert(f'unapproved source, {b}')
+    return bool(bad)
 
 
 def push():
@@ -341,6 +389,8 @@ def push():
         alert(f'another machine ({other}) already pushed edition {ED}: nothing pushed from this one ({me}). Only one machine may have the run '
               'installed (dmw/docs/SETUP.md). To take over on purpose, run again with DMW_TAKE_OVER=1 set')
         return 1
+    if unapproved_sources([p for p in glob.glob(f'{machine.desktop()}/ANB Daily Market Watch - *.pptx') if ED.replace('-', '') in p]):
+        alert('finals not pushed: only approved sources may be stated (TREE B4.8)'); save_data(); return 1
     e = runs_tree.open_tree(REPO, tmp)
     if e:
         alert('push to dmw-runs failed: ' + e); save_data(); return 1
@@ -360,7 +410,43 @@ def push():
     log('finals pushed to dmw-runs'); return save_data()
 
 
-RUN_DATA = ('dmw/data/market', 'dmw/data/corrections.csv', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/extracts',
+def artifact():
+    """Today's finals made ready for the "DMW templates" artifact (Atif, 22 Dec 2026, TREE A2b.6). Claude Code started by a script
+    (claude -p) has no artifact tool, so the run only prepares ~/dmw-work/artifact/ and the Claude app's scheduled task
+    "dmw-artifact" (dmw/ops/prompts/artifact.md) loads it and writes done.txt. Which artifact: ~/dmw-work/artifact.json {"url": ...};
+    without that file the step is skipped. A failure is an ALERT only: the finals are already saved."""
+    home = os.path.expanduser('~/dmw-work'); cfg = f'{home}/artifact.json'
+    if not os.path.exists(cfg):
+        log('artifact step skipped: no ~/dmw-work/artifact.json on this machine'); return 0
+    try:
+        url = json.load(open(cfg, encoding='utf-8'))['url']
+        folder = f'{home}/artifact'; ready, done = f'{folder}/ready.json', f'{folder}/done.txt'
+        decks_ = [f'{WORK}/final/{lang}.pptx' for lang in ('en', 'ar')]
+        if a.dry:
+            log('(dry) prepare the DMW templates artifact'); return 0
+        if os.path.exists(ready):                                        # did the app load the last one?
+            last = json.load(open(ready, encoding='utf-8'))['edition']
+            got = open(done, encoding='utf-8').read().strip() if os.path.exists(done) else ''
+            if last != ED and got != last:
+                alert(f'the {last} edition never reached the DMW templates artifact: check the task dmw-artifact in the Claude app')
+        if unapproved_sources(decks_):
+            alert('artifact not updated: only approved sources may be stated (TREE B4.8)'); return 1
+        os.makedirs(folder, exist_ok=True)
+        for f in (ready, done):                                          # never half a page marked ready
+            if os.path.exists(f):
+                os.remove(f)
+        shutil.copy2(f'{REPO}/dmw/output/artifact/index.html', folder)
+        if sh(PY, 'dmw/output/artifact/extract.py', *decks_, ED, M, folder):
+            return 1                                                     # sh() has raised the ALERT
+        with open(ready, 'w', encoding='utf-8') as fh:
+            json.dump({'edition': ED, 'url': url}, fh)
+        log('artifact ready: the Claude app task dmw-artifact loads it'); return 0
+    except Exception as e:  # noqa: BLE001
+        alert(f'artifact not updated: {e!r}')
+    return 1
+
+
+RUN_DATA = ('dmw/data/market', 'dmw/data/corrections.csv', 'dmw/data/companies.csv', 'dmw/data/companies_history.csv', 'dmw/data/coverage.csv', 'dmw/extracts',
             'dmw/news', 'dmw/past-editions')
 
 
@@ -461,9 +547,9 @@ def main():
         sh('git', 'pull', '--ff-only', 'origin', 'main')
     if a.section:                                                        # a dashboard button (dmw/dashboard/server.py)
         return run_section(a.section)
-    if a.only in ('decks_now', 'inbox', 'push', 'catchup', 'gaps'):                       # helpers the stage prompts call
+    if a.only in ('decks_now', 'inbox', 'push', 'catchup', 'gaps', 'artifact', 'companies'):           # helpers the stage prompts call
         try:
-            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup,
+            return {'decks_now': lambda: decks('refresh'), 'inbox': inbox, 'push': push, 'catchup': catchup, 'artifact': artifact, 'companies': company_list,
                     'gaps': lambda: sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))}[a.only]()
         finally:
             button = a.only == 'decks_now' and not a.dry and (sections.running(WORK) or {}).get('section') == 'build'
@@ -495,14 +581,14 @@ def main():
         elif step == 'decks':
             decks(start)
         elif step == 'news':
-            news()
+            news(); ask_consensus()
         elif step == 'asia':
             claude('asia'); build()
         elif step == 'decks_files':
             inbox(); results = results_day()
             if results:
                 plan = timeline.steps(True); i = [n for _, _, n in plan].index('decks_files') + 1
-                log('results found in the morning checks: results day, finish 10:45')
+                log('results found in the morning checks: results day, finish 10:45'); ask_consensus()
             decks('with Saad files')
         elif step == 'news_live':
             claude('news_live', until=deadline(start, end), results='yes' if results else 'no')
@@ -511,6 +597,7 @@ def main():
                 results = True; plan = timeline.steps(True)
                 i = [n for _, _, n in plan].index('news_live') + 1
                 log('result found by 10:15: results day, news checks to 10:30, finish 10:45')
+                ask_consensus()
                 claude('news_live', until=deadline(end, '10:30'), results='yes')
                 rank()
         elif step == 'finals':

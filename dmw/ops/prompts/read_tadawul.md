@@ -3,7 +3,8 @@ Repo: the current folder. Rules: dmw/decision-tree/TREE.md (A2, B4, E1, L, R3) a
 
 Fast read (Saad 13 Dec 2026): two JavaScript calls in Claude in Chrome read every Tadawul table at once, and
 dmw/readers/tadawul_save.py writes the extracts in the 10 Dec file names and shapes. Do not read pages one at a
-time and do not use get_page_text on the report pages. Claude in Chrome only (TREE R3); no other browser.
+time and do not use get_page_text on the report pages. Claude in Chrome only (TREE R3): Tadawul opens
+through Chrome's VPN, so the backup browser cannot read it.
 Print one short progress line after each step below (it goes to the run log Saad watches).
 
 1. Open a new Claude in Chrome tab at
@@ -24,10 +25,6 @@ Print one short progress line after each step below (it goes to the run log Saad
    Retry a skipped part (TREE R3.3): wait one minute, set the first line of 2_pull.js to
    `const ONLY = ['<part>'];` in the text you paste (parts: dd_en, dd_ar, nomu, dfi, ip_en, ip_ar; for ms
    redo step 1), run steps 2 to 4 again on the same tab; 3 tries in all. Files already saved are kept.
-
-5. Company list (K7): run python3 dmw/data/update_companies.py {market} and print its lines.
-   The fast read above does not pull the Key Constituents table yet, so today this prints one ALERT and
-   changes nothing. Do not read that table by hand to fill the gap.
 
 Stop at {until} whatever is left. Do not build decks; the run does that.
 Finish with one line: what was saved, what is missing, and the time steps 1-4 took.

@@ -67,7 +67,7 @@ flowchart LR
   W1["Claude in Chrome reads<br/>save_extract.py"] --> E["Source extracts<br/>dmw/extracts/(date)"]
   E --> W2["append.py<br/>never overwrites a date"] --> T["TASI, Nomu, 22 sector CSVs"]
   E --> W3["append_global.py<br/>Excel, Yahoo, sites; blanks only"] --> G["Global, regional, commodities, FX, rates, TASI valuation CSVs"]
-  E --> W4["update_companies.py<br/>daily"] --> CO["companies.csv + companies_history.csv"]
+  E --> W4["update_companies.py<br/>every Sunday run"] --> CO["companies.csv + companies_history.csv"]
   W5["Saad"] --> CV["data/coverage.csv"]
   W6["lib/history.py correct<br/>every change in fixes/register.csv"] --> H["dmw_history.sqlite<br/>read only through lib/history.py"]
   E --> W7["archive.py"] --> AR["archive.csv per day"]
@@ -203,7 +203,7 @@ The original 10 Dec findings follow, unchanged, for the record.
 | K4 | Glossary "Archive" | TREE wants CSV with source, page, time and value. dmw/extracts holds mixed JSON, CSV and TXT extracts without that form. |
 | K5 | R1, A2c.3, H | Mapping.xlsx and the PPTX templates sit in dmw/lessons/old-files (archive), but charts.py, build_ar.py and pptx_fill.py read them as live run files. |
 | K6 | R3.3 | No Chrome fallback script in the repo. |
-| K7 | E1.4 | No code or source keeps companies.csv current (new listings, renames). Gap 17 is still open. |
+| K7 | E1.4 | Fixed 22 Dec 2026: every Sunday run updates companies.csv from Tadawul's index pages and daily reports. |
 | K8 | Data | The Household & Personal Products CSV has 59 blank closes from before the index existed (gap 23). Today's edition is not affected. |
 
 ### Unfinished

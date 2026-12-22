@@ -247,7 +247,7 @@ else:
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), f'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to {M}')
-LOG.append(('Charts', 's1.chart2', '(empty)', 'TK: A2c.2 P/E and DY are OPEN items, chart box left empty (no source)'))
+LOG.append(('Charts', 's1.chart2', '(not made)', 'A2c.2 deprecated: the P/E and DY chart was stopped (Atif, 22 Dec 2026); pptx_fill.py takes its box and heading off slide 1'))
 fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names = slide 3 table names (A2c.3, C5)')
 
 # ---------- slide 3 global tables: A2.4 Saad's Excel ----------

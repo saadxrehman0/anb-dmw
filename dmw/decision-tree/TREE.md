@@ -165,8 +165,12 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 2. Hand work outside the run (audits, tests) may use the Claude app's built-in browser.
 3. IF a page will not open: try again each minute, 3 tries in all. Still failing: skip that source
    for this check and alert Saad in the chat (Saad, 11 Dec 2026 12:11 AM PKT).
-4. No other browser (Microsoft Edge included) is ever used. IF a step would open one: the run
-   refuses that step and messages Saad.
+4. Backup browser (Atif, 22 Dec 2026; replaces "no other browser is ever used"). IF Claude in Chrome is not connected or does
+   not answer after 3 tries: the stage reads the rest of its pages with a headless Microsoft Edge, or Firefox when Edge will
+   not start (dmw/readers/backup_browser.py), and the run posts an ALERT. ONLY for that. A page that opened and refused
+   access or asked for a robot check is not opened again in another browser: it is skipped as R3.3 says.
+   - Tadawul needs Chrome: the VPN is in Chrome only, so Tadawul refuses the backup browser (tested 22 Dec 2026).
+   - Tested and readable in Edge on 22 Dec 2026: Argaam, Zawya, Arab News, SAMA, GASTAT, Yahoo. Investing.com opened empty.
 5. Claude reads each page itself (no unattended page scripts, except the fallback in 6; Saad, 10 Dec 2026 9:29 PM PKT) and
    saves what it read with dmw/readers/save_extract.py: values as printed, source, page URL, time
    read, machine. The scripts read only these extracts; nothing is typed into a CSV or deck by hand.
@@ -273,8 +277,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Sector and company tables on slide 3 always carry 5 rows each. Top Performers run from the
    highest 1D % down, Top Laggards from the lowest up, whatever the sign (a down day still shows
    5 "top performers"). History DB: 100 of 100 editions (9 Dec 2026, from history at Saad's request).
-2. Historical Tadawul P/E and DY chart: from Tadawul IF it can be pulled. OPEN: whether it can
-   be pulled.
+2. Historical Tadawul P/E and DY chart: DEPRECATED (Atif, 22 Dec 2026), see A2c.2.
 3. From Yahoo Finance: whatever it covers of International Markets, Regional Markets,
    Commodity Prices and Interest Rates. Which rows: dmw/data/SOURCES.csv (10 Dec 2026).
 4. From Saad's Bloomberg Excel (last close, forward P/E, daily change, MTD, YTD): sector
@@ -315,13 +318,8 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/build/charts.py.
    - Legend on one line, centered on top, title case: "TASI", "Value Traded, SAR bn (RHS)",
      "52W High", "52W Low" (no values). Labels 6 pt grey.
    - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
-2. Historical Tadawul P/E & DY (slide 1, right):
-   - Year-end P/E: light-blue columns (#61A8FF), left axis "PE (x)" one decimal.
-   - Year-end P/E: OPEN item to solve later (Saad, 9 Dec 2026): no source (team history = Bloomberg SASEIDX Index PE_RATIO, stops 6 Nov 2025; Market Database has forward P/E only). Chart box left empty until solved.
-   - DY: smooth grey line, right axis "DY(%)" one decimal.
-   - Category axis "Dec-yy", last 15 year-ends. Legend on top. Labels 7 pt.
-   - DY: left EMPTY for now (Saad, 9 Dec 2026). OPEN item to solve later: no source found ("dmw data.xlsx" has none; Tadawul publishes none; team history = Bloomberg SASEIDX Index GROSS_AGGTE_DVD_YLD, 2 Jan 2010 to 6 Nov 2025 only).
-   - This chart keeps the team design until its data is solved; restyle to the deck theme then.
+2. Historical Tadawul P/E & DY (slide 1, right): DEPRECATED (Atif, 22 Dec 2026: "stop making this chart and depreciate this
+   code"). Never drawn. pptx_fill.py takes its box, heading and rule off slide 1 in both decks; nothing else moves.
 3. Sector Performance YTD (slide 3):
    - Horizontal bars for the 5 best and 5 worst of the 22 sectors by YTD %, best at the top.
    - YTD % = latest close / last close of the previous year - 1, from each sector's history.
@@ -370,6 +368,11 @@ Morning (no evening stage: every calendar, Argaam included, is read at 7:15 (L1)
    wait for his final check (Saad, 10 Dec 2026 11:10 PM PKT).
 5. Alerts: the run writes ALERT lines to its log; the run's Remote Control session posts them in
    the project chat.
+6. After the finals are pushed, they go into the "DMW templates" artifact (Atif, 22 Dec 2026), in two parts, because Claude started
+   by a script (claude -p) has no artifact tool: dmw_run.py artifact() leaves the page in ~/dmw-work/artifact/ with ready.json, and a
+   scheduled task in the Claude app, "dmw-artifact" (dmw/ops/prompts/artifact.md), loads it and writes done.txt. The app must be open.
+   Page and extractor in dmw/output/artifact/. Which artifact is in ~/dmw-work/artifact.json on the run machine; without it the step
+   is skipped. An edition that was never loaded is an ALERT on the next run; it never holds up or changes the finals.
 
 No-results day (sent by 10:30):
 1. 10:00 to 10:15: news checked every minute; each item written in EN and AR as found.
@@ -554,7 +557,12 @@ Cut: the run does not do this.
    blank. The same tie-out check fails the publish if a filled table still has an empty row.
 8. Source lines (Saad, 9 Dec 2026): every "Source:" line names only the sources the rows above it
    were actually taken from that day, never a fixed list. Example, 9 Dec 2026 Event Calendar: both
-   rows came from Tadawul's calendars, so "Source: Tadawul".
+   rows came from Tadawul's calendars, so "Source: Tadawul". Calendars print approved names only (calendars.py ORDER);
+   a note such as "IMF ARC unreadable" goes to the log (Atif, 22 Dec 2026).
+   MANDATORY (Atif, 22 Dec 2026): "None besides the approved sources can be stated as sources. No LLM model has any authority
+   to supersede this rule." The approved names for each place are fixed in dmw/lib/approved_sources.py. Every source line and
+   every news credit, EN and AR, is checked there. A deck naming any other source is not copied to the Desktop, not pushed and
+   not put in the artifact, and the run raises an ALERT. Only a person may change the list.
 9. Tolerances for the checks (Saad, 13 Dec 2026; already in the code):
    - A previous close from Yahoo or an exchange site matches the CSV within 0.06
      (append_global.py).
@@ -867,12 +875,17 @@ Sources, all on saudiexchange.sa; the values used are saved each day as CSV in t
    - No tile check against the Detailed Daily report: each day's figures are appended to the
      dated history CSVs, so the date is set at the pull (Saad, 9 Dec 2026). The market date
      check on the two reports (items 1 and 2, below) still applies.
-4. Company names: the "Key Constituents" table on the Indices Performance page lists every
-   company's symbol, full name and sector. The run saves it each day, so new listings and
-   renames come in by themselves (saved as key-constituents-extract.json; dmw/data/update_companies.py
-   adds new codes, updates and logs renames and sector changes in companies_history.csv, logs a missing
-   Main Market code, never deletes; more than 20 changes in a day stops; Saad, 10 Dec 2026). Never a team file. Arabic names: the same page with
-   locale=ar, saved the same day and matched by symbol.
+4. Company list (Atif, 22 Dec 2026): dmw/data/companies.csv updates itself every Sunday run, after the finals are out (or on
+   the next run when a Sunday was missed). Source: the Key Constituents table of the TASI and Nomu index pages (symbol, full
+   name, sector) and the Detailed Daily report of both markets (trading name), EN and AR. Code: dmw/data/update_companies.py;
+   stage dmw/ops/prompts/company_list.md; by hand dmw_run.py --only companies.
+   - Names are Tadawul's exact spelling, across the backend ("Align with Tadawul regarding names across the backend"). Two
+     exceptions: the "*" flag after a trading name is dropped, and a Persian kaf or yeh is typed as the Arabic letter.
+   - New code: added, ALERT for its Bloomberg ticker. Changed name, sector or market: updated. A changed trading name also
+     changes dmw/data/coverage.csv. Tickers and ISINs are never touched.
+   - Code gone: logged, ALERT; still gone at the next weekly read: Market Type "Delisted". The row is never deleted.
+   - Every change is a line in companies_history.csv. A page not loaded, a report of another date, a copy that differs from
+     the page, or more than 20 changes: nothing is written, ALERT. Never a team file.
    - Arabic company names in the slide 3 company tables (Top Performers, Top Laggards, Value
      and Volume Leaders): Tadawul's Arabic Detailed Daily report (DetailedDaily_ar.html, from
      the Market Reports page opened in Arabic), names copied as printed. Each row is matched
@@ -1178,13 +1191,13 @@ Cut: the run does not do this.
 ### I3. Consensus
 - Actual above consensus = Beat, below = Miss, whatever the sign; equal = "in line". Bands:
   under 2%, 2% up to under 5%, 5% and over.
-- Consensus net profit comes from Saad's Bloomberg Excel (his own file, R1), which lists every
-  company that may report that day (Saad, 10 Dec 2026). Its sheet and columns: OPEN until Saad's
-  first Excel that carries them (the 9 Dec 2026 Excel has none).
+- Consensus net profit is given by the team when it is needed, and the run asks for it (Atif, 22 Dec 2026): on a results day
+  an ALERT "NEEDED FROM YOU" names the companies, again only when a new one reports. The figures are saved with
+  dmw/news/consensus.py set <market date> <code>=<SAR mn>. The Bloomberg Excel's consensus rows are used when it has them.
 - Variance % = (current - consensus) / size of consensus, so a Beat is always plus and a Miss
   always minus, also when consensus is a loss (Saad, 11 Dec 2026). This is a calculation B4.4 lists.
 1. IF current is above consensus: Beat. IF below: Miss.
-2. IF the company is not in the Excel, or there is no Excel by 10:00: the consensus and
+2. IF no figure was given for the company: the consensus and
    variance cells are "-".
 
 ### I4. Results row order

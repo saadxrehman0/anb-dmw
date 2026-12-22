@@ -384,9 +384,9 @@ def build(lang, args, ours, en, C, ext):
         NOTES.append(f'{lang} slide 1: news runs {(top - 91440 - PAGE_BOTTOM) / 360000:.1f} cm past the page number')
 
     pics = sorted([s for s in s1.shapes if s.shape_type == 13 and s.name == 'DMW chart'], key=lambda s: s.left)
-    left_kind, right_kind = ('tasi', 'pe') if lang == 'en' else ('pe', 'tasi')
-    put_picture(s1, pics[0], os.path.join(args.charts, f'hq_{lang}_{left_kind}.emf'), f'{lang}1{left_kind}')
-    put_picture(s1, pics[1], os.path.join(args.charts, f'hq_{lang}_{right_kind}.emf'), f'{lang}1{right_kind}')
+    tasi, pe = pics if lang == 'en' else reversed(pics)
+    put_picture(s1, tasi, os.path.join(args.charts, f'hq_{lang}_tasi.emf'), f'{lang}1tasi')
+    pe._element.getparent().remove(pe._element)          # DEPRECATED: the P/E and DY chart is not made (Atif, 22 Dec 2026, TREE A2c.2)
 
     # slide 2: corporate news continued, calendars
     if lang == 'en':

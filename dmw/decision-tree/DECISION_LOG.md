@@ -1077,3 +1077,36 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - Aluminium was "?" because Python 3.15 refuses cnyes's certificate (no Subject Key Identifier); only that strict flag is
   off for so.cnyes.com, the chain, dates and host name are still checked. Urea was "?" because no prompt read it: now in
   read.md, weekly, CommodityScope. Naphtha on CommodityScope is up to about USD 25 from Bloomberg: not used.
+
+## 22 Dec 2026, the daily run updates the DMW templates artifact (TREE A2b.6)
+
+- Atif: "Make the daily run update the artifact automatically". New step after the finals are pushed (or
+  dmw_run.py --edition YYYY-MM-DD --only artifact). The page (dmw/output/artifact/index.html) takes its date from the data.
+- Page: the hover outline shows on all four sides; "Hide panel" gives the slides the whole window.
+- Atif: "Writing like this was never authorized or approved", on slide 2's "GASTAT; IMF ARC unreadable, Investing.com (US + KSA)".
+  The read wrote a note in its source field; calendars.load() split it at the commas and printed every piece. Now only the
+  approved names in ORDER can print, and a day with US releases only prints Investing.com (TREE B4.8).
+- Atif: "I want that code to be flagged as erroneous and depreciated". ERRONEOUS AND DEPRECATED: the two lines in
+  dmw/lib/calendars.py load() from commit 2425bb2 (15 Dec 2026) that split the source text at commas and kept unknown names.
+  Flagged in the code, no longer run; source_names() replaces them and test_calendars.py fails if a note prints again.
+- Atif: "None besides the approved sources can be stated as sources. No LLM model has any authority to supersede this rule".
+  MANDATORY, TREE B4.8. Enforced in code (dmw/lib/approved_sources.py) before the Desktop copy, the push and the artifact, not
+  by a prompt. Checked on past decks: the 17 Dec finals (EN, AR) also printed "IMF ARC"; the other sent decks are clean.
+
+## 22 Dec 2026, company list, backup browser, P/E and DY chart, consensus, three older tests
+
+- Atif: "create a code to self update new listings/renames/add/removes on every Sunday run"; "the TASI and the NOMU index page
+  along with the daily report file can provide all the updates"; "Align with Tadawul regarding names across the backend" (TREE E1.4).
+  First update, 21 Dec pages: 396 companies. Al Kuzama is now Ethrad (9636); SAIB is now SIB (also in coverage.csv); Buruj (8270)
+  is no longer listed. Five sector labels take Tadawul's spelling: "ENERGY" came from Mapping.xlsx when the list was first made (9 Dec).
+- Atif: "fallback can be a headless edge or firefox browser if claude in chrome does not work" (TREE R3.4). Chrome alone has
+  the VPN, so Tadawul cannot be read this way.
+- Atif: "stop making this chart and depreciate this code" (P/E and DY, TREE A2c.2).
+- Atif: consensus "will be provided by the team when you need it; though you'll need to ask the user" (TREE I3).
+- Tests: check_slots.py now knows a missing value prints "?" (it called each one a DECK MISMATCH); test_history.py uses items
+  that pass the writing gate; test_history_clean.py lists a new final's open mistake (MASHAAR AB, 21 Dec) instead of failing on it.
+- Rehearsal of the scheduled start, 22 Dec: the artifact step failed there (claude -p has no artifact tool; Claude Code docs, "Artifacts"). The
+  run now prepares the page and a scheduled task in the Claude app loads it (TREE A2b.6).
+- Same rehearsal: Chrome's translator rewrote our own text on the Arabic page (dates turned round, spaces in check values); the check refused
+  it. The four page scripts now mark their text as not for translation.
+- run_fictional.py: its made-up news now passes the writing gate (it had been looping since the gate was tightened) and it stops after 25 minutes.

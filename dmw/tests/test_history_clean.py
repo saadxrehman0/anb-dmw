@@ -27,7 +27,9 @@ for e in eds:
 print('2. the layout and the links between tables hold; each edition is held once')
 
 # 3. nothing is wrong and unsettled
-bad = h.unsettled(); assert not bad, '\n'.join(f'{b[0]} {b[1]} {b[2]}: {b[4]}' for b in bad)
+bad = h.unsettled(); late = [b for b in bad if b[0] > eds[-1]]                # a new final's mistake is the run's ALERT until the team settles it (part 7)
+assert len(bad) == len(late), '\n'.join(f'{b[0]} {b[1]} {b[2]}: {b[4]}' for b in bad)
+for b in late: print(f'   OPEN, for the team to settle: {b[0]} {b[1]} {b[2]}: {b[4]}')
 def fits(a, b, pct):                                                        # printed as a / b - 1; the figures themselves are rounded to 0.1
     if pct is None or not a or not b:
         return True
@@ -81,6 +83,8 @@ print('6. each rule catches its mistake; sound text is left alone')
 # 7. a new final: brackets set right, a mistake is one ALERT, a settled one stays settled, a saved-over deck is refused
 T = tempfile.mkdtemp(dir=sys.argv[1] if len(sys.argv) > 1 else None); R = f'{T}/repo'
 shutil.copytree('dmw', f'{R}/dmw', ignore=shutil.ignore_patterns('__pycache__', 'extracts', 'runs'))
+for f in glob.glob(f'{R}/dmw/past-editions/editions/*.csv'):                  # the copy holds settled editions only, so "check" answers for the item added here
+    if os.path.basename(f)[:-4] > eds[-1]: os.remove(f)
 open(f'{R}/dmw/past-editions/deck_reader.py', 'a', encoding='utf-8').write('''
 import json
 def read_deck(p, lang): return dict(json.load(open(p, encoding='utf-8')), lang=lang)

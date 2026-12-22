@@ -5,7 +5,7 @@ Usage: python dmw/build/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
 Indices Performance page in Arabic (dmw/extracts/<date>/indices-performance-ar-names.json).
-Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is not drawn: open item."""
+Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is DEPRECATED (Atif, 22 Dec 2026): never drawn."""
 import os, csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
 matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
 import matplotlib.pyplot as plt, matplotlib.dates as md

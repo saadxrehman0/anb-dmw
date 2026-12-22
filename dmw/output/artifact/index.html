@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMW templates</title>
+<meta name="claude:search" content="The English and Arabic daily market watch slide templates, filled with the latest daily edition and drawn to scale from the PowerPoint files. A yellow question mark is a missing figure. English, Arabic or both side by side, all slides on one scrolling page. Click any table cell to see the formatting it stores: font, size, bold, italic, colour, fill, borders, margins and alignment, and copy it. Works like a cell inspector or style reference for a report template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Hanken+Grotesk:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;700&family=Roboto+Condensed:wght@400;700&family=Open+Sans:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1424);--ink:light-dark(#141824,#e8ebf2);--soft:light-dark(#5b6375,#9aa3b5);--line:light-dark(#dde1ea,#26304a);--navy:#002060;--acc:light-dark(#002060,#8fb0ff);--panel:light-dark(#f3f5f9,#141d33);--sel:#ff4a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:20px max(4vw,16px) 0}
+html{scroll-padding-top:var(--nav,64px)}
+nav.bar{position:sticky;top:0;z-index:5;background:var(--navy);padding:4px max(4vw,16px) 0}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 6px;font-weight:700}
+header p{margin:0;padding-bottom:10px;color:#c9d4ee;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end}
+.seg{display:flex;gap:2px}
+.seg button{font:500 16px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 18px;border:0;background:transparent;color:#c9d4ee;border-bottom:3px solid transparent;cursor:pointer}
+.seg button[aria-pressed=true]{color:#fff;border-bottom-color:#fff}
+.seg button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--sel);outline-offset:2px}
+#app{font:500 16px "Hanken Grotesk",sans-serif;min-height:40px;margin-bottom:8px;padding:0 16px;border:1px solid #fff;border-radius:6px;background:transparent;color:#fff;cursor:pointer}
+#app[hidden]{display:none}
+#wide{font:500 16px "Hanken Grotesk",sans-serif;min-height:40px;margin:0 0 8px auto;padding:0 16px;border:0;border-radius:6px;background:#fff;color:#002060;cursor:pointer}
+#find{font:16px "Hanken Grotesk",sans-serif;min-height:40px;margin-bottom:8px;padding:0 12px;border:0;border-radius:6px;width:min(260px,100%)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;padding:24px max(4vw,16px) 40px;max-width:1300px;margin:0 auto;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{background:light-dark(#e9ecf2,#060a14);padding:clamp(8px,2vw,24px);border-radius:8px}
+.stage{display:grid;gap:clamp(12px,2vw,28px)}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(8px,1.4vw,22px);scroll-margin-top:calc(var(--nav,64px) + 12px)}
+body.both main{grid-template-columns:minmax(0,1fr);max-width:1900px}
+body.both .stage{overflow-x:auto}
+body.both .row{grid-template-columns:repeat(2,minmax(330px,1fr))}
+body.both .slide{max-width:900px}
+body.both aside{display:none}
+body.both.picked aside{display:block;position:fixed;z-index:6;top:calc(var(--nav,64px) + 12px);right:12px;width:min(400px,calc(100vw - 24px));max-height:calc(100vh - var(--nav,64px) - 24px);box-shadow:0 6px 30px rgba(0,0,0,.35);border:1px solid var(--line)}
+#close{display:none;float:inline-end;font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+body.both #close{display:block}
+.slide{position:relative;container-type:inline-size;background:#fff;color:#000;font-size:0;line-height:0;width:100%;max-width:760px;margin:0 auto;box-shadow:0 2px 14px rgba(0,0,0,.18);--pt:calc(100cqw / var(--w))}
+.it{position:absolute}
+.it img{width:100%;height:100%;object-fit:fill;display:block}
+.slide table{border-collapse:collapse;table-layout:fixed;width:100%}
+.slide td{padding:0;overflow:hidden;cursor:pointer;position:relative;white-space:pre-wrap;line-height:1.15}
+.slide .bu{position:absolute;top:0;font-family:'Segoe UI Symbol','Noto Sans Symbols 2',Arial,sans-serif}
+.slide td:has(.bp){overflow:visible}
+.slide .bp{border-radius:2px}
+.slide .bp:hover{outline:1px solid #4f81bd;outline-offset:1px;z-index:1}
+.slide .bp.on,.slide .bp:focus-visible{outline:2px solid var(--sel);outline-offset:1px;z-index:2}
+.slide td.gap{cursor:default}
+.slide td:not(.gap):not(:has(.bp)):hover{box-shadow:inset 0 0 0 1px #4f81bd}
+.slide td.on{box-shadow:inset 0 0 0 2px var(--sel)}
+.slide td.hit{background-image:linear-gradient(rgba(255,230,0,.55),rgba(255,230,0,.55))}
+.cv{display:flex;flex-direction:column;height:100%}
+.note{font-size:14px;color:var(--soft);margin:12px auto 0;max-width:760px}
+aside{position:sticky;top:calc(var(--nav,64px) + 12px);background:var(--panel);border-radius:8px;padding:18px 18px 20px;max-height:calc(100vh - var(--nav,64px) - 24px);overflow:auto}
+@media(max-width:900px){aside{position:static;max-height:none}}
+aside h2{font-size:22px;line-height:1.15;margin:0 0 2px}
+aside .where{color:var(--soft);font-size:14px;margin:0 0 12px}
+aside h3{font-size:15px;margin:18px 0 6px;color:var(--acc)}
+.txt{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:17px;overflow-wrap:anywhere}
+dl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:-2px;margin-inline-end:6px}
+.inh{color:var(--soft);font-size:13px}
+.run{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.run:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.copy{font:500 15px "Hanken Grotesk",sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--acc);color:var(--acc);background:transparent;border-radius:6px;cursor:pointer;margin-top:16px}
+.empty{color:var(--soft)}
+body.wide header,body.wide .note{display:none}
+body.wide aside,body.wide.both.picked aside{display:none}
+body.wide main,body.wide.both main{grid-template-columns:minmax(0,1fr);max-width:none;padding:0}
+body.wide .stage{border-radius:0;padding:0}
+body.wide .slide,body.wide.both .slide{max-width:none}
+#status{font-size:14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header>
+  <h1>DMW templates</h1>
+  <p>The English and Arabic daily market watch templates, <span id="filled">filled with the latest edition</span>. A yellow “?” is a figure still missing. Scroll through the slides, or choose Both to see the two languages side by side. Click any cell, or any news bullet, to see the formatting it stores.</p>
+</header>
+<nav class="bar" aria-label="View">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="l-EN" aria-pressed="true">English</button><button id="l-AR" aria-pressed="false">Arabic</button><button id="l-BOTH" aria-pressed="false">Both</button>
+    </div>
+    <div class="seg" role="group" aria-label="Slide" id="slides"></div>
+    <button id="app" hidden>Install as app</button>
+    <input id="find" type="search" placeholder="Find text in the slides" aria-label="Find text in the slides">
+    <button id="wide" aria-pressed="false">Hide panel</button>
+</nav>
+<main>
+  <section>
+    <div class="stage" id="stage"><p id="status">Loading the templates…</p></div>
+    <p class="note">Fonts the browser lacks are drawn with a close web font (Calibri as Carlito, Segoe UI as Open Sans, anb Apercu as Hanken Grotesk or IBM Plex Sans Arabic); the panel names the real font in the file. Spacer rows hold 1&nbsp;pt text.</p>
+  </section>
+  <aside id="panel" aria-live="polite"><h2>Pick a cell</h2><p class="where">Click any cell, or any bullet in the news, to see its font, size, style, colour, fill, borders, margins and alignment.</p></aside>
+</main>
+<script>
+{
+const DEF = {font: 'Calibri', size: 18, color: {hex: '000000', how: 'theme tx1'}, align: 'left'};   // presentation default text style (theme minor font)
+const WEB = {'Calibri': "'Carlito'", 'Segoe UI': "'Segoe UI','Open Sans'", 'anb Apercu': "'anb Apercu','Hanken Grotesk','IBM Plex Sans Arabic'", 'Arial Nova Cond': "'Arial Nova Cond','Roboto Condensed'"};   // single quotes: these go inside style="" 
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+let decks = [], view = 'EN', sel = null;   // view: EN, AR or BOTH; sel: the picked key, language.slide.item.row.column, with #n for one bullet
+const $ = id => document.getElementById(id);
+const fam = f => (WEB[f] || `'${String(f).replace(/['"<>&]/g, '')}'`) + ",'IBM Plex Sans Arabic',sans-serif";
+const pt = v => `calc(${v} * var(--pt))`;
+const deck = l => decks.find(d => d.lang === l);
+const langs = () => view === 'BOTH' ? ['EN', 'AR'] : [view];
+
+function runCss(r) {
+  const s = [`font-size:${pt(r.size ?? DEF.size)}`, `font-family:${fam(r.font || DEF.font)}`, `color:#${(r.color || DEF.color).hex}`];
+  if (r.bold) s.push('font-weight:700');
+  if (r.italic) s.push('font-style:italic');
+  if (r.underline) s.push('text-decoration:underline');
+  if (r.strike) s.push('text-decoration:line-through');
+  if (r.highlight) s.push(`background-color:#${r.highlight.hex}`);
+  if (r.caps === 'all') s.push('text-transform:uppercase');
+  if (r.caps === 'small') s.push('font-variant:small-caps');
+  if (r.spacing) s.push(`letter-spacing:${pt(r.spacing)}`);
+  return s.join(';');
+}
+function bd(b) { return !b || b.none ? 'none' : `max(1px, ${pt(b.width)}) ${b.dash && b.dash !== 'solid' ? 'dashed' : 'solid'} #${(b.color || {hex: '000000'}).hex}`; }
+
+// Wingdings is a symbol font browsers do not have: its character § is the small square
+const glyph = b => b.font === 'Wingdings' ? ({'§': '▪', 'ü': '✓', 'Ø': '➢', 'l': '●', 'n': '■', 'q': '❑'}[b.char] || b.char) : b.char;
+
+function cellHtml(c, k, rowH) {
+  const m = c.margin || {L: 7.2, R: 7.2, T: 3.6, B: 3.6};
+  const st = [`border-left:${bd(c.borders?.L)}`, `border-right:${bd(c.borders?.R)}`, `border-top:${bd(c.borders?.T)}`, `border-bottom:${bd(c.borders?.B)}`,
+    `padding:${pt(m.T)} ${pt(m.R)} ${pt(m.B)} ${pt(m.L)}`, `vertical-align:${c.anchor || 'top'}`, `height:${pt(rowH)}`];
+  if (c.fill) st.push(`background-color:#${c.fill.hex}`);
+  const paras = c.paras.map((p, pi) => {
+    const runs = p.runs.length ? p.runs.map(r => `<span style="${runCss(r)}">${esc(r.text)}</span>`).join('') : `<span style="${runCss(p.end)}">&#8203;</span>`;
+    const fs = Math.max(...(p.runs.length ? p.runs : [p.end]).map(r => r.size ?? DEF.size));
+    const ln = p.lineSpacing, gap = v => /pt$/.test(v || '') ? pt(parseFloat(v)) : 0, side = p.rtl ? 'right' : 'left', first = p.runs[0] || p.end;
+    const lh = !ln ? 1.2 : /pt$/.test(ln) ? pt(parseFloat(ln)) : 1.2 * parseFloat(ln) / 100;
+    const css = [`text-align:${p.align || DEF.align}`, `direction:${p.rtl ? 'rtl' : 'ltr'}`, `font-size:${pt(fs)}`, `line-height:${lh}`, 'position:relative',
+      `margin-top:${gap(p.spaceBefore)}`, `margin-bottom:${pi < c.paras.length - 1 ? gap(p.spaceAfter) : 0}`];
+    if (p.marginLeft) css.push(`padding-${side}:${pt(p.marginLeft)}`);
+    if (p.indent && !p.bullet) css.push(`text-indent:${pt(p.indent)}`);
+    // the bullet hangs at margin + indent and takes the size and colour of the first run, as in PowerPoint
+    const bu = p.bullet && p.runs.length ? `<span class="bu" aria-hidden="true" style="${side}:${pt((p.marginLeft || 0) + (p.indent || 0))};color:#${(first.color || DEF.color).hex}">${esc(glyph(p.bullet))}</span>` : '';
+    const own = p.bullet && p.runs.length ? ` class="bp" data-p="${pi}" tabindex="0" role="button"` : '';   // each bullet is picked on its own
+    return `<div${own} style="${css.join(';')}">${bu}${runs}</div>`;
+  }).join('');
+  const span = (c.rowSpan > 1 ? ` rowspan="${c.rowSpan}"` : '') + (c.gridSpan > 1 ? ` colspan="${c.gridSpan}"` : '');
+  const blank = c.paras.some(p => p.runs.some(x => x.text.replace(/\u200b/g, '').trim())) ? '' : ' class="gap"';
+  return `<td${span}${blank} data-k="${k}" style="${st.join(';')}">${paras}</td>`;
+}
+
+// a cell with no text is a spacer: it is not highlighted and not picked (class gap)
+function slideHtml(d, s) {
+  return `<div class="slide" role="group" lang="${d.lang.toLowerCase()}" aria-label="${d.lang === 'AR' ? 'Arabic' : 'English'} slide ${s.n}" style="--w:${d.w};aspect-ratio:${d.w} / ${d.h}">` + s.items.map((it, ti) => {
+    const box = `left:${it.x}%;top:${it.y}%;width:${it.w}%;height:${it.h}%`;
+    if (it.kind === 'picture') return `<div class="it" style="${box}"><img alt="${esc(it.name)} (template picture)" src="${it.src}"></div>`;
+    const tw = it.cols.reduce((a, b) => a + b, 0);
+    const cols = it.cols.map(w => `<col style="width:${w / tw * 100}%">`).join('');
+    const rows = it.rows.map((r, ri) => `<tr>${r.cells.map((c, ci) => c.hMerge || c.vMerge ? '' : cellHtml(c, [d.lang, s.n, ti, ri, ci].join('.'), r.h)).join('')}</tr>`).join('');
+    return `<div class="it" style="${box};height:auto"><table dir="${it.rtl ? 'rtl' : 'ltr'}" aria-label="${esc(it.name)}"><colgroup>${cols}</colgroup>${rows}</table></div>`;
+  }).join('') + '</div>';
+}
+
+function draw() {
+  const ds = langs().map(deck);
+  document.body.classList.toggle('both', view === 'BOTH');
+  $('stage').innerHTML = ds[0].slides.map((s, i) => `<div class="row" id="slide-${s.n}">${ds.map(d => slideHtml(d, d.slides[i])).join('')}</div>`).join('');
+  $('slides').innerHTML = ds[0].slides.map(s => `<button id="s-${s.n}">Slide ${s.n}</button>`).join('');
+  for (const l of ['EN', 'AR', 'BOTH']) $('l-' + l).setAttribute('aria-pressed', l === view);
+  find(); spot();
+  if (sel && langs().includes(sel.split('.')[0])) pick(sel); else panelEmpty();
+}
+
+// the slide in view, marked in the bar
+function spot() {
+  const rows = [...document.querySelectorAll('.row')]; if (!rows.length) return;
+  const mid = innerHeight * .45, now = rows.filter(x => x.getBoundingClientRect().top < mid).pop() || rows[0];
+  rows.forEach(x => $('s-' + x.id.slice(6)).setAttribute('aria-pressed', x === now));
+}
+
+// change the view but stay on the slide being read
+function show(v) {
+  const cur = document.querySelector('#slides [aria-pressed=true]')?.id.slice(2), far = scrollY > $('stage').offsetTop;
+  view = v; draw();
+  if (far && cur) $('slide-' + cur).scrollIntoView();
+  spot();
+}
+
+function panelEmpty() { sel = null; document.body.classList.remove('picked'); document.querySelectorAll('.slide .on').forEach(t => t.classList.remove('on')); $('panel').innerHTML = '<h2>Pick a cell</h2><p class="where">Click any cell, or any bullet in the news, to see its font, size, style, colour, fill, borders, margins and alignment.</p>'; }
+
+function colour(c, dflt) {
+  const v = c || dflt; if (!v) return '<span class="empty">none</span>';
+  return `<span class="sw" style="background:#${esc(v.hex)}"></span>#${esc(v.hex)} <span class="inh">${esc(v.how)}${c ? '' : ' · default'}</span>`;
+}
+const val = (v, d, unit = '') => v !== undefined && v !== null ? esc(v) + unit : `${esc(d)}${unit} <span class="inh">default</span>`;
+const yes = v => v === undefined ? 'no <span class="inh">default</span>' : v ? 'yes' : 'no';
+
+function runDl(r) {
+  return `<dl>
+    <dt>Font</dt><dd>${val(r.font, DEF.font)}</dd>
+    ${r.fontComplex && r.fontComplex !== r.font ? `<dt>Arabic font</dt><dd>${esc(r.fontComplex)}</dd>` : ''}
+    <dt>Size</dt><dd>${val(r.size, DEF.size, ' pt')}</dd>
+    <dt>Bold</dt><dd>${yes(r.bold)}</dd><dt>Italic</dt><dd>${yes(r.italic)}</dd>
+    <dt>Underline</dt><dd>${r.underline ? esc(r.underline) : 'no'}</dd>
+    ${r.strike ? `<dt>Strike</dt><dd>${esc(r.strike)}</dd>` : ''}
+    ${r.caps ? `<dt>Caps</dt><dd>${esc(r.caps)}</dd>` : ''}
+    ${r.baseline ? `<dt>Raised</dt><dd>${esc(r.baseline)}%</dd>` : ''}
+    ${r.spacing ? `<dt>Letter spacing</dt><dd>${esc(r.spacing)} pt</dd>` : ''}
+    <dt>Colour</dt><dd>${colour(r.color, DEF.color)}</dd>
+    ${r.highlight ? `<dt>Highlight</dt><dd>${colour(r.highlight)}</dd>` : ''}
+    ${r.lang ? `<dt>Language</dt><dd>${esc(r.lang)}</dd>` : ''}
+  </dl>`;
+}
+
+function pick(key) {
+  const [k, only] = key.split('#'), one = only !== undefined;
+  const [lang, ...at] = k.split('.'), [n, ti, ri, ci] = at.map(Number), d = deck(lang), it = d.slides[n - 1].items[ti], c = it.rows[ri].cells[ci];
+  sel = key; document.body.classList.add('picked');
+  document.querySelectorAll('.slide .on').forEach(t => t.classList.remove('on'));
+  document.querySelector(`.slide td[data-k="${k}"]${one ? ` [data-p="${only}"]` : ''}`)?.classList.add('on');
+  const shown = one ? [c.paras[only]] : c.paras, bullets = c.paras.filter(p => p.bullet && p.runs.length);
+  const text = shown.map(p => p.runs.map(r => r.text).join('')).join('\n');
+  const col = it.cols.slice(ci, ci + (c.gridSpan || 1)).reduce((a, b) => a + b, 0);
+  const paras = shown.map((p, pi) => `
+    ${shown.length > 1 ? `<h3>Paragraph ${pi + 1}</h3>` : ''}
+    <dl><dt>Alignment</dt><dd>${val(p.align, DEF.align)}</dd><dt>Direction</dt><dd>${p.rtl ? 'right to left' : 'left to right'}</dd>
+    ${p.bullet ? `<dt>Bullet</dt><dd>${esc(glyph(p.bullet))} <small>${esc(p.bullet.font || '')} “${esc(p.bullet.char)}”</small></dd>` : ''}${p.marginLeft ? `<dt>Text indent</dt><dd>${esc(+p.marginLeft.toFixed(2))} pt</dd>` : ''}${p.indent ? `<dt>First line</dt><dd>${esc(+p.indent.toFixed(2))} pt</dd>` : ''}
+    ${p.lineSpacing ? `<dt>Line spacing</dt><dd>${esc(p.lineSpacing)}</dd>` : ''}${p.spaceBefore ? `<dt>Space before</dt><dd>${esc(p.spaceBefore)}</dd>` : ''}${p.spaceAfter ? `<dt>Space after</dt><dd>${esc(p.spaceAfter)}</dd>` : ''}</dl>
+    ${p.runs.filter(r => r.text !== '\n').map((r, i) => `<div class="run"><h3>${p.runs.length > 1 ? `Text run ${i + 1}: “${esc(r.text)}”` : 'Text'}</h3>${runDl(r)}</div>`).join('')}
+    <h3>${p.runs.length ? 'End of paragraph (typing after the text)' : 'Empty cell: a figure typed here takes'}</h3>${runDl(p.end)}`).join('');
+  const b = s => { const x = c.borders?.[s]; return !x || x.none ? '<span class="empty">none</span>' : `${esc(x.width)} pt ${esc(x.dash)} ${colour(x.color)}`; };
+  const m = c.margin || {};
+  $('panel').innerHTML = `<button id="close">Close</button><h2>${esc(it.name)}</h2>
+    <p class="where">${lang === 'AR' ? 'Arabic' : 'English'} · slide ${n} · row ${ri + 1}, column ${ci + 1}${c.rowSpan > 1 ? ` · spans ${c.rowSpan} rows` : ''}${c.gridSpan > 1 ? ` · spans ${c.gridSpan} columns` : ''}${one ? ` · bullet ${bullets.indexOf(c.paras[only]) + 1} of ${bullets.length}` : ''}</p>
+    <div class="txt" dir="auto">${text.trim() ? esc(text) : '<span class="empty">empty</span>'}</div>
+    ${paras}
+    <h3>Cell</h3><dl>
+      <dt>Fill</dt><dd>${colour(c.fill)}</dd>
+      <dt>Border left</dt><dd>${b('L')}</dd><dt>Border right</dt><dd>${b('R')}</dd><dt>Border top</dt><dd>${b('T')}</dd><dt>Border bottom</dt><dd>${b('B')}</dd>
+      <dt>Margins</dt><dd>${['L', 'R', 'T', 'B'].map(s => `${{L: 'left', R: 'right', T: 'top', B: 'bottom'}[s]} ${esc(+(m[s] ?? 0).toFixed(2))}`).join(', ')} pt</dd>
+      <dt>Vertical</dt><dd>${esc(c.anchor || 'top')}</dd>
+      <dt>Row height</dt><dd>${esc(+it.rows[ri].h.toFixed(2))} pt</dd><dt>Column width</dt><dd>${esc(+col.toFixed(2))} pt</dd>
+    </dl>
+    <button class="copy" id="copy">Copy this ${one ? 'bullet' : 'cell'}'s formatting</button>`;
+  $('close').onclick = panelEmpty;
+  $('copy').onclick = async () => {
+    try { await navigator.clipboard.writeText(JSON.stringify({deck: d.file, slide: n, table: it.name, row: ri + 1, column: ci + 1, ...(one ? {bullet: bullets.indexOf(c.paras[only]) + 1, ...c.paras[only]} : c)}, null, 2)); $('copy').textContent = 'Copied'; }
+    catch { $('copy').textContent = 'Copy was blocked by the browser'; }
+  };
+}
+
+function find() {
+  const q = $('find').value.trim().toLowerCase();
+  document.querySelectorAll('.slide td').forEach(t => t.classList.toggle('hit', !!q && t.textContent.toLowerCase().includes(q)));
+}
+
+for (const l of ['EN', 'AR', 'BOTH']) $('l-' + l).onclick = () => decks.length && show(l);
+$('slides').onclick = e => { const b = e.target.closest('button'); if (b) $('slide-' + b.id.slice(2)).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
+const at = e => { const t = e.target.closest('td'), b = e.target.closest('.bp'); if (t && !t.closest('.gap')) pick(t.dataset.k + (b ? '#' + b.dataset.p : '')); };
+$('stage').onclick = at;
+$('stage').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.bp')) { e.preventDefault(); at(e); } };
+addEventListener('keydown', e => { if (e.key === 'Escape' && sel) panelEmpty(); });
+addEventListener('scroll', spot, {passive: true});
+const bar = new ResizeObserver(() => document.documentElement.style.setProperty('--nav', document.querySelector('nav.bar').offsetHeight + 'px'));
+bar.observe(document.querySelector('nav.bar'));
+$('find').oninput = find;
+
+// slides only: no title, no side panel; the choice is remembered in this browser
+function wide(on, keep) {
+  const rows = [...document.querySelectorAll('.row')], top = $('stage').getBoundingClientRect().top;
+  const cur = rows.filter(x => x.getBoundingClientRect().top < innerHeight * .45).pop(), b = cur?.getBoundingClientRect(), nav = document.querySelector('nav.bar').offsetHeight;
+  const part = cur && top < nav ? (nav - b.top) / b.height : null;   // how far down the slide the reader is
+  document.body.classList.toggle('wide', on);
+  $('wide').textContent = on ? 'Show panel' : 'Hide panel'; $('wide').setAttribute('aria-pressed', on);
+  if (part !== null) scrollTo(0, scrollY + cur.getBoundingClientRect().top + part * cur.getBoundingClientRect().height - nav);
+  if (keep) try { localStorage.setItem('wide', on ? '1' : ''); } catch {}
+  spot();
+}
+$('wide').onclick = () => wide(!document.body.classList.contains('wide'), true);
+try { if (localStorage.getItem('wide')) wide(true); } catch {}
+
+fetch('templates.json').then(r => r.json()).then(j => {
+  decks = j.decks;
+  const d = x => new Date(x + 'T12:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  $('filled').textContent = `filled with the ${d(j.edition)} edition (market data for ${d(j.market)})`;
+  draw();
+})
+  .catch(() => { $('status').textContent = 'The template data did not load. Reload the page to try again.'; });
+}
+</script>
+<script type="module">
+// The desktop app: same page in its own window, so it always shows the artifact's live version. It needs no permission.
+const desktop = await window.claude?.use?.('desktop').catch(() => null), b = document.getElementById('app');
+if (desktop?.window) {                                         // running as the app: give it its icon
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 256;
+  g.fillStyle = '#002060'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#fff'; [[44, 60], [88, 92], [132, 74], [176, 118]].forEach(([x, h]) => g.fillRect(x, 142 - h + 14, 34, h));
+  g.font = '700 62px Arial, sans-serif'; g.textAlign = 'center'; g.fillText('DMW', 128, 222);
+  desktop.app.dock.setIcon(c.toDataURL('image/png')).catch(console.error);
+} else if (desktop?.install) {
+  const offer = st => {
+    if (st === 'cancelled' || st === 'opened') return;
+    const open = st === 'installed' && desktop.install.open;
+    b.hidden = !(open || st === 'available');
+    b.textContent = open ? 'Open app' : 'Install as app';
+    b.onclick = () => desktop.install[open ? 'open' : 'request']().then(offer, console.error);
+  };
+  offer(await desktop.install.state());
+}
+</script>
+</body>
+</html>

@@ -13,4 +13,6 @@ writing. Words in braces, such as `{edition}`, are filled in by the run.
 | `asia.md` | 9:30 Asia sentence |
 | `news_live.md` | 10:00 onward: news every minute, results |
 | `late.md` | Late news at the finals |
+| `artifact.md` | Not sent by the run: the Claude app's scheduled task `dmw-artifact`, which loads the finals into the "DMW templates" artifact |
+| `company_list.md` | Sunday runs, after the finals: new listings, renames and removals from Tadawul |
 | `companion.md` | Not sent by the run: paste it into a Claude chat that should relay the run's ALERT lines to the team thread |

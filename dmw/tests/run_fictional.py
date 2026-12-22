@@ -56,7 +56,10 @@ home = f'{T}/home'
 env = dict(os.environ, HOME=home, USERPROFILE=home, DMW_HOME=home, DMW_NO_NOTIFY='1', DMW_NO_POWERPOINT='1', FAKE_SCEN=FS, FAKE_FAIL=FF, DMW_NOW=f'{ED} 10:30',
            PYTHONUTF8='1', PYTHONIOENCODING='utf-8', DMW_CLAUDE=json.dumps([sys.executable, f'{SRC}/dmw/tests/fake_claude.py']))
 with open(f'{T}/run.out', 'w', encoding='utf-8') as out:
-    rc = subprocess.run([sys.executable, 'dmw/ops/dmw_run.py', '--edition', ED, '--no-wait'], cwd=R, env=env, stdout=out, stderr=subprocess.STDOUT).returncode
+    try:                                          # the test clock stands still, so a refused item would be rewritten for ever
+        rc = subprocess.run([sys.executable, 'dmw/ops/dmw_run.py', '--edition', ED, '--no-wait'], cwd=R, env=env, stdout=out, stderr=subprocess.STDOUT, timeout=1500).returncode
+    except subprocess.TimeoutExpired:
+        rc = 'none: stopped after 25 minutes'
 with open(f'{T}/run.out', 'a', encoding='utf-8') as out:
     out.write(f'exit {rc}\n')
 keys = ('step ', 'ALERT', 'results day', 'result found', 'decks made', 'inbox:', 'pushed', 'run done', 'exit')

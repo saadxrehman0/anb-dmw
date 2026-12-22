@@ -129,10 +129,25 @@ CHROME = _chrome()
 # most of its start time (macOS test machine, 14 Dec 2026: about 8 minutes a run with fresh profiles).
 PROFILE = os.path.join(tempfile.gettempdir(), 'dmw-chart-chrome').replace('\\', '/')
 from pptx.parts.image import ImagePart, Image
+# DEPRECATED (Atif, 22 Dec 2026, TREE A2c.2): the "Historical Tadawul P/E & DY" chart is no longer made. Its box and heading
+# come off slide 1 in both decks; the templates are unchanged, so nothing else on the slide moves. Do not draw it again.
+STOPPED = 's1.chart2'
+gone = png.pop(PFX + STOPPED, None)
+if gone is not None:
+    gone._element.getparent().remove(gone._element)
+for sh in prs.slides[0].shapes:
+    if sh.name == 's1.charts' and sh.has_table:
+        trs = sh._element.findall('.//a:tr', NS); cells = trs[0].findall('a:tc', NS)
+        col = next(k for k, tc in enumerate(cells) if re.search(r'P/E|مكرر الربحية', ''.join(t.text or '' for t in tc.iter(A + 't'))))
+        for t in cells[col].iter(A + 't'): t.text = ''
+        for tr in trs:                                                 # and the rule under its heading
+            tc = tr.findall('a:tc', NS)[col]
+            for ln in [x for k in ('lnT', 'lnB') for x in tc.findall('a:tcPr/a:' + k, NS)]:
+                for x in list(ln): ln.remove(x)
+                etree.SubElement(ln, A + 'noFill')
 for sid, sh in png.items():
     f = {'s1.chart1': 'tasi_perf', 's3.chart1': 'sector_ytd'}.get(sid[len(PFX):])
-    svg = (open(f"{CH}/{f}{'_ar' if AR else ''}.svg", encoding='utf-8').read() if f else   # s1.chart2 P/E and DY: open item, no source
-           '<div style="width:100%;height:100%;background:#FFFFFF"></div>')   # TREE A2c.2: box left empty (audit C-22)
+    svg = open(f"{CH}/{f}{'_ar' if AR else ''}.svg", encoding='utf-8').read()
     w, hgt = round(sh.width / 914400 * 96), round(sh.height / 914400 * 96)
     with tempfile.TemporaryDirectory() as td:
         open(f'{td}/c.html', 'w', encoding='utf-8').write(

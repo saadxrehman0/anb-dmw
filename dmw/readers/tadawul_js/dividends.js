@@ -48,7 +48,7 @@ try {
 data.rows.sort((x, y) => Number(y.an_id) - Number(x.an_id));
 const js = JSON.stringify(data); let h = 0x811c9dc5;
 for (const b of new TextEncoder().encode(js)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
-const pre = document.createElement('pre'); pre.textContent = JSON.stringify({hash: h, err, data});
+const pre = document.createElement('pre'); pre.translate = false; pre.className = 'notranslate'; pre.textContent = JSON.stringify({hash: h, err, data});
 document.body.innerHTML = ''; document.body.appendChild(pre);
 JSON.stringify({rows: data.rows.length, with_dps: data.rows.filter(r => r.dps).length, hash: h, chars: pre.textContent.length,
   errors: Object.keys(err).length, err: err.list || ''});

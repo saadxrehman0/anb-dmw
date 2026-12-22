@@ -28,12 +28,17 @@ ok('reads split over three files are joined', ([r['name_en'] for r in x['economi
    (['US Retail Sales (MoM)'], 1, {'event': 'Tadawul', 'economic': 'Investing.com'}, []))
 ok('company names come from companies.csv, SAR at two decimals', [x['event'][0][k] for k in ('company_en', 'company_ar', 'event_en')],
    ['Saudi Arabian Oil Co.', 'شركة الزيت العربية السعودية', 'Cash Dividend Distribution (SAR 0.50/sh)'])
-x, _ = load({'source': 's', 'event': [ev()], 'economic': [eco('US CPI (YoY)')], 'left_out': '', 'sources_used': {'event': 'Tadawul, Argaam', 'economic': 'GASTAT, Investing.com'}})
+x, _ = load({'source': 's', 'event': [ev()], 'economic': [eco('KSA CPI YoY')], 'left_out': '', 'sources_used': {'event': 'Tadawul, Argaam', 'economic': 'GASTAT, Investing.com'}})
 ok('a single flat file reads as before', (len(x['event']), len(x['economic']), x['sources_used']['event'], x['sources_used']['economic']), (1, 1, 'Tadawul, Argaam', 'GASTAT, Investing.com'))
 x, said = load(wrap(economic=[eco('US CPI (YoY)')]))
 ok('a calendar no file holds is "not read", with an alert', (x['read'], x['sources_used']['event'], len(said)), ({'event': False, 'economic': True}, 'TK', 1))
 x, said = load({'source': '', 'event': [], 'economic': [eco('US CPI (YoY)')], 'sources_used': {'event': 'TK', 'economic': 'Investing.com'}})
 ok('an empty list marked TK is "not read" too', (x['read']['event'], len(said)), (False, 1))
+note = {'economic': 'Investing.com (US + KSA), Argaam, GASTAT; IMF ARC unreadable'}                  # 22 Dec 2026, printed on slide 2
+x, _ = load(wrap(economic=[eco('US CPI (YoY)')], sources_used=note))
+ok('a note in the source field is never printed; US rows name Investing.com only', (x['sources_used']['economic'], 'IMF ARC unreadable' in x['left_out']), ('Investing.com', True))
+x, _ = load(wrap(economic=[eco('KSA CPI YoY')], sources_used=note))
+ok('with a Saudi row: approved names only', x['sources_used']['economic'], 'GASTAT, Argaam, Investing.com')
 x, said = load(); ok('no file at all: both not read, no crash', (x['event'], x['economic'], len(said)), ([], [], 2))
 x, said = load(wrap(economic=[eco('US CPI (YoY)', e='0.1%')]), wrap(economic=[eco('US CPI (YoY) (Dec)', e='0.3%')]))
 ok('read twice: kept once, the first figure, and the change is an alert', ([r['estimate'] for r in x['economic']], sum('different estimate' in s for s in said)), (['0.1%'], 1))

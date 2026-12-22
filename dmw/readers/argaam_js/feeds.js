@@ -24,6 +24,6 @@ for (const id in at.main) if (at.disclosures[id]) data.shared_minutes.push((new 
 data.rows = data.rows.filter(r => r.feed === 'main' || !at.main[r.id]);                // in both feeds: kept once
 const js = JSON.stringify(data); let h = 0x811c9dc5;
 for (const b of new TextEncoder().encode(js)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; }
-const pre = document.createElement('pre'); pre.textContent = JSON.stringify({hash: h, err, data});
+const pre = document.createElement('pre'); pre.translate = false; pre.className = 'notranslate'; pre.textContent = JSON.stringify({hash: h, err, data});
 document.body.innerHTML = ''; document.body.appendChild(pre);
 JSON.stringify({rows: data.rows.length, shared_minutes: data.shared_minutes, hash: h, chars: pre.textContent.length, err});

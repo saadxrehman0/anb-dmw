@@ -39,6 +39,18 @@ def source_ar(en):
     return SRC_AR.get(en) or '، '.join(SRC_AR.get(p, p) for p in en.split(', '))
 
 
+def source_names(text):
+    """(approved names, what else was written) from a read's "sources used". Only a name in ORDER may be printed on a slide; a
+    note such as "IMF ARC unreadable" is not a source (Atif, 22 Dec 2026: such wording was never approved)."""
+    ok, rest = set(), []
+    for part in re.split(r'[,;|]', re.sub(r'\([^)]*\)', '', text or '')):
+        part = part.strip()
+        name = next((s for s in ORDER if part.lower() in (s.lower(), s.lower() + ' arc')), None)
+        if name: ok.add(name)
+        elif part and part != 'TK': rest.append(part)
+    return ok, rest
+
+
 def files(folder):
     n = lambda p: int((re.search(r'-(\d+)\.json$', p) or [0, 1])[1])
     return sorted((p for p in glob.glob(os.path.join(glob.escape(folder), 'calendar-extract*.json'))
@@ -124,7 +136,15 @@ def load(folder, say=print):
             cx[kind] += [dict(r) for r in d[kind]]
             if src in ('', 'TK') and d[kind]:
                 src = ', '.join(s for s in ORDER if s.lower() in (str(d.get('source', '')) + json.dumps(d[kind])).lower())
-            used[kind] |= {s.strip() for s in src.split(',') if s.strip()}
+            # ERRONEOUS AND DEPRECATED (Atif, 22 Dec 2026), from commit 2425bb2, 15 Dec 2026. Do not bring back:
+            #     used[kind] |= {s.strip() for s in src.split(',') if s.strip()}
+            #     sorted(used[kind], key=lambda s: (ORDER.index(s) if s in ORDER else 99, s))
+            # It took every piece between commas as a source name and kept unknown ones (the 99), so a reader's note was
+            # printed on slide 2 of the 22 Dec decks: "GASTAT; IMF ARC unreadable, Investing.com (US + KSA)".
+            # Use source_names(): approved names only.
+            names, rest = source_names(src)
+            used[kind] |= names
+            if rest: left.append(f'{kind} calendar, note in the source field, not printed: ' + '; '.join(rest))
     co = {r['Code']: r for r in csv.DictReader(open(os.path.join(HERE, 'data', 'companies.csv'), encoding='utf-8'))}
     for e in cx['event']:
         for k in ('code', 'market', 'type', 'sar_per_share', 'source'): e[k] = str(e.get(k) or '')
@@ -161,7 +181,9 @@ def load(folder, say=print):
         cx[kind] = [r for r in kept.values() if r['date'] == day]
         later = len(kept) - len(cx[kind])
         if later: left.append(f'{later} {kind} rows after {day} (L1.2: one day per calendar)')
-        cx['sources_used'][kind] = ', '.join(sorted(used[kind], key=lambda s: (ORDER.index(s) if s in ORDER else 99, s))) or 'TK'
+        if kind == 'economic' and cx[kind] and 'Investing.com' in used[kind] and not any(r['name_en'].startswith('KSA') for r in cx[kind]):
+            used[kind] = {'Investing.com'}                                     # B4.8: US rows only; the Saudi sources had nothing that day
+        cx['sources_used'][kind] = ', '.join(sorted(used[kind], key=ORDER.index)) or 'TK'
         if not cx['read'][kind]: say(f"{'Event' if kind == 'event' else 'Economic'} calendar not read yet: its rows stay TK")
     cx['economic'].sort(key=lambda r: not r['name_en'].startswith('KSA'))      # L3.5: Saudi first, then as read
     import calendar_check                                                      # L5: every row against past editions

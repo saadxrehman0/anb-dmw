@@ -225,6 +225,7 @@ for deck in PPTX:
         runs = [(t.text or '').strip().strip('\u200f\u200e ') for t in tc.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t')]
         txt = re.sub(r'^(Source|المصدر):\s*', '', ''.join(runs).strip())   # fixed label; PowerPoint joins it to the value's run on save
         want = str(exp.get(sid, E[sid]) if E.get(sid) != 'TK' else 'TK').strip()
+        want = re.sub(r'\bTK\b', '?', want)                                # a missing value prints "?" on the slide (Saad, 17 Dec; pptx_fill.set_run)
         if want and want not in runs and txt != want: deck_bad.append(f'{deck}: {sid} shows {txt!r}, should be {want!r}')
         else: n_ok += 1
     alltxt = ' '.join(t.text or '' for s_ in slides_ for sh in s_.shapes for t in sh._element.iter('{http://schemas.openxmlformats.org/drawingml/2006/main}t'))
