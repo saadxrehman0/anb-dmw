@@ -231,7 +231,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 ### A2. Where slide 1 and slide 3 data come from
 - The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
   change together (Saad, 10 Dec 2026). International: S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei,
-  Shanghai, Hang Seng from Yahoo; MSCI World and EM from Saad's Bloomberg Excel (Saad, 10 Dec 2026).
+  Shanghai, Hang Seng from Yahoo; MSCI World and EM from Yahoo too, final figures only (Atif, 22 Dec 2026):
+  World after midnight in New York, EM the 23:45 UTC bar. The Bloomberg Excel still fills a blank.
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the

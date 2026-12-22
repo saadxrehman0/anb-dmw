@@ -16,6 +16,10 @@ Rules (TREE A2, F4; Saad 9 Dec 2026):
   Yahoo shows between the CSV's last close and this one are listed in "missed" and filled first (append_global.py); a
   Regional row uses the chart meta then, as its daily bars can be a day off.
 - A later pull never replaces an earlier one: it is saved as -2, -3 when it holds a usable figure the others lack.
+- MSCI World and MSCI EM (22 Dec 2026): free, from Yahoo, checked against Investing.com's historical data pages.
+  World: the daily bar moves until midnight in New York (21 Dec read 4,698.75 at 02:15 UTC, 4,697.40 from 05:00), so it
+  counts only after that. EM has no daily bars on Yahoo: its close is the 15-minute bar of 23:45 UTC, which equalled the
+  CSV on all 17 full days of 23 Nov-18 Dec; a day without that bar (a short session) stays TK.
 - Writes a JSON extract (close, previous close, check result per row). It does not touch the CSVs:
   appending stays a separate, reviewed step (never overwrite a date).
 """
@@ -23,6 +27,7 @@ import sys, csv, json, argparse, os, datetime as dt
 import yfinance as yf
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 import readings                                                             # noqa: E402
+from market_csv import NY_MIDNIGHT, ny_moved_on                             # noqa: E402
 
 # csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM); '+1 HH:MM' = the next day.
 # Commodities take the CLOSING price, never the live one (Saad, 17 Dec 2026). A futures bar holds the last trade until
@@ -55,6 +60,30 @@ ROWS = [
     ('Commodities', 'Sugar', 'SB=F', '+1 03:30'),
 ]
 TOL = 0.06
+LAST_BAR = {'MSCI EM'}                # no daily bars: the close is the day's last 15-minute bar
+
+
+def day_ends(bars):
+    """{date: close} from 15-minute bars: the 23:45 UTC bar of each weekday; a day without one is left out."""
+    b = bars.dropna(); b.index = b.index.tz_convert('UTC')
+    return {i.date(): float(v) for i, v in b.items() if (i.hour, i.minute) == (23, 45) and i.weekday() < 5}
+
+
+def last_bar(rec, md, csv_prev, now):
+    """Fill rec for a LAST_BAR row and return its status."""
+    try:
+        s = day_ends(yf.Ticker(rec['ticker']).history(period='1mo', interval='15m', auto_adjust=False)['Close'])
+    except Exception:
+        s = {}
+    pd = csv_prev[0] if csv_prev else None
+    rec.update(close=s.get(md), yahoo_prev=s.get(pd), csv_prev=csv_prev[1] if csv_prev else None, csv_prev_date=str(pd) if pd else None,
+               session_ended=now.date() > md, note='15-minute bar of 23:45 UTC')
+    if now.date() <= md: return 'TK: session not ended (ends 24:00 UTC)'
+    if rec['close'] is None or rec['yahoo_prev'] is None: return 'TK: no 23:45 UTC bar for the day or the one before'
+    if abs(rec['yahoo_prev'] - csv_prev[1]) > TOL: return f"TK: Yahoo prev {rec['yahoo_prev']} != CSV {csv_prev[1]} ({pd})"
+    missed = {str(d): v for d, v in s.items() if pd < d < md}
+    if missed: rec['missed'] = missed
+    return 'OK'
 
 
 def last_csv_close(name, col, before):
@@ -135,6 +164,9 @@ def main():
     out = {'market_date': str(md), 'read_utc': now.isoformat(timespec='seconds'), 'rows': {}}
     for name, col, t, end in rows:
         rec = {'csv': name, 'column': col, 'ticker': t}
+        if col in LAST_BAR:
+            rec['status'] = last_bar(rec, md, last_csv_close(name, col, md), now)
+            out['rows'][col] = rec; continue
         plus = end.startswith('+1 ')
         h, m = map(int, end[3:].split(':') if plus else end.split(':'))
         ended = now >= dt.datetime(md.year, md.month, md.day, h, m, tzinfo=dt.timezone.utc) + dt.timedelta(days=plus)
@@ -188,7 +220,9 @@ def main():
                 ended = False
                 rec['status'] = 'TK: not the close yet (no bar after the market date, so the bar is still live)'
                 out['rows'][col] = rec; continue
-        if not ended:
+        if col in NY_MIDNIGHT and not ny_moved_on(now, md):
+            rec['status'] = 'TK: not the close yet (the bar moves until midnight in New York)'
+        elif not ended:
             rec['status'] = f'TK: session not ended (ends {end} UTC)'
         elif close is None or prev_y is None or csv_prev is None:
             rec['status'] = 'TK: no data'

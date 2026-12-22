@@ -7,7 +7,7 @@ slide,table,row,source,how read,check before use,decided
 3,Companies (4 tables),close %∆ vol val,Tadawul Detailed Daily,Claude in Chrome on the Mac,% = close/prev close - 1 rounded once (not Tadawul 2dp re-rounded),Saad 9 Dec
 3,International,S&P 500; Nasdaq,Yahoo ^GSPC ^IXIC,Yahoo chart API (yfinance data),prev close = CSV; must equal Excel/FT,Saad 10 Dec
 3,International,FTSE 100; STOXX 600; DAX; Nikkei 225; Shanghai; Hang Seng,Yahoo ^FTSE ^STOXX ^GDAXI ^N225 000001.SS ^HSI,Yahoo chart API,prev close = CSV; session closed,Saad 9 Dec
-3,International,MSCI World; MSCI EM,Saad's Bloomberg Excel,file from Saad,Yahoo bar is live after the close (10 Dec); FT has no MSCI index,Saad 10 Dec
+3,International,MSCI World; MSCI EM,Yahoo ^990100-USD-STRD ^891800-USD-STRD; cross-check Investing.com msci-world / msci-emerging-markets historical data; the Bloomberg Excel fills a blank,"World: daily bar, only after midnight New York; EM: 15-minute bar of 23:45 UTC (yahoo_pull.py)",prev close = CSV; until then TK (the World bar is live before midnight New York),Atif 22 Dec
 3,Regional,Saudi (TASI),TASI card figures; P/E from Bloomberg Excel,computed,same as TASI card,Saad 9 Dec
 3,Regional,DFM; ADX; KSE; QE; EGX,Yahoo DFMGI.AE FADGI.FGI ^BKP.KW ^GNRI.QA ^EGX100EWI.CA,Yahoo chart API (meta.chartPreviousClose for ADX/KSE),prev close = CSV,Saad 9 Dec
 3,Regional,Oman (MSM),msx.om home page (MSX 30 CLOSED stamp),Claude in Chrome on the Mac,prev close = CSV,Saad 9 Dec

@@ -1058,3 +1058,12 @@ listed company (companies.csv) named without its ticker on first mention fails; 
 the rule fails 0.5% of all finals and 0.4% since 15 Nov; tests added; 17 Dec drafts 19 of 19 pass. The strategy line
 was measured on the 340 pairs: kept in 20-26% of finals whose filing has one, so it is not made a rule (it would fail
 about 75% of finals).
+
+## 22 Dec 2026, MSCI World and EM from free sources (TREE A2.4)
+
+Atif: "I identified free sources for MSCI World and EM" / "I need this fixed for the error does not repeat". The sources were
+Yahoo (yahoo_pull.py) and Investing.com's historical data pages (corrections.csv, 17 Dec), but SOURCE named only the Bloomberg
+Excel, so both rows stayed "?". Yahoo now fills them, with two guards. World's daily bar keeps moving until midnight in New
+York: for 21 Dec it read 4,698.75 at 02:15 UTC and 4,697.40 from 05:00. EM has no daily bars on Yahoo; its 23:45 UTC
+15-minute bar equalled the CSV on 17 of 17 full days (23 Nov-18 Dec), a short day has no such bar and stays TK.
+Investing.com for 21 Dec: 4,697.38 and 1,483.39.

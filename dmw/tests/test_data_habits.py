@@ -84,7 +84,9 @@ for x in ('Global indices', 'Commodities', 'US rates', 'KSA rates'):
     h, b = m.load(x); w = {r[0]: r for r in csv.reader(was[x].splitlines())}
     assert any(r[0] == '2026-12-14' for r in b), x
     for r in b:
-        assert all(v == w[r[0]][i] for i, v in enumerate(r) if v), (x, r, w[r[0]])
+        # MSCI World was typed from Bloomberg until 16 Dec 2026 (4510.94); Yahoo gives one decimal (4510.9)
+        same = lambda i, v: v == w[r[0]][i] or (h[i] == 'MSCI World' and w[r[0]][i] and abs(float(v) - float(w[r[0]][i])) <= 0.06)
+        assert all(same(i, v) for i, v in enumerate(r) if v), (x, r, w[r[0]])
 print('2. 14 Dec taken out of all the tables and added again from the saved readings: the 24 Tadawul tables are the same in Date, Close, Volume and Value; FX is not written')
 # a day missing: nothing of the next day goes in
 for x in names: open(f'{m.MARKET}{x}.csv', 'w', encoding='utf-8', newline='').write(was[x])

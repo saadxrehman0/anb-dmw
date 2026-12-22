@@ -28,6 +28,14 @@ def now():
     return dt.datetime.fromisoformat(t) if t else dt.datetime.now(dt.timezone(dt.timedelta(hours=5))).replace(tzinfo=None)
 
 
+NY_MIDNIGHT = {'MSCI World'}          # Yahoo's daily bar is live until the New York date has moved on (22 Dec 2026)
+
+
+def ny_moved_on(now, md):
+    from zoneinfo import ZoneInfo
+    return now.astimezone(ZoneInfo('America/New_York')).date() > md
+
+
 def holidays():
     global _hol
     _hol = _hol or run_day.holidays()

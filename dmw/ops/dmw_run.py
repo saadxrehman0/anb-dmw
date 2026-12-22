@@ -9,7 +9,7 @@ import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
-import timeline, run_day, results_rules, sections, machine, market_csv, readings   # noqa: E402
+import timeline, run_day, results_rules, runs_tree, sections, machine, market_csv, readings   # noqa: E402
 os.chdir(REPO)                                                             # the data paths are relative to the repo
 PY = machine.PY; machine.utf8_console()
 PKT = dt.timezone(dt.timedelta(hours=5))
@@ -341,17 +341,9 @@ def push():
         alert(f'another machine ({other}) already pushed edition {ED}: nothing pushed from this one ({me}). Only one machine may have the run '
               'installed (dmw/docs/SETUP.md). To take over on purpose, run again with DMW_TAKE_OVER=1 set')
         return 1
-    if not os.path.isdir(tmp):
-        has = subprocess.run(['git', 'fetch', 'origin', 'dmw-runs'], cwd=REPO, capture_output=True).returncode == 0
-        if has:
-            sh('git', 'worktree', 'add', '-B', 'dmw-runs', tmp, 'origin/dmw-runs')
-        else:                                                              # first run: start the branch empty
-            sh('git', 'worktree', 'add', '--detach', tmp, 'HEAD')
-            subprocess.run(['git', '-C', tmp, 'checkout', '-q', '--orphan', 'dmw-runs'], check=False)
-            subprocess.run(['git', '-C', tmp, 'rm', '-rq', '--cached', '.'], check=False)
-            for x in os.listdir(tmp):
-                if x != '.git':
-                    p = os.path.join(tmp, x); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    e = runs_tree.open_tree(REPO, tmp)
+    if e:
+        alert('push to dmw-runs failed: ' + e); save_data(); return 1
     dst = f'{tmp}/runs/{ED}'; os.makedirs(dst, exist_ok=True)
     sh(PY, 'dmw/past-editions/write_edition.py', ED, dst)                # K3.4 the run's own copy, for B5 (audit B-06)
     open(f'{dst}/host.txt', 'w', encoding='utf-8', newline='\n').write(me + '\n')   # which machine made this edition
@@ -362,12 +354,9 @@ def push():
     for p in [f'{NEWS}/{x}' for x in ('items.csv', 'picks.csv', 'candidates.csv', 'results.csv')] + [f'{WORK}/log.txt']:
         if os.path.exists(p):
             shutil.copy2(p, dst)
-    g = lambda *c: subprocess.run(['git', '-C', tmp, *c], capture_output=True, text=True, encoding='utf-8', errors='replace')
-    g('pull', '--rebase', 'origin', 'dmw-runs'); g('add', '-A', f'runs/{ED}')
-    g('commit', '-m', f'DMW finals {ED} {now():%H:%M}')
-    r = g('push', 'origin', 'dmw-runs')
-    if r.returncode:
-        alert('push to dmw-runs failed: ' + r.stderr[-300:]); save_data(); return 1
+    e = runs_tree.send(tmp, f'runs/{ED}', f'DMW finals {ED} {now():%H:%M}')
+    if e:
+        alert('push to dmw-runs failed: ' + e); save_data(); return 1
     log('finals pushed to dmw-runs'); return save_data()
 
 
