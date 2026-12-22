@@ -1,0 +1,37 @@
+{
+ "source": "Yahoo Finance chart meta (finance.yahoo.com, Claude in Chrome)",
+ "page": "https://query1.finance.yahoo.com/v8/finance/chart/<symbol>?range=1d&interval=1d",
+ "time_read": "2026-12-22 10:08 PKT",
+ "machine": "office PC (Browser 1)",
+ "rows": [
+  {
+   "index": "Nikkei 225",
+   "yahoo_symbol": "^N225",
+   "price": 61199.41,
+   "prev_close": 61438.76,
+   "quote_time_utc": "2026-12-22T04:52:20Z",
+   "page_check": "quote page showed 61,194.61 (-0.40%) a minute later"
+  },
+  {
+   "index": "Hang Seng",
+   "yahoo_symbol": "^HSI",
+   "price": 22262.57,
+   "prev_close": 22214.8,
+   "quote_time_utc": "2026-12-22T04:05:00Z"
+  },
+  {
+   "index": "CSI 300",
+   "yahoo_symbol": "000300.SS",
+   "price": 3968.2341,
+   "prev_close": 3987.4563,
+   "quote_time_utc": "2026-12-22T03:30:19Z"
+  },
+  {
+   "index": "MSCI AC Asia Pacific",
+   "yahoo_symbol": "^302000-USD-STRD",
+   "price": 242.07,
+   "prev_close": 244.18,
+   "quote_time_utc": "2026-12-22T05:07:14Z"
+  }
+ ]
+}

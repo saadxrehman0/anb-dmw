@@ -1,0 +1,16 @@
+{
+ "source": "Reuters Asia markets story (reuters.com, Claude in Chrome)",
+ "page": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-22/",
+ "time_read": "2026-12-22 10:08 PKT",
+ "machine": "office PC (Browser 1)",
+ "rows": [
+  {
+   "headline": "Asian shares drift as US chip curb sours AI mood",
+   "published_utc": "2026-12-22T01:40:41.715Z",
+   "updated_utc": "2026-12-22T01:40:41.715Z",
+   "dateline": "HONG KONG",
+   "lede": "Asian shares weakened on Tuesday as worries about the AI trade returned after the US House of Representatives approved broad chip export-control legislation, while thin trading ahead of the holiday kept moves small.",
+   "note": "page text carried zero-width characters U+200B and U+200C, removed"
+  }
+ ]
+}

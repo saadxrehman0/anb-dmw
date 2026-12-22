@@ -1,0 +1,75 @@
+{
+ "source": "Saudi Exchange announcement details (EN and AR)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/",
+ "time_read": "2026-12-22 10:21 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "code": "2200",
+   "anId": "99858",
+   "time": "22/12/2026 08:01:29",
+   "value": "Around SR 133 million",
+   "party": "Saudi Aramco Company / شركة ارامكو السعودية",
+   "subject": "Manufacturing, Coating & supply of Steel Pipes",
+   "duration": "Up to12 months",
+   "impact": "1st quarter 2027 to 4th quarter 2027",
+   "related": "NA"
+  },
+  {
+   "code": "4320",
+   "anId": "99857",
+   "time": "22/12/2026 08:01:06",
+   "amount": "SAR 167.5 million, inclusive of RETT and brokerage Fees",
+   "plots": "41",
+   "area": "31,040 square meters",
+   "district": "Al Nada District, Riyadh / حي الندى",
+   "buyer": "Sakan Alandalus Co. / شركة سكن الأندلس",
+   "seller": "Samama littanmiya Company Real Estate Alaqariyah / شركة سمامة للتنمية العقارية",
+   "financing": "own resources and bank facilities",
+   "impact": "fourth quarter of 2026"
+  },
+  {
+   "code": "6001",
+   "anId": "99860",
+   "time": "22/12/2026 08:02:57",
+   "amount": "approximately SAR 7,810,000",
+   "court": "Sixteenth Circuit of the General Court in Jeddah Governorate",
+   "nature": "preliminary, appealable within thirty (30) days",
+   "district": "Al-Tha'alibah District, Jeddah"
+  },
+  {
+   "code": "2340",
+   "anId": "99862",
+   "time": "22/12/2026 08:09:23",
+   "amount": "SAR 100,800,000, 15% of the previously announced loan amount",
+   "court": "Administrative Enforcement Court",
+   "applicant": "Saudi Industrial Development Fund (SIDF)",
+   "due": "within 30 days from notification",
+   "provision": "provision covering the full amount previously recognized"
+  },
+  {
+   "code": "6090",
+   "anId": "99863",
+   "time": "22/12/2026 08:12:19",
+   "amount": "SAR 100,800,000",
+   "court": "Fourteenth Circuit of the Administrative Enforcement Court in Riyadh",
+   "due": "within thirty (30) days",
+   "note": "obligation previously recognized"
+  },
+  {
+   "code": "4071",
+   "anId": "99864",
+   "impact": "cannot be determined at present"
+  },
+  {
+   "code": "4334",
+   "anId": "99861",
+   "amount": "SAR 566,500, 0.85% of total fund rental income"
+  },
+  {
+   "code": "9641",
+   "anId": "99859",
+   "amount": "SAR 204,900,000 total auction sales"
+  }
+ ]
+}

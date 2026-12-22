@@ -1,0 +1,77 @@
+{
+ "source": "investing.com economic calendar data service (US 5 + Saudi 52, 22 Dec 2026, timeZone 8 = US Eastern), Argaam calendar marketid 3 22 Dec, GASTAT statistical release calendar; IMF DSBB SAU ARC refused; Claude in Chrome",
+ "page": "https://www.investing.com/economic-calendar/ ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-22-2026/home ; https://www.stats.gov.sa/en/statistical-calendar-releases",
+ "time_read": "2026-12-22 10:14 PKT",
+ "machine": "Mac",
+ "rows": {
+  "economic": [
+   {
+    "date": "2026-12-22",
+    "name_en": "US ADP Employment Change Weekly",
+    "time": "08:15 ET, 2 stars",
+    "prior": "",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US Redbook (YoY)",
+    "time": "08:55 ET, 1 star",
+    "prior": "9.8%",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US CB Consumer Confidence (Dec)",
+    "time": "10:00 ET, 3 stars",
+    "prior": "103.3",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US Richmond Manufacturing Index (Dec)",
+    "time": "10:00 ET, 1 star",
+    "prior": "3",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US Richmond Manufacturing Shipments (Dec)",
+    "time": "10:00 ET, 1 star",
+    "prior": "2",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US Richmond Services Index (Dec)",
+    "time": "10:00 ET, 1 star",
+    "prior": "-7",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US 52-Week Bill Auction",
+    "time": "11:30 ET, 1 star",
+    "prior": "4.365%",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US M2 Money Supply (MoM) (Nov)",
+    "time": "13:00 ET, 1 star",
+    "prior": "23.53T",
+    "estimate": ""
+   },
+   {
+    "date": "2026-12-22",
+    "name_en": "US API Weekly Crude Oil Stock",
+    "time": "16:30 ET, 2 stars",
+    "prior": "-1.432M",
+    "estimate": ""
+   }
+  ],
+  "left_out": "Saudi: investing.com KSA (country 52) lists nothing on 22 Dec; Argaam calendar 22 Dec has no Saudi data release (only the API weekly report); GASTAT lists Construction Cost Index, November 2026 on 22 Dec (series not in the calendar history, L3.2). IMF ARC for Saudi Arabia not read: dsbb.imf.org 'The requested URL was rejected' twice (after one reload). investing.com Forecast cells were blank for every US row when read (estimate saved as printed, empty).",
+  "sources_used": {
+   "economic": "Investing.com (US + KSA), Argaam, GASTAT; IMF ARC unreadable"
+  }
+ }
+}

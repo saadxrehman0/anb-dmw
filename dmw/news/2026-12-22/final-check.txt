@@ -1,0 +1,25 @@
+Final check, edition 2026-12-22 (market date 2026-12-21). Last sweep started 2026-12-22 10:33 PKT.
+
+Held for the next edition (TREE J2)
+- None. Late check at 10:37 PKT: Tadawul's newest filing is still Mufeed (9615) at 08:26 Riyadh (10:26 PKT);
+  the Argaam feeds' newest item is Al Kathiri / TDF (Latest news, 20:05 Riyadh on 21/12). Nothing filed after 10:33.
+
+Last sweep (--last)
+- Window 2026-12-21 13:57 to 2026-12-22 10:33 PKT. No new candidate on any source.
+- Tadawul: no filing after 08:26 Riyadh (news-tadawul-7). Argaam feeds: 10 items, all already in (news-argaam-rss-2,
+  times checked, shared items 60 minutes apart). Argaam page list: no item dated 22/12 (news-argaam-2).
+- Argaam page list lock icons: Halwani Bros Q3 look, Al Rajhi analyst insight, Lumi fleet, BinDawood acquisitions
+  carry a lock; candidates.csv now has them left out "locked" (B3). They were already left out in items.csv
+  (2026-12-22-16, -19, -20 as analysis pieces C1.13; -65 locked), so nothing on the slides changes.
+- Zawya and Arab News Business: nothing new since the 10:04 and 10:05 reads (news-zawya-2, news-arabnews-2).
+- No results filings since the previous edition's last sweep (I1).
+- Picks: rank.py rerun, unchanged: Economic 2, Corporate 9 (slide 1 1131/1300 chars, slide 2 2106/4595), no room 0.
+
+Arabic check (K2)
+- writers.py check 2026-12-22: all 11 picked EN/AR pairs pass. No Arabic rewrites, nothing failing.
+
+Writing gate (TREE C9)
+- writing_gate.py 2026-12-22: 11 drafted items, 0 failing: all pass.
+
+Changes from Saad
+- None received at this stage (dmw-runs has no runs/2026-12-22 inbox; its last commit is the 2026-12-21 14:02 finals).

@@ -1,0 +1,50 @@
+{
+ "source": "Tadawul issuer calendars (dividends Main + Nomu, GA Main + Nomu), Argaam calendar marketid 3 EN 22 Dec with event details; read 22 Dec 2026 ~10:10-10:17 PKT, Claude in Chrome",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-22-2026/home",
+ "time_read": "2026-12-22 10:13 PKT",
+ "machine": "Mac",
+ "rows": {
+  "event": [
+   {
+    "date": "2026-12-22",
+    "code": "3060",
+    "market": "Main",
+    "type": "Eligibility for Cash Dividend",
+    "sar_per_share": "0.25",
+    "company_en": "Yanbu Cement Co.",
+    "source": "Tadawul dividends calendar (Main): eligibility 2026-12-22, ^0.25, distribution 2027-01-12; Argaam calendar 22 Dec YCC Ex-dividend Date 'SAR 0.25 per share' agrees"
+   },
+   {
+    "date": "2026-12-22",
+    "code": "9601",
+    "market": "Nomu",
+    "type": "Cash Dividend Distribution",
+    "sar_per_share": "2.00",
+    "company_en": "Mohammed Hadi Al Rasheed and Partners Co.",
+    "source": "Tadawul dividends calendar (Nomu): distribution 2026-12-22, ^2.00; Argaam calendar 22 Dec ALRASHEED Cash Dividend Distribution agrees"
+   },
+   {
+    "date": "2026-12-22",
+    "code": "9522",
+    "market": "Nomu",
+    "type": "Cash Dividend Distribution",
+    "sar_per_share": "0.30",
+    "company_en": "Alhasoob Co.",
+    "source": "Tadawul dividends calendar (Nomu): distribution 2026-12-22, ^0.30; Argaam calendar 22 Dec ALHASOOB Cash Dividend Distribution agrees"
+   },
+   {
+    "date": "2026-12-22",
+    "code": "1325",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "sar_per_share": "",
+    "company_en": "Watani Iron Steel Co.",
+    "source": "Argaam calendar 22 Dec: WATANI STEEL Cash Dividend Distribution (detail prints no amount); not on Tadawul dividends calendar - Argaam only, for the build's register check (L2.5)"
+   }
+  ],
+  "left_out": "22 Dec EGMs on Tadawul GA calendar (Main): 2287 Arabian Company for Agricultural and Industrial Investment 19:30, 2381 Arabian Drilling Co. 18:30, 4290 Alkhaleej Training and Education Co. 18:30; Argaam lists them as plain 'Extraordinary general meeting' with no details; agendas not opened in time, so no corporate action established (L2.2). Nomu GA calendar: none on 22 Dec. Corporate actions page not read.",
+  "sources_used": {
+   "event": "Tadawul, Argaam"
+  }
+ }
+}

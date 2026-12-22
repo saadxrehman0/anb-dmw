@@ -1,0 +1,12 @@
+{
+ "source": "Tadawul EGM invitations 99584, 99583, 99559 and Tadawul corporate actions calendar; Claude in Chrome",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/corporate-actions?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-22 10:15 PKT",
+ "machine": "Mac",
+ "rows": {
+  "left_out": "22 Dec EGM agendas (L2.2), Tadawul invitations read 10:19 PKT: 2287 ENTAJ (announcement 99584) items 1-2 transfer of statutory reserve SAR 7,504,503 to retained earnings, amendment of Article (4) Company Purposes (rest of agenda not read); 4290 Alkhaleej Training (99559) items 1-4 Article (4) activities, NRC charter, board membership criteria, ... (rest not read); 2381 Arabian Drilling (99583) agenda only as an attachment, not opened. No capital change, dividend, bonus, rights or merger item seen in what was read; Tadawul corporate actions calendar has nothing on 22-23 Dec for any company. Left out pending a full agenda check.",
+  "sources_used": {
+   "event": "Tadawul GA invitations, Tadawul corporate actions"
+  }
+ }
+}

@@ -33,6 +33,8 @@ ORDER = {s: i for i, s in enumerate(OK)}
 out = []
 for f in sorted(glob.glob(f'dmw/extracts/{a.market}/news-*.json')):
     for r in json.load(open(f, encoding='utf-8'))['rows']:
+        if 'source' not in r:      # a detail read (article or filing page), not a list row
+            continue
         why = ''
         if r['source'] not in OK:
             why = f"source {r['source']} not approved (B2)"

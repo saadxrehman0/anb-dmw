@@ -1,0 +1,46 @@
+{
+ "source": "Saudi Exchange announcement details (EN and AR)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/",
+ "time_read": "2026-12-22 10:13 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "code": "2282",
+   "anId": "99853",
+   "time": "21/12/2026 15:35:53",
+   "amount_en": "SAR 16,269,900, exclusive of Value Added Tax (VAT).",
+   "party_en": "Saqa United Group Company",
+   "party_ar": "شركة مجموعة سقى المتحدة",
+   "asset_ar": "عبوات مياه (البيرفورم) وأغطية بلاستيكية",
+   "financing": "self-financed",
+   "date": "2026-12-21",
+   "impact": "expected to begin to materialize during the first half of 2027",
+   "related": "related party: Saqa United Group Company owns 35% of Naqi"
+  },
+  {
+   "code": "3008",
+   "anId": "99852",
+   "time": "21/12/2026 15:34",
+   "subsidiary": "Saraya Al Diyar Investment Company (wholly owned) / سرايا الديار للاستثمار",
+   "lender": "Tourism Development Fund / صندوق التنمية السياحي",
+   "date": "2026-12-20",
+   "amount": "Up to SAR 150,000,000, not exceeding 46.8% of the total project cost",
+   "duration": "drawdown 36 months, grace 12 months, semi-annual installments, final maturity 13 years from financial closing",
+   "objective": "construction and development of the Hyatt Centric Hotel (فندق حياة سنتريك), Ard AlDhihab land, Abha",
+   "related": "None",
+   "extra": "MoT incentive package SAR 28,130,000"
+  },
+  {
+   "code": "6070",
+   "anId": "99850",
+   "time": "21/12/2026 15:30",
+   "lender": "Banque Saudi Fransi / البنك السعودي الفرنسي",
+   "date": "2026-12-21",
+   "amount": "75 million Saudi Riyals",
+   "duration": "1 year",
+   "objective_en": "electricity connection project for its facilities in the Busita Center, Al-Jouf Region, Liquid Fuel Displacement Program",
+   "objective_ar": "مشروع إيصال الكهرباء لمرافق الشركة بمركز بسيطاء بمنطقة الجوف ضمن برنامج إزاحة الوقود السائل",
+   "related": "none"
+  }
+ ]
+}

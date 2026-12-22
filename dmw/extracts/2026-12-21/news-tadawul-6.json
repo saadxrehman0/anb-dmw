@@ -1,0 +1,19 @@
+{
+ "source": "Saudi Exchange Issuer Announcements",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-22 10:28 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Mufeed Company Announces the Results of the Ordinary General Assembly Meeting (First Meeting)",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99869&anCat=1&cs=9615&locale=en",
+   "page_date": "2026-12-22",
+   "page_time": "08:26",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "9615",
+   "text": ""
+  }
+ ]
+}
