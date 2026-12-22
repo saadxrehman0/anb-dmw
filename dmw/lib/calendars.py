@@ -164,5 +164,8 @@ def load(folder, say=print):
         cx['sources_used'][kind] = ', '.join(sorted(used[kind], key=lambda s: (ORDER.index(s) if s in ORDER else 99, s))) or 'TK'
         if not cx['read'][kind]: say(f"{'Event' if kind == 'event' else 'Economic'} calendar not read yet: its rows stay TK")
     cx['economic'].sort(key=lambda r: not r['name_en'].startswith('KSA'))      # L3.5: Saudi first, then as read
+    import calendar_check                                                      # L5: every row against past editions
+    m = re.search(r'\d{4}-\d{2}-\d{2}', os.path.basename(os.path.normpath(folder)))
+    calendar_check.run(cx, m[0] if m else None, dividends(), say)
     cx['source'], cx['left_out'] = ' | '.join(filter(None, text)), ' | '.join(left)
     return cx

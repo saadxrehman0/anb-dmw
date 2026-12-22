@@ -18,14 +18,22 @@ Gold, Silver, Ethylene and Urea carry no previous close a script can test, so ap
 Bloomberg's Excel, when it comes, is compared with each and a difference prints ALERT NO MATCH (the Excel then corrects
 the cell through corrections.csv). Closing prices only: a row dated the market date is taken only after that day ends (UTC).
 """
-import datetime as dt, json, os, re, sys, urllib.parse, urllib.request
+import datetime as dt, json, os, re, ssl, sys, urllib.parse, urllib.request
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import readings                                                             # noqa: E402
 
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
 
+# Python 3.13+ also refuses a certificate without the "Subject Key Identifier" field, which cnyes's chain lacks (22 Dec 2026:
+# Aluminium stayed "?"). Only that formality is dropped, for cnyes alone; the chain, the dates and the host name are checked.
+TLS = ssl.create_default_context(); TLS.verify_flags &= ~ssl.VERIFY_X509_STRICT
+
+
 def get(url, data=None):
     req = urllib.request.Request(url, data=urllib.parse.urlencode(data).encode() if data else None, headers={'User-Agent': UA})
-    return urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+    return urllib.request.urlopen(req, timeout=30, context=TLS if '://so.cnyes.com/' in url else None).read().decode('utf-8', 'replace')
 
 
 def aluminium(md):
@@ -80,11 +88,11 @@ def main():
         rows['Urea'] = {'status': 'TK: read CommodityScope in the browser and pass --urea VALUE DATE'}
     out = {'market_date': md, 'read_utc': dt.datetime.now(dt.UTC).strftime('%Y-%m-%d %H:%M'), 'rows': rows}
     path = sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else f'dmw/extracts/{md}/commod-free-extract.json'
-    old = json.load(open(path, encoding='utf-8')) if os.path.exists(path) else {}
-    if rows['Urea']['status'] != 'OK' and old.get('rows', {}).get('Urea', {}).get('status') == 'OK':
-        rows['Urea'] = old['rows']['Urea']                   # keep a browser-read urea value on a rerun
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(out, open(path, 'w', encoding='utf-8'), indent=1)
+    last = readings.latest(path); old = json.load(open(last, encoding='utf-8')) if os.path.exists(last) else {}
+    for c, r in old.get('rows', {}).items():                 # a rerun keeps what it could not read again (the browser-read urea too)
+        if r.get('status') == 'OK' and rows.get(c, {}).get('status') != 'OK':
+            rows[c] = r
+    readings.save(path, json.dumps(out, indent=1), against='latest')       # saved beside the first read, never over it
     for c, r in rows.items():
         print(f"{c:10} {r.get('close', '')!s:10} {r['status']}  {r.get('note', '')}")
 

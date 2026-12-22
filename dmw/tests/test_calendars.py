@@ -14,7 +14,7 @@ def load(*reads):
     d = tempfile.mkdtemp(prefix='dmw-cal-'); said = []
     for i, r in enumerate(reads):
         json.dump(r, open(f"{d}/calendar-extract{f'-{i + 1}' if i else ''}.json", 'w', encoding='utf-8'), ensure_ascii=False)
-    return c.load(d, said.append), said
+    return c.load(d, lambda m: m.startswith('Calendar history check') or said.append(m)), said      # invented rows: the history check has its own test
 
 
 wrap = lambda **rows: {'source': 'page', 'page': 'u', 'time_read': 't', 'machine': 'm', 'rows': rows}

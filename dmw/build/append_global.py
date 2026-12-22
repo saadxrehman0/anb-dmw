@@ -113,7 +113,7 @@ def candidates(A, md):
         for col, r in y.get('rows', {}).items():
             if r.get('status') == 'OK' and r['csv'] == 'Regional indices':
                 yield from yahoo(r, y['market_date'])
-    fr = load(A + 'commod-free-extract.json')                     # commod_free.py: cnyes, CNBC, Polymerupdate, CommodityScope
+    fr = load(readings.latest(A + 'commod-free-extract.json'))                     # commod_free.py: cnyes, CNBC, Polymerupdate, CommodityScope
     for col, r in (fr or {}).get('rows', {}).items():
         if r.get('status') == 'OK':
             yield r['source'], 'Commodities', col, r['date'], r['close'], r['prev'], r['note'], r['date']

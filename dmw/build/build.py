@@ -238,7 +238,7 @@ if gerr:
 elif os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
     json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
-         f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (Trading Day Gmail; reuters.com Asia), house form, direction from figures; '
+         f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (reuters.com, US and Asia stories), house form, direction from figures; '
          'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
 else:
     E['s1.news.r2c0.p0.0'] = 'TK'

@@ -975,14 +975,13 @@ Sector:
 ### F2. Where the lede sentence comes from
 - Reuters is the only source. Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
-1. Reuters newsletters in Saad's Gmail, read with the Gmail connector: Trading Day
-   (tradingday@thomsonreuters.com, US close) and Morning Bid (morningbid@thomsonreuters.com, Asia),
-   the newest of each after the US close (senders seen in Saad's Gmail, 10 Dec 2026).
-   Asia sentence: the Reuters Asia markets story on reuters.com, read in the browser at 9:30 AM
-   PKT (A2b); Morning Bid reaches Gmail at about 11:00 AM and 4:30 PM PKT, after the read
-   (Saad, 10 Dec 2026 10:37 PM PKT). The lede is
-   copied word for word and saved with dmw/readers/save_extract.py.
-2. IF none: TK. No copies on other sites are used (Saad, 13 Dec 2026: the gvwire.com and
+1. The Reuters stories on reuters.com, read in the browser: the US close story (from reuters.com/markets/us/) for the US
+   sentence, and the Asia markets story at 9:30 AM PKT (A2b) for the Asia sentence. The lede is copied word for word and
+   saved with dmw/readers/save_extract.py. The US index moves come from Yahoo (F4).
+   The Reuters "Trading Day" newsletter in Gmail is no longer used (Atif, 22 Dec 2026: "depreciate this rule").
+   IF the US story itself does not open but its headline is on reuters.com/markets/us/: the headline is the saved sentence.
+   Pages that refuse the browser are not worked around.
+2. IF neither can be read: TK. No copies on other sites are used (Saad, 13 Dec 2026: the gvwire.com and
    virginiabusiness.com fallbacks are removed).
 - A TK US lede gets one retry at the next set of decks. The Asia lede is read once at 9:30 and
   never re-read (A2b; Saad, 10 Dec 2026 10:34 PM PKT).
@@ -1347,6 +1346,18 @@ Cut: the run does not do this.
    e.g. "US CPI (YoY)", "KSA Industrial Production YoY" (259 of 265).
 4. Prior and Estimate at one decimal, units kept: 181K shows 181.0K, 5.441% shows 5.4% (115 of 117
    K/M/B figures).
+
+### L5. Every calendar row is checked against past editions (Atif, 22 Dec 2026)
+- Every row, event and economic, is compared with the past editions before it reaches a deck, as news items are.
+  dmw/lib/calendar_check.py, run by calendars.load(), so EN, AR and the ranking all use checked rows.
+1. Event rows: English and Arabic company name as printed before; wording that has run before; the dividend amount equal to
+   the one printed for that company in the last 60 days; not the same event under another date.
+2. Economic rows: wording that has run before; Prior and Estimate in their usual unit; Prior not far outside every figure
+   printed for that release. US and KSA releases of the same name are separate.
+3. IF a cash dividend has no amount and past editions and Tadawul's register agree on one: it is filled, source noted.
+4. Anything else that fails: an ALERT with the reason; the row stays for a person to decide.
+- Backtest on the later half of the history: 47 of 314 rows flagged, among them two dividend amounts that disagreed with
+  an earlier edition (Munawla 0.27/0.70, Mulkia Gulf REIT 0.08/0.80). Most others are first-time wordings.
 
 ---
 

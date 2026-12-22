@@ -88,7 +88,7 @@ def claude(stage, until=None, **kw):
     prev = dt.date.fromisoformat(ED) - dt.timedelta(days=1)                # B1: first live sweep's window start
     while run_day.check(prev, hol)[0] == 3:
         prev -= dt.timedelta(days=1)
-    vals = dict(edition=ED, market=M, out=OUT, work=WORK, until=until or '', now=now().strftime('%Y-%m-%d %H:%M'),
+    vals = dict(edition=ED, market=M, global_date=G, out=OUT, work=WORK, until=until or '', now=now().strftime('%Y-%m-%d %H:%M'),
                 window_start=f'{prev.isoformat()} 10:00', **kw)
     for k, v in vals.items():
         p = p.replace('{' + k + '}', str(v))

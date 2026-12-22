@@ -1067,3 +1067,13 @@ Excel, so both rows stayed "?". Yahoo now fills them, with two guards. World's d
 York: for 21 Dec it read 4,698.75 at 02:15 UTC and 4,697.40 from 05:00. EM has no daily bars on Yahoo; its 23:45 UTC
 15-minute bar equalled the CSV on 17 of 17 full days (23 Nov-18 Dec), a short day has no such bar and stays TK.
 Investing.com for 21 Dec: 4,697.38 and 1,483.39.
+
+## 22 Dec 2026, Trading Day rule retired; calendar rows checked against history; Aluminium and Urea
+
+- Atif: "depreciate this rule" (Reuters Trading Day newsletter). The US sentence now comes from the US close story on
+  reuters.com, or its headline there; US index moves from Yahoo (TREE F2, read.md, read_us_lede.md).
+- Atif: "this need to be made a rule similar to the news rule". calendar_check.py and TREE L5. First day: 7 rows, 6 pass, and
+  Watani's missing dividend amount filled at SAR 0.05/sh (8 and 9 Dec editions; Tadawul announcement 98864).
+- Aluminium was "?" because Python 3.15 refuses cnyes's certificate (no Subject Key Identifier); only that strict flag is
+  off for so.cnyes.com, the chain, dates and host name are still checked. Urea was "?" because no prompt read it: now in
+  read.md, weekly, CommodityScope. Naphtha on CommodityScope is up to about USD 25 from Bloomberg: not used.

@@ -8,10 +8,14 @@ Save each extract under the SAME file name and JSON shape as the 10 Dec example 
 
 1. Regional closes per SOURCES.csv (msx.om, bahrainbourse.com home page, Investing.com MASI) ->
    sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}. Yahoo rows are pulled by run.py --live; skip them.
+   Urea, once a day: commodityscope.com/markets/urea-middle-east-fob, the row "CS Granular Urea — Middle East Non-US",
+   code CS-W-UREA-ME-NONUS, weekly (NOT the large daily figure at the top of the page, which is another series). Then run
+   python3 dmw/readers/commod_free.py {global_date} --urea VALUE DATE with the value and the date printed in that row (DATE as YYYY-MM-DD).
 2. Global US session (SKIP on a Monday edition: Monday is Asia only, TREE F1 and every Monday final in the history DB;
    run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`
-   and skip this step when it prints None): Reuters "Trading Day" newsletter in Gmail (tradingday@thomsonreuters.com) for the US lede,
-   plus US index values -> global-bullet-ledes.csv (part US) and global-bullet-values.csv, same columns as 2026-12-09.
+   and skip this step when it prints None): the Reuters US close story on reuters.com (open it from reuters.com/markets/us/ in Claude in Chrome)
+   for the US lede (if the story does not open, its headline there, word for word; never a copy on another site; never Gmail),
+   plus US index values from Yahoo (^GSPC, ^IXIC, ^DJI: close and previous close of the US session) -> global-bullet-ledes.csv (part US) and global-bullet-values.csv, same columns as 2026-12-09.
    The reuters_lede column holds the Reuters sentence word for word, never a note; reason_clause uses words from that
    sentence only, in its order.
    Asia is NOT read now (9:30 stage).
