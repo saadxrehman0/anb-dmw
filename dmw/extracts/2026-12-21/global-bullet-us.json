@@ -1,0 +1,29 @@
+{
+ "source": "Reuters US markets page headline; Yahoo Finance daily closes",
+ "page": "https://www.reuters.com/markets/us/",
+ "time_read": "2026-12-22 11:46 PKT",
+ "machine": "Windows",
+ "rows": {
+  "headline": "Wall St closes higher for fourth straight day as Alphabet, Meta climb",
+  "us": [
+   {
+    "index": "S&P 500",
+    "close": 7349.1602,
+    "prev": 7301.3301,
+    "pct": 0.655087
+   },
+   {
+    "index": "Nasdaq",
+    "close": 25017.2793,
+    "prev": 24888.1797,
+    "pct": 0.518719
+   },
+   {
+    "index": "Dow Jones",
+    "close": 49799.8281,
+    "prev": 49574.6289,
+    "pct": 0.454263
+   }
+  ]
+ }
+}

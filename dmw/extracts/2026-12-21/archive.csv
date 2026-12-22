@@ -80,27 +80,40 @@ calendar-extract.json,"Tadawul issuer calendars (dividends Main + Nomu, GA Main 
 calendar-extract.json,"Tadawul issuer calendars (dividends Main + Nomu, GA Main + Nomu), Argaam calendar marketid 3 EN 22 Dec with event details; read 22 Dec 2026 ~10:10-10:17 PKT, Claude in Chrome",https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-22-2026/home,2026-12-22 10:13 PKT,rows.event[3].source,"Argaam calendar 22 Dec: WATANI STEEL Cash Dividend Distribution (detail prints no amount); not on Tadawul dividends calendar - Argaam only, for the build's register check (L2.5)"
 calendar-extract.json,"Tadawul issuer calendars (dividends Main + Nomu, GA Main + Nomu), Argaam calendar marketid 3 EN 22 Dec with event details; read 22 Dec 2026 ~10:10-10:17 PKT, Claude in Chrome",https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-22-2026/home,2026-12-22 10:13 PKT,rows.left_out,"22 Dec EGMs on Tadawul GA calendar (Main): 2287 Arabian Company for Agricultural and Industrial Investment 19:30, 2381 Arabian Drilling Co. 18:30, 4290 Alkhaleej Training and Education Co. 18:30; Argaam lists them as plain 'Extraordinary general meeting' with no details; agendas not opened in time, so no corporate action established (L2.2). Nomu GA calendar: none on 22 Dec. Corporate actions page not read."
 calendar-extract.json,"Tadawul issuer calendars (dividends Main + Nomu, GA Main + Nomu), Argaam calendar marketid 3 EN 22 Dec with event details; read 22 Dec 2026 ~10:10-10:17 PKT, Claude in Chrome",https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-22-2026/home,2026-12-22 10:13 PKT,rows.sources_used.event,"Tadawul, Argaam"
-commod-free-extract.json,commod-free-extract.json,,,market_date,2026-12-21
-commod-free-extract.json,commod-free-extract.json,,,read_utc,2026-12-22 06:30
+commod-free-extract-2.json,commod-free-extract-2.json,,,market_date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,read_utc,2026-12-22 06:41
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.status,OK
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.close,2696.5
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.prev,2730.5
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.source,cnyes
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Aluminium.note,cnyes AD3M close
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.status,OK
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.close,3618.43
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.prev,
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.source,cnbc
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Gold.note,CNBC XAU= daily bar (not Bloomberg: approximate)
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.status,OK
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.close,42.073
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.prev,
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.source,cnbc
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Silver.note,CNBC XAG= daily bar (not Bloomberg: approximate)
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.status,OK
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.close,1105.0
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.prev,
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.source,polymerupdate
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Ethylene.note,"Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end"
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.status,OK
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.date,2026-12-21
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.close,390.34
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.prev,
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.source,commodityscope
+commod-free-extract-2.json,commod-free-extract-2.json,,,rows.Urea.note,"CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)"
+commod-free-extract.json,commod-free-extract.json,,,read_utc,2026-12-22 05:37
 commod-free-extract.json,commod-free-extract.json,,,rows.Aluminium.status,TK: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Subject Key Identifier (_ssl.c:1148)>
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.status,OK
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.date,2026-12-21
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.close,3618.43
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.prev,
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.source,cnbc
-commod-free-extract.json,commod-free-extract.json,,,rows.Gold.note,CNBC XAU= daily bar (not Bloomberg: approximate)
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.status,OK
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.date,2026-12-21
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.close,42.073
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.prev,
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.source,cnbc
-commod-free-extract.json,commod-free-extract.json,,,rows.Silver.note,CNBC XAG= daily bar (not Bloomberg: approximate)
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.status,OK
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.date,2026-12-21
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.close,1105.0
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.prev,
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.source,polymerupdate
-commod-free-extract.json,commod-free-extract.json,,,rows.Ethylene.note,"Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end"
 commod-free-extract.json,commod-free-extract.json,,,rows.Urea.status,TK: read CommodityScope in the browser and pass --urea VALUE DATE
 daily-financial-indicators-extract.json,"https://www.saudiexchange.sa/Resources/Reports-v2/DailyFinancialIndicators_en.html, read 2026-12-22 09:58 PKT, Claude in Chrome, Mac, tadawul_js",https://www.saudiexchange.sa/Resources/Reports-v2/DailyFinancialIndicators_en.html,09:58 PKT,date,2026/12/21
 detailed-daily-ar-extract.json,"https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html (read 2026-12-22 09:58 PKT, Claude in Chrome, Mac, tadawul_js)",https://www.saudiexchange.sa/Resources/Reports-v2/DetailedDaily_ar.html,09:58 PKT,date,2026/12/21
@@ -1401,6 +1414,13 @@ fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-18.SOFR 180D Avg,3.818550000000000111
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-21.SOFR 90D Avg,3.960830000000000073
 fred-sofr-extract.json,"FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 07:16 by dmw/readers/fred_pull.py | FRED fredgraph.csv (SOFR90DAYAVG, SOFR180DAYAVG), read 2026-12-22 10:04 by dmw/readers/fred_pull.py",fredgraph.csv,07:16,rows.2026-12-21.SOFR 180D Avg,3.828110000000000124
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.source,"Reuters US close story headline, read on reuters.com/markets/us/ (Claude in Chrome); the story page itself refused the browser"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.url,https://www.reuters.com/business/wall-st-futures-edge-up-chips-megacaps-fuel-year-end-rally-hopes-2026-12-21/
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.read_at_pkt,2026-12-22 11:46
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reuters_lede,"Wall St closes higher for fourth straight day as Alphabet, Meta climb"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause,"as Alphabet, Meta climb"
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.reason_clause_ar,مع صعود سهمي ألفابت وميتا
+global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,US.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.source,"Reuters Asia markets story (reuters.com via Claude in Chrome), published 01:40 UTC 22 Dec"
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.url,https://www.reuters.com/world/china/global-markets-global-markets-2026-12-22/
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.read_at_pkt,2026-12-22 10:08
@@ -1408,6 +1428,37 @@ global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.re
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause,"as worries about the AI trade returned after the US House of Representatives approved broad chip export-control legislation, while thin trading ahead of the holiday kept moves small"
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.reason_clause_ar,مع عودة المخاوف بشأن أسهم الذكاء الاصطناعي بعد موافقة مجلس النواب الأمريكي على تشريع واسع للرقابة على صادرات الرقائق، فيما أبقى ضعف التداولات قبيل العطلة التحركات محدودة
 global-bullet-ledes.csv,global-bullet-ledes.csv,global-bullet-ledes.csv,,Asia.ar_note,Claude translation (no Arabic Reuters source); Arabic deck rule; dateline HONG KONG and zero-width characters left out
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.headline,"Wall St closes higher for fourth straight day as Alphabet, Meta climb"
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[0].index,S&P 500
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[0].close,7349.1602
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[0].prev,7301.3301
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[0].pct,0.655087
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[1].index,Nasdaq
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[1].close,25017.2793
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[1].prev,24888.1797
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[1].pct,0.518719
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[2].index,Dow Jones
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[2].close,49799.8281
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[2].prev,49574.6289
+global-bullet-us.json,Reuters US markets page headline; Yahoo Finance daily closes,https://www.reuters.com/markets/us/,2026-12-22 11:46 PKT,rows.us[2].pct,0.454263
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.yahoo_symbol,^GSPC
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.session,2026-12-21
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.price,7349.1602
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.prev_close,7301.3301
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.pct_full,0.655087
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,S&P 500.quote_time_utc,2026-12-21T21:00:00Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.yahoo_symbol,^IXIC
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.session,2026-12-21
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.price,25017.2793
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.prev_close,24888.1797
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.pct_full,0.518719
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nasdaq.quote_time_utc,2026-12-21T21:00:00Z
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.yahoo_symbol,^DJI
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.session,2026-12-21
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.price,49799.8281
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.prev_close,49574.6289
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.pct_full,0.454263
+global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Dow Jones.quote_time_utc,2026-12-21T21:00:00Z
 global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.yahoo_symbol,^N225
 global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.session,2026-12-22 live
 global-bullet-values.csv,global-bullet-values.csv,global-bullet-values.csv,,Nikkei 225.price,61199.41
