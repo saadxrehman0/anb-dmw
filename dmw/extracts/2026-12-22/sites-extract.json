@@ -1,0 +1,21 @@
+{
+ "source": "msx.om home page; Investing.com World Indices",
+ "page": "https://www.msx.om/ ; https://www.investing.com/indices/world-indices",
+ "time_read": "2026-12-23 07:28 PKT",
+ "machine": "Mac",
+ "rows": {
+  "MSM": {
+   "symbol": "msx.om MSX 30",
+   "close": 7427.21,
+   "prev": 7418.468,
+   "date": "2026-12-22"
+  },
+  "MASI": {
+   "symbol": "investing.com world indices (MASI)",
+   "close": 16123.45,
+   "prev": 16162.54,
+   "date": "2026-12-22"
+  }
+ },
+ "read": "msx.om home page (MSX 30 AS ON 03:00 PM DEC 22, 2026 CLOSED, 7,427.210, 0.120% (8.742)) and Investing.com World Indices (Moroccan All Shares 16,123.45, -39.09, time 10:59:59, data-value = 2026-12-22), Claude in Chrome 2026-12-23 ~07:28 PKT; prev = close minus printed change, equals CSV"
+}

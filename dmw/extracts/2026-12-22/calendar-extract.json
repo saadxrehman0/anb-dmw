@@ -1,0 +1,378 @@
+{
+ "source": "Read 23 Dec 2026 ~07:25 PKT, Claude in Chrome: investing.com economic calendar (default view, Today = Wed 23 Dec, display GMT+5). US rows only; no Saudi rows on the default view. API Weekly Crude Oil Stock shows 02:30 PKT = 22 Dec ET, so not a 23 Dec US row. Tadawul issuer calendars, Argaam, GASTAT, IMF ARC and investing.com KSA not read by 07:35 (TK).",
+ "event": [],
+ "economic": [
+  {
+   "date": "2026-12-23",
+   "name_en": "US MBA Mortgage Applications (WoW)",
+   "time": "17:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-0.9%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Mortgage Market Index",
+   "time": "17:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "200.9",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US MBA Purchase Index",
+   "time": "17:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "148.7",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Mortgage Refinance Index",
+   "time": "17:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "502.7",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US MBA 30-Year Mortgage Rate",
+   "time": "17:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "7.32%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Building Permits (Nov)",
+   "time": "18:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "1.191M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Building Permits (MoM) (Nov)",
+   "time": "18:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-8.2%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Core PCE Price Index (YoY) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "3.3%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Core PCE Price Index (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.3%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US GDP (QoQ) (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "4.3%",
+   "estimate": "4.3%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Durable Goods Orders (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.2%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Initial Jobless Claims",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "181K",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Personal Spending (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.3%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US PCE price index (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.3%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US PCE Price index (YoY) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "3.8%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Core PCE Prices (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "2.50%",
+   "estimate": "2.50%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US GDP Price Index (QoQ) (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "1.8%",
+   "estimate": "1.8%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Core Durable Goods Orders (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.5%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Continuing Jobless Claims",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "1,683K",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Real Personal Consumption (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.0%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Personal Income (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.7%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Corporate Profits (QoQ) (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "3.8%",
+   "estimate": "3.8%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Real Consumer Spending (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "4.2%",
+   "estimate": "4.2%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US GDP Sales (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "2.6%",
+   "estimate": "2.6%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US PCE Prices (Q3)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "2.1%",
+   "estimate": "2.1%",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Goods Orders Non Defense Ex Air (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "1.2%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Durables Excluding Defense (MoM) (Nov)",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.4%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Jobless Claims 4-Week Avg.",
+   "time": "18:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "187.00K",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US New Home Sales (Nov)",
+   "time": "20:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "701K",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US New Home Sales (MoM) (Nov)",
+   "time": "20:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "14.2%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Dallas Fed PCE (Nov)",
+   "time": "20:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "2.80%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Crude Oil Inventories",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-2.074M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Cushing Crude Oil Inventories",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-0.257M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Heating Oil Stockpiles",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.159M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Gasoline Inventories",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "3.109M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US EIA Weekly Distillates Stocks",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.637M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Crude Oil Imports",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-1.690M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US EIA Refinery Crude Runs (WoW)",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-0.272M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US EIA Weekly Refinery Utilization Rates (WoW)",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-0.8%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Distillate Fuel Production",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "0.024M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Gasoline Production",
+   "time": "20:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-0.022M",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Atlanta Fed GDPNow (Q4)",
+   "time": "21:30 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US Natural Gas Storage",
+   "time": "22:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-55B",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US U.S. Baker Hughes Oil Rig Count",
+   "time": "23:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US U.S. Baker Hughes Total Rig Count",
+   "time": "23:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "-",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  },
+  {
+   "date": "2026-12-23",
+   "name_en": "US 5-Year TIPS Auction",
+   "time": "23:00 PKT (GMT+5) as displayed; US Eastern date 23 Dec",
+   "prior": "2.367%",
+   "estimate": "-",
+   "rule": "L3.1 reader saves every US release of the day; build keeps series in calendar history"
+  }
+ ],
+ "left_out": "US 22 Dec ET: API Weekly Crude Oil Stock (actual 2.484M, previous -1.432M) is a 22 Dec ET row.",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-23 07:24 PKT",
+ "machine": "Mac"
+}

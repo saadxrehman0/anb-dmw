@@ -1,0 +1,56 @@
+{
+ "source": "Argaam calendar marketid 3 (EN), Today = 23 Dec and Tomorrow = 24 Dec lists; event details (agendas) not opened",
+ "page": "https://www.argaam.com/en/company/calendar/details/marketid/3/12-23-2026/home",
+ "time_read": "2026-12-23 07:25 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "date": "2026-12-23",
+   "event": "Extraordinary general meeting",
+   "theme": "General Assembly",
+   "company": "GO TELECOM"
+  },
+  {
+   "date": "2026-12-23",
+   "event": "Extraordinary general meeting",
+   "theme": "General Assembly",
+   "company": "SADR"
+  },
+  {
+   "date": "2026-12-23",
+   "event": "juridical hearing",
+   "theme": "Judicial hearing",
+   "company": "UCA"
+  },
+  {
+   "date": "2026-12-23",
+   "event": "EIA Report on US crude oil and petroleum inventories – Weekly",
+   "theme": "Reports",
+   "company": "E.I.A"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "Extraordinary general meeting",
+   "theme": "General Assembly",
+   "company": "ALKATHIRI"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "Extraordinary general meeting",
+   "theme": "General Assembly",
+   "company": "CHEMANOL"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "holidays",
+   "theme": "Official holidays and vacations",
+   "company": "US stock market"
+  },
+  {
+   "date": "2026-12-24",
+   "event": "Cash Dividend Distribution",
+   "theme": "Cash Dividend Distribution",
+   "company": "BANAN"
+  }
+ ]
+}

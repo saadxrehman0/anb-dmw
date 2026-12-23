@@ -1,0 +1,22 @@
+{
+ "source": "Arab News articles (opened in Chrome)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-23 08:58 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "title": "Saudi construction costs stabilize at 2.3% as monthly inflation eases",
+   "published": "2026-12-22T08:39 UTC",
+   "paid": false,
+   "url": "https://www.arabnews.com/business/saudi-construction-costs-stabilize-at-23-as-monthly-inflation-eases-3017365",
+   "text": "RIYADH: Construction costs in Saudi Arabia increased 2.3 percent year on year in November, as equipment and machinery rental prices rose across residential and non-residential projects, official figures showed. The General Authority for Statistics reported a 2.2 percent annual increase in residential construction costs and a 2.7 percent rise in the non-residential sector. Overall annual cost growth matched October's 2.3 percent reading and remained below the 2.7 percent recorded in June. The CCI remained stable in November 2026 compared to October 2026, GASTAT said. Costs in both the residential and non-residential sectors were unchanged on a monthly basis. Equipment and machinery rental costs for residential projects increased 3.9 percent annually, including a 5.3 percent rise in the cost of renting equipment and machinery with an operator. Residential basic material costs rose 2 percent, with timber and joinery prices increasing 3.5 percent. Labor costs climbed 1.5 percent, while energy prices increased 3 percent. Non-residential projects recorded a larger increase in equipment and machinery rental costs, which rose 5.8 percent compared with November 2025. Rentals for equipment and machinery with an operator increased 7.2 percent. Basic material costs in the non-residential sector rose 2 percent. Non-residential labor costs grew 2 percent annually, while energy costs rose 3 percent."
+  },
+  {
+   "title": "Saudi financial sector registrations climb 12% to nearly 17k in Q3",
+   "published": "2026-12-22T09:33 UTC",
+   "paid": false,
+   "url": "https://www.arabnews.com/business/saudi-financial-sector-registrations-climb-12-to-nearly-17k-in-q3-3017377",
+   "text": "RIYADH: Commercial registrations for financial and insurance activities in Saudi Arabia grew 12 percent year on year to 16,976 by the end of the third quarter of 2026, reflecting continued expansion in the sector. The Ministry of Commerce said the growth reflects ongoing efforts to develop the financial sector, expand access to innovative financial services and broaden financing options. Several key activities contributed to this growth, including financial leasing, asset management, digital brokerage, buy now, pay later services, lending, micro-consumer finance, and other related financial operations. (Background in article: fintech investments exceeding SR30 billion by H1 2026 per SAMA; insurance GWP SR24.2 billion in Q2 2026, up 31 percent.)"
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+index,yahoo_symbol,session,price,prev_close,pct_full,quote_time_utc
+S&P 500,^GSPC,2026-12-22,7318.07,7349.16,-0.423042,At close: 4:36:55 PM EST
+Nasdaq,^IXIC,2026-12-22,24745.98,25017.28,-1.08445,At close: December 22 at 5:15:59 PM EST
+Dow Jones,^DJI,2026-12-22,49781.23,49799.83,-0.03735,At close: December 22 at 4:37:04 PM EST

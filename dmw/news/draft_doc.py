@@ -7,7 +7,7 @@ topic, D1), "value": SAR mn or null, "title", "url", "en", "ar", "why": <reason,
 Work folder: ~/dmw-work/<edition>/draft-doc/  (one <label>.json per fetch; its URLs are the "already in the document" list).
 Usage: python3 dmw/news/draft_doc.py seen <edition>                       URLs and titles already handled, and the last fetch time
        python3 dmw/news/draft_doc.py make <edition> "<label>" <items.json> writes <label>.html, copies it to the clipboard, prints the marks
-       python3 dmw/news/draft_doc.py done <edition> "<label>" "<fetch start YYYY-MM-DD HH:MM PKT>"   after the paste was checked in the document"""
+       python3 dmw/news/draft_doc.py done <edition> "<label>" "<fetch start YYYY-MM-DD HH:MM PKT>" [missed sources, e.g. Tadawul]   after the paste was checked in the document"""
 import datetime as dt, glob, html, json, os, re, subprocess, sys
 sys.stdout.reconfigure(encoding='utf-8')
 RATES = {  # kind: (ran, seen)
@@ -17,6 +17,7 @@ RATES = {  # kind: (ran, seen)
     'capital_change': (9, 53), 'court': (4, 20), 'other_filing': (63, 172), 'other_update': (18, 33),
     # not Tadawul filings: the run's own drafts of 15, 16, 17 and 21 Dec against the finals
     'project_state_company': (2, 4), 'economic': (6, 21)}
+SOURCES = ['Tadawul', 'Argaam', 'Zawya', 'Arab News']
 ORDER = ['Economic', 'Corporate', 'TASI', 'Global']
 COL = {'add': '#188038', 'uncertain': '#b06000', 'reject': '#c5221f'}
 
@@ -79,6 +80,12 @@ def clip(h, d):
 def main(a):
     d = folder(a[1])
     if a[0] == 'seen':
+        last = {}                                                          # a source that did not open keeps its older window start
+        for f in sorted(glob.glob(d + '/*.done')):
+            j = json.load(open(f, encoding='utf-8'))
+            last.update({s: j['start'] for s in SOURCES if s not in j.get('missed', [])})
+        for s in SOURCES:
+            print('WINDOW START', s, last.get(s, 'not read yet: newest yes row of dmw/past-editions/sweeps.csv'))
         for f in sorted(glob.glob(d + '/*.done')):
             j = json.load(open(f, encoding='utf-8')); print('LAST FETCH', j['start'], j['label'])
             for x in j['items']:
@@ -87,8 +94,10 @@ def main(a):
     safe = re.sub(r'[^\w-]+', '-', a[2])
     if a[0] == 'done':
         dt.datetime.strptime(a[3], '%Y-%m-%d %H:%M')
+        missed = a[4:]
+        if set(missed) - set(SOURCES): sys.exit(f'sources are {SOURCES}')
         items = json.load(open(f'{d}/{safe}.json', encoding='utf-8'))
-        json.dump({'label': a[2], 'start': a[3], 'items': items}, open(f'{d}/{a[3].replace(":", "").replace(" ", "-")}.done', 'w', encoding='utf-8'), ensure_ascii=False)
+        json.dump({'label': a[2], 'start': a[3], 'missed': missed, 'items': items}, open(f'{d}/{a[3].replace(":", "").replace(" ", "-")}.done', 'w', encoding='utf-8'), ensure_ascii=False)
         return print('saved')
     items = json.load(open(a[3], encoding='utf-8'))
     for x in items:

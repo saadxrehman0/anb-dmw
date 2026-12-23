@@ -1,0 +1,15 @@
+{
+ "source": "reuters.com/markets/us/ headline list",
+ "page": "https://www.reuters.com/markets/us/",
+ "time_read": "2026-12-23 07:23 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "part": "US",
+   "source": "Reuters headline on reuters.com/markets/us/ (story page refused access: 'Access is temporarily restricted', robot check; headline used word for word)",
+   "url": "https://www.reuters.com/business/sp-500-nasdaq-futures-slip-chip-export-control-bill-rekindles-ai-jitters-2026-12-22/",
+   "reuters_lede": "S&P 500, Nasdaq end lower on chip-export curbs, Nvidia downgrade",
+   "reason_clause": "on chip-export curbs, Nvidia downgrade"
+  }
+ ]
+}

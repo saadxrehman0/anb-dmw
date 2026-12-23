@@ -1,0 +1,41 @@
+{
+ "market_date": "2026-12-22",
+ "read_utc": "2026-12-23 02:19",
+ "rows": {
+  "Aluminium": {
+   "status": "OK",
+   "date": "2026-12-22",
+   "close": 2680.5,
+   "prev": 2696.5,
+   "source": "cnyes",
+   "note": "cnyes AD3M close"
+  },
+  "Gold": {
+   "status": "OK",
+   "date": "2026-12-22",
+   "close": 3599.2916,
+   "prev": null,
+   "source": "cnbc",
+   "note": "CNBC XAU= daily bar (not Bloomberg: approximate)"
+  },
+  "Silver": {
+   "status": "OK",
+   "date": "2026-12-22",
+   "close": 41.5796,
+   "prev": null,
+   "source": "cnbc",
+   "note": "CNBC XAG= daily bar (not Bloomberg: approximate)"
+  },
+  "Ethylene": {
+   "status": "OK",
+   "date": "2026-12-22",
+   "close": 1105.0,
+   "prev": null,
+   "source": "polymerupdate",
+   "note": "Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end"
+  },
+  "Urea": {
+   "status": "TK: read CommodityScope in the browser and pass --urea VALUE DATE"
+  }
+ }
+}

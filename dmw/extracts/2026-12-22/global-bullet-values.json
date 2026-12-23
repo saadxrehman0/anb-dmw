@@ -1,0 +1,38 @@
+{
+ "source": "Yahoo Finance quote pages ^GSPC ^IXIC ^DJI, header price and change",
+ "page": "https://finance.yahoo.com/quote/%5EGSPC/ ; /%5EIXIC/ ; /%5EDJI/",
+ "time_read": "2026-12-23 07:23 PKT",
+ "machine": "Mac",
+ "rows": [
+  {
+   "index": "S&P 500",
+   "yahoo_symbol": "^GSPC",
+   "session": "2026-12-22",
+   "price": "7,318.07",
+   "change": "-31.09",
+   "pct": "(-0.42%)",
+   "prev_close_field": "7,301.33 (stale: = 18 Dec close)",
+   "market_time": "At close: 4:36:55 PM EST"
+  },
+  {
+   "index": "Nasdaq",
+   "yahoo_symbol": "^IXIC",
+   "session": "2026-12-22",
+   "price": "24,745.98",
+   "change": "-271.30",
+   "pct": "(-1.08%)",
+   "prev_close_field": "25,017.28",
+   "market_time": "At close: December 22 at 5:15:59 PM EST"
+  },
+  {
+   "index": "Dow Jones",
+   "yahoo_symbol": "^DJI",
+   "session": "2026-12-22",
+   "price": "49,781.23",
+   "change": "-18.60",
+   "pct": "(-0.04%)",
+   "prev_close_field": "49,574.60 (stale: about 18 Dec)",
+   "market_time": "At close: December 22 at 4:37:04 PM EST"
+  }
+ ]
+}
