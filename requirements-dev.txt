@@ -1,6 +1,0 @@
-# Tests: dmw/tests/run_all.py
--r requirements.txt
-pytest
-fonttools
-numpy
-pypdf

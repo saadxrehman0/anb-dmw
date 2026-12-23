@@ -38,8 +38,7 @@ third puts the 7:15 start on the laptop's own scheduler. Do the full steps in `d
 ```
 README.md              this page
 requirements.txt       Python packages the run needs
-requirements-dev.txt   the same plus pytest, for the tests
-.github/workflows/     the tests GitHub runs on every pull request (Linux, Windows, macOS)
+.github/workflows/     the tests GitHub runs once per finished batch (Windows; Mac when asked)
 dmw/                   the live run
   docs/                guides: SETUP, DAILY, ARCHITECTURE, past audits
   decision-tree/       TREE.md (the rules) and DECISION_LOG.md (who decided what, when)
@@ -67,7 +66,7 @@ analyst's inbox files (`runs/<edition>/`); the run pushes to it and it is never 
 ## Test
 
 ```bash
-python3 -m pip install -r requirements-dev.txt
+python3 -m pip install -r requirements.txt
 ```
 
 ```bash
@@ -76,7 +75,7 @@ python3 dmw/tests/run_all.py
 
 This runs the whole edition eight times with made-up data and a stand-in for Claude (about 12 minutes;
 add `--quick` for a 2-minute check). Nothing reaches GitHub, the Desktop or `~/dmw-work`. The same tests
-run on every pull request.
+run on GitHub once per finished batch, before it goes to main.
 
 ## Private material
 

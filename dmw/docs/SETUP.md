@@ -129,7 +129,7 @@ machines with `install run`.
 
 ## What has and has not been tested (14 Dec 2026)
 
-- Tested on every change, on Linux, Windows and macOS test machines: the whole run with made-up data and a
+- Tested on Windows once per finished batch, on a Mac when asked: the whole run with made-up data and a
   stand-in for Claude (reads, build, decks, news, results, push), without PowerPoint.
 - Tested on a real Mac on 10 Dec 2026: the PowerPoint finish (`finish_decks_mac.py`).
 - **Not yet tested on a real laptop:** the Windows PowerPoint finish in its 14 Dec form
