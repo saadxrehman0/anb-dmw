@@ -110,7 +110,7 @@ def energy(rec, md, csv_prev, now):
     t, _, stated, traded = c; b = bar(t); rec['ticker'] = t
     if md not in b: return f'TK: {t} has no session on {md}'                       # a holiday, or not traded yet
     before = lambda d: d - dt.timedelta(days=3 if d.weekday() == 0 else 1)
-    if any(d > md for d in b): rec['close'] = b[md]
+    if any(d > md for d in b) or exchange_days.settled_by_rest(rec['column'], md, now): rec['close'] = b[md]
     elif stated and traded and before(session_of(traded)) == md and session_of(now) == session_of(traded) and now.hour < 18:
         rec['close'] = stated
     else: return 'TK: not settled yet (the contract has not traded in the next session)'
@@ -319,7 +319,7 @@ def main():
             # closing price, never the live one (Saad, 17 Dec 2026): Yahoo keeps trading into the market date's bar
             # until the next day's bar opens (WTI's 16 Dec bar read 79.68, 79.55 and 79.51 between 02:57 and 03:06
             # UTC on 17 Dec). Settled bars equal the CSV, so the bar is the close only once a later bar exists.
-            rec['final'] = bool(s is not None and any(d > md for d in s.index))
+            rec['final'] = bool(s is not None and any(d > md for d in s.index)) or (close is not None and md in s.index and exchange_days.settled_by_rest(col, md, now))
             if not rec['final']:
                 ended = False
                 rec['status'] = 'TK: not the close yet (no bar after the market date, so the bar is still live)'

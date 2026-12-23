@@ -34,6 +34,16 @@ def last_session(col, d):
     return d
 
 
+def settled_by_rest(col, md, now):
+    """Friday's price on a Sunday (Atif, 23 Dec 2026: "yes"): the day's bar is final although no later bar exists, because the market has
+    rested since: it is past 06:00 UTC of the next day (settlements replace the last trade by about 05:00) and the next session, which opens
+    the evening before, has not begun. now: UTC."""
+    n = md + dt.timedelta(days=1)
+    while not is_open(col, n): n += dt.timedelta(days=1)
+    t = now.replace(tzinfo=None); mid = lambda d: dt.datetime(d.year, d.month, d.day)
+    return (n - md).days > 1 and mid(md) + dt.timedelta(hours=30) <= t < mid(n) - dt.timedelta(hours=2)
+
+
 def us_session(ed, g):
     """The US close an edition reports, or None (Asia only). Monday: None. A US holiday: Tuesday to Thursday None, as the 8 Sep 2026
     final did after Labor Day, because the edition before already reported the last close; Sunday: Thursday's close, which no edition has reported."""

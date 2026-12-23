@@ -1,6 +1,6 @@
 DMW run, edition {edition}, market date {market}. Stage: rewrite (writing gate attempt {attempt}).
-The run is STOPPED: the writing gate (TREE C9, mandatory) failed. Nothing is ranked and no deck is made until every
-drafted item passes. Read dmw/news/WRITERS.md first (step 7 lists what Saad edits out of drafts).
+The writing gate (TREE C9, mandatory) failed. Nothing is ranked until every drafted item passes; an item that still fails after
+the third attempt is left out of the deck. Read dmw/news/WRITERS.md first (step 7 lists what Saad edits out of drafts).
 
 1. Read dmw/news/{edition}/writing-gate.txt. Each failing item has its id, the rule, what is wrong, the fix, and a
    published final of the same type to follow.

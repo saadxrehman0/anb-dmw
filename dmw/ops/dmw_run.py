@@ -260,9 +260,9 @@ def drafted():
 
 def writing_gate(why):
     """TREE C9 (Saad, 17 Dec 2026: "mandatory rule; if this rule fails, stop the entire dmw run and keep trying it until
-    fixed"). Every drafted item must pass dmw/news/writing_gate.py before anything is ranked. On a failure the run goes
-    no further: the rewrite stage fixes the items named in writing-gate.txt and the gate runs again, with no limit on
-    attempts; each failed attempt is an alert. Returns True only when every item passes. A fault in the script itself is no
+    fixed"; Atif, 23 Dec 2026: at most 3 rewrites, then only the failing items stay out). Every drafted item must pass
+    dmw/news/writing_gate.py before anything is ranked. On a failure the rewrite stage fixes the items named in writing-gate.txt and the
+    gate runs again; each failed attempt is an alert. Returns True when every item that is left passes. A fault in the script itself is no
     failing item (Atif, 23 Dec 2026): three tries, then False, and rank() leaves the news as it was."""
     n = broken = 0
     while True:
@@ -277,8 +277,14 @@ def writing_gate(why):
                 time.sleep(PAUSE); continue
             alert('writing gate could not run (3 tries): nothing new is ranked, the decks go on with the news ranked before; needs you')
             STEP['doing'] = ''; return False
+        if n == 3:                                                         # Atif, 23 Dec 2026: "yes": 3 rewrites, then only the failing items stay out
+            STEP['doing'] = ''
+            ok_ = sh(PY, 'dmw/news/writing_gate.py', ED, '--hold', ok=(0,)) == 0
+            out = [r['id'] for r in csv.DictReader(open(f'{NEWS}/items.csv', encoding='utf-8')) if r['reason'].startswith('held:')] if os.path.exists(f'{NEWS}/items.csv') else []
+            alert(f'writing gate: still failing after 3 rewrites, left out of the deck: {", ".join(out) or "see writing-gate.txt"}; the rest goes on')
+            return ok_
         n += 1
-        alert(f'writing gate failed ({why}), attempt {n}: run stopped until every drafted item passes; rewriting '
+        alert(f'writing gate failed ({why}), attempt {n} of 3: rewriting '
               f'(dmw/news/{ED}/writing-gate.txt)')
         if claude('rewrite', attempt=str(n)) != 0:
             time.sleep(PAUSE)                                              # the stage itself failed: wait, then try again

@@ -226,10 +226,29 @@ def gate(ed, F=None):
     cp = os.path.join(os.path.dirname(p), 'candidates.csv')
     miss, alerts = type_check.flows(every, list(csv.DictReader(open(cp, encoding='utf-8'))) if os.path.exists(cp) else [], history_check.history(ed))
     lines += alerts
-    for m in miss:
+    hp = os.path.join(os.path.dirname(p), 'writing-gate-held.txt')
+    held = open(hp, encoding='utf-8').read().splitlines() if os.path.exists(hp) else []
+    for m in (m for m in miss if m not in held):
         bad += 1; lines.append(f'{m}: FAIL (1)\n   flows: the weekly foreign item is missing\n      fix: {FIX["flows"]}')
     lines.append(f'writing gate {ed}: {len(items)} drafted items, {bad} failing' + (': the run stops until they pass' if bad else ': all pass'))
     return not bad, lines                                                 # nothing drafted: nothing to stop (dmw_run.news reads again)
+
+
+def hold(ed):
+    """After 3 failed rewrites only the failing items stay out, the rest runs (Atif, 23 Dec 2026: "yes"). Returns what was held."""
+    d = os.path.join(REPO, 'dmw', 'news', ed); p = os.path.join(d, 'items.csv')
+    rows = list(csv.DictReader(open(p, encoding='utf-8'))); F = Finals()
+    items = [r for r in rows if r.get('triage') == 'in' and r.get('text_en')]; ctx = context(ed, items); out = []
+    for it in items:
+        rules = sorted({x[0] for x in check(it, F, ctx)})
+        if rules: it.update(triage='left out', reason='held: still failed after 3 rewrites (' + ', '.join(rules) + ')'); out.append(f"{it['id']} ({', '.join(rules)})")
+    if out:
+        with open(p + '.tmp', 'w', encoding='utf-8', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        os.replace(p + '.tmp', p)
+    miss = [l.split(': FAIL')[0] for l in gate(ed, F)[1] if ': FAIL (1)' in l and '[' not in l.split(': FAIL')[0]]   # a weekly item never written
+    if miss: open(os.path.join(d, 'writing-gate-held.txt'), 'a', encoding='utf-8').write('\n'.join(miss) + '\n')
+    return out + miss
 
 
 def backtest():
@@ -251,6 +270,7 @@ def main(a):
     if a and a[0] == 'backtest':
         return backtest()
     try:
+        if '--hold' in a: print('HELD ' + '; '.join(hold(a[0])))
         ok_, lines = gate(a[0])
     except Exception:                                                     # noqa: BLE001  a fault in this script is not a failing item
         import traceback; traceback.print_exc(); sys.exit(2)

@@ -313,14 +313,6 @@ def want_day(col):
     """The day the row must show (History DB: on a Sunday Kuwait, Qatar, Oman, Bahrain and Egypt show Thursday, the rest Friday; on a
     Monday Sunday and Friday), stepped back over the exchange's own holidays."""
     return exd.last_session(col, max(G, M) if col in exd.SUN_THU else G)
-def not_traded_since(col, cd, v):
-    """H4.1: the source itself still dates its latest close cd. Only for a market without a holiday list: where the list says it traded,
-    an old date at the source is a late source, not a holiday."""
-    if exd.listed(col): return False
-    for p in sorted(glob.glob(f'dmw/extracts/{M}/yahoo-extract*.json')):
-        r = json.load(open(p, encoding='utf-8'))['rows'].get(col) or {}
-        if r.get('close_date') == cd and r.get('close') and abs(float(r['close']) - v) <= 0.02: return True
-    return False
 for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 International') for c, r in
                             (('S&P 500', 4), ('Nasdaq', 5), ('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11))] + \
                            [('Regional indices', c, f's3.markets.r{r}', 'Slide 3 Regional') for c, r in
@@ -333,11 +325,9 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     if not r: continue
     cd, v, p, y0 = r
     wd = str(want_day(col))
-    if cd < wd and not not_traded_since(col, cd, v):   # Atif, 23 Dec 2026: an old close and its old change were printed as the day's
-        alert(f'{area} {col}: no close since {cd} in {f_}.csv and no proof that the exchange was shut (H4.1); the row stays TK')
+    if cd < wd:                               # only the exchange's own holiday list proves that it was shut (H4.1; Atif, 23 Dec 2026: "yes")   # Atif, 23 Dec 2026: an old close and its old change were printed as the day's
+        alert(f'{area} {col}: no close since {cd} in {f_}.csv and its holiday list does not close {wd} (H4.1); the row stays TK')
         continue
-    if cd < wd:   # older close: history (6 of 294 Monday cells) printed the last close when the exchange was shut
-        alert(f'{area} {col}: no close for {wd}; showing the last close {cd} ({num(v, 1)}). Exchange holiday? If not, the read is missing.')
     fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {max(G, M)}); B4.2 1 dp')
     fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')

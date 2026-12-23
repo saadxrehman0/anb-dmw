@@ -36,6 +36,22 @@ n['claude'] = lambda s, **k: calls.append(s) or 0
 n['rank']()
 ok('failing items: rewritten until they pass, then ranked', calls[:3], ['rewrite', 'rewrite', 'dmw/news/rank.py'])
 
+n = load(); rc_ = []; calls = []
+n['sh'] = lambda *c, **k: rc_.append(c) or (0 if '--hold' in c else 1 if 'writing_gate' in c[1] else calls.append(c[1]) or 0)
+n['claude'] = lambda s, **k: calls.append(s) or 0
+n['rank']()
+ok('still failing after 3 rewrites: held, and the rest is ranked', (calls[:4], '--hold' in rc_[4]), (['rewrite'] * 3 + ['dmw/news/rank.py'], True))
+sys.path.insert(0, 'dmw/news'); import csv, writing_gate as wg                 # noqa: E402
+E_ = '2027-01-05'; d_ = f'dmw/news/{E_}'; os.makedirs(d_, exist_ok=True)
+row_ = dict(id='a', section='Corporate', triage='in', reason='', type_code='mou', text_en='good', text_ar='x')
+with open(f'{d_}/items.csv', 'w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=list(row_)); w.writeheader(); w.writerows([row_, dict(row_, id='b', text_en='bad')])
+keep_ = wg.check, wg.context, wg.Finals
+wg.check = lambda it, F, ctx: [('length', 'too long', '')] if it['text_en'] == 'bad' else []; wg.context = lambda *a: {}; wg.Finals = lambda: None
+wg.hold(E_); ok('only the failing item is held', [(r['id'], r['triage']) for r in csv.DictReader(open(f'{d_}/items.csv', encoding='utf-8'))], [('a', 'in'), ('b', 'left out')])
+ok('... and the gate then passes', wg.gate(E_)[0], True)
+wg.check, wg.context, wg.Finals = keep_; shutil.rmtree(d_)
+
 # 2. a news check that wrote nothing is read once more, then the run goes on
 n = load(); calls = []
 n['sh'] = lambda *c, **k: 0

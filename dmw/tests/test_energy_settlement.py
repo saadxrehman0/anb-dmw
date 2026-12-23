@@ -33,5 +33,11 @@ r = pull('WTI', '2026-12-22', (D(2026, 12, 18), 81.25), now); assert r['missed']
 r = pull('Brent', '2026-12-22', (D(2026, 12, 21), 90.61), now, {**Q, 'BZG27.NYM': ('2026-12-31', 90.61, '2026-12-22T21:50', Q['BZG27.NYM'][3])})
 assert r['status'].startswith('TK: not settled') and r['close'] is None, r                                                                           # still in the day's own session
 r = pull('Brent', '2026-12-25', (D(2026, 12, 21), 90.61), '2026-12-28T02:18'); assert r['status'].startswith('TK: BZG27.NYM has no session'), r      # a holiday
+F = {'BZG27.NYM': ('2026-12-31', 89.66, '2026-12-18T21:59', {'2026-12-17': 89.66, '2026-12-18': 90.02})}
+r = pull('Brent', '2026-12-18', (D(2026, 12, 17), 89.66), '2026-12-20T02:18', F); assert (r['status'], r['close'], r['final']) == ('OK', 90.02, True), r         # Sunday: Friday's settled price
+r = pull('Brent', '2026-12-18', (D(2026, 12, 17), 89.66), '2026-12-19T02:18', F); assert r['status'].startswith('TK: not settled'), r                         # Saturday before dawn: not yet
+import exchange_days as x                                                   # noqa: E402
+assert x.settled_by_rest('WTI', D(2026, 12, 24), at('2026-12-27T02:18')) and not x.settled_by_rest('WTI', D(2026, 12, 18), at('2026-12-20T23:05'))
+assert not x.settled_by_rest('WTI', D(2026, 12, 22), at('2026-12-23T07:00'))                                                                             # a weekday still waits for the next session
 assert y.session_of(at('2026-12-18T21:59')) == D(2026, 12, 18) and y.session_of(at('2026-12-20T23:05')) == D(2026, 12, 21)
-print('PASS energy rows: right contract, settled price only, expiry day, holidays')
+print('PASS energy rows: right contract, settled price only, expiry day, holidays, Sundays')

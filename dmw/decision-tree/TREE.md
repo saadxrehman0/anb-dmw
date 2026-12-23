@@ -260,7 +260,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
    | Row | Source |
    |---|---|
-   | WTI, Brent, US Natural Gas | Yahoo, the futures contract itself (CLG27.NYM, BZG27.NYM), never the front-month symbols CL=F, BZ=F, NG=F, which move to the next contract early (Atif, 23 Dec 2026: "I need perm fix"). Contract = the nearest one, up to and including its expiry day. Close = the previous close Yahoo states for that contract once it trades in the next session, so it is there at 7:15 PKT on a weekday; on a Sunday it waits. |
+   | WTI, Brent, US Natural Gas | Yahoo, the futures contract itself (CLG27.NYM, BZG27.NYM), never the front-month symbols CL=F, BZ=F, NG=F, which move to the next contract early (Atif, 23 Dec 2026: "I need perm fix"). Contract = the nearest one, up to and including its expiry day. Close = the previous close Yahoo states for that contract once it trades in the next session, so it is there at 7:15 PKT on a weekday; on a Sunday it is Friday's daily bar, final from 06:00 UTC on Saturday while the market rests (Atif, 23 Dec 2026: "yes"). |
    | Sugar | Yahoo daily bar, the settlement (Saad, 17 Dec 2026). Closing price, never the live price: only the bar dated the market date, and only once Yahoo shows a later bar: until then the bar keeps trading (WTI 16 Dec read 79.68, 79.55 and 79.51 between 02:57 and 03:06 UTC on 17 Dec). Equal to the CSV on 11, 14 and 15 Dec. Investing.com is not used: its closes differ from the CSV and its row dated today is live. |
    | Wheat | Yahoo, the CBOT contract Bloomberg is on, not the front month (Saad, 17 Dec 2026): the contract whose close equals the CSV's last close (ZWH27.CBT on 16 Dec), same closing-price rule. Bloomberg moves to the next contract in the month before delivery (6 Aug Sep to Dec, 11 Nov Dec to Mar; not by volume), on a day not known in advance, so in Feb, Apr, Jun, Aug and Nov the row is TK for the Excel. Backtest 15 Jul-15 Dec: 81 right, 0 wrong, 28 TK. |
    | Cotton | Yahoo, on the ICE contract Bloomberg CTA is on (the one whose close equals the CSV's last close), not CT=F; TK in the month before a delivery month. Backtest 5 Nov-15 Dec: 26 right, 0 wrong (Saad, 17 Dec 2026) |
@@ -781,8 +781,9 @@ trying it until fixed".
    example=1) and Saad's own edits to past drafts. Rules and their measured rates are in the script's header; run
    `python3 dmw/news/writing_gate.py backtest` for the numbers.
 2. One failing item stops the run. dmw_run.py writing_gate(): rank.py is not run (and refuses to run, exit 3), the
-   rewrite stage (dmw/ops/prompts/rewrite.md) fixes the items in writing-gate.txt, the gate runs again; no limit on
-   attempts, an alert on each one. No item passes by going to final-check.txt.
+   rewrite stage (dmw/ops/prompts/rewrite.md) fixes the items in writing-gate.txt, the gate runs again; at most
+   3 rewrites, an alert on each one, then only the items that still fail are left out (triage "left out", reason "held: ...") and the
+   rest goes on (Atif, 23 Dec 2026: "yes"; before: no limit). No item passes by going to final-check.txt.
 3. Why (backtest, 17 Dec 2026): the 15 Dec drafts kept a median of about 55% of their words after Saad's edit; 9 of 18
    ran. His edits: date of the act cut (4 of 5), Argaam replaced by the company's Tadawul filing (4 of 9; no Tadawul
    announcement had been read that day), figures to one decimal, background cut. The gate fails 18 of the 24 items
@@ -1160,8 +1161,8 @@ Cut: the run does not do this.
    (Saad, 11 Dec 2026 12:11 AM PKT). Room for them comes out of Corporate (rule 3).
 
 ### H4. Slide 3 carry-over
-1. IF a row's market has not traded since the last edition (weekend, holiday), and that is proved by the exchange's holiday
-   list or by the source still dating its latest close that day: the row shows the last close and last day change exactly as the source gives
+1. IF a row's market has not traded since the last edition (weekend, holiday), and that is proved by the exchange's own holiday
+   list, nothing else (Atif, 23 Dec 2026: "yes"; without a list the row is "?"): the row shows the last close and last day change exactly as the source gives
    them (B4).
 2. Monday: only rows for markets that did not trade repeat. Gulf rows update (they trade on
    Sunday). Not flagged.
