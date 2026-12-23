@@ -1149,3 +1149,4 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - Tests: text is measured at the right size when a deck font is missing (Windows and Mac without the fonts measured it 100 times too narrow); GitHub Linux sets up Edge so the backup browser is really tested (23 Dec 2026).
 - Backup browser: waits up to 90 seconds for the first start (was 30). Measured on GitHub Linux: 10 to 29 seconds the first time, under 1 second after (23 Dec 2026).
 - Backup browser: Firefox is used only once its tab has an id; right after the start it sometimes had none and the read failed (seen on this laptop, 23 Dec 2026).
+- GitHub tests: the Mac test runs on macos-latest, Apple silicon (Saad, 23 Dec 2026); before, an Intel Mac.
