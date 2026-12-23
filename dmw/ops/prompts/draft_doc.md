@@ -13,7 +13,7 @@ an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 D
 2. Read the lists with Claude in Chrome, in your own new tabs. Approved sources only: Tadawul, Argaam, Zawya, Arab News.
    TADAWUL LIMIT: too many requests get this laptop blocked for a while. Open the announcements page once, read it with
    get_page_text (page 2 only if page 1 does not reach the window start), then open only the filings you will write (those that
-   the kinds below could mark add or uncertain), one at a time, at least 10 seconds apart, at most 15 in a fetch. No script that calls its list or
+   the tree lets in, step 4), one at a time, at least 10 seconds apart, at most 15 in a fetch. No script that calls its list or
    detail service, no reload loops. An error or refusal: stop Tadawul for this fetch and say so.
    - Tadawul: https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en (Riyadh time = PKT - 2 h)
    - Argaam: https://www.argaam.com/en/article/sectionarticles/sectionid/138/marketid/3/pageno/1/main-news-saudi and the feeds at
@@ -24,10 +24,12 @@ an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 D
 3. Drop items outside the window, items already in "seen", and a second report of the same event (one item per story; a listed company's own news
    comes from its Tadawul filing). Test for repeats: `python dmw/past-editions/past_items.py <company code>`.
    If dmw/news/<edition>/items.csv has the same URL with text, use that text as it is.
-4. Judge each item with dmw/news/WRITERS.md and TREE C. A rule that puts it out (C1, C4, C7 ...) goes in "why". Otherwise leave "why" out and
-   choose "kind"; history then decides. Kinds: contract, contract_update, facility, facility_update, mou, branch_opening, operations_start,
+4. The decision tree decides the list (user, 23 Dec 2026). Test each item with dmw/news/WRITERS.md and TREE C, in C's order, every rule to the end
+   (the last one is C5 "type not listed"). A rule that puts it out goes in "why", with its number, e.g. "board appointment (C1.5)": Rejected.
+   No rule puts it out: leave "why" out and choose "kind": Approved, or Uncertain when that kind rarely runs. Kinds: contract, contract_update, facility, facility_update, mou, branch_opening, operations_start,
    property_deal, property_update, auction, fund_reit, board, dividend, assembly, results_call, capital_change, court, other_filing,
    other_update, foreign_flows (weekly foreign net sales or purchases, group 1), project_state_company, economic. Do not choose a kind to get a mark.
+   Only two Economic items are Approved for an edition, the first two in D1 order; `sequence` moves the others to Uncertain.
    Foreign news with no Saudi link and daily market wrap-ups are not listed at all; only count them.
 5. Write every item that will be add or uncertain in English and Arabic as WRITERS.md steps 4 and 5 say, from the opened page. Every figure
    as the source prints it. Rejects need only the title, link and why.

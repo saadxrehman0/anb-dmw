@@ -1,8 +1,11 @@
 """Draft for the team's Google Doc "ANB Rough", the edition's own tab "Draft - Claude - <D Mon>" (Saad 22 Dec 2026). Never the tab "Draft".
 <D Mon> = edition date. Each edition tab has three sub-tabs, the layers (user, 23 Dec 2026): Approved (add), Uncertain (likeliest first), Rejected (one line each).
-Marks every item add / uncertain / reject from history, puts them in order and places them on the clipboard as formatted text.
+Marks every item add / uncertain / reject by the decision tree, puts them in order and places them on the clipboard as formatted text.
 P = how often the team ran that kind of item (RATES: Tadawul filings 31 Oct - 20 Dec 2026 against the published finals within 4 days).
-P >= 0.70 add; 0.25 to 0.69 uncertain; below 0.25 reject. A rate from fewer than 5 cases is (ran + 1) / (seen + 2).
+The decision tree decides (user, 23 Dec 2026: "Switch the lists"): a rule puts it out ("why" set) = reject; the tree lets it in = add; in, but P
+below 0.25 (a type that rarely runs, e.g. capital changes) = uncertain. A rate from fewer than 5 cases is (ran + 1) / (seen + 2).
+Only the first two Economic items in D1 order are add, the rest uncertain (TREE C5: the deck runs two).
+Test, 245 Tadawul filings of 1-20 Dec: add 121, 98 ran; uncertain 6, 0 ran; reject 118, 4 ran. The old rule (P >= 0.70 add) found 60 of the 102 that ran.
 Input: JSON list; each item {"section": "Economic|Corporate|TASI|Global", "kind": <RATES key>, "group": 1-6 (Corporate, D2) or 1-5 (Economic
 topic, D1), "value": SAR mn or null, "title", "url", "en", "ar", "why": <reason, only for a rule reject>}. "why" set = reject by rule.
 Work folder: ~/dmw-work/<edition>/draft-doc/  (one <label>.json per fetch; its URLs are the "already in the document" list).
@@ -42,8 +45,7 @@ def mark(x):
         return 'add', None, 'weekly item, runs every week'
     r, n = RATES[x['kind']]
     p = r / n if n >= 5 else (r + 1) / (n + 2)
-    m = 'add' if p >= .7 else 'uncertain' if p >= .25 else 'reject'
-    return m, p, f"P {p:.2f}: {r} of {n} {x['kind'].replace('_', ' ')} items ran"
+    return 'add' if p >= .25 else 'uncertain', p, f"P {p:.2f}: {r} of {n} {x['kind'].replace('_', ' ')} items ran"
 
 
 def key(i, x):
@@ -70,6 +72,14 @@ def rank(x):
     return x.get('group') or 9, -(x.get('value') or 0)
 
 
+def two_economic(items):
+    """The deck runs two Economic items (TREE C5): the first two in D1 order stay add, the others become uncertain."""
+    eco = sorted((x for x in items if x['section'] == 'Economic' and x['_m'] == 'add'), key=rank)
+    for x in eco[2:]:
+        x['_m'], x['_b'] = 'uncertain', 'only two Economic items run (C5), this one is lower in the order; ' + x['_b']
+    return items
+
+
 def number(items):
     """Deck order inside each section (D1, D2): approved items get "_n"; an uncertain one gets the number it would take."""
     for sec in ORDER:
@@ -94,7 +104,7 @@ def edition_items(ed, label=None):
             k = x.get('url') or x['section'] + (x.get('title') or x['en'][:60])
             if k not in seen:
                 seen.add(k); out.append({**x, '_t': x.get('_t') or tag(p['label'])})
-    return number(sorted(out, key=lambda x: (ORDER.index(x['section']), *rank(x))))
+    return number(two_economic(sorted(out, key=lambda x: (ORDER.index(x['section']), *rank(x)))))
 
 
 def plain(h):
