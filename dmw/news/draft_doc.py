@@ -1,10 +1,12 @@
 """Draft for the team's Google Doc "ANB Rough", the edition's own tab "Draft - Claude - <D Mon>" (Saad 22 Dec 2026). Never the tab "Draft".
-<D Mon> = edition date. Each edition tab has three sub-tabs, the layers (user, 23 Dec 2026): Approved (add), Uncertain (likeliest first), Rejected (one line each).
+<D Mon> = edition date. The edition tab's own page holds the proposed deck: the approved items the deck has room for, in deck order (user, 23 Dec 2026).
+Under it three sub-tabs, the layers: Approved (add, all of them), Uncertain (likeliest first), Rejected (one line each).
 Marks every item add / uncertain / reject by the decision tree, puts them in order and places them on the clipboard as formatted text.
 P = how often the team ran that kind of item (RATES: Tadawul filings 31 Oct - 20 Dec 2026 against the published finals within 4 days).
 The decision tree decides (user, 23 Dec 2026: "Switch the lists"): a rule puts it out ("why" set) = reject; the tree lets it in = add; in, but P
 below 0.25 (a type that rarely runs, e.g. capital changes) = uncertain. A rate from fewer than 5 cases is (ran + 1) / (seen + 2).
-Only the first two Economic items in D1 order are add, the rest uncertain (TREE C5: the deck runs two).
+The deck runs two Economic items (TREE C5): the others stay approved, marked "reserve", and are not on the proposed page. A place in the order never
+makes an item uncertain (user, 23 Dec 2026).
 Test, 245 Tadawul filings of 1-20 Dec: add 121, 98 ran; uncertain 6, 0 ran; reject 118, 4 ran. The old rule (P >= 0.70 add) found 60 of the 102 that ran.
 Input: JSON list; each item {"section": "Economic|Corporate|TASI|Global", "kind": <RATES key>, "group": 1-6 (Corporate, D2) or 1-5 (Economic
 topic, D1), "value": SAR mn or null, "title", "url", "en", "ar", "why": <reason, only for a rule reject>}. "why" set = reject by rule.
@@ -12,9 +14,9 @@ Work folder: ~/dmw-work/<edition>/draft-doc/  (one <label>.json per fetch; its U
 Usage: python3 dmw/news/draft_doc.py seen <edition>                       URLs and titles already handled, and the last fetch time
        python3 dmw/news/draft_doc.py make <edition> "<label>" <items.json> writes <label>-<layer>.html, prints the marks and which layers have items
        python3 dmw/news/draft_doc.py clip <edition> "<label>" <approved|uncertain|rejected>   copies that layer to the clipboard, for its sub-tab
-       python3 dmw/news/draft_doc.py sequence <edition> ["<label>"]    Approved and Uncertain rebuilt from every fetch of the edition (and <label>, not yet
+       python3 dmw/news/draft_doc.py sequence <edition> ["<label>"]    the proposed page, Approved and Uncertain rebuilt from every fetch of the edition (and <label>, not yet
            done), numbered in deck order (user, 23 Dec 2026): Approved "Corporate 2", Uncertain "if approved: Corporate 2"
-       python3 dmw/news/draft_doc.py check <edition> <approved|uncertain>   is the text on the clipboard (the whole sub-tab) what was last placed there?
+       python3 dmw/news/draft_doc.py check <edition> <proposed|approved|uncertain>   is the text on the clipboard (the whole page) what was last placed there?
            "unchanged": replace it all. "edited": people changed it, never overwrite. Then: clip <edition> sequence <layer>, paste, placed <edition> <layer>
        python3 dmw/news/draft_doc.py done <edition> "<label>" "<fetch start YYYY-MM-DD HH:MM PKT>" [missed sources, e.g. Tadawul]   after the paste was checked in the document"""
 import datetime as dt, glob, html, json, os, re, subprocess, sys
@@ -62,6 +64,8 @@ def tag(label):
 
 
 def layer_items(items, layer):
+    if layer == 'proposed':
+        return [x for x in items if x['_m'] == 'add' and not x.get('_r')]
     xs = [x for x in items if x['_m'] == LAYERS[layer]]
     if layer == 'uncertain':                                               # likeliest first inside each section
         xs.sort(key=lambda x: (ORDER.index(x['section']), -(mark(x)[1] or 0)))
@@ -72,12 +76,7 @@ def rank(x):
     return x.get('group') or 9, -(x.get('value') or 0)
 
 
-def two_economic(items):
-    """The deck runs two Economic items (TREE C5): the first two in D1 order stay add, the others become uncertain."""
-    eco = sorted((x for x in items if x['section'] == 'Economic' and x['_m'] == 'add'), key=rank)
-    for x in eco[2:]:
-        x['_m'], x['_b'] = 'uncertain', 'only two Economic items run (C5), this one is lower in the order; ' + x['_b']
-    return items
+ROOM = {'Economic': 2}                                                     # items the deck has room for (TREE C5); no limit on the others
 
 
 def number(items):
@@ -85,7 +84,7 @@ def number(items):
     for sec in ORDER:
         ok = sorted((x for x in items if x['section'] == sec and x['_m'] == 'add'), key=rank)
         for i, x in enumerate(ok, 1):
-            x['_n'] = f'{sec} {i}'
+            x['_n'] = f'{sec} {i}'; x['_r'] = i > ROOM.get(sec, 99)          # _r: approved, but the deck is full: reserve
         for x in items:
             if x['section'] == sec and x['_m'] == 'uncertain':
                 x['_n'] = f'if approved: {sec} {1 + sum(rank(y) <= rank(x) for y in ok)}'
@@ -104,7 +103,7 @@ def edition_items(ed, label=None):
             k = x.get('url') or x['section'] + (x.get('title') or x['en'][:60])
             if k not in seen:
                 seen.add(k); out.append({**x, '_t': x.get('_t') or tag(p['label'])})
-    return number(two_economic(sorted(out, key=lambda x: (ORDER.index(x['section']), *rank(x)))))
+    return number(sorted(out, key=lambda x: (ORDER.index(x['section']), *rank(x))))
 
 
 def plain(h):
@@ -129,7 +128,11 @@ def page(items, layer, label=''):
                 o.append(f'<p dir="ltr" style="{st}"><b>{e(t)}</b> | {link} | <span style="color:{COL["reject"]}">{e(x["_b"])}</span></p>')
                 continue
             no = f'{e(x["_n"])} | ' if x.get('_n') else ''
-            o.append(f'<p dir="ltr" style="{st}"><b>{no}{e(t)} | <span style="color:{COL[x["_m"]]}">{x["_m"].upper()}</span></b> ({e(x["_b"])})</p>')
+            if layer == 'proposed':
+                o.append(f'<p dir="ltr" style="{st}"><b>{no}{e(t)}</b></p>')
+            else:
+                res = f' | RESERVE, the deck runs {ROOM[sec]}' if x.get('_r') else ''
+                o.append(f'<p dir="ltr" style="{st}"><b>{no}{e(t)} | <span style="color:{COL[x["_m"]]}">{x["_m"].upper()}</span>{res}</b> ({e(x["_b"])})</p>')
             o.append(f'<p dir="ltr" style="{st}">{e(x["en"])}</p>')
             o.append(f'<p dir="rtl" style="{st}">{e(x["ar"])}</p>')
             if x.get('url'):
@@ -164,10 +167,10 @@ def main(a):
         return
     if a[0] == 'sequence':
         xs = edition_items(a[1], a[2] if len(a) > 2 else None)
-        for l in ('approved', 'uncertain'):
+        for l in ('proposed', 'approved', 'uncertain'):
             open(f'{d}/sequence-{l}.html', 'w', encoding='utf-8').write(page(xs, l))
         for x in xs:
-            if x.get('_n'): print(x['_n'], '|', x['_t'], '|', (x.get('title') or x['en'])[:90])
+            if x.get('_n'): print(x['_n'] + (' (reserve)' if x.get('_r') else ''), '|', x['_t'], '|', (x.get('title') or x['en'])[:90])
         return
     if a[0] in ('check', 'placed'):
         cur = f'{d}/placed-{a[2]}.html'

@@ -4,7 +4,8 @@ Puts new items, marked add / uncertain / reject, in the ANB Rough document. The 
 files (dmw/news/<edition>/, dmw/extracts/, dmw/past-editions/), never commit or push. Python is `python` on this laptop.
 D = the link in ~/dmw-work/draft-doc-link.txt (opens the document). It stays on this laptop: this repo is public, never write it here.
 T = the edition's own tab, "Draft - Claude - <D Mon>", <D Mon> = the DMW edition date, not the date the fetch runs. One tab per edition (user, 23 Dec 2026):
-an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 Dec"; its label keeps the time and date it ran. Every fetch for that edition goes in it. T holds one pointer line; the items go in its three sub-tabs, the layers:
+an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 Dec"; its label keeps the time and date it ran. Every fetch for that edition goes in it. T's own page holds the proposed deck: the approved items the deck has room for, in deck order (user, 23 Dec 2026).
+The full lists go in its three sub-tabs, the layers:
 "Approved - <D Mon>" (add: Economic, Corporate, TASI, Global), "Uncertain - <D Mon>" (Economic, Corporate, likeliest first) and
 "Rejected - <D Mon>" (Economic, Corporate, one line each). Google Docs allows no two tabs with one name, so the date is part of each name.
 
@@ -29,7 +30,7 @@ an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 D
    No rule puts it out: leave "why" out and choose "kind": Approved, or Uncertain when that kind rarely runs. Kinds: contract, contract_update, facility, facility_update, mou, branch_opening, operations_start,
    property_deal, property_update, auction, fund_reit, board, dividend, assembly, results_call, capital_change, court, other_filing,
    other_update, foreign_flows (weekly foreign net sales or purchases, group 1), project_state_company, economic. Do not choose a kind to get a mark.
-   Only two Economic items are Approved for an edition, the first two in D1 order; `sequence` moves the others to Uncertain.
+   The deck runs two Economic items: `sequence` puts the first two in D1 order on the proposed page and marks the others "reserve" in Approved.
    Foreign news with no Saudi link and daily market wrap-ups are not listed at all; only count them.
 5. Write every item that will be add or uncertain in English and Arabic as WRITERS.md steps 4 and 5 say, from the opened page. Every figure
    as the source prints it. Rejects need only the title, link and why.
@@ -42,14 +43,14 @@ an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 D
 7. Open D in a new browser tab and take a screenshot of the document tabs on the left.
    a. T or a sub-tab missing: make it. T: "+" beside "Document tabs" once. Sub-tab: point at T, its three-dot menu, "Add subtab" (the menu can open
       upwards: find the entry in a screenshot). Rename: double-click the name and take a screenshot. ONLY when the name box is open: ctrl+a, type
-      the name, Enter. Box not open: double-click again; typing without it goes into the page and replaces its text. In a new T type the line
-      "<D Mon>: items are in the sub-tabs Approved, Uncertain and Rejected." Make all three sub-tabs, also one that stays empty.
-   b. Approved and Uncertain are numbered in deck order (user, 23 Dec 2026), so a new item goes in its place, never just at the end. Run
-      `python dmw/news/draft_doc.py sequence <edition> "<label>"`: it rebuilds both from every fetch of the edition and prints the numbers.
-      Then for approved, and again for uncertain, if this fetch added anything to either:
-      - Click the sub-tab, take a screenshot: it must be the highlighted one, with the edition date. Empty page: go on to the paste.
+      the name, Enter. Box not open: double-click again; typing without it goes into the page and replaces its text. A new T
+      stays empty until b. Make all three sub-tabs, also one that stays empty.
+   b. The proposed page (T itself), Approved and Uncertain are numbered in deck order (user, 23 Dec 2026), so a new item goes in its place, never just at the end. Run
+      `python dmw/news/draft_doc.py sequence <edition> "<label>"`: it rebuilds all three from every fetch of the edition and prints the numbers.
+      Then for proposed (the page of T itself), approved and uncertain, one after the other, if this fetch added anything to Approved or Uncertain:
+      - Click T or the sub-tab, take a screenshot: it must be the highlighted one, with the edition date. Empty page: go on to the paste.
       - Click in the page, ctrl+a, ctrl+c, wait 2 seconds, `python dmw/news/draft_doc.py check <edition> <layer>`.
-      - "unchanged": `python dmw/news/draft_doc.py clip <edition> sequence <layer>`, wait for it to finish, screenshot (same sub-tab still
+      - "unchanged": `python dmw/news/draft_doc.py clip <edition> sequence <layer>`, wait for it to finish, screenshot (same tab still
         highlighted), click in the page, ctrl+a, Delete, ctrl+\ (clears old link and direction formatting), ctrl+v. Screenshot: English on the left,
         black, not all underlined. Check the numbers run 1, 2, 3 under each heading and every item is there once,
         then `python dmw/news/draft_doc.py placed <edition> <layer>`. Wrong: ctrl+z at once, then try once more.
