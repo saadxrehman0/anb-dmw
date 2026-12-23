@@ -97,5 +97,16 @@ def ip(tasi):
     return out
 ok('sector pages alone: saved when the TASI close agrees', ip('10,000.00'), ['indices-performance-extract.json'])
 ok('... refused when it does not', ip('9,999.00'), ['alert'])
+
+# 6. the run saves its data to main, never a code change waiting on this machine
+def git(*c, cwd=f'{T}/clone'): return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@t', *c], cwd=cwd, capture_output=True, text=True).stdout.strip()
+git('init', '-q', '--bare', '-b', 'main', f'{T}/hub', cwd=T); git('clone', '-q', f'{T}/hub', f'{T}/clone', cwd=T); C = f'{T}/clone'
+git('config', 'user.name', 't'); git('config', 'user.email', 't@t'); git('checkout', '-q', '-b', 'main')
+def write(p, s): os.makedirs(os.path.dirname(f'{C}/{p}'), exist_ok=True); open(f'{C}/{p}', 'w').write(s)
+write('dmw/ops/x.py', '1'); git('add', '-A'); git('commit', '-qm', 'a'); git('push', '-q', 'origin', 'main'); git('fetch', '-q')
+os.environ['DMW_NOW'] = '2026-12-23 09:50'; n = load(); n['REPO'] = C; n['market_csv'].guard = lambda: []
+write('dmw/data/market/t.csv', '1'); ok('data alone goes to main', (n['save_data'](), git('rev-parse', 'HEAD') == git('rev-parse', 'main', cwd=f'{T}/hub')), (0, True))
+write('dmw/ops/x.py', '2'); git('commit', '-qam', 'code'); write('dmw/data/market/t.csv', '2'); before = git('rev-parse', 'main', cwd=f'{T}/hub')
+ok('with a code change waiting nothing goes to main, and it says so', (n['save_data'](), git('rev-parse', 'main', cwd=f'{T}/hub') == before, 'dmw/ops/x.py' in ' '.join(n['alerts'])), (1, True, True))
 shutil.rmtree(T, ignore_errors=True)
 print('ALL PASS' if not fails else f'{fails} FAILED'); sys.exit(bool(fails))

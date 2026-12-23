@@ -26,7 +26,7 @@ Rules (TREE A2, F4; Saad 9 Dec 2026):
 import math, sys, csv, json, argparse, os, datetime as dt
 import yfinance as yf
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
-import readings                                                             # noqa: E402
+import exchange_days, readings                                              # noqa: E402
 from market_csv import NY_MIDNIGHT, ny_moved_on                             # noqa: E402
 
 # csv file, csv column, Yahoo ticker, session end in UTC on the market date (HH:MM); '+1 HH:MM' = the next day.
@@ -254,13 +254,16 @@ def main():
                      group_by='ticker', progress=False, threads=False)  # threads: yfinance cache 'database is locked'
 
     out = {'market_date': str(md), 'read_utc': now.isoformat(timespec='seconds'), 'rows': {}}
+    asked = md
     for name, col, t, end in rows:
         rec = {'csv': name, 'column': col, 'ticker': t}
+        md = exchange_days.last_session(col, asked) if exchange_days.listed(col) else asked   # 25 Dec: the close of 24 Dec, Frankfurt's of 23 Dec
+        if md != asked: rec['close_date'] = str(md)
         if col in LAST_BAR:
             rec['status'] = last_bar(rec, md, last_csv_close(name, col, md), now)
             if col not in NY_MIDNIGHT or rec['status'] == 'OK':
                 out['rows'][col] = rec; continue
-            rec = {'csv': name, 'column': col, 'ticker': t}          # World, a short session: the daily bar, once it is final
+            rec = {'csv': name, 'column': col, 'ticker': t}          # (no holiday list, so no close_date) World, a short session: the daily bar, once it is final
         if col in ENERGY:
             try: rec['status'] = energy(rec, md, last_csv_close(name, col, md), now)
             except Exception as e: rec.update(close=None, yahoo_prev=None, csv_prev=None, status=f'TK: no data ({e!r})')
@@ -338,7 +341,7 @@ def main():
             rec['status'] = f'TK: {col.lower()} roll month, Bloomberg may have moved to the next contract (Excel fills it)'
         out['rows'][col] = rec
 
-    path = a.out or f'dmw/extracts/{md}/yahoo-extract.json'
+    path = a.out or f'dmw/extracts/{asked}/yahoo-extract.json'
     path = store(path, out)
     ok = sum(r['status'] == 'OK' for r in out['rows'].values())
     for c, r in out['rows'].items():

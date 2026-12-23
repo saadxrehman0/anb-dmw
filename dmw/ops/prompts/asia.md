@@ -1,6 +1,8 @@
 DMW run, edition {edition}, market date {market}. Stage: Asia sentence (9:30 PKT, once, never re-read).
 Rules: TREE F1-F6 (F2 Asia sentence form), dmw/lib/global_bullet.py.
 
+0. Run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['asia'])"`: the Asian
+   session to read. On a Sunday it is the last day Asia traded, not today; the session column then holds that date without "live".
 1. With Claude in Chrome open reuters.com and find the Reuters Asia markets story updated for today's Asian
    session (the "Global markets wrapup" / Asia stocks story). Read its lede and the reason it gives.
    If reuters.com refuses the story, open the same Reuters story on whtc.com, then wincountry.com (TREE F2.2): it must carry a

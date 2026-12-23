@@ -21,7 +21,7 @@ the cell through corrections.csv). Closing prices only: a row dated the market d
 import datetime as dt, json, os, re, ssl, sys, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
-import readings                                                             # noqa: E402
+import exchange_days, readings                                              # noqa: E402
 
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 
@@ -74,8 +74,9 @@ def main():
     rows = {}
     if dt.datetime.now(dt.UTC).date().isoformat() <= md:
         sys.exit(f'{md} has not ended (UTC): closing prices only, run again tomorrow')
-    for col, f in (('Aluminium', lambda: aluminium(md)), ('Gold', lambda: cnbc('XAU=', md, 4)),
-                   ('Silver', lambda: cnbc('XAG=', md, 4)), ('Ethylene', lambda: ethylene(md))):
+    on = lambda c: str(exchange_days.last_session(c, md))                 # 25 Dec: the close of 24 Dec
+    for col, f in (('Aluminium', lambda: aluminium(on('Aluminium'))), ('Gold', lambda: cnbc('XAU=', on('Gold'), 4)),
+                   ('Silver', lambda: cnbc('XAG=', on('Silver'), 4)), ('Ethylene', lambda: ethylene(md))):
         try:
             rows[col] = f()
         except Exception as e:                                # K6: a page not read is TK, never a crash

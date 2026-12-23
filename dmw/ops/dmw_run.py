@@ -529,6 +529,11 @@ def save_data():
     if r.returncode:
         g('rebase', '--abort')
         alert('run data committed on this machine but not pushed: main changed the same files: ' + r.stderr[-300:]); return 1
+    # Only the run's own data: a code or rule change saved on this machine and not tested yet never rides along (Atif, 23 Dec 2026)
+    ours = lambda f: not f.endswith('.py') and any(f == p or f.startswith(p.rstrip('/') + '/') for p in RUN_DATA)
+    code = sorted({f for f in g('log', '--format=', '--name-only', 'origin/main..HEAD').stdout.split('\n') if f and not ours(f)})
+    if code:
+        alert(f'run data committed on this machine but not pushed: this machine also holds changes that are not on main yet ({", ".join(code[:3])})'); return 1
     r = g('push', 'origin', 'HEAD:main')
     if r.returncode:
         alert('run data committed on this machine but not pushed: ' + r.stderr[-300:]); return 1

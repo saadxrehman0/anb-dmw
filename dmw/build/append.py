@@ -22,7 +22,7 @@ FILE = {'TENI': 'Energy', 'TMTI': 'Materials', 'TCGI': 'Capital Goods', 'TCPI': 
         'TSSI': 'Software and Services', 'TTSI': 'Telecom Services', 'TUTI': 'Utilities', 'TRTI': 'REITs',
         'TRMI': 'Real Estate Mgmt and Dev'}
 def rows(name): h, b = market_csv.load(name); return [h] + b
-def close_on(r, d): return next(float(x[4]) for x in r if x[0] == d)
+def close_on(r, d): return next((float(x[4]) for x in reversed(r[1:]) if x[0] <= d and x[4]), float('nan'))   # last close on or before d: 31 Dec can be a holiday or a weekend
 def prev_d(r): return max(x[0] for x in r[1:] if x[0] < D and x[4])   # previous session in the CSV (ISO dates sort)
 def fmtv(x): return ('%.2f' % x).rstrip('0').rstrip('.') if x != int(x) else str(int(x))
 new = {}; tie = {}                                 # tie: the source's change or previous close, for the one check
@@ -53,7 +53,7 @@ for code, txt in sectors.load(A + 'indices-performance-extract.json').items():
     tie[FILE[code]] = {'prev': p('Prev. Close')}
     chk.append((FILE[code] + ' 31 Dec', close_on(r, f'{int(D[:4]) - 1}-12-31'), f(p('31 Dec. Value'))))
     new[FILE[code]] = [p('Open'), hi, lo, last, p('Volume Traded'), p('Value Traded'), p('No. of Trades')]
-bad = [c for c in chk if abs(c[1] - c[2]) > 0.005]
+bad = [c for c in chk if not abs(c[1] - c[2]) <= 0.005]
 print(f'{len(chk)} year-end checks, {len(bad)} fail')
 for c in bad:
     n = next(v for v in FILE.values() if c[0].startswith(v + ' '))

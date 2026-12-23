@@ -2,7 +2,8 @@ DMW run, edition {edition}, market date {market}. Stage: US/Asia Commentary butt
 Repo: the current folder. Rules: dmw/decision-tree/TREE.md (F1-F6) and dmw/data/SOURCES.csv.
 
 1. Run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`.
-   If it prints None (Monday edition: Asia only, TREE F1), print "US part skipped: Monday edition" and stop.
+   If it prints None (Monday edition, or the US was shut: Asia only, TREE F1), print "US part skipped: no US session to report" and stop.
+   Otherwise the date it prints is the US session to read, also when it is not yesterday (after a US holiday).
 2. Do read.md step 2 exactly: the Reuters US close story on reuters.com for the US lede (if it does not open: the same Reuters story on whtc.com, then wincountry.com, TREE F2.2, with a "(Reuters)" dateline of the session; its headline only if none opens; never Gmail),
    plus US index values -> dmw/extracts/{market}/global-bullet-ledes.csv (part US) and global-bullet-values.csv,
    same columns as 2026-12-09. Keep rows already saved; replace only the US row.

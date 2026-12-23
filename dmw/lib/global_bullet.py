@@ -1,11 +1,13 @@
 """Global bullet checks (TREE F2)."""
 import difflib
-import re, datetime as dt
+import os, re, sys, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exchange_days                                                        # noqa: E402
 
 def asia_day(edition_date):
-    """Day phrase the Asia sentence must carry: Sunday edition -> 'on Friday', else 'on <weekday> morning'."""
+    """Day phrase the Asia sentence must carry: Sunday edition -> 'on Friday' (or the last day Asia traded), else 'on <weekday> morning'."""
     d = dt.date.fromisoformat(str(edition_date))
-    return "on Friday" if d.weekday() == 6 else f"on {d.strftime('%A')} morning"
+    return f"on {exchange_days.asia_session(d, d - dt.timedelta(days=2)):%A}" if d.weekday() == 6 else f"on {d.strftime('%A')} morning"
 
 def asia_sentence(text):
     m = re.search(r'(?:^|\. )((?:However, )?Asian[^.]*|[^.]*\bAsia[^.]*)\.', text)
@@ -22,7 +24,7 @@ def check_asia_sentence(text, edition_date):
     day = asia_day(edition_date)
     if day not in s:
         errs.append(f'missing "{day}": {s[:80]!r}')
-    if day == "on Friday" and "morning" in s.split("on Friday", 1)[-1][:10]:
+    if not day.endswith("morning") and "morning" in s.split(day, 1)[-1][:10]:
         errs.append('Sunday edition must not say "morning"')
     return errs
 
@@ -219,7 +221,7 @@ def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
         parts.append(f"أغلقت الأسهم الأمريكية {w} يوم {AR_DAY[us_day]}{_reason('، ', us_reason_ar)}. " + figures_ar(us_items))
     d = asia_direction([p for _, p in asia_items])
     head = {"rose": "ارتفعت الأسهم الآسيوية", "fell": "تراجعت الأسهم الآسيوية", "were mixed": "تباين أداء الأسهم الآسيوية"}[d]
-    when = f"يوم {AR_DAY['Friday']}" if asia_day_en == "on Friday" else f"صباح يوم {AR_DAY[asia_day_en.split()[1]]}"
+    when = ('صباح ' if asia_day_en.endswith('morning') else '') + f"يوم {AR_DAY[asia_day_en.split()[1]]}"
     parts.append(f"{head} {when}{_reason('، ', asia_reason_ar)}. " + figures_ar(asia_items))
     return " ".join(parts) + " (رويترز)"
 

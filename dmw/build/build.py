@@ -212,37 +212,53 @@ else:
          'Top Laggards/Performers - Companies (slide 3); B4.4 points and value change from TASI CSV; names Long Name + (Bloomberg ticker); credit "(Tadawul)"')
 
 # ---------- slide 1: Global bullet (F1-F6): dmw/lib/global_bullet.py, shared with the Arabic build ----------
-import global_bullet as gbl
+import global_bullet as gbl, exchange_days as exd
 gerr = []
 if os.path.exists(f'{OUT}/global-bullet-inputs.json'): os.remove(f'{OUT}/global-bullet-inputs.json')   # never a stale input for AR
-if os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
-    GV = {r['index']: float(r['pct_full']) for r in csv.DictReader(open(f'dmw/extracts/{M}/global-bullet-values.csv', encoding='utf-8'))}
-    GL = {r['part']: r for r in csv.DictReader(open(f'dmw/extracts/{M}/global-bullet-ledes.csv', encoding='utf-8'))}
-    _asia = gbl.asia_pick(GV, gbl.closed(DT['asia']))                  # F4.3/F4.4 exchange holiday lists (audit B-13)
-    _us_miss = [n for n in ('S&P 500', 'Nasdaq', 'Dow Jones') if DT['us'] and n not in GV]
-    if _asia is None or _us_miss:
-        gerr = ['index figure missing on a trading day (F4.4): ' + ', '.join(_us_miss or
-                [n for n in gbl.EXCHANGE if n not in GV] + (['MSCI AC Asia Pacific'] if 'MSCI AC Asia Pacific' not in GV else []))]
-if not gerr and os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
+GVP, GLP = f'dmw/extracts/{M}/global-bullet-values.csv', f'dmw/extracts/{M}/global-bullet-ledes.csv'
+def global_bullet_text():
+    """(the bullet's inputs, its text, its problems). One half's Reuters sentence missing: that half goes without its reason, never the whole bullet."""
+    GV = {}
+    for r in csv.DictReader(open(GVP, encoding='utf-8')):
+        need = DT['us'] if r['index'] in ('S&P 500', 'Nasdaq', 'Dow Jones') else DT['asia']
+        if need and (r.get('session') or '')[:10] != str(need):
+            alert(f"Global bullet: {r['index']} was read for {r.get('session')}, not {need}: not used"); continue
+        if need and r.get('pct_full'): GV[r['index']] = float(r['pct_full'])
+    GL = {r['part']: r for r in csv.DictReader(open(GLP, encoding='utf-8'))} if os.path.exists(GLP) else {}
+    for p in ('US', 'Asia'):
+        if p not in GL:
+            GL[p] = dict(part=p, reason_clause='', reason_clause_ar='', reuters_lede='')
+            if p == 'Asia' or DT['us']: alert(f'Global bullet: no Reuters {p} sentence saved; its figures go in without a reason')
+    asia = gbl.asia_pick(GV, gbl.closed(DT['asia']))                   # F4.3/F4.4 exchange holiday lists (audit B-13)
+    us_miss = [n for n in ('S&P 500', 'Nasdaq', 'Dow Jones') if DT['us'] and n not in GV]
+    if asia is None or us_miss:
+        return None, '', ['index figure missing on a trading day (F4.4): ' + ', '.join(us_miss or
+                          [n for n in gbl.EXCHANGE if n not in GV] + (['MSCI AC Asia Pacific'] if 'MSCI AC Asia Pacific' not in GV else []))]
     GB = dict(us_day=DT['us_day'], us=[(n, GV[n]) for n in ('S&P 500', 'Nasdaq', 'Dow Jones')] if DT['us'] else [],
-              asia=_asia, asia_day=gbl.asia_day(ED), ledes=GL)   # F1 sessions; F4 Asia pick (MSCI AP swap)
-    gtxt = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
-    gerr = (gbl.check_us_opening(gtxt) + gbl.check_us_sentence(gtxt, [p for _, p in GB['us']], GB['us_day'])
-            + gbl.check_asia_sentence(gtxt, ED) + gbl.check_asia_direction(gtxt, [p for _, p in GB['asia']]) + gbl.check_small_moves(gtxt) + gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']))
-    for _p in ('US', 'Asia'):   # F2 Reuters wording: an alert for Saad, the bullet still fills
-        for _f in gbl.check_reuters_clause(_p, GL[_p]['reason_clause'], GL[_p].get('reuters_lede', '')):
-            alert('Global bullet: ' + _f)
+              asia=asia, asia_day=gbl.asia_day(ED), ledes=GL)          # F1 sessions; F4 Asia pick (MSCI AP swap)
+    t = gbl.en(GL['US']['reason_clause'], GB['us_day'], GB['us'], GL['Asia']['reason_clause'], GB['asia_day'], GB['asia'])
+    for p in ('US', 'Asia'):   # F2 Reuters wording: an alert for Saad, the bullet still fills
+        for f in gbl.check_reuters_clause(p, GL[p]['reason_clause'], GL[p].get('reuters_lede', '')):
+            alert('Global bullet: ' + f)
+    return GB, t, (gbl.check_us_opening(t) + gbl.check_us_sentence(t, [p for _, p in GB['us']], GB['us_day'])
+                   + gbl.check_asia_sentence(t, ED) + gbl.check_asia_direction(t, [p for _, p in GB['asia']]) + gbl.check_small_moves(t)
+                   + (gbl.check_asia_repeat(GL['US']['reason_clause'], GL['Asia']['reason_clause']) if DT['us'] else []))
+if os.path.exists(GVP):
+    try:
+        GB, gtxt, gerr = global_bullet_text()
+    except Exception as e:                                               # noqa: BLE001  a bad row costs this bullet, never the deck
+        gerr = [f'{type(e).__name__}: {e}']
 if gerr:
     alert('Global bullet TK, checks failed: ' + '; '.join(map(str, gerr)))
     tk('Global bullet', 's1.news.r2c0.p0.0', 'F checks failed: ' + '; '.join(map(str, gerr)))
-elif os.path.exists(f'dmw/extracts/{M}/global-bullet-values.csv') and os.path.exists(f'dmw/extracts/{M}/global-bullet-ledes.csv'):
+elif os.path.exists(GVP):
     json.dump(GB, open(f'{OUT}/global-bullet-inputs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     fill('Global bullet', 's1.news.r2c0.p0.0', gtxt,
          f'F1 US {DT["us"]} + Asia {DT["asia"]}; F2 Reuters ledes (reuters.com, US and Asia stories), house form, direction from figures; '
          'F4 Yahoo figures (global-bullet-values.csv), MSCI AP swap; F5 marginally/2 dp; F6 order; checks pass')
 else:
     E['s1.news.r2c0.p0.0'] = 'TK'
-    LOG.append(('Global bullet', 's1.news.r2c0.p0.0', 'TK', 'TK: global-bullet-values.csv / -ledes.csv not in the data folder yet (Global read pending)'))
+    LOG.append(('Global bullet', 's1.news.r2c0.p0.0', 'TK', 'TK: global-bullet-values.csv not in the data folder yet (Global read pending)'))
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
@@ -272,13 +288,14 @@ def bps(x):
     return f"({v.lstrip('-')}) bps" if v.startswith('-') else f'{v} bps'
 for col, row in ((('SOFR 90D Avg', 19), ('SOFR 180D Avg', 20)) if FR else ()):
     fb = lambda d: max(k for k in FR if k < str(d) and FR[k].get(col))       # last FRED day before d
-    if not FR.get(str(G), {}).get(col):
-        alert(f'Slide 3 {col}: the FRED extract has no {G} row; cells stay TK'); continue
-    v = float(FR[str(G)][col]); p = float(FR[fb(G)][col]); m = float(FR[fb(G.replace(day=1))][col]); y = float(FR[fb(dt.date(G.year, 1, 1))][col])
-    fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} {edn.short(G)}; history: 2 dp')
-    fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), f'vs {fb(G)}, bps, rounded once')
-    fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), f'vs {fb(G.replace(day=1))} (last of previous month), bps')
-    fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), f'vs {fb(dt.date(G.year, 1, 1))}, bps')
+    GS = G if FR.get(str(G), {}).get(col) else exd.last_session(col, G)      # a US holiday has no fixing: the day before it
+    if not FR.get(str(GS), {}).get(col):
+        alert(f'Slide 3 {col}: the FRED extract has no {GS} row; cells stay TK'); continue
+    v = float(FR[str(GS)][col]); p = float(FR[fb(GS)][col]); m = float(FR[fb(GS.replace(day=1))][col]); y = float(FR[fb(dt.date(GS.year, 1, 1))][col])
+    fill('Slide 3 Rates', f's3.global.r{row}c1.0', num(v, 2), f'FRED {col} {edn.short(GS)}; history: 2 dp')
+    fill('Slide 3 Rates', f's3.global.r{row}c2.0', bps((v - p) * 100), f'vs {fb(GS)}, bps, rounded once')
+    fill('Slide 3 Rates', f's3.global.r{row}c3.0', bps((v - m) * 100), f'vs {fb(GS.replace(day=1))} (last of previous month), bps')
+    fill('Slide 3 Rates', f's3.global.r{row}c4.0', bps((v - y) * 100), f'vs {fb(dt.date(GS.year, 1, 1))}, bps')
 # International, Regional, Commodity rows come from the market CSVs, written by append_global.py after its previous-close
 # test (A2.6); the old hand-read Yahoo extracts are no longer read here (audit L-03, 13 Dec 2026).
 def csvser(f, col):
@@ -292,34 +309,35 @@ def csvrow(f, col, d):
     if not ks: return None
     cd = ks[-1]; prev = S[ks[-2]]; y0 = S[max(k for k in S if k <= str(ylast(dt.date.fromisoformat(cd))))]
     return cd, S[cd], prev, y0
+def want_day(col):
+    """The day the row must show (History DB: on a Sunday Kuwait, Qatar, Oman, Bahrain and Egypt show Thursday, the rest Friday; on a
+    Monday Sunday and Friday), stepped back over the exchange's own holidays."""
+    return exd.last_session(col, max(G, M) if col in exd.SUN_THU else G)
 def not_traded_since(col, cd, v):
-    """H4.1: the exchange's holiday list closes every weekday since our last close, or the source itself still dates its latest close cd."""
-    x = gbl.EXCHANGE.get(col); d, end, shut = dt.date.fromisoformat(cd) + dt.timedelta(days=1), min(G, M), bool(x)
-    while x and d <= end:
-        if d.weekday() < 5 and (x, str(d)) not in HOLX: shut = False
-        d += dt.timedelta(days=1)
-    if shut: return True
+    """H4.1: the source itself still dates its latest close cd. Only for a market without a holiday list: where the list says it traded,
+    an old date at the source is a late source, not a holiday."""
+    if exd.listed(col): return False
     for p in sorted(glob.glob(f'dmw/extracts/{M}/yahoo-extract*.json')):
         r = json.load(open(p, encoding='utf-8'))['rows'].get(col) or {}
         if r.get('close_date') == cd and r.get('close') and abs(float(r['close']) - v) <= 0.02: return True
     return False
-HOLX = {(r['exchange'], r['date']) for r in csv.DictReader(open('dmw/data/exchange_holidays.csv', encoding='utf-8'))}
 for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 International') for c, r in
                             (('S&P 500', 4), ('Nasdaq', 5), ('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11))] + \
                            [('Regional indices', c, f's3.markets.r{r}', 'Slide 3 Regional') for c, r in
                             (('DFM', 16), ('ADX', 17), ('KSE', 18), ('QE', 19), ('MSM', 20), ('BHBX', 21), ('EGX', 22), ('MASI', 24))]:
     if E.get(f'{slot}c1.0') != 'TK': continue
-    # Each row's own latest close on or before the later of G and M, and not older than the earlier of the two. A Monday
+    # Each row's own latest close on or before the later of G and M, and not older than the day it must show (want_day). A Monday
     # edition (M = Sunday, G = Friday) shows Friday for International, DFM, ADX, MASI and Sunday for KSE, QE, MSM, BHBX,
     # EGX (History DB, 5 Monday finals 9 Nov-7 Dec 2026); the old "close >= M" test left every International row TK.
     r = csvrow(f_, col, max(G, M))
     if not r: continue
     cd, v, p, y0 = r
-    if cd < str(min(G, M)) and not not_traded_since(col, cd, v):   # Atif, 23 Dec 2026: an old close and its old change were printed as the day's
+    wd = str(want_day(col))
+    if cd < wd and not not_traded_since(col, cd, v):   # Atif, 23 Dec 2026: an old close and its old change were printed as the day's
         alert(f'{area} {col}: no close since {cd} in {f_}.csv and no proof that the exchange was shut (H4.1); the row stays TK')
         continue
-    if cd < str(min(G, M)):   # older close: history (6 of 294 Monday cells) printed the last close when the exchange was shut
-        alert(f'{area} {col}: no close since {min(G, M)}; showing the last close {cd} ({num(v, 1)}). Exchange holiday? If not, the read is missing.')
+    if cd < wd:   # older close: history (6 of 294 Monday cells) printed the last close when the exchange was shut
+        alert(f'{area} {col}: no close for {wd}; showing the last close {cd} ({num(v, 1)}). Exchange holiday? If not, the read is missing.')
     fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {max(G, M)}); B4.2 1 dp')
     fill(area, f'{slot}c2.0', pct((v / p - 1) * 100), 'close / CSV previous close - 1, rounded once')
     fill(area, f'{slot}c4.0', pct((v / y0 - 1) * 100), 'close / CSV last year-end close - 1, rounded once')
@@ -342,6 +360,7 @@ DBROWS = [('Global indices', 'MSCI World', 'markets', 2, G, 'idx'), ('Global ind
 for f_, col, tab, row, d, kind in DBROWS:
     slot = f's3.{tab}.r{row}'
     if E.get(f'{slot}c1.0') != 'TK': continue
+    if d == G and exd.listed(col): d = exd.last_session(col, G)          # 25 Dec: the settlement of 24 Dec
     b = csvbase(f_, col, d)
     if not b:
         alert(f'Slide 3 {col}: no {f_}.csv close dated {d}; Bloomberg cells stay TK'); continue
