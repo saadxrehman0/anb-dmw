@@ -14,6 +14,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r requirements-dev.txt
+      - name: Set up Edge's own sandbox helper (GitHub's image ships it without the rights it needs, so Edge would not start)
+        run: sudo chown root:root /opt/microsoft/msedge/msedge-sandbox && sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
       - name: DMW run tests
         run: python dmw/tests/run_all.py
       - name: Legacy tests

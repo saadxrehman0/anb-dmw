@@ -29,7 +29,7 @@ def font(face, bold, arabic):
         return ImageFont.truetype(files[0], 1000), 1.0
     fb = '/usr/share/fonts/truetype/dejavu/DejaVuSans' + ('-Bold' if bold else '') + '.ttf'
     if not os.path.exists(fb):
-        return ImageFont.load_default(), 1.0
+        return ImageFont.load_default(1000), 1.15         # Windows and Mac have no DejaVu; without a size this measured text 100 times too narrow
     return ImageFont.truetype(fb, 1000), 1.0                 # no scaling: a missing face errs wide, so tall
 
 
