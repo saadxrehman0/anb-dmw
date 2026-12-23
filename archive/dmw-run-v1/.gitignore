@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-fonts/
-out/
-*.tmp
-orchestrator/config.local.json

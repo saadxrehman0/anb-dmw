@@ -119,7 +119,6 @@ A results day is one where any check found a result by 10:15.
 | dmw/fonts | anb Apercu TTFs | One-off | Every run machine | H |
 | dmw/tests | run_all.py (everything, one result), run_fictional.py (whole-run test), fake_claude.py, results_fictional.py, test_keep_edits.py, test_catch_up.py, test_ar_text.py, test_reuters_clause.py, test_machine.py | Claude | CI on every pull request | None |
 | dmw/docs | SETUP.md, DAILY.md, this file, audits/2026-12-12-code-audit.md | Claude | People | None |
-| archive/dmw-run-v1 | The first build (dmw-run repo), kept for reference and as the R3.6 fallback source | Archive | Nothing in the run | R3.6 |
 
 ## TREE map
 

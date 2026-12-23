@@ -109,7 +109,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - dmw/data/companies.csv and companies_history.csv: the run's company master (names, codes,
   Bloomberg tickers). The only ticker source (Saad, 9 Dec 2026).
 - Mapping.xlsx and its short sector names are no longer used (the YTD chart uses the table names,
-  H5.3; Saad, 11 Dec 2026). The old file is in archive/dmw-run-v1/data (archive).
+  H5.3; Saad, 11 Dec 2026).
 - dmw/templates/: the run's live deck templates (DMW Template v2 - EN/AR.pptx, the HTML template)
   (Saad, 10 Dec 2026).
 - The published finals (EN and AR PPTX) in the finals folder, read only (B5.2; Saad, 15 Dec 2026).
@@ -181,9 +181,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    skipping it. The read is saved with dmw/readers/save_extract.py like any other, its source
    says "scripted fallback", and the run alerts Saad in the chat with the source's name. A
    scripted read is never tried first and never replaces a Chrome read that worked.
-   Not built yet: the old readers (Tadawul, calendars, Argaam, index quotes) are in
-   archive/dmw-run-v1/scripts for reference. Until one is moved into dmw/readers and tested, a
-   failing source is skipped as R3.3 says.
+   Not built yet: until one is in dmw/readers and tested, a failing source is skipped as R3.3 says.
 
 ---
 

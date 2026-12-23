@@ -58,7 +58,6 @@ dmw/                   the live run
   templates/           the deck, page and email templates
   fonts/               the two brand fonts
   tests/               the tests
-archive/               not used by the daily run: the first build (dmw-run), kept for reference
 ```
 
 Branches: `main` is the code and the run's data. `dmw-runs` holds each day's finished files and the
