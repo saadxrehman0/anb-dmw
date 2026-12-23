@@ -89,7 +89,7 @@ class Browser:
     def __init__(self, exe, args):
         self.port, self.dir = free_port(), tempfile.mkdtemp(prefix='dmw-browser-')
         self.p = subprocess.Popen([exe] + [x.format(port=self.port, dir=self.dir) for x in args], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        end = time.time() + 30
+        end = time.time() + 90                                              # a first start after an install or restart took up to 30 s and more (GitHub, 23 Dec 2026)
         while True:
             try:
                 self.connect(); return

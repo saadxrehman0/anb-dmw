@@ -1147,3 +1147,4 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - Google Doc: TASI and US/Asia text follow the deck until its finals (draft_doc.py bullets; user, 23 Dec 2026: "why was this not updated?").
 - Tests: the stand-in no longer counts a second calendar read as a news check; the backup browser also finds Edge and Firefox on Linux, so GitHub can test it (user, 23 Dec 2026). Code and rule changes go to a branch first and to main only when GitHub is green.
 - Tests: text is measured at the right size when a deck font is missing (Windows and Mac without the fonts measured it 100 times too narrow); GitHub Linux sets up Edge so the backup browser is really tested (23 Dec 2026).
+- Backup browser: waits up to 90 seconds for the first start (was 30). Measured on GitHub Linux: 10 to 29 seconds the first time, under 1 second after (23 Dec 2026).
