@@ -12,7 +12,8 @@ SCEN, FAIL = os.environ.get('FAKE_SCEN', 'noresults'), os.environ.get('FAKE_FAIL
 N, D = f'dmw/news/{ED}', f'dmw/extracts/{M}'
 os.makedirs(N, exist_ok=True)
 cnt_f = f'{N}/.fake-count'
-cnt = int(open(cnt_f, encoding='utf-8').read()) + 1 if os.path.exists(cnt_f) else 1
+cnt = int(open(cnt_f, encoding='utf-8').read()) if os.path.exists(cnt_f) else 0
+cnt += 'Stage: calendar buttons' not in p        # a second try at the calendars is no news check: counting it left the run without news
 open(cnt_f, 'w', encoding='utf-8').write(str(cnt))
 sys.path.insert(0, 'dmw/news'); from writers import COLS                                           # noqa: E402
 CO = {c['Code']: c for c in csv.DictReader(open('dmw/data/companies.csv', encoding='utf-8'))}

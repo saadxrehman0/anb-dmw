@@ -15,8 +15,8 @@ REFUSED = re.compile(r'access (is |has been )?(temporarily )?(denied|restricted|
                      r'verify (that )?you are (a )?human|are you a robot|unusual (traffic|activity)|enable javascript and cookies to continue|'
                      r'checking your browser|performing security verification|captcha', re.I)
 PF = [os.environ.get(k, '') for k in ('ProgramFiles', 'ProgramFiles(x86)', 'LOCALAPPDATA')]
-EDGE = [f'{p}\\Microsoft\\Edge\\Application\\msedge.exe' for p in PF if p] + ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge']
-FIREFOX = [f'{p}\\Mozilla Firefox\\firefox.exe' for p in PF if p] + ['/Applications/Firefox.app/Contents/MacOS/firefox']
+EDGE = [f'{p}\\Microsoft\\Edge\\Application\\msedge.exe' for p in PF if p] + ['/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/microsoft-edge']
+FIREFOX = [f'{p}\\Mozilla Firefox\\firefox.exe' for p in PF if p] + ['/Applications/Firefox.app/Contents/MacOS/firefox', '/usr/bin/firefox']
 
 
 class Refused(Exception):
