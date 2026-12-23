@@ -187,7 +187,7 @@ def set_par_text(p, text):
     runs = p.runs
     if not runs:
         p.add_run(text)
-        return
+        runs = p.runs
     runs[0].text = text
     for r in runs[1:]:
         r._r.getparent().remove(r._r)

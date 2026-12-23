@@ -79,6 +79,8 @@ n = [dict(en='English. (Zawya)', ar='عربي. (زاوية)', url='https://examp
 w.build_docx(pair[0], f'{d}/o.docx', sl, ev, eco, dict(Economic=n, Corporate=n * 2)); w.build_xlsx(pair[1], f'{d}/o.xlsx', ev, eco)
 txt = w.check(f'{d}/o.docx', f'{d}/o.xlsx'); w.check_rows(f'{d}/o.docx', f'{d}/o.xlsx', sl)
 ok('no earlier files: the plain starter is filled, no leftovers', txt.count('English. (Zawya)') == 3 and '2000' not in txt, txt[:300])
+AR_ = [p for t in w.docx.Document(f'{d}/o.docx').tables for r in t.rows for c in r.cells for p in c.paragraphs if w.ARABIC.search(p.text)]
+ok('Arabic calendar cells run right to left', len(AR_) > 10 and all(r._r.find('.//' + w.qn('w:rtl')) is not None for p in AR_ for r in p.runs if w.ARABIC.search(r.text)))
 par = w.docx.Document(); p = par.add_paragraph('x'); T_ = 'جددت شركة العرض (2P AB) تسهيلات بنسبة 5.8% (تداول)'; w.set_par_text(p, T_)
 ok('Arabic runs right to left, the ticker left to right, text unchanged', p.text == T_ and [(r.text, r._r.find('.//' + w.qn('w:rtl')) is not None) for r in p.runs]
    == [('جددت شركة العرض (', True), ('2P AB', False), (') تسهيلات بنسبة 5.8% (تداول)', True)], [r.text for r in p.runs])
