@@ -141,6 +141,11 @@ def starter():
         for row in t.rows[:2]:
             for c in row.cells:
                 for run in c.paragraphs[0].runs: run.bold = True
+        if ARABIC.search(title):
+            for c in [c for row in t.rows for c in row.cells]:
+                ppr = c.paragraphs[0]._p.get_or_add_pPr()
+                if ppr.find(qn("w:bidi")) is None: ppr.insert(0, OxmlElement("w:bidi"))
+                if c.text: set_par_text(c.paragraphs[0], c.text)
         doc.add_paragraph()
     doc.save(w)
     wb = openpyxl.Workbook(); s = wb.active; s.title = "Calendar"
@@ -149,6 +154,7 @@ def starter():
         for i, h in enumerate(cols):
             c = s.cell(3, c0 + i, h); c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D9E2EC"); c.alignment = Alignment(horizontal="center")
             v = s.cell(4, c0 + i, dt.date(2000, 1, 1) if h == "Date" else "x"); v.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            if ARABIC.search(title): c.alignment = Alignment(horizontal="center", readingOrder=2); v.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True, readingOrder=2)
             if h == "Date": v.number_format = "dd-mmm-yy"
     for c, wide in dict(B=12, C=24, D=30, G=30, H=24, I=18, N=12, O=36, P=11, Q=11, S=11, T=11, U=36, V=18).items(): s.column_dimensions[c].width = wide
     wb.save(x)
@@ -185,6 +191,30 @@ def set_par_text(p, text):
     runs[0].text = text
     for r in runs[1:]:
         r._r.getparent().remove(r._r)
+    if ARABIC.search(text):
+        rtl_runs(runs[0]._r, text)
+
+
+ARABIC = re.compile("[\u0600-\u06FF]")
+LATIN = re.compile(r"([A-Za-z0-9][A-Za-z0-9&.+\- ]*[A-Za-z][A-Za-z0-9&.+\- ]*[A-Za-z0-9+]|[A-Za-z][A-Za-z0-9+])")
+
+
+def rtl_runs(r, text):
+    """Arabic text runs right to left, a Latin name or ticker inside it left to right. Without the run mark Word turns the brackets
+    round and swaps the words beside a ticker (seen on the 23 Dec 2026 edition)."""
+    at = r
+    for part in [x for x in LATIN.split(text) if x]:
+        new = copy.deepcopy(r)
+        for t in new.findall(qn("w:t"))[1:]: new.remove(t)
+        t = new.find(qn("w:t")); t.text = part; t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        pr = new.find(qn("w:rPr"))
+        if pr is None: pr = OxmlElement("w:rPr"); new.insert(0, pr)
+        for x in pr.findall(qn("w:rtl")): pr.remove(x)
+        if not LATIN.fullmatch(part):
+            mark = OxmlElement("w:rtl"); after = next((pr.find(qn(f"w:{n}")) for n in ("cs", "em", "lang", "eastAsianLayout", "specVanish", "oMath") if pr.find(qn(f"w:{n}")) is not None), None)
+            pr.append(mark) if after is None else after.addprevious(mark)
+        at.addnext(new); at = new
+    r.getparent().remove(r)
 
 
 def set_cell_text(cell, text):
