@@ -1,0 +1,14 @@
+Final check list, edition 2026-12-23 (market 2026-12-22). Last sweep started 10:17 PKT.
+
+Filed after the last sweep (TREE J2): none. Tadawul re-read after the sweep, top filing still 23/12 08:16 Riyadh (10:16 PKT).
+Argaam, Zawya and Arab News: nothing newer than in the 10:17 read.
+
+Arabic bullets failing K2 (writers.py check): none; all 13 picked EN/AR pairs pass.
+Writing gate (TREE C9): all pass, 13 drafted items.
+
+Changes from Saad waiting for his final check: none received.
+
+Added at the last sweep, for Saad's eye:
+- in: Scientific and Medical Equipment House Co. (EQUIPMEN AB) BBB+ / R2 rating from Financial Analytics Co. (Tadawul 10:15 PKT), Corporate group 4.
+- left out: Arabian Drilling EGM result, board given general authority to issue debt instruments, no amount or issue set (C1.13).
+- left out: Argaam "What will 2026 board reports reveal?", market-wide CMA rule (C1.17).

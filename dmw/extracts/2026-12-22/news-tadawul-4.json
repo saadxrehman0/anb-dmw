@@ -1,0 +1,19 @@
+{
+ "source": "Saudi Exchange Issuer Announcements (page 1, 10:06 live read: 1 new filing 23/12 08:03, anId 99883 opened)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-23 10:05 PKT",
+ "machine": "",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Al Khaleej Training and Education Company announces the results of the Extraordinary General Assembly meeting (Second meeting)",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99883&anCat=1&cs=4290&locale=en",
+   "page_date": "2026-12-23",
+   "page_time": "08:03",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4290",
+   "text": "Results of the EGM (second meeting) held 22/12/2026, 45.14% attendance. Items: 1. amendment to Article (4) of the Articles of Association concerning the Company's activities; 2. update to the Nomination and Remuneration Committee Charter; 3. update to the Regulations on Board Membership Requirements and Criteria; 4. update to the Remuneration Policy; 5. update to the Regulations on the Criteria for Participation in Competing Businesses."
+  }
+ ]
+}

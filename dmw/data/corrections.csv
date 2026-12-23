@@ -50,3 +50,12 @@ logged_pkt,date,series,old_value,new_value,source,reason
 2026-12-22 11:21,2026-12-20,KSA rates / SAIBOR 6M,,7.00066,"Bloomberg screenshot from the user, 21 Dec 2026 (G 19)",Bloomberg value from the picture the team sends; replaces a blank
 2026-12-22 11:21,2026-12-21,KSA rates / SAIBOR 3M,,5.87435,"Bloomberg screenshot from the user, 22 Dec 2026",Bloomberg value from the picture the team sends; replaces a blank
 2026-12-22 11:21,2026-12-21,KSA rates / SAIBOR 6M,,7.10381,"Bloomberg screenshot from the user, 22 Dec 2026",Bloomberg value from the picture the team sends; replaces a blank
+2026-12-23 09:53,2026-12-22,KSA rates / SAIBOR 3M,,5.56948,Bloomberg sheet from the team (TASI PE data for Claude.xlsx),Bloomberg value from the sheet the team sends; replaces a blank
+2026-12-23 09:53,2026-12-22,KSA rates / SAIBOR 6M,,7.08011,Bloomberg sheet from the team (TASI PE data for Claude.xlsx),Bloomberg value from the sheet the team sends; replaces a blank
+2026-12-23 10:17,2026-12-21,Regional indices / BSX,,1594.59,"Trading Economics, Lebanon stock market page, previous close, read 23 Dec 2026 10:17 PKT","blank; Atif, 23 Dec 2026: ""look this up on google finance, I found the last close price yesterday"". Google shows the same 22 Dec figure"
+2026-12-23 10:17,2026-12-22,Regional indices / BSX,,1639.49,"Trading Economics, Lebanon stock market page (22 Dec 2026, +2.82%); Google's answer gives the same figure","blank; Atif, 23 Dec 2026: ""look this up on google finance, I found the last close price yesterday"""
+2026-12-23 10:17,2026-12-21,Regional indices / KSE,,9065.04,"Yahoo ^BKP.KW, previous close stated on 22 Dec",blank: missed day; the gap made every later read fail
+2026-12-23 10:17,2026-12-22,Regional indices / KSE,,9022.46,"Yahoo ^BKP.KW, close dated 22 Dec",blank: refused only because 20-21 Dec were missing
+2026-12-23 10:17,2026-12-22,Global indices / Shanghai Comp,,3603.0574,"Yahoo 000001.SS previous close read 23 Dec (yahoo-extract.json); Google Finance: 3,586.79 less -16.27 = 3,603.06",blank: Yahoo's daily bar for 22 Dec is missing
+2026-12-23 10:18,2026-12-21,Regional indices / BHBX,,1795.73,"Trading Economics, Bahrain page: 1,796.19 less 0.46, read 23 Dec 10:18 PKT",blank: missed day; needed for the day change
+2026-12-23 10:18,2026-12-22,Regional indices / BHBX,,1796.188,"bahrainbourse.com home page (1,796.188, no date shown); Trading Economics dates 1,796.19 on 22 Dec",blank: the exchange page showed no date

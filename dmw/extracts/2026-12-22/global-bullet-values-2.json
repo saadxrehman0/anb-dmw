@@ -1,0 +1,37 @@
+{
+ "source": "Yahoo Finance quote pages (^N225, ^HSI, 000300.SS, ^302000-USD-STRD), 2026-12-23 live",
+ "page": "https://finance.yahoo.com/quote/%5EN225/ ; https://finance.yahoo.com/quote/%5EHSI/ ; https://finance.yahoo.com/quote/000300.SS/ ; https://finance.yahoo.com/quote/%5E302000-USD-STRD/",
+ "time_read": "2026-12-23 09:35 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "index": "Nikkei 225",
+   "price": "60,303.31",
+   "change": "-710.29",
+   "pct": "-1.16%",
+   "as_of": "1:17:45 PM GMT+9. Market Open."
+  },
+  {
+   "index": "Hang Seng",
+   "price": "22,707.79",
+   "change": "+477.11",
+   "pct": "+2.15%",
+   "as_of": "12:05:00 PM GMT+8. Market Open."
+  },
+  {
+   "index": "CSI 300",
+   "price": "3,946.72",
+   "change": "-9.83",
+   "pct": "-0.25%",
+   "as_of": "11:30:14 AM GMT+8. Market Open."
+  },
+  {
+   "index": "MSCI AC Asia Pacific",
+   "price": "241.10",
+   "change": "-0.85",
+   "pct": "-0.35%",
+   "prev_close": "241.95",
+   "as_of": "11:33:14 PM EST. Market Open."
+  }
+ ]
+}

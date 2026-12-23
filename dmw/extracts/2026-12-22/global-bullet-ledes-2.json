@@ -1,0 +1,15 @@
+{
+ "source": "reuters.com/markets/asia/ headline list (story page refused access: 'Access is temporarily restricted', robot check)",
+ "page": "https://www.reuters.com/markets/asia/",
+ "time_read": "2026-12-23 09:31 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "part": "Asia",
+   "source": "Reuters headline on reuters.com/markets/asia/ (story page refused access: 'Access is temporarily restricted', robot check; headline used word for word)",
+   "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-23/",
+   "reuters_lede": "Stocks stumble as sweeping US chip curbs rattle sentiment",
+   "reason_clause": ""
+  }
+ ]
+}

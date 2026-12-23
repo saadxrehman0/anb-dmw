@@ -1,0 +1,162 @@
+{
+ "source": "Arab News Business (page 1 links; re-read 09:08 sweep: same 14 business items as 08:56; times from article:published_time, UTC, as read then; 21/12 rows list date only)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-23 09:12 PKT",
+ "machine": "run machine",
+ "rows": [
+  {
+   "source": "Arab News",
+   "title": "Trump backs Israel against Hamas, expects Israeli pullback from Syria",
+   "url": "https://www.arabnews.com/middle-east/trump-backs-israel-against-hamas-expects-israeli-pullback-from-syria-3017472",
+   "page_date": "2026-12-23",
+   "page_time": "00:11",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Trump backs Israel against Hamas, expects Israeli pullback from Syria"
+  },
+  {
+   "source": "Arab News",
+   "title": "Closing Bell: TASI edges down to near 9,890 as trading activity exceeds $574m",
+   "url": "https://www.arabnews.com/business/closing-bell-tasi-edges-down-to-near-9890-as-trading-activity-exceeds-574m-3017406",
+   "page_date": "2026-12-22",
+   "page_time": "13:53",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "The Saudi Arabia Tadawul All Share Index (TASI) closed slightly lower at 9,889.85 on Tuesday, with trading volume surpassing $574 million and 63 stocks advancing while 200 declined. Notable market movers included Al-Majed Oud Co. increasing by 4.07%, while National Medical Care Co. experienced a significant drop of 9.97%. The Nomu Parallel Market also declined, but the MSCI Tadawul 30 Index saw a slight increase."
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi Cabinet approves Citibank branch license, boosting banking sector",
+   "url": "https://www.arabnews.com/business/saudi-cabinet-approves-citibank-branch-license-boosting-banking-sector-3017390",
+   "page_date": "2026-12-22",
+   "page_time": "11:34",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi Cabinet approves Citibank branch license, boosting banking sector"
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi financial sector registrations climb 12% to nearly 17k in Q3",
+   "url": "https://www.arabnews.com/business/saudi-financial-sector-registrations-climb-12-to-nearly-17k-in-q3-3017377",
+   "page_date": "2026-12-22",
+   "page_time": "09:33",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi financial sector registrations climb 12% to nearly 17k in Q3"
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi construction costs stabilize at 2.3% as monthly inflation eases",
+   "url": "https://www.arabnews.com/business/saudi-construction-costs-stabilize-at-23-as-monthly-inflation-eases-3017365",
+   "page_date": "2026-12-22",
+   "page_time": "08:39",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi construction costs stabilize at 2.3% as monthly inflation eases"
+  },
+  {
+   "source": "Arab News",
+   "title": "Oil prices inch down as rising supply in Middle East offsets shipping risks",
+   "url": "https://www.arabnews.com/energy/oil-prices-inch-down-as-rising-supply-in-middle-east-offsets-shipping-risks-3017366",
+   "page_date": "2026-12-22",
+   "page_time": "07:42",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Oil prices inch down as rising supply in Middle East offsets shipping risks"
+  },
+  {
+   "source": "Arab News",
+   "title": "Nomura says some Saudi stocks trade at discounts that rarely last",
+   "url": "https://www.arabnews.com/business/nomura-says-some-saudi-stocks-trade-at-discounts-that-rarely-last-3017317",
+   "page_date": "2026-12-21",
+   "page_time": "18:50",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Nomura says some Saudi stocks trade at discounts that rarely last"
+  },
+  {
+   "source": "Arab News",
+   "title": "Closing Bell: Saudi main index falls 0.68% to 9,890",
+   "url": "https://www.arabnews.com/business/closing-bell-saudi-main-index-falls-068-to-9890-3017286",
+   "page_date": "2026-12-21",
+   "page_time": "13:56",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Closing Bell: Saudi main index falls 0.68% to 9,890"
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi AI startups secure record $232m in 2025: report",
+   "url": "https://www.arabnews.com/business/saudi-ai-startups-secure-record-232m-in-2025-report-3017257",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  },
+  {
+   "source": "Arab News",
+   "title": "Oman hotel revenue climbs 21% in Q3 as Khareef season lifts occupancy",
+   "url": "https://www.arabnews.com/business/oman-hotel-revenue-climbs-21-in-q3-as-khareef-season-lifts-occupancy-3017263",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi credit card loans surge 92% in 5 years, outpace consumer lending",
+   "url": "https://www.arabnews.com/business/saudi-credit-card-loans-surge-92-in-5-years-outpace-consumer-lending-3017249",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  },
+  {
+   "source": "Arab News",
+   "title": "Jordan’s Capital Bank set for Syria entry with Fransabank deal",
+   "url": "https://www.arabnews.com/business/jordans-capital-bank-set-for-syria-entry-with-fransabank-deal-3017248",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi Arabia’s non-oil economy accounts for record 58% of GDP",
+   "url": "https://www.arabnews.com/business/saudi-arabias-non-oil-economy-accounts-for-record-58-of-gdp-3017246",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  },
+  {
+   "source": "Arab News",
+   "title": "Partex.AI acquires Altibbi to expand AI-driven Arabic healthcare",
+   "url": "https://www.arabnews.com/business/partexai-acquires-altibbi-to-expand-ai-driven-arabic-healthcare-3016959",
+   "page_date": "2026-12-21",
+   "page_time": "",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": ""
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "source": "Saudi Exchange Issuer Announcements (page 1, 10:17 last sweep: 2 new filings 23/12 08:15 and 08:16, anId 99886 and 99887 opened)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-23 10:17 PKT",
+ "machine": "",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Arabian Drilling Company Announces the Results of the Extraordinary General Assembly Meeting (First Meeting)",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99887&anCat=1&cs=2381&locale=en",
+   "page_date": "2026-12-23",
+   "page_time": "08:16",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "2381",
+   "text": "The Board of Directors of Arabian Drilling Company is pleased to announce the results of the Extraordinary General Assembly Meeting (First Meeting). Date 2026-12-22, 18:30, attendance 79.33%. Approved the delegation to the Board of Directors of the Company of the authority to offer debt instruments of all types (including without limitation sukuk and bonds), other than debt instruments convertible into shares, by means of private or public offerings, in one or more tranches or as a series of issuances as part of one or more programmes or on a standalone basis, inside or outside the Kingdom of Saudi Arabia. Approving 90.4%, non-approving 4%, abstaining 5.6%."
+  },
+  {
+   "source": "Tadawul",
+   "title": "Scientific and Medical Equipment House Co. Announces Obtaining a Long-Term Credit Rating of (BBB+) and a Short-Term Credit Rating of (R2) from Financial Analytics Company (RATING)",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99886&anCat=1&cs=4014&locale=en",
+   "page_date": "2026-12-23",
+   "page_time": "08:15",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4014",
+   "text": "Scientific and Medical Equipment House Co. is pleased to announce to its valued shareholders that it has obtained a long-term credit rating of (BBB+) and a short-term credit rating of (R2) from Financial Analytics Company (RATING), which is licensed by the Capital Market Authority to conduct credit rating activities. The long-term rating of (BBB+) falls within the investment-grade category, reflecting the Company's creditworthiness and its ability to meet its financial obligations. The Company considers this rating an important milestone in its journey. It helps strengthen the confidence of shareholders, investors, financing institutions and business partners, and supports the Company's market position and its operational and expansion plans. The rating also supports the Company's readiness to meet the financial requirements for qualification and for competing for projects."
+  }
+ ]
+}

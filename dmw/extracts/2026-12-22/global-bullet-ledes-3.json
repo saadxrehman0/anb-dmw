@@ -1,0 +1,28 @@
+{
+ "source": "Reuters stories on wincountry.com and whtc.com",
+ "page": "https://wincountry.com/2026/12/22/sp-500-nasdaq-futures-slip-as-chip-export-control-bill-rekindles-ai-jitters/",
+ "time_read": "2026-12-23 10:15 PKT",
+ "machine": "Windows",
+ "rows": [
+  {
+   "part": "US",
+   "source": "Reuters US close story, NEW YORK, Dec 22 (Reuters), full text on wincountry.com (approved by Atif 23 Dec 2026, F2)",
+   "url": "https://wincountry.com/2026/12/22/sp-500-nasdaq-futures-slip-as-chip-export-control-bill-rekindles-ai-jitters/",
+   "read_at_pkt": "2026-12-23 10:15",
+   "reuters_lede": "The S&P 500 index and the tech-heavy Nasdaq ended lower on Tuesday after the House of Representatives passed chip export-control legislation that revived AI trade worries and put semiconductors under pressure, halting a four-session rally.",
+   "reason_clause": "after the House of Representatives passed chip export-control legislation that revived AI trade worries and put semiconductors under pressure",
+   "reason_clause_ar": "بعد أن أقر مجلس النواب تشريعًا للرقابة على صادرات الرقائق جدد المخاوف بشأن تداولات الذكاء الاصطناعي ووضع أسهم أشباه الموصلات تحت الضغط",
+   "ar_note": "Claude translation (no Arabic Reuters source)"
+  },
+  {
+   "part": "Asia",
+   "source": "Reuters Asia markets story, SINGAPORE, Dec 23 (Reuters), full text on whtc.com (approved by Atif 23 Dec 2026, F2)",
+   "url": "https://whtc.com/2026/12/22/asia-stocks-edge-higher-as-trump-casts-doubts-on-sweeping-chip-curbs/",
+   "read_at_pkt": "2026-12-23 10:15",
+   "reuters_lede": "Asian stocks slipped on Wednesday as the prospect of sweeping new restrictions on AI chip exports rekindled anxiety over the AI trade, while the dollar's rally stalled ahead of the final US inflation report of 2026.",
+   "reason_clause": "",
+   "reason_clause_ar": "",
+   "ar_note": "no reason clause: the lede gives the same reason as the US sentence (chip-export curbs, AI trade), so F2 leaves nothing new"
+  }
+ ]
+}

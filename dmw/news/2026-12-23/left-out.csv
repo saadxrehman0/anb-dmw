@@ -1,0 +1,54 @@
+id,source,title,reason
+2026-12-23-01,Tadawul,The Board of Directors of Mohammed Hadi Al Rasheed and Partners Co. Invites the Esteemed Shareholders to Attend the Extraordinary General Assembly Meeting (First Meeting) via Modern Means of Technology.,routine invitation to a shareholder meeting (C1.13)
+2026-12-23-03,Tadawul,Nama Chemicals Co. Announces its accumulated loses reaching 69.9 % of its capital,type not listed (C5.5): accumulated-losses notice; no past final of this type
+2026-12-23-04,Tadawul,MBC Group Company Announces the Opening of Nomination for Membership of the Board of Directors for the Upcoming Term,"board, executive or committee change: call for board nominations (C1.5)"
+2026-12-23-05,Tadawul,Al-Fakhera for Mens Tailoring Co. Announces the Board of Directors' Resolution to Appoint a Financial Advisor to Manage the Transfer to the Main Market,"routine notice: financial advisor named for the Nomu to TASI move; not a step that runs (C1 exception 4, C1.13)"
+2026-12-23-06,Tadawul,Aqaseem Factory for Chemicals and Plastics Co. Board invites its shareholders to attend the Ordinary General Assembly Meeting the (First Meeting),routine invitation to a shareholder meeting (C1.13)
+2026-12-23-08,Tadawul,The National Shipping Company of Saudi Arabia (Bahri) Announces the Expected Announcement Date for its 2026 Annual Consolidated Financial Results,notice of when results are announced (C1.10)
+2026-12-23-10,Tadawul,Anaam International Holding Group Announces an update on announces the signing of a purchase and subscription agreement with the partners in Masar AlUla Trading Company for the purpose of acquiring 51% of the shares of Masar AlUla Trading Company by increasing the capital of Anaam International Holding Group through the issuance of new shares to the selling partners in Masar AlUla Trading Company.,"ran on 20/12: CMA application for the capital increase in the Masar AlUla deal, no new figure (B5.1)"
+2026-12-23-11,Argaam,Tadawul: Major ownership changes on Dec. 20,market wrap-up: major shareholder stake changes (C1.1)
+2026-12-23-12,Argaam,"Saudi remittances: More workers, modest growth",remittances are never Economic (C5)
+2026-12-23-13,Argaam,"Bahri plans to stop disclosing Q4 results, shift to annual-only reporting",same event on Tadawul (B3): anId 99872
+2026-12-23-14,Argaam,Al-Fakhera appoints Yaqeen Capital for TASI transfer,same event on Tadawul (B3): anId 99875
+2026-12-23-16,Argaam,Al Akaria buys 4 Jeddah land plots from ROSHN at SAR264.1M,same event on Tadawul (B3): anId 99873
+2026-12-23-17,Argaam,2P renews SAR135 M credit facility deal with ANB,same event on Tadawul (B3): anId 99878
+2026-12-23-18,Argaam,Nama Chemicals' accumulated losses reach 69.9% of capital,same event on Tadawul (B3): anId 99877
+2026-12-23-19,Argaam,"BSF Capital lowers Aramco's rating, TP",broker note: analyst rating and target price (C1.13)
+2026-12-23-20,Argaam,Al Rajhi Bank logs SAR17.7 M negotiated deal,market wrap-up: negotiated deal (C1.1)
+2026-12-23-22,Argaam,"NomuC dips 0.3% to 21,146 pts; traded value at SAR13.2M",market wrap-up: index close (C1.1)
+2026-12-23-23,Argaam,"TASI ends flat at 9,890 points; turnover at SAR2.2 B",market wrap-up: index close (C1.1)
+2026-12-23-25,Argaam,Management remains liable for financials despite external audits: SOCPA,type not listed (C5.5): SOCPA report on recurring audit findings
+2026-12-23-26,Argaam,"Saudi REITs: New fee rules, potential impact","draft market-wide CMA rules (REIT fee amendments) and analysis piece (C1.17, C1.13)"
+2026-12-23-28,Argaam,"Zoujaj profit rises on improved JV earnings, margins","results analysis piece (C1.11, C1.13)"
+2026-12-23-29,Argaam,Analyst reviews on Bank Albilad’s Q3 2026 financials,analyst view (C1.13)
+2026-12-23-30,Argaam,"TASI: 4 stocks, 1 REIT plunge to 52-week lows",market wrap-up: 52-week lows (C1.1)
+2026-12-23-31,Argaam,Nomu: 6 stocks slip to all-time lows,market wrap-up: all-time lows (C1.1)
+2026-12-23-32,Argaam,"TASI: 8 stocks, 3 REITs slip to all-time lows",market wrap-up: all-time lows (C1.1)
+2026-12-23-34,Argaam,Alandalus Property unit buys land for SAR167.5 M in Riyadh,ran on 22/12
+2026-12-23-35,Argaam,Hawyia completes SAR204.9 M Shorofat auction,"filed on Tadawul 22/12 10:01 PKT, before the window, and left out in the 22/12 edition (2026-12-22-74) (B1, B3)"
+2026-12-23-36,Argaam,Al Arabia: Minimum guaranteed airport ad rent suspended,"filed on Tadawul 22/12 10:16 PKT, before the window, and left out in the 22/12 edition (2026-12-22-69) (B1, B3)"
+2026-12-23-37,Argaam,Halwani announces favorable preliminary ruling in SAR7.8M financial claim,ran on 22/12; also court news (C1.15)
+2026-12-23-38,Argaam,CATRION terminates frozen meals contract with Al Hana,same event on Tadawul (B3): anId 99871
+2026-12-23-39,Argaam,"ARTEX, JAZADCO ordered to repay SAR201.6M under Al Reef Sugar loan guarantees",ran on 22/12; also court news (C1.15)
+2026-12-23-40,Argaam,Al Maather REIT’s Wadi Laban usufruct contract to expire in February,REIT filing (C1.2); left out in the 22/12 edition (2026-12-22-72)
+2026-12-23-41,Argaam,Anaam Holding seeks capital hike to acquire 51% stake in Masar AlUla,same event on Tadawul (B3): anId 99870
+2026-12-23-42,Argaam,Arabian Pipes signs SAR133M contract with Saudi Aramco,ran on 22/12
+2026-12-23-43,Argaam,Tadawul: Here’s what you need to know today,market wrap-up: daily market briefing (C1.1)
+2026-12-23-44,Zawya,Saudi Arabia’s Al Kathiri secures $40mln financing for Hyatt Centric Abha hotel,ran on 22/12 (Al Kathiri TDF financing)
+2026-12-23-45,Zawya,Saudi Arabia’s EDARAT wins two GPU-as-a-service contracts worth $40.6mln,ran on 21/12 (EDARAT GPU contracts); contract filed before the window (B2.3)
+2026-12-23-46,Zawya,Roche Diagnostics expands its Saudi Arabia team with the appointment of Dr. Mohammed Alnamnakani as Institutional Relations and External Affairs Lead,"board, executive or committee change (C1.5)"
+2026-12-23-47,Zawya,Accor expands Saudi portfolio with signing of Novotel Jeddah Al Hamra,"no past item on this company (B5.3): Accor hotel signing with unlisted Dar Al Diyafah, no value"
+2026-12-23-48,Zawya,Saudi Arabia affirms 'pivotal role' in supporting energy markets and reliability of supplies,"same event on Argaam (B3): Cabinet session, 2026-12-23 Cabinet item; statement with no new figure (C1.9)"
+2026-12-23-49,Zawya,"Mideast Stocks: Most Gulf bourses retreat, with regional conflict in focus",market wrap-up (C1.1)
+2026-12-23-50,Arab News,Oil prices inch down as rising supply in Middle East offsets shipping risks,commodity prices (C1.1)
+2026-12-23-51,Arab News,Saudi construction costs stabilize at 2.3% as monthly inflation eases,"same event on Zawya (B3): construction cost index, November"
+2026-12-23-52,Arab News,Saudi financial sector registrations climb 12% to nearly 17k in Q3,"same event on Zawya (B3): financial and insurance commercial registrations, 3Q26"
+2026-12-23-53,Arab News,"Saudi Cabinet approves Citibank branch license, boosting banking sector",same event on Argaam (B3): Citibank branch approval
+2026-12-23-54,Arab News,"Closing Bell: TASI edges down to near 9,890 as trading activity exceeds $574m",market wrap-up (C1.1)
+2026-12-23-55,Arab News,"Trump backs Israel against Hamas, expects Israeli pullback from Syria",foreign news with no Saudi link (C1.4)
+2026-12-23-62,Tadawul,Southern Province Cement Co. Announces an update on Invitation to Shareholders of Southern Province Cement Company to Attend the Ordinary General Assembly Meeting (First Meeting) Through Modern Technology Means.,"routine notice to shareholders (C1.13): update to meeting invitation, board candidate list"
+2026-12-23-61,Tadawul,Al Khaleej Training and Education Company announces the results of the Extraordinary General Assembly meeting (Second meeting),"routine shareholder meeting result (C1.13): voting results only, no capital change"
+2026-12-23-58,Tadawul,Jazan Development and Investment Company Announces the Issuance of a Court Judgment Commencing the Liquidation Procedure for One of Its Investee Companies (Al-Reef Sugar Refinery Company),court and legal news: liquidation ruling (C1.15)
+2026-12-23-59,Tadawul,ARTEX Industrial Investment Co. Announces Receipt of a Notification from One of Its Investee Companies (Al-Reef Sugar Refining Co.) Regarding a Court Ruling to Terminate the Financial Restructuring Proceedings and Commence Liquidation Proceedings,court and legal news: liquidation ruling (C1.15)
+2026-12-23-64,Tadawul,Arabian Drilling Company Announces the Results of the Extraordinary General Assembly Meeting (First Meeting),"routine shareholder meeting result (C1.13): general authority to issue debt instruments, no amount or issue set"
+2026-12-23-66,Argaam,What will 2026 board reports reveal?,"market-wide CMA rules: board-report performance analysis requirement, analysis piece (C1.17)"

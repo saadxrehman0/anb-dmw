@@ -1,0 +1,21 @@
+{
+ "source": "Tadawul issuer calendars (dividends Main + Nomu, general assemblies Main + Nomu, corporate actions), Argaam calendar marketid 3 EN from 23 Dec; Claude in Chrome",
+ "sources_used": {
+  "event": "Tadawul, Argaam"
+ },
+ "event": [
+  {
+   "date": "2026-12-24",
+   "code": "4324",
+   "market": "Main",
+   "type": "Cash Dividend Distribution",
+   "sar_per_share": "0.03",
+   "company_en": "Banan Real Estate Co.",
+   "source": "Tadawul dividends calendar (Main): 4324 Banan Real Estate Co., announced 2026-11-29, eligibility 2026-12-03, distribution 2026-12-24, ^0.03; Argaam calendar 24 Dec agrees (BANAN, Cash Dividend Distribution)"
+  }
+ ],
+ "left_out": "23 Dec has no event that qualifies, so the calendar shows 24 Dec (L1.2). General meetings of 23 Dec: GO TELECOM, SADR (Main), RIYADH STEEL (Nomu), and of 24 Dec: ALKATHIRI, CHEMANOL (Main), PRO MEDEX (Nomu): Tadawul types them Extraordinary or Ordinary, not Extraordinary - Corporate Actions (L2.2); agendas not opened. UCA court hearing 23 Dec: L2.3. Tadawul corporate actions list: none on 23 or 24 Dec",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/corporate-actions?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-23-2026/home",
+ "time_read": "2026-12-23 09:55 PKT",
+ "machine": "Windows"
+}

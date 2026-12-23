@@ -1,0 +1,41 @@
+{
+ "source": "Saudi Exchange Issuer Announcements (page 1, 10:02 live read: 3 new filings 23/12 08:00; Avalon opened, anId 99880)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-23 10:02 PKT",
+ "machine": "",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Jazan Development and Investment Company Announces the Issuance of a Court Judgment Commencing the Liquidation Procedure for One of Its Investee Companies (Al-Reef Sugar Refinery Company)",
+   "url": "",
+   "page_date": "2026-12-23",
+   "page_time": "08:00",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "6090",
+   "text": "Jazan Development and Investment Company Announces the Issuance of a Court Judgment Commencing the Liquidation Procedure for One of Its Investee Companies (Al-Reef Sugar Refinery Company) (list line; not opened: court news, C1.15)"
+  },
+  {
+   "source": "Tadawul",
+   "title": "ARTEX Industrial Investment Co. Announces Receipt of a Notification from One of Its Investee Companies (Al-Reef Sugar Refining Co.) Regarding a Court Ruling to Terminate the Financial Restructuring Proceedings and Commence Liquidation Proceedings",
+   "url": "",
+   "page_date": "2026-12-23",
+   "page_time": "08:00",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "2340",
+   "text": "ARTEX Industrial Investment Co. Announces Receipt of a Notification from One of Its Investee Companies (Al-Reef Sugar Refining Co.) Regarding a Court Ruling to Terminate the Financial Restructuring Proceedings and Commence Liquidation Proceedings (list line; not opened: court news, C1.15)"
+  },
+  {
+   "source": "Tadawul",
+   "title": "Middle East Pharmaceutical Industries Co. announces signing of a Memorandum of Understanding with GennVax Egypt on exploring and evaluating cooperation.",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99880&anCat=1&cs=4016&locale=en",
+   "page_date": "2026-12-23",
+   "page_time": "08:00",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4016",
+   "text": "Middle East Pharmaceutical Industries Co. (Avalon Pharma) announces the signing of a Memorandum of Understanding (MoU) with GennVax Egypt to explore and evaluate potential collaboration in: 1. Supply of vaccines within the specified Vaccine Categories to the Kingdom of Saudi Arabia (KSA) by or through Avalon. 2. Exchange of expertise and know-how in manufacturing biological medicinal products. 3. Partnership avenues in KSA, including training, business consultancy and organizational development. All activities are non-binding and subject to definitive agreements. Memorandum Signing Date 2026-12-22. Counterparty GennVax Egypt, a company incorporated under the laws of the Arab Republic of Egypt. Subject: non-binding framework for exploring and evaluating potential cooperation in vaccine supply, technology transfer, and the development of local manufacturing capabilities in the Kingdom of Saudi Arabia; also exploring the potential phased transfer of technology to the Kingdom, subject to the consent of the relevant technology owners. Memorandum Duration: Twelve months from the Effective Date unless extended in writing. Related Parties: none. Financial Impact: There are no financial commitments under the MoU. Any potential financial impact will be determined upon entering into definitive agreements, if any."
+  }
+ ]
+}

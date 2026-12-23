@@ -1,0 +1,19 @@
+{
+ "source": "Saudi Exchange Issuer Announcements (page 1, 10:11 live read: 1 new filing 23/12 08:10, anId 99884 opened)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-23 10:10 PKT",
+ "machine": "",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "Southern Province Cement Co. Announces an update on Invitation to Shareholders of Southern Province Cement Company to Attend the Ordinary General Assembly Meeting (First Meeting) Through Modern Technology Means.",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99884&anCat=1&cs=3050&locale=en",
+   "page_date": "2026-12-23",
+   "page_time": "08:10",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "3050",
+   "text": "Update to the OGM invitation: the list of candidates for membership of the Board of Directors for the upcoming term has been updated following the withdrawal of one of the candidates from the nomination process. Costs: Not applicable."
+  }
+ ]
+}
