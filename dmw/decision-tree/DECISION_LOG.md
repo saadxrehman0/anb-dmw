@@ -1138,3 +1138,5 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
   (yahoo_pull.pick_close). Added dmw/news/wording_check.py: % similarity of each news item to past finals, reported, stops nothing.
 - US/Asia bullet: whtc.com and wincountry.com approved as places to read the Reuters story word for word, "in all runs" (F2.2). Credit unchanged.
 - Lebanon (BSX): Trading Economics approved for the daily close in all runs, whenever the Bloomberg file does not have it ("yes").
+- E3: the TASI trading value sentence drops "by" ("Trading value decreased 31.1% compared with the previous session."), as in 27 of the last 30 finals (Atif: "approved"). Replaces Saad's "by" wording of E3. English only.
+- E2, E3: on a down day the companies are "top laggards", not "top decliners", as in the last 9 down-day finals (Atif: "yes"). English only.

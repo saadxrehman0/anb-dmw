@@ -929,10 +929,10 @@ Other rules:
   Companies" (up day) or "Top Laggards - Companies" (down day); sector from "Top Performers -
   Sectors" or "Top Laggards - Sectors". Never a second read of the reports (Saad, 9 Dec 2026).
 1. IF TASI is up: three top gainers.
-2. ELSE IF TASI is down: three top decliners.
+2. ELSE IF TASI is down: three top laggards.
 3. ELSE IF TASI is flat (shows 0.0%): follow the points change. Points up: gainers. Points
-   down: decliners. Exactly 0.0 points: gainers.
-   Example: TASI shows 0.0% and -1.7 points: decliners.
+   down: laggards. Exactly 0.0 points: gainers.
+   Example: TASI shows 0.0% and -1.7 points: laggards.
 - Always exactly 3 stocks. IF more than 3 tie: take the first 3 in Tadawul's table order.
 - Main Market only. Tadawul's table decides, not a team mapping file. REITs count like any stock.
 - Order: as in Tadawul's report. The % shown is the B4.4 company % change, rounded once. "Each"
@@ -955,7 +955,7 @@ Sector:
   | 5.0% to under 9.5% | jumped / slumped | climbed / dropped | jumping / slumping |
   | 9.5% to 10.0% | surged / plunged | soared / tumbled | surging / plunging |
   The "which ..." verb differs from the first verb so no verb repeats in one sentence.
-- Companies: "Among the top gainers/decliners, A [verb] X%, followed by B and C, which [verb]
+- Companies: "Among the top gainers/laggards, A [verb] X%, followed by B and C, which [verb]
   Y% and Z%, respectively." IF B and C fall in different bands: B joins A under A's verb and C
   gets its own: "A and B surged 10.0% and 9.0%, respectively, followed by C, which increased 4.6%."
   (6 Dec 2026 figures; Saad, 9 Dec 2026).
@@ -964,8 +964,8 @@ Sector:
 - Flat day (TASI shows 0.0%): "TASI closed flat at N (N points)." with the minus kept, e.g.
   "TASI closed flat at 10,779.96 (-1.7 points)." No % and no band verb (Saad, 9 Dec 2026).
 - Exactly 0.0 points: "TASI closed unchanged at N." (Saad, 9 Dec 2026).
-- Trading value sentence: "Trading value increased by X% compared with the previous session." /
-  "Trading value decreased by X% compared with the previous session." Always "by", always
+- Trading value sentence: "Trading value increased X% compared with the previous session." /
+  "Trading value decreased X% compared with the previous session." No "by" (Atif, 23 Dec 2026: 27 of the last 30 finals leave it out), always
   "compared with" (Saad, 9 Dec 2026).
 - Sector sentence (after the trading value sentence): "The [sector] sector was the top gainer,
   [sector verb] X%." on an up day, "... was the top laggard, [sector verb] X%." on a down day.

@@ -25,7 +25,7 @@ def band(x):                      # E3 bands on the figure as shown
 def shown(x): return pct(abs(x))  # E3: verbs carry the direction, figures shown unsigned
 
 def direction(t):
-    """E2: 1 = down day (decliners), 0 = up day. Flat (0.0%): points decide; exactly 0.0 points: gainers."""
+    """E2: 1 = down day (laggards), 0 = up day. Flat (0.0%): points decide; exactly 0.0 points: gainers."""
     p = float(pct(t['pct'])[:-1])
     if p != 0: return 1 if p < 0 else 0
     return 1 if float(num(t['pts'], 1).replace(',', '')) < 0 else 0
@@ -42,13 +42,13 @@ def en(t):
         open_s = f'TASI closed unchanged at {close}.' if float(pts.replace(',', '')) == 0 else f'TASI closed flat at {close} ({pts} points).'
     else:
         open_s = f"TASI {FIRST[band(t['pct'])][dn]} {shown(t['pct'])} ({pts} points) to close at {close}."
-    val_s = f"Trading value {'increased' if t['vchg'] >= 0 else 'decreased'} by {shown(t['vchg'])} compared with the previous session."
+    val_s = f"Trading value {'increased' if t['vchg'] >= 0 else 'decreased'} {shown(t['vchg'])} compared with the previous session."
     lead = t['sectors']; tied = [z for z in lead if shown(z[-1]) == shown(lead[0][-1])]
     role = 'top laggard' if dn else 'top gainer'; sv = SECF[band(tied[0][-1])][dn]
     if len(tied) == 1: sec_s = f'The {tied[0][0]} sector was the {role}, {sv} {shown(tied[0][-1])}.'
     else: sec_s = f"The {' and '.join(z[0] for z in tied)} sectors were the {role}s, {sv} {shown(tied[0][-1])}."
     nm = [f'{x[0]} ({x[2]})' for x in c]; cp = [x[-1] for x in c]; b = [band(x) for x in cp]
-    who = f"Among the top {'decliners' if dn else 'gainers'}, "
+    who = f"Among the top {'laggards' if dn else 'gainers'}, "
     t01, t12 = _ties(c)
     if t01 and t12:
         comp = f'{nm[0]}, {nm[1]} and {nm[2]} {FIRST[b[0]][dn]} {shown(cp[0])} each.'
@@ -65,7 +65,7 @@ def en(t):
 def read_opening(b):
     """The figures shown in an English bullet's opening, every E3 form: (%, points, close, value change %), or None.
     Unsigned % as shown; a flat or unchanged day reads as 0.0. Used by check_slots.py."""
-    val = r' Trading value \w+ by ([\d.]+)%'
+    val = r' Trading value \w+ (?:by )?([\d.]+)%'   # decks before 24 Dec 2026 have 'by'
     m = re.match(r'TASI \w+(?: \w+)? ([\d.]+)% \((-?[\d.,]+) points\) to close at ([\d,.]+)\.' + val, b)
     if m: return m.groups()
     m = re.match(r'TASI closed flat at ([\d,.]+) \((-?[\d.,]+) points\)\.' + val, b)
@@ -133,8 +133,10 @@ if __name__ == '__main__':   # self-test on the 6 Dec 2026 final's figures and t
     assert 'A (A AB) and B (B AB) surged 9.9% each, followed by C (C AB), which increased 4.0%.' in en(t2), en(t2)
     assert 'سهما أ (A AB) وب (B AB) بنسبة 9.9% لكل منهما' in ar(t2)
     t3 = dict(t, pct=-0.03, pts=-1.7, close=10779.96)
-    assert en(t3).startswith('TASI closed flat at 10,779.96 (-1.7 points).') and 'top decliners' in en(t3)
+    assert en(t3).startswith('TASI closed flat at 10,779.96 (-1.7 points).') and 'Among the top laggards, ' in en(t3)
     t4 = dict(t, pct=0.0, pts=0.0)
+    assert 'Trading value decreased 9.1% compared with the previous session.' in e, e                # no "by" (Atif, 23 Dec 2026)
+    assert read_opening(e.replace('decreased 9.1%', 'decreased by 9.1%')) == read_opening(e)          # older decks still read
     assert en(t4).startswith('TASI closed unchanged at 10,223.76.') and 'top gainers' in en(t4)
     for p_, pts_, want in ((0.4, 40.0, '0.4'), (-0.4, -40.0, '0.4'), (1.2, 117.65, '1.2'), (-1.2, -117.65, '1.2'), (6.0, 600.0, '6.0'),
                            (-6.0, -600.0, '6.0'), (9.9, 990.0, '9.9'), (-9.9, -990.0, '9.9'), (0.03, 1.7, '0.0'), (0.0, 0.0, '0.0')):
