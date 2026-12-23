@@ -6,7 +6,7 @@
 const N = s => (s || '').replace(/\s+/g, ' ').trim();
 let ms = null;
 for (let i = 0; i < 20 && !ms; i++) {
-  const m = N(document.body.innerText).match(/Tadawul All Share Index \(TASI\)\s*([\d,]+\.\d+)\s*(-?[\d,.]+)\s*\(\s*(-?[\d.]+ ?%)\)/);
+  const m = N(document.body.innerText).match(/Tadawul All Share Index \(TASI\)\s*([\d,]+\.\d+)\s*(-?[\d,.]+)\s*\(\s*((?:-?[\d.]+|-) ?%)\)/);
   if (m) ms = {tasi_close: m[1], tile: m[0]}; else await new Promise(z => setTimeout(z, 500));
 }
 sessionStorage.setItem('dmw_ms', JSON.stringify(ms));

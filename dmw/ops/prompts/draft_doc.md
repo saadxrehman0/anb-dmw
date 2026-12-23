@@ -4,8 +4,8 @@ Puts new items, marked add / uncertain / reject, in the ANB Rough document. The 
 files (dmw/news/<edition>/, dmw/extracts/, dmw/past-editions/), never commit or push. Python is `python` on this laptop.
 D = the link in ~/dmw-work/draft-doc-link.txt (opens the tab "Draft - Claude"). It stays on this laptop: this repo is public, never write it here.
 
-1. Note the start time (PKT) and run `python dmw/news/draft_doc.py seen <edition>`. The window starts at the LAST FETCH time printed.
-   Nothing printed: it starts at the newest row marked yes in dmw/past-editions/sweeps.csv. It ends now.
+1. Note the start time (PKT) and run `python dmw/news/draft_doc.py seen <edition>`. Each source's window starts at its WINDOW START
+   line: a source that did not open last time goes back to its last good read. No time printed: it starts at the newest row marked yes in dmw/past-editions/sweeps.csv. It ends now.
 2. Read the lists with Claude in Chrome, in your own new tabs. Approved sources only: Tadawul, Argaam, Zawya, Arab News.
    TADAWUL LIMIT: too many requests get this laptop blocked for a while. Open the announcements page once, read it with
    get_page_text (page 2 only if page 1 does not reach the window start), then open only the filings you will write (those that
@@ -37,5 +37,5 @@ D = the link in ~/dmw-work/draft-doc-link.txt (opens the tab "Draft - Claude"). 
    again; still not: stop. Click in the page, press ctrl+End, press Enter if the page is not empty, press ctrl+v. Then read the page or take a
    screenshot: your label and items are there once, and the tab is still "Draft - Claude". Pasted wrong: ctrl+z at once, then try once more.
    Never delete or change anything that was there before. Never type in the tab "Draft".
-8. `python dmw/news/draft_doc.py done <edition> "<label>" "<start time>"`, close the tabs you opened, and end with one short line: how many add, uncertain, reject, and
+8. `python dmw/news/draft_doc.py done <edition> "<label>" "<start time>" [each source that did not open, e.g. Tadawul]`, close the tabs you opened, and end with one short line: how many add, uncertain, reject, and
    any source that did not open.
