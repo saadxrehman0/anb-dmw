@@ -1110,3 +1110,14 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - Same rehearsal: Chrome's translator rewrote our own text on the Arabic page (dates turned round, spaces in check values); the check refused
   it. The four page scripts now mark their text as not for translation.
 - run_fictional.py: its made-up news now passes the writing gate (it had been looping since the gate was tightened) and it stops after 25 minutes.
+
+## 22 Dec 2026, news types decided in code
+
+- Atif, on the 22 Dec edition: "The 3rd, 5th and 6th corp news would not be included; test against historical to prove/disprove";
+  "It is also missing foreign institutions recorded net sales item for today"; "I need fixes made to the repo as to not make
+  the same mistake again". The 22 Dec deck stays as made: Atif keeps it to track the run's errors.
+- Test, 15 Jul to 13 Dec 2026 (Tadawul's own filings, keyword search, so approximate): about 22 court stories, the team ran 6;
+  0 of 4 rulings against a company, 0 of the small wins. CMA rule news ran in Corporate up to 1 Oct, 0 of 3 since.
+- TREE C1.15 replaces the 7 Dec court rule (Saad); C1.17 is new; C2.1 is mandatory. The 22 Dec run had left out the SAR 460.5 mn
+  net sales as a "market wrap-up" and put a market-wide CMA action in Corporate, both against rules already written, so the
+  rules now run in code: dmw/news/type_check.py, called by rank.py and writing_gate.py, tested by test_type_check.py.

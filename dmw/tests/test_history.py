@@ -87,6 +87,8 @@ def run(ed, stories, eco=(), finals=True):
     """One run day: close the gaps, rank the day's candidates, save the run's own edition. Returns (gap output, picked, left out)."""
     rc, gaps = py('dmw/ops/close_gaps.py', ed, finals=finals)
     N = f'{R}/dmw/news/{ed}'; os.makedirs(N, exist_ok=True)
+    if os.path.exists(f'{N}/candidates.csv'):                               # the real day's sweep, copied with the repo: not this test's
+        os.remove(f'{N}/candidates.csv')
     cols = 'id found_pkt source url title company_code triage reason section type_code group topic value_sar published_pkt text_en text_ar'.split()
     rows = [dict(id=f'c{i}', section='Corporate', group='3', topic='', value_sar=str(900 - i), text_en=t) for i, t in enumerate(stories)]
     rows += [dict(id=f'e{i}', section='Economic', group='', topic='1', value_sar='', text_en=t) for i, t in enumerate(eco)]

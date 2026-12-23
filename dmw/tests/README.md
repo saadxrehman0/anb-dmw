@@ -24,6 +24,7 @@ Works on macOS, Windows and Linux. Nothing reaches GitHub, the real Desktop or `
 | `test_history_clean.py` | The past editions: one way in, nothing wrong left unsettled, the register matches the files, each kind of mistake is caught, a new final is checked |
 | `test_save_after.py` | A section button, one step and a catch-up each push the run data to main; a dry run, the live deck refresh and code being edited do not |
 | `test_company_list.py` | The Sunday company-list update, the consensus question, the backup browser |
+| `test_type_check.py` | Court news, CMA rules, regulator actions and the weekly foreign flows item are placed by code |
 | `test_whatsapp_rows.py` | Every calendar row of the deck page reaches both WhatsApp files, however many |
 | `test_history.py` | A week of runs: the published finals reach the repeat check, with no gaps |
 | `test_argaam_feeds.py` | The Argaam feeds: times put right, a changed clock caught, the timed copy used; an unchanged sector is read |

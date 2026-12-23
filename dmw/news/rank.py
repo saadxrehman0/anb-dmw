@@ -23,6 +23,10 @@ D = f'dmw/news/{ED}'
 os.makedirs(D, exist_ok=True)
 items = [r for r in csv.DictReader(open(f'{D}/items.csv', encoding='utf-8'))] if os.path.exists(f'{D}/items.csv') else []
 f = lambda x: float(x) if x not in (None, '') else None
+# Court news, CMA rules, regulator actions in Corporate, foreign flows first: decided in code (type_check.py; Atif, 22 Dec 2026)
+import type_check                                                          # noqa: E402
+for _l in type_check.apply(items, type_check.changes(ED)):
+    print(_l)
 
 
 def ts(r):
@@ -115,6 +119,8 @@ with open(f'{D}/left-out.csv', 'w', newline='', encoding='utf-8') as fh:
     w.writerows([r for r in items if r['triage'] != 'in'] + checked + left)
 for r in checked:
     print(f"history check: {r['id']} left out, {r['reason']}: {r['title'][:80]}")
+for a_ in type_check.week_alert(ED, picks, history_check.history(ED)):
+    print(a_)
 near = used2 > 0.9 * ROOM2
 print(f"Economic {len(picks) - len(corp) + len(left) if False else min(2, len(eco))}, Corporate {len(corp) - len(left)} "
       f"(slide 1 {used1}/{ROOM1} chars, slide 2 {used2}/{ROOM2}), no room {len(left)}"

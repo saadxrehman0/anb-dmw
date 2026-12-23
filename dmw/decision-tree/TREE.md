@@ -640,10 +640,16 @@ Left out, each with its type as the reason on the Left out list:
 13. Routine exchange notices, broker notes, analyst views, correction notices on their own,
     routine invitations to shareholder meetings.
 14. Sharia compliance reports.
-15. Court cases: a plain hearing or filing update with no ruling and no SAR amount.
+15. Court and legal news: rulings, lawsuits, claims, enforcement orders, liquidation cases, with or without a SAR amount
+    (Atif, 22 Dec 2026; replaces the 7 Dec rule that ran rulings and claims). The team ran 6 of about 22 such stories
+    filed on Tadawul from 15 Jul to 13 Dec 2026. Listed on the Left out list; runs only when the team asks (G3).
 16. Paid press releases (marked as paid or sponsored content on the source), whatever they announce
     (Saad, 11 Dec 2026 12:03 AM PKT). Reason on the Left out list: "paid press release". Tested
     first, before the exceptions below: a paid name change, rating, sukuk or capital item is still out.
+17. New or draft market-wide rules of the Capital Market Authority (Atif, 22 Dec 2026): none of the 3 found after 5 Oct
+    2026 ran. CMA statistics and approvals for one listed company are not in this item. Runs only when the team asks (G3).
+Items 15 and 17, C2 items 1 and 2: checked in code by dmw/news/type_check.py, whatever the triage says.
+The weekly foreign flows and ownership items are never a market wrap-up (item 1): C2 item 1 decides.
 
 These run in Corporate, as exceptions to the list above:
 1. MSCI and FTSE Russell additions, removals and size moves of Saudi stocks. Example: MSCI
@@ -659,8 +665,7 @@ These run in Corporate, as exceptions to the list above:
    Cooperative Insurance to B1.
 6. Name changes: a listed company's own new name or a subsidiary rename. Examples: Al Kuzama to
    Ethrad Trading; an Al-Babtain subsidiary to FERROSOL.
-7. Court cases: a court ruling, or a claim with a SAR amount. Examples: Cenomi (ruling, SAR
-   523.0 mn claim dismissed); Saudi Cable (SAR 334.7 mn guarantees).
+7. (Retired 22 Dec 2026: court cases are out list item 15.)
 8. Capital changes: a listed company's own capital increase, rights issue or capital cut runs
    as a normal Corporate item. A capital increase by bonus shares is not one of these; it stays
    out (out list item 12). A capital item that is really about a deal or a subsidiary
@@ -669,7 +674,8 @@ These run in Corporate, as exceptions to the list above:
 ### C2. Included types and their section
 Order inside each section is set in D, not here.
 1. Weekly foreign flows (Monday) and non-institutional foreign ownership (Tuesday, Wednesday):
-   Corporate, slot 1 (the first Corporate item).
+   Corporate, slot 1 (the first Corporate item). Mandatory: found and not run yet, the writing gate fails until it is
+   written (22 Dec 2026: it was left out as a market wrap-up). By Tuesday with none run, the run raises an alert.
 2. Official macro data (PMI, GDP, CPI, budget, SAMA monthly money supply, credit and deposits,
    GASTAT), ministry or authority sector statistics, regulator or ministry action, OPEC+
    decisions and Saudi holdings of US Treasuries: Economic candidates, ranked by C5's topic
@@ -687,7 +693,7 @@ Order inside each section is set in D, not here.
    disposals; licenses and regulatory approvals; terminations or cancellations; oil and gas;
    PIF; board-approved strategy plans; IPO plans; incidents such as fires.
 7. Also Corporate, set in other branches: boss comments with a new figure, credit ratings, MSCI
-   and FTSE changes, sukuk issues, name changes, Nomu moves, court rulings, own capital changes
+   and FTSE changes, sukuk issues, name changes, Nomu moves, own capital changes
    (all C1); MoUs and penalties (C3).
 - Example: "SAL Zones signs SAR 2.5 bn credit facility with SAB" runs in Corporate.
 
@@ -816,8 +822,7 @@ trying it until fixed".
   energy), so the newer release goes first.
 
 ### D2. Corporate order
-- Rating outlook changes go in the ratings group; claims with a SAR amount go with court
-  cases. An item that fits two groups goes in the higher group.
+- Rating outlook changes go in the ratings group; a court item the team asks for goes in group 3. An item that fits two groups goes in the higher group.
 - USD values are ranked at USD 1 = SAR 3.75, for ordering only; never printed.
 - "The day before the edition" means the previous session.
 Groups, top to bottom:
@@ -825,7 +830,7 @@ Groups, top to bottom:
 2. MSCI and FTSE index changes.
 3. News that can move earnings or value: contracts and awards, M&A and stake deals, asset sales
    and leases, guidance or bosses' comments with a figure, tax or tariff impact with a figure,
-   suspensions and penalties, terminations, court rulings.
+   suspensions and penalties, terminations.
 4. Capital events: own capital changes, rating upgrades, downgrades and new ratings, sukuk, IPO
    plans, Nomu moves.
 5. Slow news: projects, JVs and partnerships, MoUs, strategy plans, business expansion and
@@ -1114,6 +1119,8 @@ Asia:
    the run. The run applies what he asks, and the next Desktop copy carries it.
 - The run builds on Saad's Desktop file from 10:00 (A2b).
 - Saad asks for changes in the run's chat thread (A2b).
+- A court or CMA rules item (C1 items 15, 17) the team asks for: triage "in", reason "team: " and the exact words of its line in
+  changes.txt. The code checks those words are there.
 
 ---
 

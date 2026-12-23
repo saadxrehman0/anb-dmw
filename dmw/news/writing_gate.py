@@ -34,6 +34,8 @@ Rules (each one measured on the finals; `backtest` prints how often a published 
              (The company's own stated strategy line was measured too and is not a rule: finals keep it in 20-26% of
              the pairs whose filing has one.)
 
+  flows      the week's foreign net sales or ownership item was found and left out, and has not run (type_check.py; 22 Dec 2026).
+
 Usage: python3 dmw/news/writing_gate.py <edition>       exit 0 = every item passes; 1 = report in writing-gate.txt
        python3 dmw/news/writing_gate.py backtest        each rule on the finals and on the 15 Dec drafts"""
 import collections, csv, math, os, re, sys
@@ -62,6 +64,7 @@ FIX = {
     'problems': 'fix as stated',
     'cut': 'cut it, as the finals do (they keep the act, value, counterparty and impact; not Hijri dates, related-party lines or the date)',
     'keep': 'add it from the source, as every past final of the type does',
+    'flows': 'write it (EN and AR) from its Argaam page: triage in, section Corporate, type market_flows, group 1, reason empty',
     'cp_ticker': 'add the listed company\'s Bloomberg ticker after its first mention, as the finals do: "Meyar Co. (MEYAR AB)"',
 }
 CUT = {'hijri': 'a Hijri date', 'no_related_parties': 'a "no related parties" line', 'related_party': 'a related-party line',
@@ -218,6 +221,13 @@ def gate(ed, F=None):
         lines.append(f"{it['id']} [{it['section']} {it.get('type_code') or '-'}]: " + ('PASS' if not res else f'FAIL ({len(res)})'))
         for rule, what, past in res:
             lines.append(f'   {rule}: {what}\n      fix: {FIX[rule]}' + (f'\n      past: {past}' if past else ''))
+    import history_check, type_check
+    every = list(csv.DictReader(open(p, encoding='utf-8'))) if os.path.exists(p) else []
+    cp = os.path.join(os.path.dirname(p), 'candidates.csv')
+    miss, alerts = type_check.flows(every, list(csv.DictReader(open(cp, encoding='utf-8'))) if os.path.exists(cp) else [], history_check.history(ed))
+    lines += alerts
+    for m in miss:
+        bad += 1; lines.append(f'{m}: FAIL (1)\n   flows: the weekly foreign item is missing\n      fix: {FIX["flows"]}')
     lines.append(f'writing gate {ed}: {len(items)} drafted items, {bad} failing' + (': the run stops until they pass' if bad else ': all pass'))
     return not bad and bool(items), lines
 

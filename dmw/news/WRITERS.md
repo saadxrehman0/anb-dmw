@@ -10,6 +10,11 @@ against the history, and a backtest.
    rating, sukuk or capital item), then C6, C7, C4, C1 exceptions, C1 out list, C3, C2, C5, type not listed.
    First match decides.
    Repeat test B5: `python3 dmw/past-editions/past_items.py` as its usage says.
+   Decided in code after you (dmw/news/type_check.py), so triage them this way first time:
+   - weekly foreign net sales or purchases, and non-institutional foreign ownership: always in, Corporate, market_flows,
+     group 1. Never "market wrap-up". If its page will not open after 3 tries: left out, reason "source would not open".
+   - court and legal news (rulings, lawsuits, claims, enforcement, liquidation): left out (C1.15).
+   - new or draft CMA rules for the whole market: left out (C1.17). Other market-wide regulator actions: Economic (C2.2).
 3. For an item that runs: section (C5), D2 group 1-6 (Corporate) or C5 topic 1-5 (Economic), and value in SAR
    as the source prints it (USD x 3.75 for ranking only, never printed).
 4. Pick the nearest history type: `python3 dmw/news/writers.py types`, then read 4 finals of it:

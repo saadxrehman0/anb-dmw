@@ -11,6 +11,9 @@ drafted item passes. Read dmw/news/WRITERS.md first (step 7 lists what Saad edit
      with dmw/readers/save_extract.py, rewrite the item from it and end it "(Tadawul)" / "(تداول)". When the gate says
      no Tadawul announcement was read today, read today's Tadawul announcements first (dmw/ops/prompts/news.md step 1).
    - twin: keep one item per story (the lead party's); set the other's triage to "left out", reason "same story as <id>".
+   - flows: the weekly foreign item was found and not written. Open its Argaam page, write it (EN and AR) and set triage "in",
+     section Corporate, type market_flows, group 1, reason empty; add the row if it is not in items.csv. Only if the page
+     will not open after 3 tries a minute apart: triage "left out", reason "source would not open" (the run raises an alert).
    Use only facts the source prints. Never weaken a fact to pass a rule; never delete an item to pass it, except a twin.
 3. python3 dmw/news/writing_gate.py {edition}. Repeat 2-3 until it prints "all pass".
 One line at the end: items fixed, by rule, and whether the gate passes.
