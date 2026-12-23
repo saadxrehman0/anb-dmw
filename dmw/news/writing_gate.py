@@ -229,7 +229,7 @@ def gate(ed, F=None):
     for m in miss:
         bad += 1; lines.append(f'{m}: FAIL (1)\n   flows: the weekly foreign item is missing\n      fix: {FIX["flows"]}')
     lines.append(f'writing gate {ed}: {len(items)} drafted items, {bad} failing' + (': the run stops until they pass' if bad else ': all pass'))
-    return not bad and bool(items), lines
+    return not bad, lines                                                 # nothing drafted: nothing to stop (dmw_run.news reads again)
 
 
 def backtest():
@@ -250,8 +250,12 @@ def backtest():
 def main(a):
     if a and a[0] == 'backtest':
         return backtest()
-    ok_, lines = gate(a[0])
+    try:
+        ok_, lines = gate(a[0])
+    except Exception:                                                     # noqa: BLE001  a fault in this script is not a failing item
+        import traceback; traceback.print_exc(); sys.exit(2)
     out = os.path.join(REPO, 'dmw', 'news', a[0], 'writing-gate.txt')
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print('\n'.join(lines)); print(out)
     sys.exit(0 if ok_ else 1)

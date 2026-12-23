@@ -5,7 +5,7 @@ Usage: python3 dmw/ops/dmw_run.py [--edition YYYY-MM-DD] [--from STEP] [--only S
   --no-wait runs the steps back to back, each timed step for its usual length from now (trial, tests); --dry prints what would run.
   --section KEY runs one dashboard button's job (dmw/ops/sections.py) and writes the decks, then stops.
 Work folder: ~/dmw-work/<edition>/ (out/, decks/, final/, log.txt). Finals are pushed to branch dmw-runs, runs/<edition>/."""
-import argparse, datetime as dt, glob, json, os, shutil, subprocess, sys, time
+import argparse, csv, datetime as dt, glob, json, os, shutil, subprocess, sys, time
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')).replace('\\', '/')
 sys.path.insert(0, os.path.join(REPO, 'dmw', 'ops')); sys.path.insert(0, os.path.join(REPO, 'dmw', 'lib'))
@@ -49,7 +49,7 @@ def alert(s):
         machine.notify(s)
 
 
-STEP = {'now': 'read'}
+STEP = {'now': 'read', 'doing': ''}                                       # now: the step a restart goes back to; doing: what it is at
 BEAT = {'on': True}
 
 
@@ -59,7 +59,7 @@ def heartbeat():
     import threading
     def beat():
         while BEAT['on']:
-            json.dump({'pid': os.getpid(), 'step': STEP['now'], 'time': now().isoformat()},
+            json.dump({'pid': os.getpid(), 'step': STEP['now'], 'doing': STEP['doing'], 'time': now().isoformat()},
                       open(f'{WORK}/heartbeat.json', 'w', encoding='utf-8'))
             time.sleep(300)
     threading.Thread(target=beat, daemon=True).start()
@@ -250,26 +250,43 @@ def decks(tag):
     return 0
 
 
+PAUSE = 0 if os.environ.get('DMW_NOW') else 120                              # seconds between tries; the tests' clock stands still
+
+
+def drafted():
+    f = f'{NEWS}/items.csv'
+    return sum(1 for r in csv.DictReader(open(f, encoding='utf-8')) if r.get('triage') == 'in' and r.get('text_en')) if os.path.exists(f) else 0
+
+
 def writing_gate(why):
     """TREE C9 (Saad, 17 Dec 2026: "mandatory rule; if this rule fails, stop the entire dmw run and keep trying it until
     fixed"). Every drafted item must pass dmw/news/writing_gate.py before anything is ranked. On a failure the run goes
     no further: the rewrite stage fixes the items named in writing-gate.txt and the gate runs again, with no limit on
-    attempts; each failed attempt is an alert. Returns only when every item passes."""
-    n = 0
+    attempts; each failed attempt is an alert. Returns True only when every item passes. A fault in the script itself is no
+    failing item (Atif, 23 Dec 2026): three tries, then False, and rank() leaves the news as it was."""
+    n = broken = 0
     while True:
-        STEP['now'] = f'writing gate ({why})'
-        if sh(PY, 'dmw/news/writing_gate.py', ED, ok=(0, 1)) == 0:
+        STEP['doing'] = f'writing gate ({why})'
+        rc = sh(PY, 'dmw/news/writing_gate.py', ED, ok=(0, 1))
+        if rc == 0:
             if n: log(f'writing gate passed after {n} rewrite(s)')
-            return
+            STEP['doing'] = ''; return True
+        if rc != 1:
+            broken += 1
+            if broken < 3:
+                time.sleep(PAUSE); continue
+            alert('writing gate could not run (3 tries): nothing new is ranked, the decks go on with the news ranked before; needs you')
+            STEP['doing'] = ''; return False
         n += 1
         alert(f'writing gate failed ({why}), attempt {n}: run stopped until every drafted item passes; rewriting '
               f'(dmw/news/{ED}/writing-gate.txt)')
         if claude('rewrite', attempt=str(n)) != 0:
-            time.sleep(120)                                                # the stage itself failed: wait, then try again
+            time.sleep(PAUSE)                                              # the stage itself failed: wait, then try again
 
 
 def rank():
-    writing_gate('before ranking')
+    if not a.dry and not writing_gate('before ranking'):
+        return
     sh(PY, 'dmw/news/rank.py', ED, M)
     sh(PY, 'dmw/news/wording_check.py', ED, ok=(0, 1))                   # similarity to past finals; reports, stops nothing
     sh(PY, 'dmw/news/figure_check.py', ED)                                # B3.5: two sources, one story, different figures; reports, stops nothing
@@ -278,6 +295,11 @@ def rank():
 def news(last=False):
     sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                       # again before each news check: a final saved late still counts
     rc = claude('news', last='yes' if last else 'no')
+    if not a.dry and not drafted():                                      # 22 Dec 2026: no item drafted, and the gate looped for almost 2 hours
+        alert('news check wrote no item: reading the news once more')
+        time.sleep(PAUSE); rc = claude('news', last='yes' if last else 'no')
+        if not drafted():
+            alert('still no news item: the run goes on without news and reads again at the next news check')
     rank()
     return rc
 
@@ -292,6 +314,26 @@ def calendar_again(start):
     rc = claude('read_calendars', until=_until(12)); build()
     left = [k for k, v in calendars.load(DATA, lambda m: None)['read'].items() if not v]
     if left: alert(f'{" and ".join(left)} calendar still not read')
+    return rc
+
+
+TASI_PARTS = {'dd_en': 'detailed-daily-extract.json', 'dd_ar': 'detailed-daily-ar-extract.json', 'nomu': 'nomu-detailed-daily-sme.txt',
+              'ip_en': 'indices-performance-extract.json', 'ip_ar': 'indices-performance-ar-names.json'}
+
+
+def tadawul_again():
+    """Tadawul pages the 7:15 read did not get are read again before the later steps (Atif, 23 Dec 2026: it refused at 7:15 and
+    nothing read it again). Few and spaced: one try a step, at least 25 minutes after the last one, none after 9:45."""
+    left = [p for p, f in TASI_PARTS.items() if not os.path.exists(f'{DATA}/{f}')]
+    if not left or now() > hm('09:45'):
+        return 0
+    last = (sections.load(WORK).get('tasi') or {}).get('last')
+    if last and (now() - hm(last)).total_seconds() < 25 * 60:
+        return 0
+    alert(f'Tadawul not read yet ({", ".join(left)}): trying again now')
+    rc = run_section('tasi', make_decks=False, by='run, again')
+    left = [p for p, f in TASI_PARTS.items() if not os.path.exists(f'{DATA}/{f}')]
+    if left: alert(f'Tadawul still not read: {", ".join(left)}')
     return rc
 
 
@@ -515,7 +557,7 @@ def _excel():
 
 _until = lambda m=25: (now() + dt.timedelta(minutes=m)).strftime('%H:%M')
 SECTION_JOB = {
-    'tasi': lambda: claude('read_tadawul', until=_until()),                        # 25-minute limit
+    'tasi': lambda: claude('read_tadawul', until=_until(), left=', '.join(p for p, f in TASI_PARTS.items() if not os.path.exists(f'{DATA}/{f}')) or 'all'),                        # 25-minute limit
     'intl': lambda: 0,                                                            # Yahoo rows: run.py --live in the build
     'regl': lambda: claude('read_regional', until=_until(10)),                     # MSM, BHBX, MASI pages; Yahoo rows in the build
     'comm': _excel,
@@ -572,20 +614,26 @@ def main():
                 save_after(a.only)
             if button:
                 sections.unlock(WORK)                                      # the dashboard's "Build from saved reads" lock
-    results = results_day() if a.frm in ('news_live', 'finals') else False
+    frm, _, nth = (a.frm or '').partition('#')                            # 'decks#2' = the second deck step: a restart goes back to that one
+    results = results_day() if frm in ('news_live', 'finals') else False
     plan = timeline.steps(results)
-    seen = not a.frm
+    if frm and not (nth or '1').isdigit() or frm and sum(n == frm for _, _, n in plan) < int(nth or 1):
+        alert(f'--from {a.frm} is no step of the run, nothing started; steps: ' + ', '.join(dict.fromkeys(n for _, _, n in plan if n not in timeline.SAAD)))
+        return 2
+    first = [k for k, (_, _, n) in enumerate(plan) if n == frm][int(nth or 1) - 1] if frm else 0
     i = 0
     while i < len(plan):
-        start, end, step = plan[i]; i += 1
+        start, end, step = plan[i]; at = i; i += 1
         if step in timeline.SAAD:
             continue
-        seen = seen or step == a.frm
-        if not seen or (a.only and step != a.only):
+        if at < first or (a.only and step != a.only):
             continue
-        STEP['now'] = step
+        k = sum(n == step for _, _, n in plan[:at + 1])
+        STEP['now'], STEP['doing'] = step + (f'#{k}' if k > 1 else ''), ''
         wait_until(start)
         log(f'step {step} ({start}{"-" + end if end else ""})')
+        if step in ('decks', 'news', 'asia') and not a.dry and not a.only:
+            tadawul_again()
         if step == 'read':
             sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                # past editions and market days: no gaps (B5, A1b)
             catchup()                                                    # missed market days first, oldest first

@@ -101,6 +101,8 @@ if d:
                                                        'date': d['date']}))
 
 d = data.get('ip_en')
+if d and close is None and os.path.exists(os.path.join(OUT, 'detailed-daily-extract.json')):   # the sector pages read again on their own
+    close = dict(json.load(open(os.path.join(OUT, 'detailed-daily-extract.json'), encoding='utf-8'))['summary']).get('Close')
 if d:
     off = [c for c, v in d.items() if not v['text'] or v['tasi'] != close]
     if close is None:

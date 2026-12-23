@@ -5,6 +5,9 @@ Fast read (Saad 13 Dec 2026): two JavaScript calls in Claude in Chrome read ever
 dmw/readers/tadawul_save.py writes the extracts in the 10 Dec file names and shapes. Do not read pages one at a
 time and do not use get_page_text on the report pages. Claude in Chrome only (TREE R3): Tadawul opens
 through Chrome's VPN, so the backup browser cannot read it.
+Parts still to read: {left}. If this says "all", read all of them. If it names parts, read only those: set the first line of
+2_pull.js to `const ONLY = ['<part>', ...];` in step 2.
+If the site answers "Access Denied" or a robot check, stop at once: no second try, no other way in. The run tries again later.
 Print one short progress line after each step below (it goes to the run log Saad watches).
 
 1. Open a new Claude in Chrome tab at
