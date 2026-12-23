@@ -272,6 +272,7 @@ def rank():
     writing_gate('before ranking')
     sh(PY, 'dmw/news/rank.py', ED, M)
     sh(PY, 'dmw/news/wording_check.py', ED, ok=(0, 1))                   # similarity to past finals; reports, stops nothing
+    sh(PY, 'dmw/news/figure_check.py', ED)                                # B3.5: two sources, one story, different figures; reports, stops nothing
 
 
 def news(last=False):

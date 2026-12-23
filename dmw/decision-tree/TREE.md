@@ -498,6 +498,12 @@ Cut: the run does not do this.
    "same event on <source> (B3): <id of the row that runs>"; dmw/news/first_out.py reads the times from them. A Tadawul filing
    keeps its own time (B3.1). New figures or a new development make it a new story, not a copy.
    Example: construction costs, Arab News 22 Dec 1:39 PM, Zawya 23 Dec 8:04 AM: Zawya's text, ranked as 22 Dec 1:39 PM.
+5. IF two approved sources give different figures for the same story: the run raises an ALERT with both figures and both sources,
+   and a person checks the original release before the deck goes out (Atif, 23 Dec 2026). The deck prints the higher source's figure
+   until then. IF one source says the figure was revised: it is a new story (rule 4). Rounding, and riyals against dollars, are not a
+   difference. Check: dmw/news/figure_check.py after each news check (figure-check.csv). It compares the text the run saved, so a copy
+   saved as a headline only is checked on its headline.
+   Example: Zawya says construction costs rose 2.5%, Arab News 2.3%: the deck prints 2.5%, and the alert shows both.
 
 ### B4. Where each number comes from
 1. Every number is copied exactly as the bullet's own source publishes it (the Tadawul filing

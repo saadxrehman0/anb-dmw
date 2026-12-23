@@ -1141,3 +1141,4 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - E3: the TASI trading value sentence drops "by" ("Trading value decreased 31.1% compared with the previous session."), as in 27 of the last 30 finals (Atif: "approved"). Replaces Saad's "by" wording of E3. English only.
 - E2, E3: on a down day the companies are "top laggards", not "top decliners", as in the last 9 down-day finals (Atif: "yes"). English only.
 - B3.4: a reprinted story takes the text of the higher source but is ranked by its first publication on any approved source (Atif: "approved"). dmw/news/first_out.py, used by rank.py.
+- B3.5: two approved sources with different figures for one story raise an ALERT showing both (Atif: "create this rule and add to daily workflow"). dmw/news/figure_check.py, run after each news check; the deck keeps the higher source's figure.
