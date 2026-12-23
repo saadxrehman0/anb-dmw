@@ -4,7 +4,8 @@
     python3 dmw/ops/whatsapp_files.py 2026-12-14
         [--template-dir DIR]   folder holding the previous edition's two files
                                (default: newest earlier edition folder in the
-                               work-drive Submission tree, then ~/Desktop/DMW <date>)
+                               work-drive Submission tree, then ~/Desktop/DMW <date>;
+                               none on this machine: a plain starter made here)
         [--out DIR]            default ~/Desktop/DMW YYYYMMDD
         [--html PATH]          default ~/dmw-work/<edition>/out/index.html
         [--news PICKS.csv]     default dmw/news/<edition>/picks.csv
@@ -13,7 +14,7 @@ Writes, from the previous edition's files used read-only as templates:
     DMW Write Up - YYYYMMDD.docx        Economic / Corporate news (approved picks),
                                         GLOBAL and TASI bullets EN+AR, Event and
                                         Economic calendar tables EN+AR
-    Manual File-Calendar - YYYYMMDD.xlsx  the same calendar rows
+    Calendar - YYYYMMDD.xlsx            the same calendar rows
 (names from dmw/lib/names.py: every name ends with " - YYYYMMDD"; templates found under old or new names)
 
 Every value comes from the edition's rebuilt deck page (index.html, the EDITION
@@ -117,6 +118,49 @@ def news(picks_path, edition):
     return out
 
 
+def starter():
+    """A plain pair to fill when no earlier edition's files are on this machine: same sections, tables and columns, no logo."""
+    import tempfile, openpyxl
+    from docx.opc.constants import RELATIONSHIP_TYPE as RT
+    from openpyxl.styles import Alignment, Font, PatternFill
+    d = tempfile.mkdtemp(prefix="dmw-wa-"); w, x = os.path.join(d, names.write_up("20000101")), os.path.join(d, names.calendar("20000101"))
+    doc = docx.Document()
+    for sec in ("Economic", "Corporate"):
+        doc.add_heading(sec, 1); doc.add_paragraph("en"); doc.add_paragraph("ar")
+        hl = OxmlElement("w:hyperlink"); hl.set(qn("r:id"), doc.part.relate_to("https://example.com", RT.HYPERLINK, is_external=True))
+        r = OxmlElement("w:r"); t = OxmlElement("w:t"); t.text = "url"; r.append(t); hl.append(r)
+        doc.add_paragraph()._p.append(hl); doc.add_paragraph()
+    for sec in ("GLOBAL", "TASI"):
+        doc.add_heading(sec, 1); doc.add_paragraph("en"); doc.add_paragraph("ar")
+    heads = (("Event Calendar", ["Date", "Company", "Event"]), ("تقويم الأحداث", ["الحدث", "الشركة", "التاريخ"]),
+             ("Economic Calendar", ["Date", "Event", "Prior", "Estimate"]), ("التقويم الاقتصادي", ["التقديرات", "السابق", "الحدث", "التاريخ"]))
+    for title, cols in heads:
+        t = doc.add_table(3, len(cols)); t.style = "Table Grid"
+        t.rows[0].cells[0].merge(t.rows[0].cells[-1]).text = title
+        for c, h in zip(t.rows[1].cells, cols): c.text = h
+        for row in t.rows[:2]:
+            for c in row.cells:
+                for run in c.paragraphs[0].runs: run.bold = True
+        if ARABIC.search(title):
+            for c in [c for row in t.rows for c in row.cells]:
+                ppr = c.paragraphs[0]._p.get_or_add_pPr()
+                if ppr.find(qn("w:bidi")) is None: ppr.insert(0, OxmlElement("w:bidi"))
+                if c.text: set_par_text(c.paragraphs[0], c.text)
+        doc.add_paragraph()
+    doc.save(w)
+    wb = openpyxl.Workbook(); s = wb.active; s.title = "Calendar"
+    for at, (title, cols) in zip(("B", "G", "N", "S"), heads):
+        c0 = col_idx(at); s[f"{at}2"] = title; s[f"{at}2"].font = Font(bold=True)
+        for i, h in enumerate(cols):
+            c = s.cell(3, c0 + i, h); c.font = Font(bold=True); c.fill = PatternFill("solid", fgColor="D9E2EC"); c.alignment = Alignment(horizontal="center")
+            v = s.cell(4, c0 + i, dt.date(2000, 1, 1) if h == "Date" else "x"); v.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+            if ARABIC.search(title): c.alignment = Alignment(horizontal="center", readingOrder=2); v.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True, readingOrder=2)
+            if h == "Date": v.number_format = "dd-mmm-yy"
+    for c, wide in dict(B=12, C=24, D=30, G=30, H=24, I=18, N=12, O=36, P=11, Q=11, S=11, T=11, U=36, V=18).items(): s.column_dimensions[c].width = wide
+    wb.save(x)
+    return w, x
+
+
 def find_templates(edition, given):
     ed = edition.replace("-", "")
     cands = []
@@ -133,7 +177,9 @@ def find_templates(edition, given):
         x = names.find(d, names.CALENDAR, "xlsx")
         if w and x:
             return w[-1], x[-1]
-    sys.exit("no folder with a DMW Write Up docx and a Manual File-Calendar xlsx before " + ed)
+    if not given:                                    # a laptop without the work drive and with no earlier pair (Atif, 23 Dec 2026)
+        return starter()
+    sys.exit("no folder with a DMW Write Up docx and a Calendar xlsx before " + ed)
 
 
 # ---------------------------------------------------------------- docx
@@ -141,10 +187,34 @@ def set_par_text(p, text):
     runs = p.runs
     if not runs:
         p.add_run(text)
-        return
+        runs = p.runs
     runs[0].text = text
     for r in runs[1:]:
         r._r.getparent().remove(r._r)
+    if ARABIC.search(text):
+        rtl_runs(runs[0]._r, text)
+
+
+ARABIC = re.compile("[\u0600-\u06FF]")
+LATIN = re.compile(r"([A-Za-z0-9][A-Za-z0-9&.+\- ]*[A-Za-z][A-Za-z0-9&.+\- ]*[A-Za-z0-9+]|[A-Za-z][A-Za-z0-9+])")
+
+
+def rtl_runs(r, text):
+    """Arabic text runs right to left, a Latin name or ticker inside it left to right. Without the run mark Word turns the brackets
+    round and swaps the words beside a ticker (seen on the 23 Dec 2026 edition)."""
+    at = r
+    for part in [x for x in LATIN.split(text) if x]:
+        new = copy.deepcopy(r)
+        for t in new.findall(qn("w:t"))[1:]: new.remove(t)
+        t = new.find(qn("w:t")); t.text = part; t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        pr = new.find(qn("w:rPr"))
+        if pr is None: pr = OxmlElement("w:rPr"); new.insert(0, pr)
+        for x in pr.findall(qn("w:rtl")): pr.remove(x)
+        if not LATIN.fullmatch(part):
+            mark = OxmlElement("w:rtl"); after = next((pr.find(qn(f"w:{n}")) for n in ("cs", "em", "lang", "eastAsianLayout", "specVanish", "oMath") if pr.find(qn(f"w:{n}")) is not None), None)
+            pr.append(mark) if after is None else after.addprevious(mark)
+        at.addnext(new); at = new
+    r.getparent().remove(r)
 
 
 def set_cell_text(cell, text):

@@ -1417,7 +1417,7 @@ history's Arabic bullets, credit "(تداول)" (100 of 101); charts the same wi
 File names (Saad, 14 Dec 2026): every file the run hands to the team ends with " - YYYYMMDD" (edition
 date) before the extension: "ANB Daily Market Watch - EN - YYYYMMDD.pptx" / ".pdf" (AR the same),
 "ANB Daily Market Watch - EN run copy - YYYYMMDD.pptx" when Saad's deck is open, "EMAIL MB - YYYYMMDD.docx",
-"DMW Write Up - YYYYMMDD.docx", "Manual File-Calendar - YYYYMMDD.xlsx". Scripts take the names from
+"DMW Write Up - YYYYMMDD.docx", "Calendar - YYYYMMDD.xlsx" (Atif, 23 Dec 2026). Scripts take the names from
 dmw/lib/names.py only; readers of earlier files also accept the older names (names.find).
 
 ANB Rough Google Doc, Draft tab, and the DMW Write Up (Saad, 14 Dec 2026): each news item is

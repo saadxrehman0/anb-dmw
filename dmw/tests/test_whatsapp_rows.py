@@ -29,7 +29,7 @@ def template(d, rows):
         for c in 'BCDGHINOPQSTUV':
             s[f'{c}{4 + i}'] = dt.date(2030, 1, 1) if c in 'BN' else 'old'
             if c in 'BN': s[f'{c}{4 + i}'].number_format = 'dd-mmm-yy'
-    wb.save(f'{d}/Manual File-Calendar - 20300101.xlsx')
+    wb.save(f'{d}/Calendar - 20300101.xlsx')
 
 
 def page(path, ev, eco, drop=None):
@@ -52,7 +52,7 @@ def make(name, ev, eco, used=3, drop=None):
     if r.returncode:
         ok(name, False, (r.stdout + r.stderr)[-600:]); return None
     t = docx.Document(f'{d}/out/DMW Write Up - 20300102.docx').tables
-    s = openpyxl.load_workbook(f'{d}/out/Manual File-Calendar - 20300102.xlsx').active
+    s = openpyxl.load_workbook(f'{d}/out/Calendar - 20300102.xlsx').active
     col = lambda c: [s[f'{c}{i}'].value for i in range(4, 60) if s[f'{c}{i}'].value is not None]
     return r.stdout, [[c.text for c in x.rows[i].cells] for x in t for i in range(2, len(x.rows))], [len(x.rows) - 2 for x in t], col, s
 
@@ -72,12 +72,28 @@ got = make('row with no Arabic', 3, 5, drop=4)
 if got:
     ok('a row with no Arabic is named in the report, not dropped in silence', 'Economic calendar row r15c (Release 4)' in got[0] and got[2][2] == 4, got[0])
 
+# no earlier files on the machine: the plain starter is filled
+d = tempfile.mkdtemp(prefix='dmw-wa-'); page(f'{d}/index.html', 3, 5); w.WORKDRIVE = d; home = w.glob.glob; w.glob.glob = lambda *a, **k: []
+pair = w.find_templates('20300102', None); w.glob.glob = home; sl = w.load_slots(f'{d}/index.html'); ev, eco = w.calendars(sl)
+n = [dict(en='English. (Zawya)', ar='عربي. (زاوية)', url='https://example.com/a')]
+w.build_docx(pair[0], f'{d}/o.docx', sl, ev, eco, dict(Economic=n, Corporate=n * 2)); w.build_xlsx(pair[1], f'{d}/o.xlsx', ev, eco)
+txt = w.check(f'{d}/o.docx', f'{d}/o.xlsx'); w.check_rows(f'{d}/o.docx', f'{d}/o.xlsx', sl)
+ok('no earlier files: the plain starter is filled, no leftovers', txt.count('English. (Zawya)') == 3 and '2000' not in txt, txt[:300])
+AR_ = [p for t in w.docx.Document(f'{d}/o.docx').tables for r in t.rows for c in r.cells for p in c.paragraphs if w.ARABIC.search(p.text)]
+ok('Arabic calendar cells run right to left', len(AR_) > 10 and all(r._r.find('.//' + w.qn('w:rtl')) is not None for p in AR_ for r in p.runs if w.ARABIC.search(r.text)))
+par = w.docx.Document(); p = par.add_paragraph('x'); T_ = 'جددت شركة العرض (2P AB) تسهيلات بنسبة 5.8% (تداول)'; w.set_par_text(p, T_)
+ok('Arabic runs right to left, the ticker left to right, text unchanged', p.text == T_ and [(r.text, r._r.find('.//' + w.qn('w:rtl')) is not None) for r in p.runs]
+   == [('جددت شركة العرض (', True), ('2P AB', False), (') تسهيلات بنسبة 5.8% (تداول)', True)], [r.text for r in p.runs])
+import names
+os.makedirs(f'{d}/old'); open(f'{d}/old/Manual File-Calendar - 20300101.xlsx', 'w').close()
+ok('a calendar file with the older name is still found', len(names.find(f'{d}/old', names.CALENDAR, 'xlsx')) == 1)
+
 # the final check itself: a file one row short must stop the maker
 d = tempfile.mkdtemp(prefix='dmw-wa-'); template(d, 3); page(f'{d}/i.html', 3, 5); sl = w.load_slots(f'{d}/i.html')
 ev, eco = w.calendars(sl)
 for short, e, k in (('Write Up', eco[:3], eco), ('calendar file', eco, eco[:3])):
     w.build_docx(f'{d}/DMW Write Up - 20300101.docx', f'{d}/o.docx', sl, ev, e, {})
-    w.build_xlsx(f'{d}/Manual File-Calendar - 20300101.xlsx', f'{d}/o.xlsx', ev, k)
+    w.build_xlsx(f'{d}/Calendar - 20300101.xlsx', f'{d}/o.xlsx', ev, k)
     try: w.check_rows(f'{d}/o.docx', f'{d}/o.xlsx', sl); stopped = ''
     except SystemExit as x: stopped = str(x)
     ok(f'a {short} two rows short stops the maker', f'in the {short}' in stopped, stopped)
