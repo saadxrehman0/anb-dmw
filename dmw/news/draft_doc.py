@@ -14,6 +14,8 @@ Work folder: ~/dmw-work/<edition>/draft-doc/  (one <label>.json per fetch; its U
 Usage: python3 dmw/news/draft_doc.py seen <edition>                       URLs and titles already handled, and the last fetch time
        python3 dmw/news/draft_doc.py make <edition> "<label>" <items.json> writes <label>-<layer>.html, prints the marks and which layers have items
        python3 dmw/news/draft_doc.py clip <edition> "<label>" <approved|uncertain|rejected>   copies that layer to the clipboard, for its sub-tab
+       python3 dmw/news/draft_doc.py bullets <edition>     TASI and US/Asia text of the saved fetches replaced by the deck's, if the deck run changed it since
+           (user, 23 Dec 2026: the 10:00 copy kept the early US reason after the deck had the full one). Prints changed / same. Changed: run sequence
        python3 dmw/news/draft_doc.py sequence <edition> ["<label>"]    the proposed page, Approved and Uncertain rebuilt from every fetch of the edition (and <label>, not yet
            done), numbered in deck order (user, 23 Dec 2026): Approved "Corporate 2", Uncertain "if approved: Corporate 2"
        python3 dmw/news/draft_doc.py check <edition> <proposed|approved|uncertain>   is the text on the clipboard (the whole page) what was last placed there?
@@ -106,6 +108,25 @@ def edition_items(ed, label=None):
     return number(sorted(out, key=lambda x: (ORDER.index(x['section']), *rank(x))))
 
 
+def deck_bullets(ed):
+    """{'TASI': (en, ar), 'Global': (en, ar)} as the deck run's page has them now; {} before the page is built."""
+    f = os.path.expanduser(f'~/dmw-work/{ed}/out/index.html')
+    m = re.search(r'const EDITION=(\{.*?\});?\n', open(f, encoding='utf-8').read()) if os.path.exists(f) else None
+    v = json.loads(m.group(1)) if m else {}
+    out = {s: (v.get(k, ''), v.get('ar.' + k, '')) for s, k in (('Global', 's1.news.r2c0.p0.0'), ('TASI', 's1.news.r2c0.p1.0'))}
+    return {s: t for s, t in out.items() if all(len(x) > 40 and 'TK' not in x for x in t)}      # an unfilled bullet never replaces a filled one
+
+
+def refresh_bullets(items, deck):
+    """Puts the deck's text in the TASI and Global items; returns the sections that changed."""
+    ch = []
+    for x in items:
+        t = deck.get(x['section'])
+        if t and (x['en'], x['ar']) != t:
+            x['en'], x['ar'] = t; ch.append(x['section'])
+    return ch
+
+
 def plain(h):
     """Letters and figures only, so spacing and formatting never count as an edit."""
     return re.sub(r'[\W_]+', '', html.unescape(re.sub(r'<[^>]+>', ' ', h)))
@@ -165,6 +186,13 @@ def main(a):
             for x in j['items']:
                 print(x.get('url', ''), '|', x.get('title') or x['en'][:90])
         return
+    if a[0] == 'bullets':
+        deck, ch = deck_bullets(a[1]), []
+        for f in sorted(glob.glob(d + '/*.done')):
+            j = json.load(open(f, encoding='utf-8'))
+            if j.get('edition', a[1]) == a[1] and (c := refresh_bullets(j['items'], deck)):
+                json.dump(j, open(f, 'w', encoding='utf-8'), ensure_ascii=False); ch += c
+        return print('changed: ' + ', '.join(ch) if ch else 'same' if deck else 'the deck has no text yet')
     if a[0] == 'sequence':
         xs = edition_items(a[1], a[2] if len(a) > 2 else None)
         for l in ('proposed', 'approved', 'uncertain'):

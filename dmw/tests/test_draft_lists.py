@@ -29,4 +29,9 @@ P = d.page(sorted(E, key=lambda x: (d.ORDER.index(x['section']), *d.rank(x))), '
 E = [x for x in E if x['title'] != '1']; d.number(E)
 check('the first one goes: the next takes its place', sorted(x['title'] for x in d.layer_items(E, 'proposed')), ['2', '4', 'c'])
 check('Corporate is not limited', (E[-1]['_m'], E[-1]['_n']), ('add', 'Corporate 1'))
+G = [dict(section='Global', en='U.S. stocks closed lower on Tuesday, on chip-export curbs.', ar='قديم'), dict(section='Corporate', en='c', ar='c')]
+new = ('U.S. stocks closed lower on Tuesday, after the House passed the bill.', 'جديد')
+check('US/Asia text changed in the deck: the doc item takes it', (d.refresh_bullets(G, {'Global': new}), G[0]['en'], G[0]['ar'], G[1]['en']), (['Global'], *new, 'c'))
+check('same text: nothing to place', d.refresh_bullets(G, {'Global': new}), [])
+check('deck has no text yet: item kept', (d.refresh_bullets(G, {}), G[0]['en']), ([], new[0]))
 print('ALL PASS' if not f else f'{f} FAILED'); sys.exit(bool(f))

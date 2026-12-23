@@ -39,13 +39,14 @@ The full lists go in its three sub-tabs, the layers:
    Global: only if dmw/news or ~/dmw-work/<edition>/ holds the run's own US and Asia text for this edition; copy it. Otherwise leave it out: the US has not closed.
 6. Save the items as JSON (fields in the header of dmw/news/draft_doc.py) in ~/dmw-work/<edition>/draft-doc/items-<HHMM>.json, then
    `python dmw/news/draft_doc.py make <edition> "<label>" <that file>`. It marks, orders, splits the items into the three layers, tags each with
-   the fetch time and says which layers have items. Nothing new at all: do not touch the document; go to step 8 with an empty list.
+   the fetch time and says which layers have items. Nothing new at all: only `bullets` in 7b; "same": do not touch the document, go to step 8 with an empty list.
 7. Open D in a new browser tab and take a screenshot of the document tabs on the left.
    a. T or a sub-tab missing: make it. T: "+" beside "Document tabs" once. Sub-tab: point at T, its three-dot menu, "Add subtab" (the menu can open
       upwards: find the entry in a screenshot). Rename: double-click the name and take a screenshot. ONLY when the name box is open: ctrl+a, type
       the name, Enter. Box not open: double-click again; typing without it goes into the page and replaces its text. A new T
       stays empty until b. Make all three sub-tabs, also one that stays empty.
-   b. The proposed page (T itself), Approved and Uncertain are numbered in deck order (user, 23 Dec 2026), so a new item goes in its place, never just at the end. Run
+   b. The proposed page (T itself), Approved and Uncertain are numbered in deck order (user, 23 Dec 2026), so a new item goes in its place, never just at the end. On every fetch, also one with nothing new, run
+      `python dmw/news/draft_doc.py bullets <edition>` (takes over the deck's latest TASI and US/Asia text; "changed" counts as added), then
       `python dmw/news/draft_doc.py sequence <edition> "<label>"`: it rebuilds all three from every fetch of the edition and prints the numbers.
       Then for proposed (the page of T itself), approved and uncertain, one after the other, if this fetch added anything to Approved or Uncertain:
       - Click T or the sub-tab, take a screenshot: it must be the highlighted one, with the edition date. Empty page: go on to the paste.
@@ -56,6 +57,8 @@ The full lists go in its three sub-tabs, the layers:
         then `python dmw/news/draft_doc.py placed <edition> <layer>`. Wrong: ctrl+z at once, then try once more.
       - "edited": people changed it. Never replace it. Type only the new items in, each at the place its number gives, and correct the
         numbers after it. Keep their wording, their order and what they moved or took out. Do not run "placed". Say so in the final line.
+      - "Last sweep" only: the deck run can still change the US/Asia text until its finals. After step 8 wait until ~/dmw-work/<edition>/log.txt has the
+        line "decks made (finals)", at most until 10:40, looking once every 2 minutes. Then run `bullets` again; "changed": `sequence` and place proposed and approved again as above.
       Rejected is not numbered: `clip <edition> "<label>" rejected`, click that sub-tab, screenshot, ctrl+End, Enter if not empty, ctrl+v, screenshot.
    c. You cannot tell which tab is open: stop. Except for the "unchanged" replace in b, never delete or change anything that was there before.
       Never type in the tab "Draft" or in another edition's tabs.
