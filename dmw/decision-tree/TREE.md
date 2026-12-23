@@ -493,6 +493,11 @@ Cut: the run does not do this.
 3. IF those two filings give different figures or dates: each bullet uses its own company's
    filing, and the news Doc shows both figures side by side for Saad to see. No message is
    sent.
+4. A reprinted story is written and credited from the higher source, but takes its place in the order (D1.3, D2) by the time
+   any approved source first published it (Atif, 23 Dec 2026). Its other copies stay in items.csv as left out, reason
+   "same event on <source> (B3): <id of the row that runs>"; dmw/news/first_out.py reads the times from them. A Tadawul filing
+   keeps its own time (B3.1). New figures or a new development make it a new story, not a copy.
+   Example: construction costs, Arab News 22 Dec 1:39 PM, Zawya 23 Dec 8:04 AM: Zawya's text, ranked as 22 Dec 1:39 PM.
 
 ### B4. Where each number comes from
 1. Every number is copied exactly as the bullet's own source publishes it (the Tadawul filing
@@ -815,7 +820,7 @@ trying it until fixed".
    inflation, housing, energy), regulator or ministry actions, OPEC+ decisions; 2 budget and
    government debt; 3 trade and foreign investment (incl. US Treasury holdings); 4 banking and
    money; 5 sector statistics.
-3. Same topic: the newer release goes first. IF the source shows no publish time (date only), the
+3. Same topic: the newer release goes first (a reprint counts from its first publication, B3.4). IF the source shows no publish time (date only), the
    one higher on the source page goes first (Saad, 11 Dec 2026 12:04 AM PKT). Same in D2.
 4. Economic items after the top two stay in Economic in the drafts and are left out of the final
    deck; they never move to Corporate (C5.3; Saad, 17 Dec 2026).

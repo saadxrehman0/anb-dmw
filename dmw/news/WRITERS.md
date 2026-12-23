@@ -29,7 +29,8 @@ against the history, and a backtest.
    - AR: company names from the Arabic source page or companies.csv Long Name - Arabic; same figures (K2).
    - No em dashes.
 6. Add the row to dmw/news/<edition>/items.csv (columns in dmw/news/writers.py). Left-out items get a row too,
-   with triage "left out" and the TREE reason; no text needed. Paid press releases (Argaam "Ads - PR") are left
+   with triage "left out" and the TREE reason; no text needed. The same story from a lower source keeps its row and publish
+   time, reason "same event on <source> (B3): <id of the row that runs>" (TREE B3.4: the order uses the first publication). Paid press releases (Argaam "Ads - PR") are left
    out, reason "paid press release" (C1.16). Add rows in source page order, top first: rank.py uses that order
    when no publish time is shown (D1.3).
 7. Writing gate, MANDATORY (TREE C9, Saad 17 Dec 2026): `python3 dmw/news/writing_gate.py <edition>`. It checks every

@@ -29,8 +29,15 @@ for _l in type_check.apply(items, type_check.changes(ED)):
     print(_l)
 
 
+import first_out                                                            # noqa: E402
+FIRST, _notes = first_out.times(items)
+for _l in _notes: print(_l)
+
+
 def ts(r):
-    """Publish time as minutes for 'newest first'; a date with no time counts as that day's 00:00 (B1 date-only rule)."""
+    """Publish time as minutes for 'newest first'; a date with no time counts as that day's 00:00 (B1 date-only rule).
+    A reprinted story: the time its first copy came out (B3.4)."""
+    if r.get('id') in FIRST: return FIRST[r['id']][0]
     import datetime as dt
     p = (r.get('published_pkt') or '').strip()
     try:
