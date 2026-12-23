@@ -6,10 +6,11 @@ One rule for all of them: the name ends with " - YYYYMMDD" (the edition date) ju
     ANB Daily Market Watch - EN run copy - 20261215.pptx / .pdf   (when Saad's Desktop deck is open; desktop_copies.py)
     EMAIL MB - 20261215.docx
     DMW Write Up - 20261215.docx
-    Manual File-Calendar - 20261215.xlsx
+    Calendar - 20261215.xlsx
 
 Every script builds these names here, never by hand, so they cannot drift apart again (before this module the run
 wrote "... - EN 20261215", "EMAIL MB 20261215", "DMW Write Up 20261215" and "20261215 Manual File-Calendar").
+The calendar file was "Manual File-Calendar - <date>" until 23 Dec 2026 (Atif: "remove this from the name").
 Readers that look for an earlier edition's file (templates, imports) use find(), which also accepts those older
 names, because files already on the work drive keep them.
 """
@@ -18,7 +19,7 @@ import glob, os, re
 DECK = 'ANB Daily Market Watch - {lang}'
 EMAIL = 'EMAIL MB'
 WRITE_UP = 'DMW Write Up'
-CALENDAR = 'Manual File-Calendar'
+CALENDAR = 'Calendar'
 
 
 def ymd(edition):
@@ -62,7 +63,7 @@ def is_dated(name):
 # Older names, still on the work drive: readers accept them (newest edition first is the caller's job).
 _OLD = {
     WRITE_UP: ['DMW Write Up {d}.docx', 'DMW Writeup - {d}.docx', 'DMW Writeups {d}*.docx'],
-    CALENDAR: ['{d} Manual File-Calendar.xlsx', 'Manual File-Calendar.xlsx'],
+    CALENDAR: ['Manual File-Calendar - {d}.xlsx', '{d} Manual File-Calendar.xlsx', 'Manual File-Calendar.xlsx'],
     EMAIL: ['EMAIL MB {d}.docx'],
 }
 
@@ -83,7 +84,7 @@ if __name__ == '__main__':   # self-test
     assert deck('EN', '2026-12-15', run_copy=True) == 'ANB Daily Market Watch - EN run copy - 20261215.pptx'
     assert email('2026-12-15') == 'EMAIL MB - 20261215.docx'
     assert write_up('2026-12-15') == 'DMW Write Up - 20261215.docx'
-    assert calendar('2026-12-15') == 'Manual File-Calendar - 20261215.xlsx'
+    assert calendar('2026-12-15') == 'Calendar - 20261215.xlsx'
     for n in (deck('EN', '20261215'), email('20261215'), write_up('20261215'), calendar('20261215')):
         assert is_dated(n), n
     assert not is_dated('20261215 Manual File-Calendar.xlsx') and not is_dated('EMAIL MB 20261215.docx')
