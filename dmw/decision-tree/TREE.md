@@ -236,7 +236,7 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 - The one list of every row and its source is dmw/data/SOURCES.csv; this section and that file
   change together (Saad, 10 Dec 2026). International: S&P 500, Nasdaq, FTSE, STOXX, DAX, Nikkei,
   Shanghai, Hang Seng from Yahoo; MSCI World and EM from Yahoo too, final figures only (Atif, 22 Dec 2026):
-  World after midnight in New York, EM the 23:45 UTC bar. The Bloomberg Excel still fills a blank.
+  World the 22:45 UTC bar (equal to the CSV on 19 of 19 days, 23 Nov-21 Dec 2026; Atif, 23 Dec 2026), EM the 23:45 UTC bar. The Bloomberg Excel still fills a blank.
 - The data team's file is not used. The run makes the data and charts itself.
 1. From Tadawul: TASI and Nomu cards, Index Performance, TASI Performance chart, sector top
    performers and laggards, company top performers, laggards, value and volume leaders, and the
@@ -255,15 +255,15 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
    | Morocco (MASI) | Investing.com World Indices page |
    | Oman (MSM) | msx.om home page (MSX 30, "CLOSED" stamp) |
    | Bahrain (BHBX) | bahrainbourse.com home page, BHB Indices panel |
-   | Lebanon (BSX) | Saad's Bloomberg Excel |
+   | Lebanon (BSX) | The team's Bloomberg file; without it, Trading Economics (tradingeconomics.com/lebanon/stock-market), the Blom row dated that session (Atif, 23 Dec 2026, all runs) |
    Excel STOCKHISTORY was tested and does not work for these (Saad, 9 Dec 2026).
    Commodity Prices closes (Saad, 9 Dec 2026), same previous-close check:
    | Row | Source |
    |---|---|
-   | WTI, Brent, US Natural Gas, Sugar | Yahoo daily bar, the settlement (Saad, 17 Dec 2026). Closing price, never the live price: only the bar dated the market date, and only once Yahoo shows a later bar: until then the bar keeps trading (WTI 16 Dec read 79.68, 79.55 and 79.51 between 02:57 and 03:06 UTC on 17 Dec). Equal to the CSV on 11, 14 and 15 Dec. Investing.com is not used: its closes differ from the CSV and its row dated today is live. |
+   | WTI, Brent, US Natural Gas | Yahoo, the futures contract itself (CLG27.NYM, BZG27.NYM), never the front-month symbols CL=F, BZ=F, NG=F, which move to the next contract early (Atif, 23 Dec 2026: "I need perm fix"). Contract = the nearest one, up to and including its expiry day. Close = the previous close Yahoo states for that contract once it trades in the next session, so it is there at 7:15 PKT on a weekday; on a Sunday it waits. |
+   | Sugar | Yahoo daily bar, the settlement (Saad, 17 Dec 2026). Closing price, never the live price: only the bar dated the market date, and only once Yahoo shows a later bar: until then the bar keeps trading (WTI 16 Dec read 79.68, 79.55 and 79.51 between 02:57 and 03:06 UTC on 17 Dec). Equal to the CSV on 11, 14 and 15 Dec. Investing.com is not used: its closes differ from the CSV and its row dated today is live. |
    | Wheat | Yahoo, the CBOT contract Bloomberg is on, not the front month (Saad, 17 Dec 2026): the contract whose close equals the CSV's last close (ZWH27.CBT on 16 Dec), same closing-price rule. Bloomberg moves to the next contract in the month before delivery (6 Aug Sep to Dec, 11 Nov Dec to Mar; not by volume), on a day not known in advance, so in Feb, Apr, Jun, Aug and Nov the row is TK for the Excel. Backtest 15 Jul-15 Dec: 81 right, 0 wrong, 28 TK. |
    | Cotton | Yahoo, on the ICE contract Bloomberg CTA is on (the one whose close equals the CSV's last close), not CT=F; TK in the month before a delivery month. Backtest 5 Nov-15 Dec: 26 right, 0 wrong (Saad, 17 Dec 2026) |
-   | Brent | Yahoo settled daily bar only, never Yahoo's stated previous close (16 Dec: 84.60 against ICE's 86.18 settlement; Saad, 17 Dec 2026) |
    | Aluminum | cnyes "Aluminum 3 Month" (AD3M) close, dmw/readers/commod_free.py: equal to Bloomberg on 119 of 119 days (Saad, 17 Dec 2026) |
    | Gold, Silver | CNBC XAU= / XAG= daily bar, commod_free.py. Approximate (gold median gap $0.99, largest $10.97); the Excel is compared when it comes (Saad, 17 Dec 2026) |
    | Ethylene | Polymerupdate weekly "Asian ethylene" report, high end of the CFR Southeast Asia range, held until the next weekly report: 9 of 9 weeks equal (Saad, 17 Dec 2026) |
@@ -307,7 +307,8 @@ reasons and evidence behind each branch are in DECISION_LOG.md.
 Every chart box is 3.75 x 2.20 in and the run draws each chart at that size. Font Segoe UI.
 Deck colors: navy #002060, text #241F20, rules #D9D9D9, light blue #BDD6EE, grey labels #7F7F7F,
 green #00B050, red #FF0000. No chart borders. Script: dmw/build/charts.py.
-1. TASI Performance (slide 1, left):
+1. TASI Performance (slide 1, left): STOPPED (Atif, 23 Dec 2026: "perm depreciated ... This chart area will stay blank for some
+   time"). Not drawn; box and heading come off both decks. Switch: dmw/lib/stopped_charts.py; only a person turns it back on. Design kept:
    - TASI close: navy line, left axis "#,##0", from the nearest 1,000 below the low to the nearest
      1,000 above the high, a label every 1,000. Navy tag with the last close at the line's end.
    - Value traded in SAR bn (Saad, 9 Dec 2026: matches the TASI card), light-blue area, right axis
@@ -320,7 +321,7 @@ green #00B050, red #FF0000. No chart borders. Script: dmw/build/charts.py.
    - Window start is fixed at 1 Jan 2025 (Saad, 9 Dec 2026).
 2. Historical Tadawul P/E & DY (slide 1, right): DEPRECATED (Atif, 22 Dec 2026: "stop making this chart and depreciate this
    code"). Never drawn. pptx_fill.py takes its box, heading and rule off slide 1 in both decks; nothing else moves.
-3. Sector Performance YTD (slide 3):
+3. Sector Performance YTD (slide 3): STOPPED (Atif, 23 Dec 2026: "until I say otherwise"), same switch. Design kept:
    - Horizontal bars for the 5 best and 5 worst of the 22 sectors by YTD %, best at the top.
    - YTD % = latest close / last close of the previous year - 1, from each sector's history.
    - Green when YTD is up, red when down. A dashed light rule between the two groups; no tags.
@@ -991,16 +992,18 @@ Sector:
 - A market had no session (is closed) when the date is on that exchange's own holiday list (F4).
 
 ### F2. Where the lede sentence comes from
-- Reuters is the only source. Never Bloomberg or any other agency. Credit is always
+- Reuters is the only source, on reuters.com or, when it refuses the page, word for word on whtc.com or wincountry.com (2 below). Never Bloomberg or any other agency. Credit is always
   "(Reuters)".
 1. The Reuters stories on reuters.com, read in the browser: the US close story (from reuters.com/markets/us/) for the US
    sentence, and the Asia markets story at 9:30 AM PKT (A2b) for the Asia sentence. The lede is copied word for word and
    saved with dmw/readers/save_extract.py. The US index moves come from Yahoo (F4).
    The Reuters "Trading Day" newsletter in Gmail is no longer used (Atif, 22 Dec 2026: "depreciate this rule").
-   IF the US story itself does not open but its headline is on reuters.com/markets/us/: the headline is the saved sentence.
    Pages that refuse the browser are not worked around.
-2. IF neither can be read: TK. No copies on other sites are used (Saad, 13 Dec 2026: the gvwire.com and
-   virginiabusiness.com fallbacks are removed).
+2. IF the story does not open there: the same Reuters story on whtc.com, then wincountry.com, the only two other sites approved (Atif, 23 Dec
+   2026: "approved", for the US/Asia bullet in all runs). It must open with a Reuters dateline, "CITY, Mon DD (Reuters)", of the session needed;
+   the lede is copied from it word for word. Their addresses keep an old headline, so go by the dateline and lede, not the address.
+   The credit stays "(Reuters)". No other copy is used (Saad, 13 Dec 2026: gvwire.com and virginiabusiness.com are removed).
+3. IF none of them can be read, US story only: its headline on reuters.com/markets/us/ is the saved sentence. Else TK.
 - A TK US lede gets one retry at the next set of decks. The Asia lede is read once at 9:30 and
   never re-read (A2b; Saad, 10 Dec 2026 10:34 PM PKT).
 
@@ -1146,13 +1149,15 @@ Cut: the run does not do this.
    (Saad, 11 Dec 2026 12:11 AM PKT). Room for them comes out of Corporate (rule 3).
 
 ### H4. Slide 3 carry-over
-1. IF a row's market has not traded since the last edition (weekend, holiday, source not
-   updated): the row shows the last close and last day change exactly as the source gives
+1. IF a row's market has not traded since the last edition (weekend, holiday), and that is proved by the exchange's holiday
+   list or by the source still dating its latest close that day: the row shows the last close and last day change exactly as the source gives
    them (B4).
 2. Monday: only rows for markets that did not trade repeat. Gulf rows update (they trade on
    Sunday). Not flagged.
 3. Other days: carried rows are kept, and the news Doc lists them with "no new close since
    <date>". No flag on the slide, no question.
+4. A row that was not read, or whose read was refused, is TK. It never shows the older close and its old change (Atif, 23 Dec
+   2026: FTSE, DAX, Nikkei, Shanghai, Hang Seng, KSE and BHBX showed closes of 21 or 17 Dec as the day's).
 
 ### H5. Slide 3 name too wide
 - No row in any table on slides 1 to 3 ever wraps to a second line (Saad, 9 Dec 2026).
@@ -1375,7 +1380,12 @@ Cut: the run does not do this.
 2. Economic rows: wording that has run before; Prior and Estimate in their usual unit; Prior not far outside every figure
    printed for that release. US and KSA releases of the same name are separate.
 3. IF a cash dividend has no amount and past editions and Tadawul's register agree on one: it is filled, source noted.
-4. Anything else that fails: an ALERT with the reason; the row stays for a person to decide.
+4. An economic row whose release never ran is left out (L3.1); one that ran under other words takes the last printed words
+   (Atif, 23 Dec 2026). "EIA Crude Oil Inventories" is the headline stock figure only: Cushing, imports and refinery runs are other
+   series and never ran.
+5. A calendar the 7:15 read did not reach is read again before the 8:00 and 9:00 news checks. An empty list counts as "nothing
+   that day" only when the sources read are named.
+6. Anything else that fails: an ALERT with the reason; the row stays for a person to decide.
 - Backtest on the later half of the history: 47 of 314 rows flagged, among them two dividend amounts that disagreed with
   an earlier edition (Munawla 0.27/0.70, Mulkia Gulf REIT 0.08/0.80). Most others are first-time wordings.
 

@@ -3,7 +3,7 @@ Repo: the current folder. Rules: dmw/decision-tree/TREE.md (F1-F6) and dmw/data/
 
 1. Run `python3 -c "import sys; sys.path.insert(0,'dmw/lib'); import edition; print(edition.dates('{edition}','{market}')['us'])"`.
    If it prints None (Monday edition: Asia only, TREE F1), print "US part skipped: Monday edition" and stop.
-2. Do read.md step 2 exactly: the Reuters US close story on reuters.com for the US lede (its headline if the story does not open; never Gmail),
+2. Do read.md step 2 exactly: the Reuters US close story on reuters.com for the US lede (if it does not open: the same Reuters story on whtc.com, then wincountry.com, TREE F2.2, with a "(Reuters)" dateline of the session; its headline only if none opens; never Gmail),
    plus US index values -> dmw/extracts/{market}/global-bullet-ledes.csv (part US) and global-bullet-values.csv,
    same columns as 2026-12-09. Keep rows already saved; replace only the US row.
    The reuters_lede column holds the Reuters sentence word for word, never a note; reason_clause uses words from that

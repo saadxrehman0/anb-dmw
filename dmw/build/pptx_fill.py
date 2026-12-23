@@ -129,22 +129,15 @@ CHROME = _chrome()
 # most of its start time (macOS test machine, 14 Dec 2026: about 8 minutes a run with fresh profiles).
 PROFILE = os.path.join(tempfile.gettempdir(), 'dmw-chart-chrome').replace('\\', '/')
 from pptx.parts.image import ImagePart, Image
-# DEPRECATED (Atif, 22 Dec 2026, TREE A2c.2): the "Historical Tadawul P/E & DY" chart is no longer made. Its box and heading
-# come off slide 1 in both decks; the templates are unchanged, so nothing else on the slide moves. Do not draw it again.
-STOPPED = 's1.chart2'
-gone = png.pop(PFX + STOPPED, None)
-if gone is not None:
-    gone._element.getparent().remove(gone._element)
-for sh in prs.slides[0].shapes:
-    if sh.name == 's1.charts' and sh.has_table:
-        trs = sh._element.findall('.//a:tr', NS); cells = trs[0].findall('a:tc', NS)
-        col = next(k for k, tc in enumerate(cells) if re.search(r'P/E|مكرر الربحية', ''.join(t.text or '' for t in tc.iter(A + 't'))))
-        for t in cells[col].iter(A + 't'): t.text = ''
-        for tr in trs:                                                 # and the rule under its heading
-            tc = tr.findall('a:tc', NS)[col]
-            for ln in [x for k in ('lnT', 'lnB') for x in tc.findall('a:tcPr/a:' + k, NS)]:
-                for x in list(ln): ln.remove(x)
-                etree.SubElement(ln, A + 'noFill')
+# Stopped charts (dmw/lib/stopped_charts.py): their boxes and headings come off both decks; the templates are unchanged, so
+# nothing else on the slide moves and the area stays blank.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import stopped_charts                                                       # noqa: E402
+for box in stopped_charts.STOPPED:
+    gone = png.pop(PFX + box, None)
+    if gone is not None: gone._element.getparent().remove(gone._element)
+    if not stopped_charts.clear_heading(prs.slides[int(box[1]) - 1], box):
+        print(f'ALERT the heading of the stopped chart {box} was not found on the slide')
 for sid, sh in png.items():
     f = {'s1.chart1': 'tasi_perf', 's3.chart1': 'sector_ytd'}.get(sid[len(PFX):])
     svg = open(f"{CH}/{f}{'_ar' if AR else ''}.svg", encoding='utf-8').read()

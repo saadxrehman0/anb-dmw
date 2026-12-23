@@ -50,6 +50,7 @@ def econ_ar(en, db=DB, before=None):
 # series with no Arabic name in the calendar history: one translation each, in the history's "country – name (period)" form.
 # Added when a series first runs (L3.1); shown in the drafts doc before it goes out (17 Dec 2026).
 TRANSLATED = {
+    'US Core PCE Price Index (MoM)': 'الولايات المتحدة – مؤشر أسعار نفقات الاستهلاك الشخصي الأساسي (على أساس شهري)',   # its 30 Jul 2026 row, country moved to the front
     'US Export Price Index (MoM)': 'الولايات المتحدة – مؤشر أسعار الصادرات (شهريًا)',
     'US Import Price Index (MoM)': 'الولايات المتحدة – مؤشر أسعار الواردات (شهريًا)',
 }

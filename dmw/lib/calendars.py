@@ -66,7 +66,9 @@ def series_key(name):
     '(3Q26)' -> 'atlanta fed gdpnow'. MoM and YoY stay apart (Import Price Index (MoM) is not (YoY))."""
     n = re.sub(r'\s*\((?:\dQ\d{2}|Q[1-4])\)\s*$', '', release(name)).lower()
     n = re.sub(r'^(us|ksa)\s+', '', n)
-    if 'crude' in n:
+    # only the headline stock figure: Cushing stocks, imports and refinery runs are other series and never ran (Atif, 23 Dec 2026:
+    # any name with "crude" counted as this one, so three rows that never ran reached the 23 Dec decks)
+    if 'crude' in n and re.search(r'inventor|stock', n) and 'cushing' not in n:
         return ('api' if 'api' in n else 'eia') + ' crude oil inventories'
     n = re.sub(r'\b(weekly|report|on)\b', ' ', n)
     return re.sub(r'\s+', ' ', n).strip()
@@ -131,7 +133,9 @@ def load(folder, say=print):
         for kind in used:
             if not isinstance(d.get(kind), list): continue
             src = str((d.get('sources_used') or {}).get(kind, '')).strip()
-            if src == 'TK' and not d[kind]: continue                          # "could not be read", not "nothing that day"
+            # an empty list counts as "nothing that day" only with the sources that were read named; otherwise it is "not read" (23 Dec
+            # 2026: the event sources were not read, the list was saved empty, and the calendar went out blank with no retry)
+            if src in ('', 'TK') and not d[kind]: continue
             cx['read'][kind] = True
             cx[kind] += [dict(r) for r in d[kind]]
             if src in ('', 'TK') and d[kind]:

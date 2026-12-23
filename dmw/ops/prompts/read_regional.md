@@ -7,7 +7,9 @@ Copy the JSON shape of dmw/extracts/2026-12-10/sites-extract.json.
 
 Regional closes per SOURCES.csv: Oman MSM (msx.om home page, MSX 30 with the CLOSED stamp), Bahrain BHBX
 (bahrainbourse.com home page, BHB Indices panel; wait about 6 s for it to load), Morocco MASI (Investing.com World
-Indices page) -> dmw/extracts/{market}/sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}.
+Indices page), and Lebanon BSX when the team's Bloomberg file has no close for it
+(tradingeconomics.com/lebanon/stock-market, the Blom row: price, its date, and "Previous"; symbol "Trading Economics BLOM";
+only a row dated the last session, never the Forecast) -> dmw/extracts/{market}/sites-extract.json {"rows": {COL: {symbol, close, prev, date}}}.
 Yahoo rows (DFM, ADX, KSE, QE, EGX) are pulled by run.py --live; skip them.
 
 A missing row stays TK (leave it out) and gets a line in {work}/log.txt starting "MISSING". Do not report a site as

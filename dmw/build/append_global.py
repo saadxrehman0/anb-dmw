@@ -50,6 +50,7 @@ SOURCE = {
 }
 STOPPED = {'FX'}   # not in the DMW: no longer written; the CSV keeps its old rows (Atif, 21 Dec 2026)
 EXCEL_TOO = {'MSCI World', 'MSCI EM'}   # Yahoo first (22 Dec 2026); the Bloomberg Excel, when given, still fills a blank
+SITE_TOO = {'BSX'}   # Bloomberg first; Trading Economics (sites-extract.json) fills the blank it leaves (Atif, 23 Dec 2026: "yes", in all runs)
 LEVELS = {('TASI valuation', 'TASI Fwd P/E 2Y')}
 FREE_LEVEL = ('cnbc', 'polymerupdate', 'commodityscope')   # no previous close a script can test: written as levels
 REGIONAL = set(SOURCE['Regional indices'])
@@ -91,7 +92,7 @@ def candidates(A, md):
         y = load(p)
         for col, r in y.get('rows', {}).items():
             day = y.get('market_date') or md
-            if col in market_csv.NY_MIDNIGHT and not (y.get('read_utc') and market_csv.ny_moved_on(dt.datetime.fromisoformat(y['read_utc']), dt.date.fromisoformat(day))):
+            if col in market_csv.NY_MIDNIGHT and not str(r.get('note', '')).startswith('15-minute bar') and not (y.get('read_utc') and market_csv.ny_moved_on(dt.datetime.fromisoformat(y['read_utc']), dt.date.fromisoformat(day))):
                 continue                                              # an early pull of the day: the figure was still moving
             if r.get('status') == 'OK' and (r['csv'] != 'Commodities' or r.get('final')):   # commodities: the settled close only
                 yield from yahoo(r, y.get('market_date') or md)
@@ -100,6 +101,7 @@ def candidates(A, md):
     for p in readings.versions(A + 'yahoo-stated-close.json') + readings.versions(A + 'yahoo-extract.json'):
         y = load(p); day = y.get('market_date') or md
         for col, r in y.get('rows', {}).items():
+            # energy rows since 23 Dec 2026 carry their contract's settlement as the close (yahoo_pull.energy), no stated_prev
             # Brent: never the stated close (Saad, 17 Dec 2026: it gave 84.60 against ICE's 86.18 settlement); settled bar only
             if r.get('csv') != 'Commodities' or col == 'Brent' or r.get('stated_prev') is None or not r.get('stated_read_utc'):
                 continue
@@ -156,7 +158,9 @@ def main():
     for src, fn, col, date, close, prev, note, day in cands:
         if fn in STOPPED: continue
         want = SOURCE.get(fn, {}).get(col)
-        if want != src and not (src == 'bloomberg' and col in EXCEL_TOO):
+        second = src == 'site' and col in SITE_TOO
+        if second and (fn, col, str(date)) in xl: continue           # the team's Bloomberg figure for that day is used
+        if want != src and not (src == 'bloomberg' and col in EXCEL_TOO) and not second:
             if src == 'bloomberg' and (want == 'yahoo' or fn == 'Commodities'):   # Excel row read as a cross-check only
                 if fn == 'Commodities':   # Saad, 17 Dec 2026: Yahoo's stated close is kept only where it matches Bloomberg
                     ci = tables[fn][0].index(col); have = next((r[ci] for r in tables[fn][1:] if r[0] == str(date) and r[ci].strip()), None)

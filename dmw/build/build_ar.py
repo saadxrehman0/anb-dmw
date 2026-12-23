@@ -137,6 +137,9 @@ import global_bullet as gbl
 _gbp = os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json')
 if os.path.exists(_gbp):
     GB = json.load(open(os.path.join(os.path.dirname(sys.argv[1]), 'global-bullet-inputs.json'), encoding='utf-8'))
+    for _p in ('US', 'Asia'):                      # an EN reason with no Arabic twin would drop out of the Arabic deck unseen
+        if (GB['ledes'][_p].get('reason_clause') or '').strip() and not (GB['ledes'][_p].get('reason_clause_ar') or '').strip():
+            print(f'ALERT Global bullet AR: the {_p} reason has no Arabic (reason_clause_ar is empty in global-bullet-ledes.csv)')
     A['ar.s1.news.r2c0.p0.0'] = gbl.ar(GB['ledes']['US']['reason_clause_ar'], GB['us_day'], [tuple(x) for x in GB['us']],
                                        GB['ledes']['Asia']['reason_clause_ar'], GB['asia_day'], [tuple(x) for x in GB['asia']])
 else:
@@ -175,8 +178,10 @@ for en, ar in (('s2.flow.r9c0.0', 'ar.s2.flow.r9c0.0'), ('s2.flow.r16c0.0', 'ar.
     AR[1] = re.sub(r'<span[^>]*>، </span><span class="slot" data-id="ar\.s2\.flow\.' + r_ + r'\.1"[^>]*></span>', '', AR[1])
     slots = [x for x in slots if x['id'] != f'ar.s2.flow.{r_}.1']
 # charts: same charts, Arabic labels (charts.py ... ar)
-A['ar.s1.chart1'] = svg(f'{CH}/tasi_perf_ar.svg'); A['ar.s3.chart1'] = svg(f'{CH}/sector_ytd_ar.svg')
-LOG += [('ar.s1.chart1', '(SVG)', 'A2c.1 with Arabic labels'), ('ar.s3.chart1', '(SVG)', 'A2c.3, Tadawul Arabic sector names')]
+import stopped_charts
+for box, f, why in (('s1.chart1', 'tasi_perf', 'A2c.1 with Arabic labels'), ('s3.chart1', 'sector_ytd', 'A2c.3, Tadawul Arabic sector names')):
+    if box in stopped_charts.STOPPED: LOG.append(('ar.' + box, '(not made)', 'A2c: stopped, see the EN log'))
+    else: A['ar.' + box] = svg(f'{CH}/{f}_ar.svg'); LOG.append(('ar.' + box, '(SVG)', why))
 for s in slots:                                   # AR slots with no filled EN twin
     if s['id'] not in A and s['id'] in spec and not s.get('kind', '').startswith('Static'):
         LOG.append((s['id'], '(empty)', 'EN twin empty: not started yet, left empty like EN (Saad 10 Dec: TK marks an issue only)'))

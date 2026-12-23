@@ -164,12 +164,17 @@ def figures(items):
     s += "."
     return s[0].upper() + s[1:]
 
+def _reason(sep, text):
+    """The reason clause with what joins it to the sentence; no clause (Reuters gave none, or it repeats the US one) leaves no stray space or comma."""
+    text = (text or '').strip()
+    return sep + text if text else ''
+
 def en(us_reason, us_day, us_items, asia_reason, asia_day_phrase, asia_items):
     """Whole EN Global bullet (Tue-Thu form, F1.3). Reasons are the Reuters lede's reason clauses."""
     parts = []
     if us_items:
-        parts.append(f"U.S. stocks {us_word([p for _, p in us_items])} on {us_day}, {us_reason}. " + figures(us_items))
-    parts.append(f"Asian stocks {asia_direction([p for _, p in asia_items])} {asia_day_phrase} {asia_reason}. " + figures(asia_items))
+        parts.append(f"U.S. stocks {us_word([p for _, p in us_items])} on {us_day}{_reason(', ', us_reason)}. " + figures(us_items))
+    parts.append(f"Asian stocks {asia_direction([p for _, p in asia_items])} {asia_day_phrase}{_reason(' ', asia_reason)}. " + figures(asia_items))
     return " ".join(parts) + " (Reuters)"
 
 # ---------- Arabic twin (K2 figures; history-mode frames, credit (رويترز)) ----------
@@ -211,11 +216,11 @@ def ar(us_reason_ar, us_day, us_items, asia_reason_ar, asia_day_en, asia_items):
     parts = []
     if us_items:
         w = {"closed higher": "على ارتفاع", "closed lower": "على انخفاض", "closed mixed": "على أداء متباين"}[us_word([p for _, p in us_items])]
-        parts.append(f"أغلقت الأسهم الأمريكية {w} يوم {AR_DAY[us_day]}، {us_reason_ar}. " + figures_ar(us_items))
+        parts.append(f"أغلقت الأسهم الأمريكية {w} يوم {AR_DAY[us_day]}{_reason('، ', us_reason_ar)}. " + figures_ar(us_items))
     d = asia_direction([p for _, p in asia_items])
     head = {"rose": "ارتفعت الأسهم الآسيوية", "fell": "تراجعت الأسهم الآسيوية", "were mixed": "تباين أداء الأسهم الآسيوية"}[d]
     when = f"يوم {AR_DAY['Friday']}" if asia_day_en == "on Friday" else f"صباح يوم {AR_DAY[asia_day_en.split()[1]]}"
-    parts.append(f"{head} {when}، {asia_reason_ar}. " + figures_ar(asia_items))
+    parts.append(f"{head} {when}{_reason('، ', asia_reason_ar)}. " + figures_ar(asia_items))
     return " ".join(parts) + " (رويترز)"
 
 _STOP = {"the", "a", "an", "and", "of", "to", "as", "in", "on", "after", "its", "it", "for", "by", "with", "us", "u.s.", "that", "will", "which",

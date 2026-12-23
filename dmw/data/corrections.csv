@@ -59,3 +59,4 @@ logged_pkt,date,series,old_value,new_value,source,reason
 2026-12-23 10:17,2026-12-22,Global indices / Shanghai Comp,,3603.0574,"Yahoo 000001.SS previous close read 23 Dec (yahoo-extract.json); Google Finance: 3,586.79 less -16.27 = 3,603.06",blank: Yahoo's daily bar for 22 Dec is missing
 2026-12-23 10:18,2026-12-21,Regional indices / BHBX,,1795.73,"Trading Economics, Bahrain page: 1,796.19 less 0.46, read 23 Dec 10:18 PKT",blank: missed day; needed for the day change
 2026-12-23 10:18,2026-12-22,Regional indices / BHBX,,1796.188,"bahrainbourse.com home page (1,796.188, no date shown); Trading Economics dates 1,796.19 on 22 Dec",blank: the exchange page showed no date
+2026-12-23 10:25,2026-12-21,Commodities / WTI,81.67,81.94,"Yahoo CLF27.NYM, the January contract, settlement of 21 Dec 2026","81.67 was the February contract; January was the front contract through its expiry (Atif, 23 Dec 2026: yes)"

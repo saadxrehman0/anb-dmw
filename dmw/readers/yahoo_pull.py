@@ -17,13 +17,13 @@ Rules (TREE A2, F4; Saad 9 Dec 2026):
   Regional row uses the chart meta then, as its daily bars can be a day off.
 - A later pull never replaces an earlier one: it is saved as -2, -3 when it holds a usable figure the others lack.
 - MSCI World and MSCI EM (22 Dec 2026): free, from Yahoo, checked against Investing.com's historical data pages.
-  World: the daily bar moves until midnight in New York (21 Dec read 4,698.75 at 02:15 UTC, 4,697.40 from 05:00), so it
-  counts only after that. EM has no daily bars on Yahoo: its close is the 15-minute bar of 23:45 UTC, which equalled the
+  World: the 15-minute bar of 22:45 UTC (23 Dec 2026). Its daily bar moves until midnight in New York (21 Dec read 4,698.75 at
+  02:15 UTC, 4,697.40 from 05:00), so that one, used on a day without the 22:45 bar, counts only after that. EM has no daily bars on Yahoo: its close is the 15-minute bar of 23:45 UTC, which equalled the
   CSV on all 17 full days of 23 Nov-18 Dec; a day without that bar (a short session) stays TK.
 - Writes a JSON extract (close, previous close, check result per row). It does not touch the CSVs:
   appending stays a separate, reviewed step (never overwrite a date).
 """
-import sys, csv, json, argparse, os, datetime as dt
+import math, sys, csv, json, argparse, os, datetime as dt
 import yfinance as yf
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
 import readings                                                             # noqa: E402
@@ -60,26 +60,91 @@ ROWS = [
     ('Commodities', 'Sugar', 'SB=F', '+1 03:30'),
 ]
 TOL = 0.06
-LAST_BAR = {'MSCI EM'}                # no daily bars: the close is the day's last 15-minute bar
+# Rows whose close is one 15-minute bar (UTC). EM has no daily bars: the day's last bar. World: the level stands still from the US
+# close until Australia opens; the 22:45 bar equalled the CSV on 19 of 19 days (23 Nov-21 Dec 2026), so the 7:15 PKT run
+# has the close and need not wait for midnight in New York (Atif, 23 Dec 2026: "I need perm fix").
+LAST_BAR = {'MSCI EM': (23, 45), 'MSCI World': (22, 45)}
+# Energy futures: the contract itself, never Yahoo's front-month symbol, which moves to the next contract early and unannounced
+# (23 Dec: CL=F and BZ=F stated 84.34 and 91.34 while BZ=F still showed the old contract's past bars; 16 Dec: Brent 84.60 was
+# the next contract, the one Bloomberg was on settled at 86.18). The CSV sits on the nearest contract up to and including its
+# expiry day (WTI moved to Z on 21 Oct, F on 23 Nov; Brent to G on 1 Dec 2026).
+ENERGY = {'WTI': 'CL', 'Brent': 'BZ', 'Nat Gas': 'NG'}
+MONTHS = 'FGHJKMNQUVXZ'
 
 
-def day_ends(bars):
-    """{date: close} from 15-minute bars: the 23:45 UTC bar of each weekday; a day without one is left out."""
+def session_of(t):
+    """The settlement day a futures quote trades towards: from 23:00 UTC the next day, a weekend is Monday."""
+    d = t.date() + dt.timedelta(days=t.hour >= 23)
+    while d.weekday() > 4: d += dt.timedelta(days=1)
+    return d
+
+
+def fronts(root, md):
+    """[(ticker, expiry date, stated previous close, time of the last trade)] of the next contracts Yahoo lists, nearest first."""
+    out = []; y, m = md.year, md.month
+    for _ in range(4):
+        m += 1
+        if m > 12: y, m = y + 1, 1
+        t = f'{root}{MONTHS[m - 1]}{y % 100:02d}.NYM'
+        try:
+            i = yf.Ticker(t).info; at = lambda k: dt.datetime.fromtimestamp(i[k], dt.timezone.utc) if i.get(k) else None
+            if at('expireDate'): out.append((t, at('expireDate').date(), i.get('regularMarketPreviousClose'), at('regularMarketTime')))
+        except Exception:
+            continue
+    return out
+
+
+def energy(rec, md, csv_prev, now):
+    """Fill rec for an ENERGY row and return its status. The close is the settlement of the nearest contract not expired on md: the
+    previous close Yahoo states for that contract once it trades in the next session, or its daily bar once a later one exists."""
+    con = fronts(ENERGY[rec['column']], min(md, csv_prev[0]) if csv_prev else md)
+    on = lambda d: next((c for c in con if c[1] >= d), None)
+    c = on(md); rec.update(close=None, yahoo_prev=None, csv_prev=csv_prev[1] if csv_prev else None,
+                           csv_prev_date=str(csv_prev[0]) if csv_prev else None, final=False)
+    if not c or not csv_prev: return 'TK: no contract or no earlier close'
+    bars = {}
+    def bar(t):
+        if t not in bars:
+            s = yf.Ticker(t).history(period='1mo', auto_adjust=False)['Close'].dropna(); bars[t] = {i.date(): float(v) for i, v in s.items()}
+        return bars[t]
+    t, _, stated, traded = c; b = bar(t); rec['ticker'] = t
+    if md not in b: return f'TK: {t} has no session on {md}'                       # a holiday, or not traded yet
+    before = lambda d: d - dt.timedelta(days=3 if d.weekday() == 0 else 1)
+    if any(d > md for d in b): rec['close'] = b[md]
+    elif stated and traded and before(session_of(traded)) == md and session_of(now) == session_of(traded) and now.hour < 18:
+        rec['close'] = stated
+    else: return 'TK: not settled yet (the contract has not traded in the next session)'
+    rec['note'] = f'settlement of {t}'
+    pd = csv_prev[0]                                                      # the CSV's last close: that day's contract, or this one
+    prevs = [bar(x[0]).get(pd) for x in (on(pd), c) if x]
+    ok = [v for v in prevs if v is not None and abs(v - csv_prev[1]) <= TOL]
+    rec['yahoo_prev'] = (ok or [v for v in prevs if v is not None] or [None])[0]
+    if not ok: return f"TK: Yahoo prev {rec['yahoo_prev']} != CSV {csv_prev[1]} ({pd})"
+    missed = {str(d): bar(on(d)[0]).get(d) for d in sorted(b) if pd < d < md}
+    missed = {d: v for d, v in missed.items() if v is not None}
+    if missed: rec['missed'] = missed
+    rec['final'] = True
+    return 'OK'
+
+
+def day_ends(bars, hm=(23, 45)):
+    """{date: close} from 15-minute bars: the hm UTC bar of each weekday; a day without one is left out."""
     b = bars.dropna(); b.index = b.index.tz_convert('UTC')
-    return {i.date(): float(v) for i, v in b.items() if (i.hour, i.minute) == (23, 45) and i.weekday() < 5}
+    return {i.date(): float(v) for i, v in b.items() if (i.hour, i.minute) == hm and i.weekday() < 5}
 
 
 def last_bar(rec, md, csv_prev, now):
     """Fill rec for a LAST_BAR row and return its status."""
+    hm = LAST_BAR[rec.get('column', 'MSCI EM')]; at = '%02d:%02d' % hm
     try:
-        s = day_ends(yf.Ticker(rec['ticker']).history(period='1mo', interval='15m', auto_adjust=False)['Close'])
+        s = day_ends(yf.Ticker(rec['ticker']).history(period='1mo', interval='15m', auto_adjust=False)['Close'], hm)
     except Exception:
         s = {}
     pd = csv_prev[0] if csv_prev else None
     rec.update(close=s.get(md), yahoo_prev=s.get(pd), csv_prev=csv_prev[1] if csv_prev else None, csv_prev_date=str(pd) if pd else None,
-               session_ended=now.date() > md, note='15-minute bar of 23:45 UTC')
+               session_ended=now.date() > md, note=f'15-minute bar of {at} UTC')
     if now.date() <= md: return 'TK: session not ended (ends 24:00 UTC)'
-    if rec['close'] is None or rec['yahoo_prev'] is None: return 'TK: no 23:45 UTC bar for the day or the one before'
+    if rec['close'] is None or rec['yahoo_prev'] is None: return f'TK: no {at} UTC bar for the day or the one before'
     if abs(rec['yahoo_prev'] - csv_prev[1]) > TOL: return f"TK: Yahoo prev {rec['yahoo_prev']} != CSV {csv_prev[1]} ({pd})"
     missed = {str(d): v for d, v in s.items() if pd < d < md}
     if missed: rec['missed'] = missed
@@ -135,6 +200,33 @@ def wheat_contract(md):
     return contract('Wheat', md)
 
 
+def pick_close(md, csv_date, sessions, bars, price, prev, price_day):
+    """The market date's close when Yahoo's daily bars skip that day (22 Dec 2026: FTSE, DAX, Nikkei, Shanghai, Hang Seng), or None.
+    sessions {day: last intraday price}; bars {day: daily close}. Yahoo states the close itself while that session is its latest, and as the
+    previous close once the next session trades. It must lie within 0.25% of the day's last intraday price, must not be an earlier day's
+    close again (Yahoo's previous close can skip a day), and no session may lie between our last close and this one."""
+    days = sorted(sessions)
+    if md not in sessions or [d for d in days if csv_date < d < md]: return None
+    after = [d for d in days if d > md]
+    c = price if price_day == md else prev if after and price_day == after[0] else None
+    both = [d for d in days if d < md and d in bars]
+    if len(both) >= 4 and all(abs(sessions[d] - bars[d]) <= TOL for d in both): c = sessions[md]   # Hang Seng: its last bar is the close, every day
+    if c is None or not math.isfinite(c) or abs(c / sessions[md] - 1) > .0025: return None
+    return None if c != sessions[md] and any(abs(c - v) <= TOL for d, v in bars.items() if d < md) else c
+
+
+def day_bar_missing(rec, t, md, bars, csv_prev, price, prev):
+    try:
+        h = yf.Ticker(t).history(period='8d', interval='5m', auto_adjust=False)['Close'].dropna()
+        ses = {d: float(x.iloc[-1]) for d, x in h.groupby(h.index.date)}
+    except Exception as e:
+        rec['note'] += f'; intraday bars not read ({e!r})'; return
+    day = dt.date.fromisoformat(rec['close_date']) if rec.get('close_date') else None
+    c = pick_close(md, csv_prev[0], ses, dict(bars.items()), price, prev, day)
+    if c is not None:
+        rec.update(recovered=c, close_date=str(md), note=f'no daily bar for {md}: the close Yahoo states, checked against the last 5-minute bar {ses[md]:.2f}')
+
+
 def store(path, out):
     """Save the pull beside the earlier ones, or not at all when it adds no usable figure."""
     good = lambda x: {(c, r.get('close_date'), r['close']) for c, r in x['rows'].items() if r['status'] == 'OK'}
@@ -166,6 +258,12 @@ def main():
         rec = {'csv': name, 'column': col, 'ticker': t}
         if col in LAST_BAR:
             rec['status'] = last_bar(rec, md, last_csv_close(name, col, md), now)
+            if col not in NY_MIDNIGHT or rec['status'] == 'OK':
+                out['rows'][col] = rec; continue
+            rec = {'csv': name, 'column': col, 'ticker': t}          # World, a short session: the daily bar, once it is final
+        if col in ENERGY:
+            try: rec['status'] = energy(rec, md, last_csv_close(name, col, md), now)
+            except Exception as e: rec.update(close=None, yahoo_prev=None, csv_prev=None, status=f'TK: no data ({e!r})')
             out['rows'][col] = rec; continue
         plus = end.startswith('+1 ')
         h, m = map(int, end[3:].split(':') if plus else end.split(':'))
@@ -198,6 +296,9 @@ def main():
                 ts = ts.timestamp() if hasattr(ts, 'timestamp') else ts
                 rec['close_date'] = str(dt.datetime.fromtimestamp(ts, tz).date())
             rec['note'] = 'chart meta (one-day range): daily bar did not tie'
+            if bar_ok and name == 'Global indices':
+                day_bar_missing(rec, t, md, s, csv_prev, close, prev_y)
+                if rec.get('recovered'): close, prev_y = rec.pop('recovered'), csv_prev[1]
         rec.update(close=close, yahoo_prev=prev_y, csv_prev=csv_prev[1] if csv_prev else None,
                    csv_prev_date=str(csv_prev[0]) if csv_prev else None, session_ended=ended)
         if name == 'Commodities':

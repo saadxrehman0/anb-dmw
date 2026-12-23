@@ -5,7 +5,13 @@ Usage: python dmw/build/charts.py <market date> <out dir> [ar]
 With "ar": the Arabic deck charts (TREE "Arabic deck: the same three charts with Arabic labels"), written as
 tasi_perf_ar.svg / sector_ytd_ar.svg; legend words as past AR finals print them (Saad's sample, 10 Dec 2026: تاسي, القيمة (… ريال), عالي, منخفض), sector names = Tadawul
 Indices Performance page in Arabic (dmw/extracts/<date>/indices-performance-ar-names.json).
-Writes tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3). P/E & DY (A2c.2) is DEPRECATED (Atif, 22 Dec 2026): never drawn."""
+Draws tasi_perf.svg (A2c.1) and sector_ytd.svg (A2c.3), except those stopped in dmw/lib/stopped_charts.py (all three charts since
+23 Dec 2026, Atif). P/E & DY (A2c.2) is DEPRECATED (Atif, 22 Dec 2026): never drawn."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib'))
+import stopped_charts                                                       # noqa: E402
+if {'tasi_perf', 'sector_ytd'} <= stopped_charts.FILES:
+    print('no chart drawn: all stopped (dmw/lib/stopped_charts.py)'); sys.exit(0)
 import os, csv, sys, math, datetime as dt, logging, matplotlib, openpyxl
 matplotlib.use('Agg'); logging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)
 import matplotlib.pyplot as plt, matplotlib.dates as md
@@ -30,7 +36,7 @@ def tk_chart(name, why):
     open(f'{OUT}/{name}{SFX}.svg', 'w', encoding='utf-8').write(TKSVG); print(f'ALERT {name} chart is TK: {why}')
 t = rows('TASI'); last = t[-1][0]
 TASI_OK = last == M
-if not TASI_OK: tk_chart('tasi_perf', f'TASI CSV ends {last}, not {M}')
+if not TASI_OK and 'tasi_perf' not in stopped_charts.FILES: tk_chart('tasi_perf', f'TASI CSV ends {last}, not {M}')
 def tasi_chart():
     win = [r for r in t if r[0] >= dt.date(2025, 1, 1)]
     y52 = [r[1] for r in t if r[0] > last - dt.timedelta(weeks=52)]
@@ -60,7 +66,7 @@ def tasi_chart():
     fig.subplots_adjust(left=0.12, right=0.89, top=0.88, bottom=0.10)
     fig.savefig(f'{OUT}/tasi_perf{SFX}.svg', metadata={'Date': None}); plt.close(fig)
     print(f'TASI chart: {len(win)} sessions to {last}, 52W high {hi:,.2f} low {lo:,.2f}')
-if TASI_OK: tasi_chart()
+if TASI_OK and 'tasi_perf' not in stopped_charts.FILES: tasi_chart()
 # --- A2c.3 Sector Performance YTD
 FILE = {'Energy': 'Energy', 'Materials': 'Materials', 'Capital Goods': 'Capital Goods', 'Commercial & Professional Svc': 'Commercial and Prof Svc',
         'Transportation': 'Transportation', 'Consumer Durables & Apparel': 'Consumer Durables and Apparel', 'Consumer Services': 'Consumer Services',
@@ -106,5 +112,6 @@ def sector_chart():
     fig.subplots_adjust(left=(lw + 0.12) / W, right=0.96)
     fig.savefig(f'{OUT}/sector_ytd{SFX}.svg', metadata={'Date': None}); plt.close(fig)
     print('Sector YTD chart:', ', '.join(f'{k} {v:.2f}%' for k, v in sel))
-if miss: tk_chart('sector_ytd', 'no row for ' + str(M) + ' in ' + ', '.join(miss))
+if 'sector_ytd' in stopped_charts.FILES: pass
+elif miss: tk_chart('sector_ytd', 'no row for ' + str(M) + ' in ' + ', '.join(miss))
 else: sector_chart()

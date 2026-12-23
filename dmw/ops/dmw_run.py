@@ -271,12 +271,26 @@ def writing_gate(why):
 def rank():
     writing_gate('before ranking')
     sh(PY, 'dmw/news/rank.py', ED, M)
+    sh(PY, 'dmw/news/wording_check.py', ED, ok=(0, 1))                   # similarity to past finals; reports, stops nothing
 
 
 def news(last=False):
     sh(PY, 'dmw/ops/close_gaps.py', ED, ok=(0, 1))                       # again before each news check: a final saved late still counts
     rc = claude('news', last='yes' if last else 'no')
     rank()
+    return rc
+
+
+def calendar_again(start):
+    """A calendar the 7:15 read did not reach is read again before each news check, on its own (Atif, 23 Dec 2026: the event
+    calendar went out blank after one try). Nothing is read when both calendars are in."""
+    import calendars
+    left = [k for k, v in calendars.load(DATA, lambda m: None)['read'].items() if not v]
+    if not left: return 0
+    alert(f'{" and ".join(left)} calendar not read yet: reading it again now')
+    rc = claude('read_calendars', until=_until(12)); build()
+    left = [k for k, v in calendars.load(DATA, lambda m: None)['read'].items() if not v]
+    if left: alert(f'{" and ".join(left)} calendar still not read')
     return rc
 
 
@@ -581,7 +595,7 @@ def main():
         elif step == 'decks':
             decks(start)
         elif step == 'news':
-            news(); ask_consensus()
+            calendar_again(end or start); news(); ask_consensus()
         elif step == 'asia':
             claude('asia'); build()
         elif step == 'decks_files':

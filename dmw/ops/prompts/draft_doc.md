@@ -2,7 +2,11 @@
 
 Puts new items, marked add / uncertain / reject, in the ANB Rough document. The 07:15 deck run is separate: never change its
 files (dmw/news/<edition>/, dmw/extracts/, dmw/past-editions/), never commit or push. Python is `python` on this laptop.
-D = the link in ~/dmw-work/draft-doc-link.txt (opens the tab "Draft - Claude"). It stays on this laptop: this repo is public, never write it here.
+D = the link in ~/dmw-work/draft-doc-link.txt (opens the document). It stays on this laptop: this repo is public, never write it here.
+T = the edition's own tab, "Draft - Claude - <D Mon>", <D Mon> = the DMW edition date, not the date the fetch runs. One tab per edition (user, 23 Dec 2026):
+an evening fetch on 23 Dec for the 24 Dec edition goes in "Draft - Claude - 24 Dec"; its label keeps the time and date it ran. Every fetch for that edition goes in it. T holds one pointer line; the items go in its three sub-tabs, the layers:
+"Approved - <D Mon>" (add: Economic, Corporate, TASI, Global), "Uncertain - <D Mon>" (Economic, Corporate, likeliest first) and
+"Rejected - <D Mon>" (Economic, Corporate, one line each). Google Docs allows no two tabs with one name, so the date is part of each name.
 
 1. Note the start time (PKT) and run `python dmw/news/draft_doc.py seen <edition>`. Each source's window starts at its WINDOW START
    line: a source that did not open last time goes back to its last good read. No time printed: it starts at the newest row marked yes in dmw/past-editions/sweeps.csv. It ends now.
@@ -31,11 +35,26 @@ D = the link in ~/dmw-work/draft-doc-link.txt (opens the tab "Draft - Claude"). 
    previous session, top sector, top movers), figures from the Tadawul pages. A figure you cannot read: leave the item out and say so.
    Global: only if dmw/news or ~/dmw-work/<edition>/ holds the run's own US and Asia text for this edition; copy it. Otherwise leave it out: the US has not closed.
 6. Save the items as JSON (fields in the header of dmw/news/draft_doc.py) in ~/dmw-work/<edition>/draft-doc/items-<HHMM>.json, then
-   `python dmw/news/draft_doc.py make <edition> "<label>" <that file>`. It marks, orders (Economic, Corporate, TASI, Global) and copies to the clipboard.
-   Nothing new: do not touch the document; go to step 8 with an empty list.
-7. Open D in a new tab. Take a screenshot: the highlighted tab on the left must be "Draft - Claude". If it is not, or you cannot tell, click it and look
-   again; still not: stop. Click in the page, press ctrl+End, press Enter if the page is not empty, press ctrl+v. Then read the page or take a
-   screenshot: your label and items are there once, and the tab is still "Draft - Claude". Pasted wrong: ctrl+z at once, then try once more.
-   Never delete or change anything that was there before. Never type in the tab "Draft".
+   `python dmw/news/draft_doc.py make <edition> "<label>" <that file>`. It marks, orders, splits the items into the three layers, tags each with
+   the fetch time and says which layers have items. Nothing new at all: do not touch the document; go to step 8 with an empty list.
+7. Open D in a new browser tab and take a screenshot of the document tabs on the left.
+   a. T or a sub-tab missing: make it. T: "+" beside "Document tabs" once. Sub-tab: point at T, its three-dot menu, "Add subtab" (the menu can open
+      upwards: find the entry in a screenshot). Rename: double-click the name and take a screenshot. ONLY when the name box is open: ctrl+a, type
+      the name, Enter. Box not open: double-click again; typing without it goes into the page and replaces its text. In a new T type the line
+      "<D Mon>: items are in the sub-tabs Approved, Uncertain and Rejected." Make all three sub-tabs, also one that stays empty.
+   b. Approved and Uncertain are numbered in deck order (user, 23 Dec 2026), so a new item goes in its place, never just at the end. Run
+      `python dmw/news/draft_doc.py sequence <edition> "<label>"`: it rebuilds both from every fetch of the edition and prints the numbers.
+      Then for approved, and again for uncertain, if this fetch added anything to either:
+      - Click the sub-tab, take a screenshot: it must be the highlighted one, with the edition date. Empty page: go on to the paste.
+      - Click in the page, ctrl+a, ctrl+c, wait 2 seconds, `python dmw/news/draft_doc.py check <edition> <layer>`.
+      - "unchanged": `python dmw/news/draft_doc.py clip <edition> sequence <layer>`, wait for it to finish, screenshot (same sub-tab still
+        highlighted), click in the page, ctrl+a, Delete, ctrl+\ (clears old link and direction formatting), ctrl+v. Screenshot: English on the left,
+        black, not all underlined. Check the numbers run 1, 2, 3 under each heading and every item is there once,
+        then `python dmw/news/draft_doc.py placed <edition> <layer>`. Wrong: ctrl+z at once, then try once more.
+      - "edited": people changed it. Never replace it. Type only the new items in, each at the place its number gives, and correct the
+        numbers after it. Keep their wording, their order and what they moved or took out. Do not run "placed". Say so in the final line.
+      Rejected is not numbered: `clip <edition> "<label>" rejected`, click that sub-tab, screenshot, ctrl+End, Enter if not empty, ctrl+v, screenshot.
+   c. You cannot tell which tab is open: stop. Except for the "unchanged" replace in b, never delete or change anything that was there before.
+      Never type in the tab "Draft" or in another edition's tabs.
 8. `python dmw/news/draft_doc.py done <edition> "<label>" "<start time>" [each source that did not open, e.g. Tadawul]`, close the tabs you opened, and end with one short line: how many add, uncertain, reject, and
    any source that did not open.

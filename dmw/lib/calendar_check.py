@@ -119,12 +119,26 @@ def check_economic(r, past, key):
     return ('CHECK' if bad else 'PASS'), bad + ok
 
 
+def house_wording(r, past, key):
+    """A release that ran before under other words takes the words it last ran under (Atif, 23 Dec 2026: the wording must follow history)."""
+    ksa = r['name_en'].startswith('KSA'); k = key(r['name_en'])
+    mine = [p['event_en'] for p in past if p['kind'] == 'economic' and key(p['event_en']) == k and p['event_en'].startswith('KSA') == ksa]
+    if mine and norm(r['name_en']) not in {norm(x) for x in mine}:
+        r['rule'] = f"{r.get('rule', '')}; read as \"{r['name_en']}\", house wording used"; r['name_en'] = calendars_release(mine[-1])
+
+
+def calendars_release(name):
+    import calendars
+    return calendars.release(name)
+
+
 def run(cx, before=None, register=(), say=print, past=None):
     """Check every row of a loaded calendar; the result goes into the row ('check') and into cx['check']."""
     import calendars
     past = past_rows(before) if past is None else past; cx['check'] = []
     for kind in ('event', 'economic'):
         for r in cx[kind]:
+            if kind == 'economic': house_wording(r, past, calendars.series_key)
             st, notes = check_event(r, past, register) if kind == 'event' else check_economic(r, past, calendars.series_key)
             name = f"{r['company_en']}: {r['event_en']}" if kind == 'event' else r['name_en']
             r['check'] = st; cx['check'].append(f'{st:6} {kind:8} {name} | ' + '; '.join(notes))

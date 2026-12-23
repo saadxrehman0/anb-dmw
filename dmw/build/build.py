@@ -9,7 +9,7 @@ Inputs: market CSVs (market date rows appended by append.py), the edition's save
 dmw/extracts/<market date>/ (Tadawul extracts, calendar-extract.json, global figures and ledes, Saad's
 Bloomberg Excel), the previous session's Detailed Daily closes in dmw/extracts/<previous session>/.
 Dates: dmw/lib/edition.py (global date = last weekday before the edition; F1 US and Asia sessions)."""
-import os, sys, re, json, csv, base64, datetime as dt
+import os, sys, re, json, csv, glob, base64, datetime as dt
 sys.path.insert(0, 'dmw/lib'); from fmt import num, pct
 BASE, OUT, CH = sys.argv[1:4]
 import edition as edn, subprocess
@@ -246,9 +246,12 @@ else:
 
 # ---------- charts (A2c) ----------
 svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-fill('Charts', 's1.chart1', svg(f'{CH}/tasi_perf.svg'), f'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to {M}')
-LOG.append(('Charts', 's1.chart2', '(not made)', 'A2c.2 deprecated: the P/E and DY chart was stopped (Atif, 22 Dec 2026); pptx_fill.py takes its box and heading off slide 1'))
-fill('Charts', 's3.chart1', svg(f'{CH}/sector_ytd.svg'), 'A2c.3 Sector YTD from sector CSVs; names = slide 3 table names (A2c.3, C5)')
+import stopped_charts
+for box, f, why in (('s1.chart1', 'tasi_perf', f'A2c.1 TASI Performance from TASI CSV, 1 Jan 2025 to {M}'), ('s1.chart2', None, ''),
+                    ('s3.chart1', 'sector_ytd', 'A2c.3 Sector YTD from sector CSVs; names = slide 3 table names (A2c.3, C5)')):
+    if box in stopped_charts.STOPPED:
+        LOG.append(('Charts', box, '(not made)', 'A2c: stopped (Atif, 22 and 23 Dec 2026, dmw/lib/stopped_charts.py); pptx_fill.py takes its box and heading off'))
+    else: fill('Charts', box, svg(f'{CH}/{f}.svg'), why)
 
 # ---------- slide 3 global tables: A2.4 Saad's Excel ----------
 gl = sorted(s['id'] for s in D['slots'] if s['id'].startswith(('s3.markets.', 's3.global.')) and not s.get('kind', '').startswith('Static'))   # all value slots, from the template
@@ -289,6 +292,18 @@ def csvrow(f, col, d):
     if not ks: return None
     cd = ks[-1]; prev = S[ks[-2]]; y0 = S[max(k for k in S if k <= str(ylast(dt.date.fromisoformat(cd))))]
     return cd, S[cd], prev, y0
+def not_traded_since(col, cd, v):
+    """H4.1: the exchange's holiday list closes every weekday since our last close, or the source itself still dates its latest close cd."""
+    x = gbl.EXCHANGE.get(col); d, end, shut = dt.date.fromisoformat(cd) + dt.timedelta(days=1), min(G, M), bool(x)
+    while x and d <= end:
+        if d.weekday() < 5 and (x, str(d)) not in HOLX: shut = False
+        d += dt.timedelta(days=1)
+    if shut: return True
+    for p in sorted(glob.glob(f'dmw/extracts/{M}/yahoo-extract*.json')):
+        r = json.load(open(p, encoding='utf-8'))['rows'].get(col) or {}
+        if r.get('close_date') == cd and r.get('close') and abs(float(r['close']) - v) <= 0.02: return True
+    return False
+HOLX = {(r['exchange'], r['date']) for r in csv.DictReader(open('dmw/data/exchange_holidays.csv', encoding='utf-8'))}
 for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 International') for c, r in
                             (('S&P 500', 4), ('Nasdaq', 5), ('FTSE 100', 6), ('STOXX 600', 7), ('DAX', 8), ('Nikkei 225', 9), ('Shanghai Comp', 10), ('Hang Seng', 11))] + \
                            [('Regional indices', c, f's3.markets.r{r}', 'Slide 3 Regional') for c, r in
@@ -300,6 +315,9 @@ for f_, col, slot, area in [('Global indices', c, f's3.markets.r{r}', 'Slide 3 I
     r = csvrow(f_, col, max(G, M))
     if not r: continue
     cd, v, p, y0 = r
+    if cd < str(min(G, M)) and not not_traded_since(col, cd, v):   # Atif, 23 Dec 2026: an old close and its old change were printed as the day's
+        alert(f'{area} {col}: no close since {cd} in {f_}.csv and no proof that the exchange was shut (H4.1); the row stays TK')
+        continue
     if cd < str(min(G, M)):   # older close: history (6 of 294 Monday cells) printed the last close when the exchange was shut
         alert(f'{area} {col}: no close since {min(G, M)}; showing the last close {cd} ({num(v, 1)}). Exchange holiday? If not, the read is missing.')
     fill(area, f'{slot}c1.0', num(v, 1), f'{f_}.csv {col} close {cd} (own latest close on or before {max(G, M)}); B4.2 1 dp')
@@ -409,6 +427,19 @@ if os.path.exists(A + 'slide3-from-saad.csv'):
     for r in csv.DictReader(open(A + 'slide3-from-saad.csv', encoding='utf-8')):
         if E.get(r['slot']) == 'TK':
             fill("Slide 3 Saad's final slide", r['slot'], r['value'], r['source'])
+# Forward P/E the team sends each day (dmw/readers/team_pe_sheet.py, 23 Dec 2026): only slots still TK, only the row dated M.
+# A value Bloomberg gives as n.a. prints N/A (house history); a sector the sheet does not list stays TK.
+MPE = {'MSCI World': 2, 'MSCI EM': 3, 'S&P 500': 4, 'Nasdaq': 5, 'FTSE 100': 6, 'STOXX 600': 7, 'DAX': 8, 'Nikkei 225': 9, 'Shanghai': 10, 'Hang Seng': 11,
+       'TASI': 15, 'DFM': 16, 'ADX': 17, 'KSE': 18, 'QE': 19, 'MSM': 20, 'BHBX': 21, 'EGX': 22, 'BSX': 23, 'MASI': 24}
+LONG = {v: k for k, v in SHORT.items()}
+for pf, cells in (('Market PE', {f's3.markets.r{r}c3.0': c for c, r in MPE.items()}),
+                  ('Sector PE', {f's3.tasi.r{r}c3.0': SFILE.get(LONG.get(E.get(f's3.tasi.r{r}c0.0'), E.get(f's3.tasi.r{r}c0.0') or '').lower())
+                                 for r in (*range(4, 9), *range(12, 17))})):
+    row = next((r for r in csv.DictReader(open(f'dmw/data/pe/{pf}.csv', encoding='utf-8')) if r['Date'] == str(M)), None)
+    for slot, c in cells.items():
+        if not row or not c or E.get(slot) != 'TK': continue
+        na = c in row['Source'].split('; n.a.: ')[-1].split(';')[0].split(', ') if '; n.a.: ' in row['Source'] else False
+        if row[c] or na: fill('Slide 3 forward P/E', slot, num(float(row[c]), 1) if row[c] else 'N/A', f'{pf}.csv {c} {M}: {row["Source"]}')
 LOG.append(('Slide 3 Bloomberg Excel', 'differences', f'{len(XDIFF)}', 'kept value | Excel shown | Excel raw: ' + '; '.join(f'{a} {b}: {c} | {d} | {e}' for a, b, c, d, e in XDIFF)))
 
 # ---------- calendars (L1, L2, L3): every read the run saved (calendar-extract.json, -2, -3 ...), joined by dmw/lib/calendars.py ----------

@@ -1121,3 +1121,20 @@ Investing.com for 21 Dec: 4,697.38 and 1,483.39.
 - TREE C1.15 replaces the 7 Dec court rule (Saad); C1.17 is new; C2.1 is mandatory. The 22 Dec run had left out the SAR 460.5 mn
   net sales as a "market wrap-up" and put a market-wide CMA action in Corporate, both against rules already written, so the
   rules now run in code: dmw/news/type_check.py, called by rank.py and writing_gate.py, tested by test_type_check.py.
+
+## 23 Dec 2026: charts off, closes at 7:15, calendars (Atif)
+- "I asked the chart on slide 1 to be perm depreciated ... This chart area will stay blank for some time"; slide 3's chart "too for the
+  time being until I say otherwise": all three charts off with their headings (dmw/lib/stopped_charts.py, TREE A2c).
+- "MSCI World, WTI and Brent are empty, why? I need perm fix". World: the 22:45 UTC bar equals the CSV on 19 of 19 days. Oil and gas: read
+  the contract itself. Brent's 84.60 of 16 Dec, taken for a wrong settlement on 17 Dec, was the March contract's settlement; Bloomberg
+  was on February (86.18). WTI 21 Dec in the CSV (81.67) is February; January was still the front contract that day (81.94).
+- "why is event calendar blank?": the 7:15 read did not reach the event sources, saved an empty list, and nothing read them again. Now read
+  again at 8:00 and 9:00; an empty list needs its sources named.
+- Calendar wording: "US Cushing Crude Oil Inventories", "US Crude Oil Imports" and "US EIA Refinery Crude Runs" never ran (0 editions); the
+  code took any name with "crude" for the EIA row. Fixed in calendars.series_key.
+- The team's daily sheet (P/E, sector P/E, SAIBOR) is read by dmw/readers/team_pe_sheet.py; build.py takes P/E from dmw/data/pe.
+- "I'm positive you are failing to follow the decison tree rules": every section checked. Fixed: old closes printed as the day's (build.py;
+  H4.4); closes of a day Yahoo's daily bars skip are read from the close Yahoo states, checked against the day's last 5-minute bar
+  (yahoo_pull.pick_close). Added dmw/news/wording_check.py: % similarity of each news item to past finals, reported, stops nothing.
+- US/Asia bullet: whtc.com and wincountry.com approved as places to read the Reuters story word for word, "in all runs" (F2.2). Credit unchanged.
+- Lebanon (BSX): Trading Economics approved for the daily close in all runs, whenever the Bloomberg file does not have it ("yes").

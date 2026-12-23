@@ -3,6 +3,8 @@ Rules: TREE F1-F6 (F2 Asia sentence form), dmw/lib/global_bullet.py.
 
 1. With Claude in Chrome open reuters.com and find the Reuters Asia markets story updated for today's Asian
    session (the "Global markets wrapup" / Asia stocks story). Read its lede and the reason it gives.
+   If reuters.com refuses the story, open the same Reuters story on whtc.com, then wincountry.com (TREE F2.2): it must carry a
+   "(Reuters)" dateline of the session needed. No other site.
 2. Read the Asia index values the F4 rule needs (Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific swap rule)
    from Yahoo, as in dmw/extracts/2026-12-09/global-bullet-values.csv, and add those rows to this market date's
    global-bullet-values.csv (session = today, "live").
