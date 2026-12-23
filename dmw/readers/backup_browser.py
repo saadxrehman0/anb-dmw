@@ -150,7 +150,13 @@ class Firefox(Browser):
     def connect(self):
         self.ws = WS('127.0.0.1', self.port, '/session')
         self.ws.call('session.new', {'capabilities': {}})
-        self.tab = self.ws.call('browsingContext.getTree')['contexts'][0]['context']
+        for _ in range(100):                                                # just after the start the tab has no id yet
+            tabs = self.ws.call('browsingContext.getTree')['contexts']
+            self.tab = tabs[0]['context'] if tabs else None
+            if self.tab:
+                return
+            time.sleep(0.2)
+        raise RuntimeError('Firefox opened no tab')
 
     def open(self, url):
         self.ws.call('browsingContext.navigate', {'context': self.tab, 'url': url, 'wait': 'none'})
