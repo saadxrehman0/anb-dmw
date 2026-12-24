@@ -1,0 +1,74 @@
+{
+ "source": "Argaam Main News - Saudi (page 1, 09:00 check; reaches 22/12, page 2 not needed; list unchanged since 08:17 except the new 'Major ownership changes on Dec. 21' report; rows here are the report-page lines the 08:17 read did not save; all other lines already in news-argaam.json)",
+ "page": "https://www.argaam.com/en/article/sectionarticles/sectionid/138/marketid/3/pageno/1/main-news-saudi",
+ "time_read": "2026-12-24 09:04 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Argaam",
+   "title": "Tadawul: Major ownership changes on Dec. 21",
+   "url": "https://www.argaam.com/en/reports/major-shareholders/64016",
+   "page_date": "2026-12-23",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "Tadawul: Major ownership changes on Dec. 21 (Argaam Special, report page)"
+  },
+  {
+   "source": "Argaam",
+   "title": "Methanex sets January Asian methanol contract price at $680 per ton",
+   "url": "https://www.argaam.com/en/reports/methanol-prices/64002",
+   "page_date": "2026-12-23",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "Methanex sets January Asian methanol contract price at $680 per ton (Argaam Special, report page)"
+  },
+  {
+   "source": "Argaam",
+   "title": "NomuC ticks up 0.5% to 21,245 pts; traded value at SAR11.2M",
+   "url": "https://www.argaam.com/en/market-daily-report/14/64006",
+   "page_date": "2026-12-23",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "NomuC ticks up 0.5% to 21,245 pts; traded value at SAR11.2M (Argaam- Nomu, report page)"
+  },
+  {
+   "source": "Argaam",
+   "title": "TASI dips 0.5% to 9,839 pts; total turnover at SAR2.2 B",
+   "url": "https://www.argaam.com/en/market-daily-report/3/64005",
+   "page_date": "2026-12-23",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "TASI dips 0.5% to 9,839 pts; total turnover at SAR2.2 B (Argaam Special, report page)"
+  },
+  {
+   "source": "Argaam",
+   "title": "Tadawul: Here’s what you need to know today",
+   "url": "https://www.argaam.com/en/reports/daily-important-events/63964",
+   "page_date": "2026-12-23",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "Tadawul: Here’s what you need to know today (Argaam Special, report page)"
+  },
+  {
+   "source": "Argaam",
+   "title": "Tadawul: Major ownership changes on Dec. 20",
+   "url": "https://www.argaam.com/en/reports/major-shareholders/63960",
+   "page_date": "2026-12-22",
+   "page_time": "",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "",
+   "text": "Tadawul: Major ownership changes on Dec. 20 (Argaam Special, report page)"
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "source": "Yahoo Finance quote pages ^N225 ^HSI 000300.SS ^302000-USD-STRD (Previous Close field, 1D %, market time) + chart meta price",
+ "page": "https://finance.yahoo.com/quote/%5EN225/ ; /%5EHSI/ ; /000300.SS/ ; /%5E302000-USD-STRD/",
+ "time_read": "2026-12-24 09:37 PKT",
+ "machine": "Windows",
+ "rows": [
+  {
+   "index": "Nikkei 225",
+   "yahoo_symbol": "^N225",
+   "session": "2026-12-24 live",
+   "price": "60,529.63",
+   "prev_close_field": "60,196.63",
+   "page_1d": "+0.55%",
+   "market_time": "As of 1:19:40 PM GMT+9. Market Open.",
+   "quote_time_utc": "2026-12-24T04:22:10Z"
+  },
+  {
+   "index": "Hang Seng",
+   "yahoo_symbol": "^HSI",
+   "session": "2026-12-24 live",
+   "price": "22,697.41",
+   "prev_close_field": "22,214.80 (stale: = 21 Dec close; 23 Dec daily bar 22,593.49 used)",
+   "page_1d": "+0.46%",
+   "market_time": "At close: 12:09:14 PM GMT+8 (Christmas Eve half day)",
+   "quote_time_utc": "2026-12-24T04:09:14Z"
+  },
+  {
+   "index": "CSI 300",
+   "yahoo_symbol": "000300.SS",
+   "session": "2026-12-24 live",
+   "price": "3,921.384",
+   "prev_close_field": "3,929.45",
+   "page_1d": "-0.21%",
+   "market_time": "As of 11:30:14 AM GMT+8. Market Open.",
+   "quote_time_utc": "2026-12-24T03:30:14Z"
+  },
+  {
+   "index": "MSCI AC Asia Pacific",
+   "yahoo_symbol": "^302000-USD-STRD",
+   "session": "2026-12-24 live",
+   "price": "242.57",
+   "prev_close_field": "240.62",
+   "page_1d": "+0.80% (page; 242.57/240.62 = +0.81%)",
+   "market_time": "As of 11:36:44 PM EST. Market Open.",
+   "quote_time_utc": "2026-12-24T04:37:14Z"
+  }
+ ]
+}

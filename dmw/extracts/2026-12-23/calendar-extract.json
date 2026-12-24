@@ -1,0 +1,31 @@
+{
+ "source": "investing.com economic calendar data service (US 5 + Saudi 52, 24 Dec 2026, timeZone 8 = US Eastern)",
+ "page": "https://www.investing.com/economic-calendar/",
+ "time_read": "2026-12-24 08:03 PKT",
+ "machine": "Mac",
+ "rows": {
+  "source": "Read 24 Dec 2026 ~08:05 PKT, Claude in Chrome: investing.com economic calendar data service (US 5 + Saudi 52, 24 Dec 2026, timeZone 8 = US Eastern). Every US row saved as printed (L3.1). Saudi 52: no rows that day. Event sources not yet read in this file.",
+  "economic": [
+   {
+    "date": "2026-12-24",
+    "name_en": "US 4-Week Bill Auction",
+    "time": "11:30 ET, Low Volatility Expected",
+    "prior": "4.135%",
+    "estimate": "",
+    "rule": "L3.1 every US release saved as printed"
+   },
+   {
+    "date": "2026-12-24",
+    "name_en": "US 8-Week Bill Auction",
+    "time": "11:30 ET, Low Volatility Expected",
+    "prior": "4.245%",
+    "estimate": "",
+    "rule": "L3.1 every US release saved as printed"
+   }
+  ],
+  "left_out": "investing.com 24 Dec also prints Holiday: United States - Christmas - Early close at 13:00 (not a release). GASTAT release calendar and IMF ARC (SAU) not read in this pass.",
+  "sources_used": {
+   "economic": "Investing.com"
+  }
+ }
+}

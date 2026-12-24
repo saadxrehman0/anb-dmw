@@ -1,0 +1,15 @@
+{
+ "source": "bahrainbourse.com home page BHB Indices panel (third load, ~12 s wait; date not printed on the panel)",
+ "page": "https://www.bahrainbourse.com/en",
+ "time_read": "2026-12-24 07:26 PKT",
+ "machine": "Mac",
+ "rows": {
+  "BHBX": {
+   "symbol": "bahrainbourse.com home page BHB Indices: Bahrain All Share Index",
+   "close": 1797.85,
+   "prev": 1796.19,
+   "change_printed": "1.66 0.09 %",
+   "date": "2026-12-23"
+  }
+ }
+}

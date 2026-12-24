@@ -1,0 +1,11 @@
+DMW 2026-12-24 (market date 2026-12-23): final check list
+
+Last sweep: started 2026-12-24 10:16 PKT (--last), window 2026-12-23 10:17 to 2026-12-24 10:16 PKT.
+Held for the next edition (TREE J2): none. Nothing on Tadawul, Argaam, Zawya or Arab News was filed after 10:16 PKT.
+  New in this sweep: Tadawul 3050 SPCC correction to board candidate CVs, filed 10:14 PKT, left out (C1.13), row 2026-12-24-102.
+
+K2 EN/AR check (writers.py check): all 16 picked pairs pass. No Arabic bullet needed rewriting.
+Writing gate (TREE C9): 16 drafted items, 0 failing: all pass.
+Picks after re-rank: Economic 1, Corporate 14 (unchanged).
+
+Changes from Saad waiting for his final check: none received (no runs/2026-12-24/inbox on dmw-runs, no changes.txt).

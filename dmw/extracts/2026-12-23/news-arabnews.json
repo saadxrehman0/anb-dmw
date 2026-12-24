@@ -1,0 +1,85 @@
+{
+ "source": "Arab News Business (page 1; times from article:published_time, UTC; Saudi business items not read last edition; Oman, Turkiye, oil prices, opinion and year-in-review items not listed)",
+ "page": "https://www.arabnews.com/business",
+ "time_read": "2026-12-24 08:21 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Arab News",
+   "title": "Saudi Steel Pipe signs $46m contract with Aramco for oil, gas pipes",
+   "url": "https://www.arabnews.com/business/saudi-steel-pipe-signs-46m-contract-with-aramco-for-oil-gas-pipes-3017535",
+   "page_date": "2026-12-23",
+   "page_time": "14:03",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi Steel Pipe signs $46m contract with Aramco for oil, gas pipes"
+  },
+  {
+   "source": "Arab News",
+   "title": "Turkiye’s Aksa agrees to buy 51% stake in Saudi Arabia’s Alkhorayef Energy Systems",
+   "url": "https://www.arabnews.com/business/turkiyes-aksa-agrees-to-buy-51-stake-in-saudi-arabias-alkhorayef-energy-systems-3017538",
+   "page_date": "2026-12-23",
+   "page_time": "14:00",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Turkiye’s Aksa Power Generation has signed an agreement to acquire a 51 percent stake in Saudi Arabia’s Alkhorayef Energy Systems, known as Gulf Power, as it seeks to expand manufacturing and exports from the Kingdom. Completion remains subject to the agreement’s conditions and relevant regulatory approvals, according to the companies’ announcements. A transaction value was not disclosed. Aksa said it aims to “position Saudi Arabia as a key manufacturing and export hub” while expanding its global production network and strengthening its competitiveness, particularly in Middle Eastern markets. Alkhorayef said the partnership would combine its established Saudi market presence with Aksa’s international capabilities, supporting local manufacturing, increasing local content and developing sales and rental solutions for power-generation systems. The companies also intend to transfer technical knowledge, expand exports and pursue opportunities in regional and international markets."
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi stock market eases 0.52% to close at 9,839",
+   "url": "https://www.arabnews.com/finance/saudi-stock-market-eases-052-to-close-at-9839-3017534",
+   "page_date": "2026-12-23",
+   "page_time": "13:56",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi stock market eases 0.52% to close at 9,839"
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi low-cost flyadeal welcomes 48th Airbus delivery ahead of major 2027 expansion",
+   "url": "https://www.arabnews.com/tourism-transport/saudi-low-cost-flyadeal-welcomes-48th-airbus-delivery-ahead-of-major-2027-expansion-3017510",
+   "page_date": "2026-12-23",
+   "page_time": "10:38",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi Arabia’s low-cost carrier flyadeal has expanded its fleet to 48 aircraft with the delivery of a new Airbus A320neo, strengthening its capacity ahead of planned network growth in 2027. The aircraft has arrived at Jeddah’s King Abdulaziz International Airport, according to a press release, from Airbus’ final assembly line in Toulouse, France."
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi fintech Barq secures initial license to operate in Syria",
+   "url": "https://www.arabnews.com/business/saudi-fintech-barq-secures-initial-license-to-operate-in-syria-3017497",
+   "page_date": "2026-12-23",
+   "page_time": "09:17",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi fintech company Barq has secured an initial license to provide electronic payment and money transfer services in Syria, marking another step in the expansion of financial ties between the two countries. ... Central Bank of Syria Gov. Mohammad Safwat Raslan highlighted rising demand for electronic wallets and payment services, the Syrian Arab News Agency reported."
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi Arabia approves expropriation rules to curb costs, speed up projects",
+   "url": "https://www.arabnews.com/business/saudi-arabia-approves-expropriation-rules-to-curb-costs-speed-up-projects-3017496",
+   "page_date": "2026-12-23",
+   "page_time": "09:13",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi Arabia is seeking to control land acquisition costs for its development projects and improve spending efficiency after the Cabinet approved the implementing regulations of the Law of Eminent Domain and Temporary Taking of Property on Dec. 22. ... Asharq Bloomberg reported. The number of property expropriation cases in Saudi Arabia exceeded 24,000 in 2025, covering a combined area of 6.6 million sq. meters, according to data from the State Properties General Authority."
+  },
+  {
+   "source": "Arab News",
+   "title": "Saudi Cabinet approves Citibank branch license, boosting banking sector",
+   "url": "https://www.arabnews.com/business/saudi-cabinet-approves-citibank-branch-license-boosting-banking-sector-3017390",
+   "page_date": "2026-12-22",
+   "page_time": "11:34",
+   "tz": "UTC",
+   "locked": false,
+   "company_code": "",
+   "text": "Saudi Cabinet approves Citibank branch license, boosting banking sector"
+  }
+ ]
+}

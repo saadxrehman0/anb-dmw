@@ -1,0 +1,26 @@
+{
+ "source": "Tadawul general assembly calendar (Nomu, EN), 24 Dec 2026",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en",
+ "time_read": "2026-12-24 08:07 PKT",
+ "machine": "Mac",
+ "rows": {
+  "source": "Read 24 Dec 2026 ~08:08 PKT, Claude in Chrome: Tadawul GA calendar, Market Type Nomu - Parallel Market. 24 Dec: one meeting. Nomu dividends and corporate actions calendars and the agenda (L2.2) not read in this pass.",
+  "event": [
+   {
+    "date": "2026-12-24",
+    "code": "9574",
+    "market": "Nomu",
+    "type": "Ordinary General Meeting",
+    "event_en": "Ordinary General Meeting",
+    "sar_per_share": "",
+    "company_en": "Professional Medical Expertise Co.",
+    "company_ar": "",
+    "source": "Tadawul GA calendar (Nomu): Ordinary, 2026-12-24 19:30; Argaam calendar 24 Dec: Ordinary assembly meeting, PRO MEDEX (same meeting as the code-less PRO MEDEX row in calendar-extract-2.json)"
+   }
+  ],
+  "left_out": "Nomu 23 Dec: 9588 Riyadh Steel Co. Extraordinary (market date, not the edition day).",
+  "sources_used": {
+   "event": "Tadawul (Nomu), Argaam"
+  }
+ }
+}

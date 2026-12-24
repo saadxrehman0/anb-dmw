@@ -1,0 +1,59 @@
+{
+ "source": "Tadawul issuer calendars (Main: dividends, general assemblies, corporate actions; EN) + Argaam calendar marketid 3 (EN), 24 Dec 2026",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meetings?locale=en ; https://www.argaam.com/en/company/calendar/details/marketid/3/12-24-2026/home",
+ "time_read": "2026-12-24 08:05 PKT",
+ "machine": "Mac",
+ "rows": {
+  "source": "Read 24 Dec 2026 ~08:06 PKT, Claude in Chrome: Tadawul Main Market dividends, general assembly and corporate actions calendars (EN); Argaam calendar marketid 3 (EN) list view for 24 Dec. Nomu calendars and the GA agendas (L2.2) were not read in this pass (stage deadline 08:12 PKT).",
+  "event": [
+   {
+    "date": "2026-12-24",
+    "code": "2001",
+    "market": "Main",
+    "type": "Extraordinary General Meeting",
+    "event_en": "Extraordinary General Meeting",
+    "sar_per_share": "",
+    "company_en": "Methanol Chemicals Co.",
+    "company_ar": "",
+    "source": "Tadawul GA calendar (Main): Extraordinary, 2026-12-24; Argaam calendar 24 Dec: Extraordinary general meeting, CHEMANOL"
+   },
+   {
+    "date": "2026-12-24",
+    "code": "3008",
+    "market": "Main",
+    "type": "Extraordinary General Meeting",
+    "event_en": "Extraordinary General Meeting",
+    "sar_per_share": "",
+    "company_en": "Al Kathiri Holding Co.",
+    "company_ar": "",
+    "source": "Tadawul GA calendar (Main): Extraordinary, 2026-12-24; Argaam calendar 24 Dec: Extraordinary general meeting, ALKATHIRI"
+   },
+   {
+    "date": "2026-12-24",
+    "code": "4324",
+    "market": "Main",
+    "type": "Cash Dividend Distribution",
+    "event_en": "Cash Dividend Distribution (SAR 0.03/sh)",
+    "sar_per_share": "0.03",
+    "company_en": "Banan Real Estate Co.",
+    "company_ar": "",
+    "source": "Tadawul dividends calendar (Main): distribution 2026-12-24, 0.03; Tadawul announcement 99542; Argaam calendar 24 Dec: Cash Dividend Distribution, BANAN"
+   },
+   {
+    "date": "2026-12-24",
+    "code": "",
+    "market": "",
+    "type": "Ordinary General Meeting",
+    "event_en": "Ordinary General Meeting",
+    "sar_per_share": "",
+    "company_en": "PRO MEDEX",
+    "company_ar": "",
+    "source": "Argaam calendar 24 Dec: Ordinary assembly meeting, PRO MEDEX (Argaam only in this read; not on the Tadawul Main GA calendar; Nomu GA calendar not read)"
+   }
+  ],
+  "left_out": "Argaam 24 Dec also lists 'holidays, Official holidays and vacations, US stock market' (not a company event). Tadawul corporate actions (Main): no eligibility on 24 Dec. Not read: Tadawul Nomu calendars, the GA agendas of 2001, 3008 and PRO MEDEX (L2.2), Argaam event details.",
+  "sources_used": {
+   "event": "Tadawul (Main), Argaam"
+  }
+ }
+}

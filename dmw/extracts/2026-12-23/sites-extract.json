@@ -1,0 +1,29 @@
+{
+ "source": "msx.om home page; Investing.com World Indices; Trading Economics Lebanon stock market (Bahrain panel did not load: not read)",
+ "page": "https://www.msx.om/ ; https://www.investing.com/indices/world-indices ; https://tradingeconomics.com/lebanon/stock-market",
+ "time_read": "2026-12-24 07:23 PKT",
+ "machine": "Mac",
+ "rows": {
+  "MSM": {
+   "symbol": "msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED)",
+   "close": 7456.301,
+   "prev": null,
+   "change_printed": "0.390% (29.091)",
+   "date": "2026-12-23"
+  },
+  "MASI": {
+   "symbol": "investing.com world indices (Moroccan All Shares)",
+   "close": 16112.86,
+   "prev": null,
+   "change_printed": "-10.59 -0.07% 10:59:59",
+   "date": "2026-12-23"
+  },
+  "BSX": {
+   "symbol": "tradingeconomics.com/lebanon/stock-market (Blom)",
+   "close": 1659.98,
+   "prev": null,
+   "change_printed": "20.49 1.25% Dec/23",
+   "date": "2026-12-23"
+  }
+ }
+}

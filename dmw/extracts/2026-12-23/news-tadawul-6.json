@@ -1,0 +1,52 @@
+{
+ "source": "Saudi Exchange Issuer Announcements (page 1, last sweep 10:17; 1 new: 3050 08:14 Riyadh)",
+ "page": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en",
+ "time_read": "2026-12-24 10:17 PKT",
+ "machine": "Browser 1 (Windows)",
+ "rows": [
+  {
+   "source": "Tadawul",
+   "title": "A corrective announcement from Southern Province Cement Company regarding the curricula vitae (CVs) of candidates for membership on the Board of Directors for the upcoming term, which begins on January 1, 2027, spans three years, and concludes on December 31, 2029.",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99914&anCat=1&cs=3050&locale=en",
+   "page_date": "2026-12-24",
+   "page_time": "08:14",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "3050",
+   "text": "Corrective announcement to the 23 Dec 2026 filing. Incorrect statement: failure to attach some resumes in Arabic. Correct statement: re-attach all resumes."
+  },
+  {
+   "source": "Tadawul",
+   "title": "Ataa Educational Company Announces the Termination of the CEO’s Contract by Mutual Consent and the Appointment of a New CEO",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99913&anCat=1&cs=4292&locale=en",
+   "page_date": "2026-12-24",
+   "page_time": "08:11",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4292",
+   "text": ""
+  },
+  {
+   "source": "Tadawul",
+   "title": "Purity for Information Technology Company announces to its shareholders the start date of electronic voting on the agenda items of the Ordinary General Assembly Meeting, to be held via modern technology means (First Meeting).",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99912&anCat=1&cs=9614&locale=en",
+   "page_date": "2026-12-24",
+   "page_time": "08:03",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "9614",
+   "text": ""
+  },
+  {
+   "source": "Tadawul",
+   "title": "RiyadCapital Announces the Occurrence of Specific Event to Riyad REIT Fund",
+   "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99911&anCat=1&cs=4330&locale=en",
+   "page_date": "2026-12-24",
+   "page_time": "08:01",
+   "tz": "Riyadh",
+   "locked": false,
+   "company_code": "4330",
+   "text": ""
+  }
+ ]
+}
