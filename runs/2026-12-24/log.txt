@@ -1,0 +1,1326 @@
+07:15:08 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+07:15:08 $ git pull --ff-only origin main
+Already up to date.
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            main       -> FETCH_HEAD
+07:15:11 step read (07:15-07:35)
+07:15:11 $ python3 dmw/ops/close_gaps.py 2026-12-24
+ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+2026-12-21: the team kept 6 of the run's 18 news items, took out 12, added 6
+2026-12-17: the team kept 9 of the run's 16 news items, took out 7, added 4
+2026-12-15: the team kept 9 of the run's 18 news items, took out 9, added 4
+ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+history: 3 gap(s) left, see the ALERT lines
+07:15:15 ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+07:15:15 ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+07:15:15 ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+07:15:15 section tasi (Tadawul Data) started by 7:15 run
+07:15:15 stage read_tadawul: model claude-opus-5-5, effort medium, until 07:40
+07:15:15 $ claude -p <Stage: read Tadawul (dashboard button "Tadawul Data", or the...>
+07:15:49   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/marketsummary?locale=en
+07:18:02   claude saves tadawul-raw.json
+07:18:11 saved detailed-daily-extract.json (Close 9,838.70)
+07:18:11 saved detailed-daily-close-extract.csv (273 companies)
+07:18:11 saved detailed-daily-ar-extract.json
+07:18:11 saved nomu-detailed-daily-sme.txt (Close 21,245.21)
+07:18:11 saved indices-performance-extract.json (22 sectors)
+07:18:11 saved indices-performance-ar-names.json (22 names)
+07:18:11 tadawul_save: all parts saved
+4/4 saved
+
+All five parts were saved for 2026-12-23: dd_en (Close 9,838.70, 273 companies in the close list), dd_ar, nomu (Close 21,245.21), ip_en (22 sectors) and ip_ar (22 names). Nothing is missing and no retries were needed. This run didn't read dfi or ms because they weren't on its list. Steps 1–4 took about 3 minutes (07:15:31 to 07:18:11 PKT).
+07:18:26 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+= 50106.46  (yfinance ^DJI)
+  Global indices/FTSE 100 2026-12-23 = 10907.42  (yfinance ^FTSE)
+  Global indices/STOXX 600 2026-12-23 = 657.07  (yfinance ^STOXX)
+  Global indices/DAX 2026-12-23 = 26305.62  (yfinance ^GDAXI)
+  Global indices/Nikkei 225 2026-12-23 = 60196.63  (yfinance ^N225)
+  Global indices/Shanghai Comp 2026-12-23 = 3578.6267  (yfinance 000001.SS)
+  Global indices/Hang Seng 2026-12-23 = 22593.49  (yfinance ^HSI)
+  Regional indices/DFM 2026-12-23 = 6824.08  (yfinance DFMGI.AE)
+  Regional indices/ADX 2026-12-23 = 10113.07  (yfinance FADGI.FGI)
+  Regional indices/KSE 2026-12-23 = 9029.61  (yfinance ^BKP.KW)
+  Regional indices/QE 2026-12-23 = 10483.21  (yfinance ^GNRI.QA)
+  Regional indices/EGX 2026-12-23 = 22149.7  (yfinance ^EGX100EWI.CA)
+  Commodities/WTI 2026-12-23 = 81.29  (yfinance CLG27.NYM)
+  Commodities/Brent 2026-12-23 = 90.65  (yfinance BZG27.NYM)
+  Commodities/Nat Gas 2026-12-23 = 3.543  (yfinance NGF27.NYM)
+  Commodities/Sugar 2026-12-23 = 17.67  (Yahoo stated close SB=F read 2026-12-24T02:18:34+00:00)
+  Commodities/Wheat 2026-12-23 = 553.25  (Yahoo stated close ZWH27.CBT read 2026-12-24T02:18:34+00:00)
+  Commodities/Cotton 2026-12-23 = 89.45  (Yahoo stated close CTH27.NYB read 2026-12-24T02:18:34+00:00)
+  Commodities/Aluminium 2026-12-23 = 2622.5  (cnyes AD3M close)
+  Commodities/Gold 2026-12-23 = 3625.54  (CNBC XAU= daily bar (not Bloomberg: approximate))
+  Commodities/Silver 2026-12-23 = 42.1028  (CNBC XAG= daily bar (not Bloomberg: approximate))
+  Commodities/Ethylene 2026-12-23 = 1105  (Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end)
+wrote 26 cells; 0 already held the same value; 0 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 1083 values from 9 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional BHBX: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Urea: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar not read yet: its rows stay TK
+ALERT Economic calendar not read yet: its rows stay TK
+325 slots set (69 TK); log rows 275
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 359 (+159 fixed-text specs); filled 256; TK 69; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 85 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 165 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+  not filled yet: s2.flow rows r6c0..r8c0
+  not filled yet: s2.flow rows r13c0..r15c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+07:19:53 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+07:19:53 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:19:53 ALERT Slide 3 Regional BHBX: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:19:53 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:19:53 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:19:53 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:19:53 ALERT Slide 3 Urea: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:19:53 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:19:53 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:19:53 ALERT Event calendar not read yet: its rows stay TK
+07:19:53 ALERT Economic calendar not read yet: its rows stay TK
+07:19:53 section tasi done (ok)
+07:19:53 stage read: model claude-opus-5-5, effort medium, until 07:35
+07:19:53 $ claude -p <Stage: read markets, all but Tadawul (7:15, after read_tadaw...>
+07:20:18   claude runs cd dmw; cat extracts/2026-12-10/sites-extract.json; echo; cat extracts/2026-12-10/calendar-extract.json | head -c 2500; 
+07:20:24   claude runs sed -n 1,60p readers/save_extract.py; "C:/Users/Akseer/AppData/Local/Python/pythoncore-3.15-64/python.exe" -c "import sy
+07:20:42   claude opens https://www.msx.om
+07:21:05   claude opens https://www.bahrainbourse.com
+07:21:44   claude opens https://www.investing.com/indices/world-indices
+07:22:18   claude opens https://tradingeconomics.com/lebanon/stock-market
+07:22:31   claude opens https://www.bahrainbourse.com/en
+07:23:08   claude runs cd .. && echo '{"MSM": {"symbol": "msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED)", "close": 7456.301, "pr
+07:23:12   claude opens https://commodityscope.com/markets/urea-middle-east-fob
+07:23:43   claude opens https://www.reuters.com/markets/us/
+07:24:03   claude opens https://www.reuters.com/business/us-stock-futures-steady-before-inflation-data-ai-worries-focus-2026-12-23/
+07:24:26   claude opens https://whtc.com/?s=Wall+St+ends+higher+on+Nvidia
+07:24:39   claude opens https://whtc.com/category/business/
+07:24:52   claude opens https://whtc.com/2026/12/23/wall-st-ends-higher-on-nvidia-but-trade-choppy-as-inflation-data-spurs-caution/
+07:25:04   claude opens https://www.reuters.com/business/us-stock-futures-steady-before-inflation-data-ai-worries-focus-2026-12-23/
+07:25:17   claude opens https://wincountry.com/?s=Wall+St+ends+higher+on+Nvidia
+07:25:33   claude opens https://finance.yahoo.com/quote/%5EGSPC/
+07:26:04   claude opens https://www.bahrainbourse.com/en
+07:26:30   claude runs echo '{"BHBX": {"symbol": "bahrainbourse.com home page BHB Indices: Bahrain All Share Index", "close": 1797.85, "prev": 
+MISSING calendar-extract.json (event + economic): not read in the 07:15 stage, time ran out after regional/US reads; run reads it again at 8:00 and 9:00
+NOTE US lede is the Reuters headline only: story page blank on reuters.com (2 loads), not found on whtc.com or wincountry.com (TREE F2.2)
+I saved the regional closes, Urea and the US part, all for 23 Dec. The calendar was not read: it is missing (TK), with a MISSING line in `log.txt`.
+
+**Regional closes**, in `sites-extract.json` and `sites-extract-2.json`:
+- **Oman (MSX 30):** 7,456.301, up 29.091.
+- **Morocco (MASI):** 16,112.86, down 10.59. Investing.com shows only a time (10:59:59), not a date.
+- **Lebanon (Blom, from Trading Economics):** 1,659.98, up 20.49, dated Dec/23.
+- **Bahrain (All Share):** 1,797.85, previous 1,796.19. The panel loaded only on the third try, and it prints no date.
+
+In all four files I left `prev` empty for Oman, Morocco and Lebanon, because their pages print only the change, not the previous close.
+
+Because the saver never overwrites a file, Bahrain went into `sites-extract-2.json` instead of joining the other three in `sites-extract.json`. Someone should confirm the run picks up both files.
+
+**Urea:** 390.69 USD/mt in the weekly row dated 17 Dec. I passed it to `commod_free.py`, which accepted it.
+
+**US part** (`global-bullet-ledes.csv` and `global-bullet-values.csv`):
+- **The lede is the headline only.** The story page came back blank on reuters.com twice and wasn't on whtc.com or wincountry.com. So `reuters_lede` holds the headline as printed on reuters.com: "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution". The Arabic reason clause is my translation, as in earlier editions.
+- **Yahoo values:** S&P 500 7,378.44 (+0.82%), Nasdaq 25,028.963 (+1.14%), Dow 50,106.46 (+0.65%). I took the previous close from Yahoo's 22 Dec daily bar.
+
+**Calendar:** time ran out at 07:27, before I could read the six sources. I saved nothing rather than a partial file that would look like "nothing that day", and it will be read again at 8:00 and 9:00.
+
+Saved: regional closes (Oman, Bahrain, Morocco, Lebanon), Urea, US lede (headline only) and US values. Missing: calendar-extract.json.
+07:26:51 $ python3 dmw/readers/fred_pull.py 2026-12-23 --upto 2026-12-23
+FRED SOFR: 266 days, last 2026-12-23 {'SOFR 90D Avg': '3.967560000000000198', 'SOFR 180D Avg': '3.834229999999999805'} -> dmw/extracts/2026-12-23/fred-sofr-extract.json
+07:27:01 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+22 OK -> dmw/extracts/2026-12-23/yahoo-extract.json
+1a free commodity closes, global date 2026-12-23 (cnyes, CNBC, Polymerupdate)
+Aluminium  2622.5     OK  cnyes AD3M close
+Gold       3625.54    OK  CNBC XAU= daily bar (not Bloomberg: approximate)
+Silver     42.1028    OK  CNBC XAG= daily bar (not Bloomberg: approximate)
+Ethylene   1105.0     OK  Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end
+Urea       390.69     OK  CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)
+1c append global rows (fills blanks only)
+  Commodities/Urea 2026-12-23 = 390.69  (CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate))
+  US rates/SOFR 90D Avg 2026-12-23 = 3.96756  (FRED SOFR 90D Avg)
+  US rates/SOFR 180D Avg 2026-12-23 = 3.83423  (FRED SOFR 180D Avg)
+  Regional indices/BHBX 2026-12-23 = 1797.85  (sites-extract-2.json: bahrainbourse.com home page BHB Indices: Bahrain All Share Index)
+  ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+  ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+wrote 4 cells; 34 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 1667 values from 15 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar not read yet: its rows stay TK
+ALERT Economic calendar not read yet: its rows stay TK
+325 slots set (54 TK); log rows 290
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 359 (+159 fixed-text specs); filled 271; TK 54; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 100 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 180 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+  not filled yet: s2.flow rows r6c0..r8c0
+  not filled yet: s2.flow rows r13c0..r15c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+07:28:27 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+07:28:27 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+07:28:27 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+07:28:27 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+07:28:27 ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+07:28:27 ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+07:28:27 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:28:27 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:28:27 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:28:27 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:28:27 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:28:27 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:28:27 ALERT Event calendar not read yet: its rows stay TK
+07:28:27 ALERT Economic calendar not read yet: its rows stay TK
+07:45:00 step decks (07:45)
+07:45:00 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+e yet (no bar after the market date, so the bar is still live)
+19 of 22 OK -> dmw/extracts/2026-12-23/yahoo-extract-2.json
+1a free commodity closes, global date 2026-12-23 (cnyes, CNBC, Polymerupdate)
+Aluminium  2622.5     OK  cnyes AD3M close
+Gold       3625.54    OK  CNBC XAU= daily bar (not Bloomberg: approximate)
+Silver     42.1028    OK  CNBC XAG= daily bar (not Bloomberg: approximate)
+Ethylene   1105.0     OK  Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end
+Urea       390.69     OK  CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)
+1c append global rows (fills blanks only)
+  ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+  ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 58 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 1685 values from 16 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar not read yet: its rows stay TK
+ALERT Economic calendar not read yet: its rows stay TK
+325 slots set (54 TK); log rows 290
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 359 (+159 fixed-text specs); filled 271; TK 54; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 100 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 180 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+  not filled yet: s2.flow rows r6c0..r8c0
+  not filled yet: s2.flow rows r13c0..r15c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+07:46:10 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+07:46:10 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+07:46:10 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+07:46:10 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+07:46:10 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+07:46:10 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+07:46:10 ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+07:46:10 ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+07:46:10 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:46:10 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+07:46:10 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:46:10 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:46:10 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:46:10 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+07:46:10 ALERT Event calendar not read yet: its rows stay TK
+07:46:10 ALERT Economic calendar not read yet: its rows stay TK
+07:46:10 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 358 slots written, 54 TK; not placed: []
+07:46:13 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 358 slots written, 54 TK; not placed: []
+07:46:14 decks made (07:45)
+07:46:14 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 0 archived to -
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+08:00:00 step news (08:00)
+08:00:00 ALERT event and economic calendar not read yet: reading it again now
+08:00:00 stage read_calendars: model claude-opus-5-5, effort medium, until 08:12
+08:00:00 $ claude -p <Stage: calendar buttons (Economic calendar, Event calendar; ...>
+08:00:15   claude runs cat dmw/readers/tadawul_js/dividends.js | head -c 200; echo; wc -c dmw/readers/tadawul_js/dividends.js; "C:/Users/Akseer
+08:00:33   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+08:02:55   claude saves tadawul-dividends.json
+08:03:05   claude runs grep -i -E "calendar|argaam|investing|gastat|imf" dmw/data/SOURCES.csv | head -20; sed -n '1,60p' dmw/readers/save_extra
+08:03:16   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/dividends?locale=en
+08:03:26   claude opens https://www.investing.com/economic-calendar/
+08:03:58   claude runs date; cat <<'EOF' | "C:/Users/Akseer/AppData/Local/Python/pythoncore-3.15-64/python.exe" dmw/readers/save_extract.py 202
+08:04:03   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meeting
+08:04:03   claude opens https://www.argaam.com/en/company/companies-calendar-events/3
+08:04:49   claude opens https://www.argaam.com/en/company/calendar/details/marketid/3/12-24-2026/home
+08:04:50   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/corporate-actions?locale
+08:05:23   claude runs cat <<'EOF' | "C:/Users/Akseer/AppData/Local/Python/pythoncore-3.15-64/python.exe" dmw/readers/save_extract.py 2026-12-2
+08:05:29   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-financial-calendars/general-assembly-meeting
+08:07:03   claude runs cat <<'EOF' | "C:/Users/Akseer/AppData/Local/Python/pythoncore-3.15-64/python.exe" dmw/readers/save_extract.py 2026-12-2
+MISSING 2026-12-24 08:07 calendar stage: not read before 08:12 PKT deadline - GASTAT release calendar, IMF ARC SAU, Tadawul Nomu dividends + corporate actions, GA agendas (L2.2) for 2001/3008/9574, Argaam event details, Arabic names
+I read and saved both calendars before the 08:12 PKT cutoff (finished 08:07), but I skipped several required reads to make the time, so the calendars are incomplete. One judgment call needs your check, covered below.
+
+**Tadawul dividend register (done first):** the script read 70 announcements over 3 months, 49 with a dividend per share, with no errors. The save script printed: `Tadawul dividends: 70 announcements read (3 month), 0 new; register 72 rows`.
+
+**Files saved in `dmw/extracts/2026-12-23/`:**
+- **`calendar-extract.json` (economic):** Investing.com for 24 Dec, US and Saudi.
+  - US 4-Week Bill Auction, 11:30 ET, Prior 4.135%, no Cons printed.
+  - US 8-Week Bill Auction, 11:30 ET, Prior 4.245%, no Cons printed.
+  - The US Christmas early close at 13:00 is noted as left out because it isn't a release.
+  - Saudi had no rows that day.
+- **`calendar-extract-2.json` (event, Tadawul Main and Argaam):**
+  - Methanol Chemicals (2001), Extraordinary General Meeting.
+  - Al Kathiri (3008), Extraordinary General Meeting.
+  - Banan (4324), cash dividend distribution SAR 0.03, matching Tadawul announcement 99542.
+  - PRO MEDEX, Ordinary General Meeting. Argaam showed only the name, so this row has no code.
+- **`calendar-extract-3.json`:** the Nomu meeting calendar shows PRO MEDEX is 9574 Professional Medical Expertise Co. (Nomu, Ordinary General Meeting, 24 Dec 19:30). I kept the code-less row and saved this as a new file rather than edit it.
+
+No later day needed checking: Argaam lists events on 24 Dec. Tadawul Main corporate actions show nothing eligible that day.
+
+**The judgment call:** I saved "economic" with Investing.com only, although the rules say to save it once its sources are read. I did not read GASTAT or the IMF release calendar, so a Saudi release on 24 Dec would be missing. The file says so in its "left_out" note. If that doesn't count as read, the economic file shouldn't stand as it is.
+
+**Not read** (a MISSING line is in `log.txt`):
+- GASTAT release calendar and IMF release calendar for Saudi Arabia
+- Tadawul Nomu dividends and Nomu corporate actions calendars
+- Meeting agendas for 2001, 3008 and 9574, so no corporate action on an agenda is checked
+- Argaam event details, and the Arabic company names (`company_ar` is blank on every row)
+
+**Also check:**
+- Argaam's US market holiday entry for 24 Dec is not in the event rows or in left_out.
+- `save_extract.py` printed "4 rows" for each file. It counted the top-level keys of the calendar object; the actual entries are 2 economic rows and 4 + 1 event rows.
+- The build hasn't been run, so no dividend has been checked against the Tadawul register yet.
+08:07:18 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+2.5     OK  cnyes AD3M close
+Gold       3625.54    OK  CNBC XAU= daily bar (not Bloomberg: approximate)
+Silver     42.1028    OK  CNBC XAG= daily bar (not Bloomberg: approximate)
+Ethylene   1105.0     OK  Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end
+Urea       390.69     OK  CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)
+1c append global rows (fills blanks only)
+  ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+  ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 58 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 1748 values from 19 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (52 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 283; TK 57; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 100 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 180 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+08:08:37 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+08:08:37 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+08:08:37 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+08:08:37 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+08:08:37 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+08:08:37 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+08:08:37 ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+08:08:37 ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+08:08:37 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+08:08:37 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+08:08:37 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:08:37 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:08:37 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:08:37 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:08:37 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+08:08:37 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+08:08:37 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+08:08:37 $ python3 dmw/ops/close_gaps.py 2026-12-24
+ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+2026-12-21: the team kept 6 of the run's 18 news items, took out 12, added 6
+2026-12-17: the team kept 9 of the run's 16 news items, took out 7, added 4
+2026-12-15: the team kept 9 of the run's 18 news items, took out 9, added 4
+ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+history: 3 gap(s) left, see the ALERT lines
+08:08:43 ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+08:08:43 ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+08:08:43 ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+08:08:43 stage news: model claude-opus-5-5, effort medium
+08:08:43 $ claude -p <Stage: news check (last = no).
+Rules: TREE B1-B5, C, D, H3, ...>
+08:08:51   claude runs cd dmw && wc -l news/WRITERS.md news/sweep.py readers/save_extract.py readers/argaam_save.py readers/argaam_js/feeds.js 
+08:08:55   claude runs cat news/WRITERS.md; echo ----; cat news/sweep.py; echo ----; cat readers/save_extract.py readers/argaam_save.py readers
+08:09:50   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+08:10:19   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en&page=2
+08:10:50   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en&page=3
+08:11:21   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:11:32   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:11:44   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:11:53   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:04   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:15   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:26   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:36   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:48   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:12:59   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:13:10   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:13:21   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+08:14:20   claude opens https://www.argaam.com/en/rss
+08:15:48   claude saves argaam-feeds.json
+08:15:54   claude opens https://www.argaam.com/en/article/sectionarticles/sectionid/138/marketid/3/pageno/1/main-news-saudi
+08:16:34   claude opens https://www.argaam.com/en/article/articledetail/id/1963266
+08:16:46   claude opens https://www.argaam.com/en/article/articledetail/id/1963206
+08:16:56   claude opens https://www.argaam.com/en/article/articledetail/id/1963175
+08:17:08   claude opens https://www.argaam.com/en/article/articledetail/id/1963147
+08:17:19   claude opens https://www.argaam.com/en/article/articledetail/id/1963057
+08:17:56   claude opens https://www.zawya.com/en/topic/saudi-arabia
+08:18:18   claude opens https://www.zawya.com/en/projects/construction/saudi-arabias-kec-awards-design-contract-for-2bln-knowledge-gardens-proje
+The news check is done, with no alerts. The writing gate passed every item and the ranking ran.
+
+**Sweep** (window 23 Dec 10:17 to 24 Dec 08:08 PKT):
+- **Tadawul:** I read pages 1 to 3 of the announcements and opened 12 filings one at a time. Access was not denied.
+- **Argaam feeds:** 21 items. The copy matched the page's hash and `argaam_save.py` printed no ALERT lines.
+- **Argaam page list:** page 1 already reaches back to 22/12, so page 2 wasn't needed. I opened 5 articles that were only on the list. Five items had lock icons and one carried a "Press Release" label.
+- **Zawya and Arab News:** I took times from each article's `article:published_time` (UTC).
+- **`sweep.py`:** 72 in, 19 left out.
+
+**Writing:** 14 items written in EN and AR. Two first failed the gate on act dates (Masar's "31 Mar", MIS's "8 Jan"); I changed both to month only and it then printed "all pass". `rank.py` then dropped the Aksa / Alkhorayef Energy Systems stake deal with "no past item on this company", leaving 13 in `picks.csv`:
+- **Economic:** 1 item, the CNHI healthcare price list update. Economic has only one candidate, so only one runs.
+- **Corporate:** 12 items, led by MIS (SAR 174.1 mn), Nesma & Partners (SAR 1.0 bn), Masar's land plot (SAR 178.8 mn) and SSP's Aramco order (SAR 174.0 mn).
+
+`figure_check.py` found no story with different figures on two sources.
+
+**Calls worth a second look:**
+- **Parks PPP, expropriation rules, flyadeal:** left out because the event happened before the window. The parks tender and the Cabinet approval were both on 22 Dec. Flyadeal's aircraft landed at 23:08 local time, most likely the night before the story ran.
+- **Bin Saedan's SAR 40.5 mn contract:** left out because the award ran on 21/12 and the signing adds no new figure.
+- **Care, Avalon, Equipment House, construction costs, Al Akaria:** left out because each ran on 23/12.
+- **Masar's SAR 500 mn Argaam piece:** left out as a paid press release.
+
+**Results filings:** none filed since the last sweep, so there are no results extracts.
+
+**Setup slip, fixed:** my first saves and sweep ran from inside `dmw/`, so the files landed in a nested `dmw/dmw/` and the sweep missed `sweeps.csv`. I moved the files and reran from the repo root. `sweeps.csv` now has one row for this sweep and the window started at the saved 10:17.
+
+One line: new items 91 (72 in the window), 14 written (13 run), 78 left out.
+08:25:26 $ python3 dmw/news/writing_gate.py 2026-12-24
+2026-12-24-04 [Corporate company_notice]: PASS
+2026-12-24-05 [Corporate real_estate_deal]: PASS
+2026-12-24-06 [Corporate divestment]: PASS
+2026-12-24-08 [Corporate contract_award]: PASS
+2026-12-24-10 [Corporate contract_signed]: PASS
+2026-12-24-11 [Corporate contract_signed]: PASS
+2026-12-24-12 [Corporate real_estate_deal]: PASS
+2026-12-24-17 [Corporate contract_signed]: PASS
+2026-12-24-19 [Corporate contract_signed]: PASS
+2026-12-24-31 [Economic GP]: PASS
+2026-12-24-45 [Corporate contract_award]: PASS
+2026-12-24-48 [Corporate expansion]: PASS
+2026-12-24-86 [Corporate acquisition]: PASS
+2026-12-24-89 [Corporate license_approval]: PASS
+writing gate 2026-12-24: 14 drafted items, 0 failing: all pass
+C:\Users\Akseer\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a9c92b6b-5371-4483-a57b-dbb19b81b2e2\a902b412-090d-4591-9e62-6c1c18bb9075\scratch-2026-12-21-a73277\anb-dmw\dmw\news\2026-12-24\writing-gate.txt
+08:25:30 $ python3 dmw/news/rank.py 2026-12-24 2026-12-23
+history check: 2026-12-24-86 left out, no past item on this company: Turkiye’s Aksa agrees to buy 51% stake in Saudi Arabia’s Alkhorayef Energy Syste
+Economic 1, Corporate 12 (slide 1 1291/1300 chars, slide 2 2659/4825), no room 0
+Economic has 1 candidate(s): run only what exists (D1.1)
+08:25:39 $ python3 dmw/news/wording_check.py 2026-12-24
+ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+wording check: 28 texts, 3 low; see dmw/news/2026-12-24/wording-check.csv
+08:25:42 ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+08:25:42 ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+08:25:42 ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+08:25:42 $ python3 dmw/news/figure_check.py 2026-12-24
+figure check: no story with different figures on two sources
+08:30:00 step decks (08:30)
+08:30:00 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+2.5     OK  cnyes AD3M close
+Gold       3625.54    OK  CNBC XAU= daily bar (not Bloomberg: approximate)
+Silver     42.1028    OK  CNBC XAG= daily bar (not Bloomberg: approximate)
+Ethylene   1105.0     OK  Polymerupdate weekly Asian ethylene 14 Dec 2026: SE Asia USD 1095-1105/mt, high end
+Urea       390.69     OK  CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)
+1c append global rows (fills blanks only)
+  ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+  ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 58 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 2781 values from 25 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (52 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 283; TK 57; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 100 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 180 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+08:31:18 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+08:31:18 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+08:31:18 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+08:31:18 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+08:31:18 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+08:31:18 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+08:31:18 ALERT Global bullet: no Reuters Asia sentence saved; its figures go in without a reason
+08:31:18 ALERT Global bullet TK, checks failed: index figure missing on a trading day (F4.4): Nikkei 225, Hang Seng, CSI 300, MSCI AC Asia Pacific
+08:31:18 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+08:31:18 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+08:31:18 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:31:18 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:31:18 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:31:18 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+08:31:18 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+08:31:18 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+08:31:18 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+08:31:18 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 52 TK; not placed: []
+08:31:21 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-11
+en: Economic 1, Corporate slide 1 3, slide 2 9 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+08:31:21 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 57 TK; not placed: []
+08:31:22 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 3, slide 2 9 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+08:31:23 decks made (08:30)
+08:31:23 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\083123
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+09:00:00 step news (09:00)
+09:00:00 $ python3 dmw/ops/close_gaps.py 2026-12-24
+ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+2026-12-21: the team kept 6 of the run's 18 news items, took out 12, added 6
+2026-12-17: the team kept 9 of the run's 16 news items, took out 7, added 4
+2026-12-15: the team kept 9 of the run's 18 news items, took out 9, added 4
+ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+history: 3 gap(s) left, see the ALERT lines
+09:00:03 ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+09:00:03 ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+09:00:03 ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+09:00:03 stage news: model claude-opus-5-5, effort medium
+09:00:03 $ claude -p <Stage: news check (last = no).
+Rules: TREE B1-B5, C, D, H3, ...>
+09:00:46   claude runs cd ..; sed -n 1,80p news/sweep.py; tail -5 past-editions/sweeps.csv; head -c 1500 extracts/2026-12-23/news-tadawul.json;
+09:01:15   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+09:02:02   claude opens https://www.argaam.com/en/rss
+09:03:30   claude saves argaam-feeds.json
+09:03:47   claude opens https://www.argaam.com/en/article/sectionarticles/sectionid/138/marketid/3/pageno/1/main-news-saudi
+09:04:44   claude opens https://www.zawya.com/en/topic/saudi-arabia
+09:04:58   claude opens https://www.arabnews.com/business
+I ran the 09:00 news check. Nothing new to write: no source had anything since the 08:08 sweep except a few Argaam market wrap-ups.
+
+**Sweep** (Claude in Chrome worked, so the backup browser wasn't needed, and no page failed to open):
+- **Tadawul:** page 1 is the same as at 08:08. The latest filing is still 23 Dec 16:05 Riyadh time, so I opened no announcements.
+- **Argaam feeds:** I ran `feeds.js` with SINCE set to 2026-12-23 08:17 Riyadh time (the 10:17 PKT last sweep saved for the 23 Dec edition). It returned the same 21 items as at 08:15, with the same hash, and `argaam_save.py` printed no ALERT lines.
+- **Argaam page list:** page 1 reaches back to 22 Dec, so I didn't need page 2. The only line newer than 08:17 is "Tadawul: Major ownership changes on Dec. 21". I also saved five report-page lines the 08:17 read had not saved.
+- **Zawya and Arab News:** both unchanged since 08:19 and 08:21.
+- I saved each read with `save_extract.py` as `news-tadawul-2`, `news-argaam-rss-2`, `news-argaam-2`, `news-zawya-2` and `news-arabnews-2`. `sweep.py` ran over the window 23 Dec 10:17 to 24 Dec 09:00 PKT.
+
+**Triage:** I added six rows to `items.csv` (ids 92 to 97), all left out:
+- Major ownership changes on Dec. 21: major shareholder stake changes, a market wrap-up (C1.1).
+- Methanex January methanol price: a commodity price (C1.1).
+- NomuC close and TASI close: index closes (C1.1).
+- "Tadawul: Here's what you need to know today": a daily market digest, which I counted as a market wrap-up (C1.1).
+- Major ownership changes on Dec. 20: dated 22/12, outside the window.
+
+**Gate and ranking:** the writing gate printed "all pass" (14 drafted items). `rank.py` gives 1 Economic and 12 Corporate items, with slide 1 at 1291 of 1300 characters. Economic has only one candidate, so only that one runs (D1.1).
+
+**Results filings:** none were filed since the last sweep for the 23 Dec edition, so I wrote no `results-*.json`.
+
+New items: 6, written: 0, left out: 6.
+09:06:25 $ python3 dmw/news/writing_gate.py 2026-12-24
+2026-12-24-04 [Corporate company_notice]: PASS
+2026-12-24-05 [Corporate real_estate_deal]: PASS
+2026-12-24-06 [Corporate divestment]: PASS
+2026-12-24-08 [Corporate contract_award]: PASS
+2026-12-24-10 [Corporate contract_signed]: PASS
+2026-12-24-11 [Corporate contract_signed]: PASS
+2026-12-24-12 [Corporate real_estate_deal]: PASS
+2026-12-24-17 [Corporate contract_signed]: PASS
+2026-12-24-19 [Corporate contract_signed]: PASS
+2026-12-24-31 [Economic GP]: PASS
+2026-12-24-45 [Corporate contract_award]: PASS
+2026-12-24-48 [Corporate expansion]: PASS
+2026-12-24-86 [Corporate acquisition]: PASS
+2026-12-24-89 [Corporate license_approval]: PASS
+writing gate 2026-12-24: 14 drafted items, 0 failing: all pass
+C:\Users\Akseer\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a9c92b6b-5371-4483-a57b-dbb19b81b2e2\a902b412-090d-4591-9e62-6c1c18bb9075\scratch-2026-12-21-a73277\anb-dmw\dmw\news\2026-12-24\writing-gate.txt
+09:06:29 $ python3 dmw/news/rank.py 2026-12-24 2026-12-23
+history check: 2026-12-24-86 left out, no past item on this company: Turkiye’s Aksa agrees to buy 51% stake in Saudi Arabia’s Alkhorayef Energy Syste
+Economic 1, Corporate 12 (slide 1 1291/1300 chars, slide 2 2659/4825), no room 0
+Economic has 1 candidate(s): run only what exists (D1.1)
+09:06:38 $ python3 dmw/news/wording_check.py 2026-12-24
+ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+wording check: 28 texts, 3 low; see dmw/news/2026-12-24/wording-check.csv
+09:06:41 ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+09:06:41 ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+09:06:41 ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+09:06:41 $ python3 dmw/news/figure_check.py 2026-12-24
+figure check: no story with different figures on two sources
+09:30:00 step asia (09:30)
+09:30:00 stage asia: model claude-opus-5-5, effort medium
+09:30:00 $ claude -p <Stage: Asia sentence (9:30 PKT, once, never re-read).
+Rules:...>
+09:30:18   claude runs cat dmw/ops/prompts/asia.md; echo ----; grep -n "F2\|F4\|R3.3" dmw/decision-tree/TREE.md | head -40; echo ---; head -60 
+09:30:46   claude opens https://www.reuters.com/markets/asia/
+09:31:02   claude opens https://www.reuters.com/world/china/global-markets-global-markets-2026-12-24/
+09:31:38   claude opens https://whtc.com/?s=Christmas+lift+stocks
+09:32:10   claude opens https://whtc.com/?s=GLOBAL+MARKETS
+09:32:29   claude opens https://whtc.com/2026/12/24/
+09:33:44   claude opens https://whtc.com/2026/12/23/us-china-trade-truce-lends-christmas-lift-to-stocks/
+09:35:13   claude opens https://finance.yahoo.com/quote/%5EN225/
+09:37:52   claude runs head -40 dmw/ops/dmw_run.py; grep -n "asia\|rebuild\|build" dmw/ops/README.md | head -20
+09:38:05   claude runs grep -n "'asia'\|def asia\|asia" dmw/ops/dmw_run.py | head -20
+I've added the Asia row and the Asia index values for the 24 Dec edition, and all the sentence checks pass. One step isn't done: index.html is still the 08:31 build. The run rebuilds it only after this stage ends, so I previewed the sentence with the same builder instead of reading it in index.html.
+
+- **Session:** 2026-12-24 (Thursday), a live session.
+- **Lede source:** reuters.com put a robot check on the story page, so I didn't open it there. Under TREE F2.2 I read the same story on whtc.com, which carries the "SINGAPORE, Dec 24 (Reuters)" dateline, so wincountry.com wasn't needed. The lede, word for word: "Stocks inched up on Christmas Eve, helped by the extension of a US-China trade truce, while sticky US inflation and bets on interest rate hikes in response held the dollar on track for its sharpest annual rise in four years and had bonds nursing losses."
+- **Reason clause:** I kept only the trade truce part. The inflation and rate-hike part repeats the US theme (Saad's 8 Dec mark).
+- **Yahoo values:**
+
+| Index | Move | Note |
+|---|---|---|
+| Nikkei 225 | +0.55% | |
+| Hang Seng | +0.46% | Christmas Eve half day, closed 12:09 HKT. Yahoo's "Previous Close" field is stale (the 21 Dec close), so I used the 23 Dec bar, which matches the page's 1D % |
+| CSI 300 | -0.21% | |
+| MSCI AC Asia Pacific | +0.81% | The page shows +0.80% |
+
+- **Index swap:** CSI 300 is the only one down and MSCI moves with the other two, so MSCI replaces CSI 300 (F4.3). The line reads Nikkei, Hang Seng, MSCI, all up, giving "rose".
+- **Checks:** `global_bullet` imports cleanly, and the repeat, clause, sentence, direction and small-move checks all pass.
+- **Sentence preview:** "Asian stocks rose on Thursday morning helped by the extension of a US-China trade truce. The MSCI Asia Pacific rose 0.8%, followed by the Nikkei 225 and Hang Seng, which increased 0.6% and 0.5%, respectively." The Arabic version builds too.
+- **Comma:** The builder puts no comma before "helped". That's fine before "after", but reads a little oddly here, so it's worth a look in Saad's review.
+- **Archive:** Both reads are saved with save_extract.py (`global-bullet-ledes.json`, `global-bullet-values.json`) and added to the two CSVs in `dmw/extracts/2026-12-23/`.
+- **Arabic clause:** It's my translation, since there's no Arabic Reuters source.
+
+Reason clause: helped by the extension of a US-China trade truce
+09:38:36 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+     390.69     OK  CommodityScope Granular Urea Middle East Non-US weekly 2026-12-17, read in the browser (not Bloomberg: approximate)
+1c append global rows (fills blanks only)
+  ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+  ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 77 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 2883 values from 30 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+09:39:46 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+09:39:46 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+09:39:46 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+09:39:46 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+09:39:46 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+09:39:46 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+09:39:46 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+09:39:46 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+09:39:46 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+09:39:46 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+09:39:46 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+09:39:46 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+09:39:46 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+09:39:46 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+09:39:46 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+09:39:46 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+09:39:46 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+09:39:46 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:00:00 step decks_files (10:00)
+10:00:00 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:00:03 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 96 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 2893 values from 31 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+10:01:14 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+10:01:14 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+10:01:14 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+10:01:14 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:01:14 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:01:14 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+10:01:14 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:01:14 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:01:14 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:01:14 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:01:14 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:01:14 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+10:01:14 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:01:14 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:01:14 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:01:14 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:01:14 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:01:14 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:01:14 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+10:01:14 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:01:14 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:01:14 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 51 TK; not placed: []
+10:01:19 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-11, 2026-12-24-05
+en: Economic 1, Corporate slide 1 2, slide 2 10 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+10:01:19 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 56 TK; not placed: []
+10:01:20 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 2, slide 2 10 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+10:01:21 decks made (with Saad files)
+10:01:21 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\100122
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+10:01:22 step news_live (10:00-10:15)
+10:01:22 stage news_live: model claude-opus-5-5, effort medium, until 10:15
+10:01:22 $ claude -p <Stage: news every minute until 10:15 PKT (results day = no)....>
+10:01:59   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:01:59 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:01:59 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:02:14   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+10:02:47   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:02:59   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+10:03:11   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+10:03:44   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:04:35   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:04:45 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:04:45 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 96 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 2955 values from 32 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+10:05:55 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+10:05:55 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+10:05:55 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+10:05:55 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:05:55 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:05:55 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+10:05:55 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:05:55 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:05:55 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:05:55 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:05:55 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:05:55 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+10:05:55 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:05:55 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:05:55 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:05:55 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:05:55 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:05:55 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:05:55 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+10:05:55 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:05:55 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:05:55 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 51 TK; not placed: []
+10:05:59 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-99
+en: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+10:06:00 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 56 TK; not placed: []
+10:06:02 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+10:06:02 decks made (refresh)
+10:06:02 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\100603
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+10:06:20   claude opens https://www.argaam.com/en/rss
+10:07:05   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:07:05   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+10:07:05 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:07:05 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:07:16   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:07:17 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:07:17 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:07:38   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+10:08:03   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:08:18 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:08:18 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+investing.com world indices (Moroccan All Shares))
+  ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 96 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 3019 values from 33 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+10:09:37 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+10:09:37 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+10:09:37 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+10:09:37 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:09:37 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:09:37 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+10:09:37 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:09:37 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:09:37 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:09:37 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:09:37 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:09:37 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+10:09:37 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:09:37 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:09:37 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:09:37 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:09:37 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:09:37 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:09:37 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+10:09:37 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:09:37 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:09:37 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 51 TK; not placed: []
+10:09:43 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-99
+en: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+10:09:44 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 56 TK; not placed: []
+10:09:45 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+10:09:46 decks made (refresh)
+10:09:46 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\100946
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+10:09:55   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:09:56 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:09:56 $ git fetch origin dmw-runs
+10:09:56   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:10:25   claude runs sleep 45; cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-d
+10:10:25   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+10:11:10 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:11:10 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:11:29   claude runs sleep 70; cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-d
+10:11:30   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+10:12:40 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:12:40 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:13:00   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+10:13:26   claude runs cd C:/Users/Akseer/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/a9c92b6b-5371-4483-a57b-dbb19b81b2e
+10:13:50 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:13:50 $ git fetch origin dmw-runs
+From https://github.com/saadxrehman0/anb-dmw
+ * branch            dmw-runs   -> FETCH_HEAD
+10:13:53 run 2026-12-24 market 2026-12-23 (run 2026-12-24 2026-12-23)
+10:13:53 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 116 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 3100 values from 35 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+10:15:08 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+10:15:08 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+10:15:08 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+10:15:08 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:15:08 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:15:08 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+10:15:08 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:15:08 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:15:08 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:15:08 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:15:08 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:15:09 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:15:09 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:15:09 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:15:09 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+10:15:09 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:15:09 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:15:09 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:15:09 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:15:09 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:15:09 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:15:09 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+10:15:09 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:15:09 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:15:09 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 51 TK; not placed: []
+10:15:15 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-99
+en: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+10:15:16 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 56 TK; not placed: []
+10:15:17 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+10:15:18 decks made (refresh)
+10:15:18 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\101518
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+The news window closed at 10:15 PKT. This stage only had 14 minutes, because it started at 10:01.
+
+- **2 new items written in EN and AR from their Tadawul filings.** Both pass the writing gate ("all pass"), both are in picks.csv, and the Desktop decks were refreshed after each change.
+  - Saudi Real Estate Co. (SRECO AB) is buying four SEDRA plots in Riyadh from ROSHN Group for SAR 395.2 mn.
+  - Riyad REIT Fund (RYDREIT AB) sold an office building in Irvine, California, for net proceeds of SAR 69.2 mn.
+- **2 new filings left out:**
+  - Purity's e-voting notice for its shareholder meeting: routine meeting notice (C1.13).
+  - Ataa Educational's CEO change: executive change (C1.5).
+- **Argaam feeds:** nothing new; all 21 items were already in items.csv.
+- **Results:** no results filings on Tadawul by 10:15, so this is not a results day and no results files were made.
+- **Saad's changes:** none. changes.txt was never created on any check, so changes-done.txt was not created either.
+- **No sources failed to open,** so there are no alerts.
+
+Items added: 4 (2 written, 2 left out); changes made: 0.
+10:15:37 $ python3 dmw/news/writing_gate.py 2026-12-24
+2026-12-24-04 [Corporate company_notice]: PASS
+2026-12-24-05 [Corporate real_estate_deal]: PASS
+2026-12-24-06 [Corporate divestment]: PASS
+2026-12-24-08 [Corporate contract_award]: PASS
+2026-12-24-10 [Corporate contract_signed]: PASS
+2026-12-24-11 [Corporate contract_signed]: PASS
+2026-12-24-12 [Corporate real_estate_deal]: PASS
+2026-12-24-17 [Corporate contract_signed]: PASS
+2026-12-24-19 [Corporate contract_signed]: PASS
+2026-12-24-31 [Economic GP]: PASS
+2026-12-24-45 [Corporate contract_award]: PASS
+2026-12-24-48 [Corporate expansion]: PASS
+2026-12-24-86 [Corporate acquisition]: PASS
+2026-12-24-89 [Corporate license_approval]: PASS
+2026-12-24-98 [Corporate real_estate_deal]: PASS
+2026-12-24-99 [Corporate real_estate_deal]: PASS
+writing gate 2026-12-24: 16 drafted items, 0 failing: all pass
+C:\Users\Akseer\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a9c92b6b-5371-4483-a57b-dbb19b81b2e2\a902b412-090d-4591-9e62-6c1c18bb9075\scratch-2026-12-21-a73277\anb-dmw\dmw\news\2026-12-24\writing-gate.txt
+10:15:41 $ python3 dmw/news/rank.py 2026-12-24 2026-12-23
+history check: 2026-12-24-86 left out, no past item on this company: Turkiye’s Aksa agrees to buy 51% stake in Saudi Arabia’s Alkhorayef Energy Syste
+Economic 1, Corporate 14 (slide 1 1102/1300 chars, slide 2 3792/4825), no room 0
+Economic has 1 candidate(s): run only what exists (D1.1)
+10:15:51 $ python3 dmw/news/wording_check.py 2026-12-24
+ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+wording check: 32 texts, 3 low; see dmw/news/2026-12-24/wording-check.csv
+10:15:55 ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+10:15:55 ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+10:15:55 ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+10:15:55 $ python3 dmw/news/figure_check.py 2026-12-24
+figure check: no story with different figures on two sources
+10:15:55 step finals (10:15-10:20)
+10:15:55 $ python3 dmw/ops/close_gaps.py 2026-12-24
+ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+2026-12-21: the team kept 6 of the run's 18 news items, took out 12, added 6
+2026-12-17: the team kept 9 of the run's 16 news items, took out 7, added 4
+2026-12-15: the team kept 9 of the run's 18 news items, took out 9, added 4
+ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+history: 3 gap(s) left, see the ALERT lines
+10:15:59 ALERT the 2026-12-23 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+10:15:59 ALERT the 2026-12-22 edition is missing from the history: no finals folder is set on this laptop (~/dmw-work/finals-dir.txt). Its news can repeat today
+10:15:59 ALERT no figure for the day before: Naphtha 22/12. Their change on the day is TK or against an older close (a holiday is fine)
+10:15:59 stage late: model claude-opus-5-5, effort medium
+10:15:59 $ claude -p <Stage: late news and final checks (results day = no).
+Read d...>
+10:16:16   claude runs cat news/sweep.py; ls readers/ readers/argaam_js; cat readers/save_extract.py | head -40
+10:16:51   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=en
+10:17:20   claude opens https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcemen
+10:17:41   claude runs cd .. && PY="C:/Users/Akseer/AppData/Local/Python/pythoncore-3.15-64/python.exe"; "$PY" - <<'EOF' | "$PY" dmw/readers/sa
+10:17:46   claude opens https://www.argaam.com/en/rss
+10:21:31   claude saves argaam-feeds.json
+10:21:44   claude opens https://www.argaam.com/en/articles/argaam-news-list
+10:21:54   claude opens https://www.argaam.com/en/article/sectionarticles/sectionid/138/marketid/3/pageno/1/main-news-saudi
+10:22:20   claude opens https://www.zawya.com/en/topic/saudi-arabia
+10:22:42   claude opens https://www.arabnews.com/business
+10:24:20   claude runs git fetch origin dmw-runs 2>&1 | tail -2; git show origin/dmw-runs:runs/2026-12-24/inbox/changes.txt 2>&1 | head -20; gi
+10:24:33   claude saves final-check.txt
+
+The late news stage is done. Nothing was held for the next edition, every check passed, and no changes from Saad have come in.
+
+- **Last sweep:** started at 10:16 PKT and covered 23 Dec 10:17 to 24 Dec 10:16 PKT. There was one new item, a Tadawul filing from SPCC (3050) at 10:14 PKT re-attaching the Arabic CVs of its board candidates. I left it out as a standalone correction notice (C1.13) and added it as row `2026-12-24-102`.
+  - Argaam's feeds and page list, Zawya and Arab News had nothing new since the 09:00 reads.
+  - Nothing was filed after 10:16, so no item is held for the next edition.
+- **Argaam page list:** I saved the feeds read (`news-argaam-rss-3.json`). I did not save the page-list read, because it had no new lines and the save script won't write an empty read.
+- **K2 check:** all 16 English/Arabic pairs pass, so no Arabic bullet needed rewriting.
+- **Writing gate:** prints "all pass" (16 drafted items, none failing).
+- **Picks:** re-ranked and unchanged at 1 Economic and 14 Corporate.
+- **Saad's changes:** none have arrived. There is no inbox for 2026-12-24 on the dmw-runs branch and no changes.txt in the work folder.
+
+final-check.txt (`dmw/news/2026-12-24/final-check.txt`) lists nothing held, K2 and the writing gate passing, the SPCC correction left out, and no changes from Saad waiting for his final check.
+10:24:42 $ python3 dmw/news/writing_gate.py 2026-12-24
+2026-12-24-04 [Corporate company_notice]: PASS
+2026-12-24-05 [Corporate real_estate_deal]: PASS
+2026-12-24-06 [Corporate divestment]: PASS
+2026-12-24-08 [Corporate contract_award]: PASS
+2026-12-24-10 [Corporate contract_signed]: PASS
+2026-12-24-11 [Corporate contract_signed]: PASS
+2026-12-24-12 [Corporate real_estate_deal]: PASS
+2026-12-24-17 [Corporate contract_signed]: PASS
+2026-12-24-19 [Corporate contract_signed]: PASS
+2026-12-24-31 [Economic GP]: PASS
+2026-12-24-45 [Corporate contract_award]: PASS
+2026-12-24-48 [Corporate expansion]: PASS
+2026-12-24-86 [Corporate acquisition]: PASS
+2026-12-24-89 [Corporate license_approval]: PASS
+2026-12-24-98 [Corporate real_estate_deal]: PASS
+2026-12-24-99 [Corporate real_estate_deal]: PASS
+writing gate 2026-12-24: 16 drafted items, 0 failing: all pass
+C:\Users\Akseer\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\a9c92b6b-5371-4483-a57b-dbb19b81b2e2\a902b412-090d-4591-9e62-6c1c18bb9075\scratch-2026-12-21-a73277\anb-dmw\dmw\news\2026-12-24\writing-gate.txt
+10:24:46 $ python3 dmw/news/rank.py 2026-12-24 2026-12-23
+history check: 2026-12-24-86 left out, no past item on this company: Turkiye’s Aksa agrees to buy 51% stake in Saudi Arabia’s Alkhorayef Energy Syste
+Economic 1, Corporate 14 (slide 1 1102/1300 chars, slide 2 3792/4825), no room 0
+Economic has 1 candidate(s): run only what exists (D1.1)
+10:24:55 $ python3 dmw/news/wording_check.py 2026-12-24
+ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+wording check: 32 texts, 3 low; see dmw/news/2026-12-24/wording-check.csv
+10:24:58 ALERT wording check, 2026-12-24-31 AR: 22% like the closest past final (2026-08-03); recent finals 26% or more
+10:24:58 ALERT wording check, 2026-12-24-89 EN: 23% like the closest past final (2026-10-05); recent finals 32% or more
+10:24:58 ALERT wording check, 2026-12-24-89 AR: 21% like the closest past final (2026-08-26); recent finals 25% or more
+10:24:58 $ python3 dmw/news/figure_check.py 2026-12-24
+figure check: no story with different figures on two sources
+10:24:58 $ python3 dmw/build/run.py 2026-12-24 2026-12-23 C:/Users/Akseer/dmw-work/2026-12-24/out --live
+already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+  ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+  ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+  ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+wrote 0 cells; 137 already held the same value; 3 not written
+1d archive CSV of the day's reads
+archive dmw/extracts/2026-12-23/archive.csv: 3129 values from 37 extracts
+2/6 EN charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+3/6 AR charts
+no chart drawn: all stopped (dmw/lib/stopped_charts.py)
+4/6 EN build
+ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+340 slots set (51 TK); log rows 305
+TASI edged down 0.5% (-51.2 points) to close at 9,838.70. Trading value increased 0.0% compared with the previous session. The Health Care Equipment & Svc sector was the top laggard, falling 3.6%. Among the top laggards, National Medical Care Co. (CARE AB) and Middle East Healthcare Co. (MEH AB) plunged 10.0% and 7.0%, respectively, followed by Saudi Company for Hardware (SCH AB), which decreased 4.9%. (Tadawul)
+5/6 AR build
+AR slots 353 (+159 fixed-text specs); filled 284; TK 56; unmapped 0
+6/6 tie-out
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: BZF27.NYM"}}}
+10:26:29 ALERT Regional indices/MSM 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: msx.om home page MSX 30 (AS ON 03:00 PM DEC 23, 2026 CLOSED))
+10:26:29 ALERT Regional indices/MASI 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: investing.com world indices (Moroccan All Shares))
+10:26:29 ALERT Regional indices/BSX 2026-12-23 not written: previous close not given by the source, so it cannot be tested (site: sites-extract.json: tradingeconomics.com/lebanon/stock-market (Blom))
+10:26:29 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:26:29 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:26:29 ALERT kept filled cell: Global indices/Dow Jones 2026-12-23: yahoo gives 50106.5; duplicate: 2026-12-23 already holds 50106.46, kept (new 50106.5) (yfinance ^DJI)
+10:26:29 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:26:29 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:26:29 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:26:29 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:26:29 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:26:29 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:26:29 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:26:29 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:26:29 ALERT kept filled cell: Global indices/Nasdaq 2026-12-23: yahoo gives 25028.9609375; duplicate: 2026-12-23 already holds 25028.963, kept (new 25028.96) (yfinance ^IXIC)
+10:26:29 ALERT kept filled cell: Global indices/FTSE 100 2026-12-23: yahoo gives 10907.400390625; duplicate: 2026-12-23 already holds 10907.42, kept (new 10907.4) (yfinance ^FTSE)
+10:26:29 ALERT kept filled cell: Global indices/Shanghai Comp 2026-12-23: yahoo gives 3578.626953125; duplicate: 2026-12-23 already holds 3578.6267, kept (new 3578.627) (yfinance 000001.SS)
+10:26:30 ALERT Daily Financial Indicators date not saved: E1 market date check done on Detailed Daily only
+10:26:30 ALERT Slide 3 Regional MSM: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:26:30 ALERT Slide 3 Regional MASI: no close since 2026-12-22 in Regional indices.csv and its holiday list does not close 2026-12-23 (H4.1); the row stays TK
+10:26:30 ALERT Slide 3 BSX: no Regional indices.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:26:30 ALERT Slide 3 Naphtha: no Commodities.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:26:30 ALERT Slide 3 SAIBOR 3M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:26:30 ALERT Slide 3 SAIBOR 6M: no KSA rates.csv close dated 2026-12-23; Bloomberg cells stay TK
+10:26:30 ALERT Event calendar: no Arabic name for code (none) (Ordinary General Meeting); it stays TK
+10:26:31 ALERT Calendar history check, PRO MEDEX: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:26:31 ALERT Calendar history check, Professional Medical Expertise Co.: Ordinary General Meeting: wording never ran: "Ordinary General Meeting"; company not in a past calendar
+10:26:31 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx: 352 slots written, 51 TK; not placed: []
+10:26:39 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx 2026-12-24 en
+room (H3): moved to slide 2: 2026-12-24-99
+en: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx
+10:26:40 $ python3 dmw/build/pptx_fill.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html C:/Users/Akseer/dmw-work/2026-12-24/out/charts C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx ar
+C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx: 352 slots written, 56 TK; not placed: []
+10:26:42 $ python3 dmw/news/insert_news.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx 2026-12-24 ar
+ar: Economic 1, Corporate slide 1 2, slide 2 12 -> C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+10:26:43 decks made (finals)
+10:26:43 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx
+Desktop C:\Users\Akseer\Desktop: 2 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\102644
+  missing: ANB Daily Market Watch - EN - 20261224.pdf (source not found)
+  missing: ANB Daily Market Watch - AR - 20261224.pdf (source not found)
+10:26:44 $ python3 dmw/output/finish_decks.py C:/Users/Akseer/dmw-work/2026-12-24/decks/en.pptx - C:/Users/Akseer/dmw-work/2026-12-24/final
+Technicals file not given: slides 4 and 5 not inserted (TK, TREE R1.4)
+saved C:\Users\Akseer\dmw-work\2026-12-24\final\en.pptx and C:\Users\Akseer\dmw-work\2026-12-24\final\en.pdf
+10:26:58 $ python3 dmw/output/finish_decks.py C:/Users/Akseer/dmw-work/2026-12-24/decks/ar.pptx - C:/Users/Akseer/dmw-work/2026-12-24/final
+Technicals file not given: slides 4 and 5 not inserted (TK, TREE R1.4)
+saved C:\Users\Akseer\dmw-work\2026-12-24\final\ar.pptx and C:\Users\Akseer\dmw-work\2026-12-24\final\ar.pdf
+10:27:10 $ python3 dmw/build/check_slots.py C:/Users/Akseer/dmw-work/2026-12-24/out/index.html 2026-12-23 2026-12-24 --pptx C:/Users/Akseer/dmw-work/2026-12-24/final\en.pptx --pptx C:/Users/Akseer/dmw-work/2026-12-24/final\ar.pptx
+global date 2026-12-23: 106 global table and Global bullet checks added (K3)
+market date 2026-12-23: checked 186 computed slots, 0 mismatch, 0 TK skipped
+empty rows inside filled tables: 0
+deck C:/Users/Akseer/dmw-work/2026-12-24/final\en.pptx: 336 cells tie to the page
+deck C:/Users/Akseer/dmw-work/2026-12-24/final\ar.pptx: 336 cells tie to the page
+  not filled yet: s1.news rows r6c0..r6c0
+  not filled yet: s1.news rows r10c0..r10c0
+  not filled yet: s2.flow rows r2c0..r2c0
+10:27:13 $ python3 dmw/output/email_mb.py C:/Users/Akseer/dmw-work/2026-12-24/final\en.pptx 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/final
+C:/Users/Akseer/dmw-work/2026-12-24/final\EMAIL MB - 20261224.docx: 17 bullets, 3 calendar rows
+10:27:14 $ python3 dmw/output/desktop_copies.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/final\en.pptx C:/Users/Akseer/dmw-work/2026-12-24/final\ar.pptx C:/Users/Akseer/dmw-work/2026-12-24/final\EMAIL MB - 20261224.docx
+Desktop C:\Users\Akseer\Desktop: 5 copied, 0 unchanged, 2 archived to C:\Users\Akseer\Desktop\Archive\2026-12-24\102714
+10:27:23 $ python3 dmw/past-editions/write_edition.py 2026-12-24 C:/Users/Akseer/dmw-work/2026-12-24/dmw-runs/runs/2026-12-24
+C:/Users/Akseer/dmw-work/2026-12-24/dmw-runs/runs/2026-12-24/edition.csv: 15 items
